@@ -1,0 +1,22 @@
+{
+  "id": "supply-chain-12",
+  "projectId": "software-supply-chain-security",
+  "title": "[Scaffold] Incident response: dependency compromise",
+  "category": "supply_chain",
+  "difficulty": "advanced",
+  "severity": "critical",
+  "status": "draft",
+  "technicalTags": [
+    "Supply Chain",
+    "Observability",
+    "Product Security"
+  ],
+  "learningObjectives": [
+    "Definir resposta",
+    "Mitigar blast radius"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

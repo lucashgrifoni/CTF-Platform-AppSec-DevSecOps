@@ -1,0 +1,16 @@
+{
+  "id": "baseline",
+  "version": 1,
+  "title": "Baseline Kubernetes manifest policies",
+  "rules": [
+    {
+      "ruleId": "k8s-security-context-baseline",
+      "type": "k8s_security_context_baseline",
+      "category": "kubernetes",
+      "severity": "high",
+      "pathTokensAny": [],
+      "extensions": []
+    }
+  ]
+}
+

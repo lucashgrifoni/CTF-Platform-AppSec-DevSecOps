@@ -1,0 +1,22 @@
+{
+  "id": "business-logic-03",
+  "projectId": "business-logic-security",
+  "title": "[Scaffold] Workflow bypass: step skipping",
+  "category": "other",
+  "difficulty": "medium",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "Product Security",
+    "Secure Coding",
+    "AppSec"
+  ],
+  "learningObjectives": [
+    "Identificar bypass",
+    "Aplicar state machine server-side"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

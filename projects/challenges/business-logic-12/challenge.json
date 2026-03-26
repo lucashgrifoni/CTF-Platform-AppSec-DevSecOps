@@ -1,0 +1,22 @@
+{
+  "id": "business-logic-12",
+  "projectId": "business-logic-security",
+  "title": "[Scaffold] Negative testing: abuse cases pack",
+  "category": "devsecops",
+  "difficulty": "easy",
+  "severity": "low",
+  "status": "draft",
+  "technicalTags": [
+    "Security Champion",
+    "DevSecOps",
+    "Product Security"
+  ],
+  "learningObjectives": [
+    "Criar testes de abuso",
+    "Automatizar checks mínimos"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

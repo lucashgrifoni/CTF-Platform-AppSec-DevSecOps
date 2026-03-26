@@ -1,0 +1,22 @@
+{
+  "id": "cicd-security-09",
+  "projectId": "cicd-security",
+  "title": "[Scaffold] Build reproducível: checks básicos",
+  "category": "devsecops",
+  "difficulty": "easy",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "CI/CD",
+    "Supply Chain",
+    "DevSecOps"
+  ],
+  "learningObjectives": [
+    "Introduzir reprodutibilidade",
+    "Detectar drift de build"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

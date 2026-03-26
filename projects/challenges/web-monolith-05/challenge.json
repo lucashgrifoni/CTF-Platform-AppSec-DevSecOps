@@ -1,0 +1,22 @@
+{
+  "id": "web-monolith-05",
+  "projectId": "web-monolith-security",
+  "title": "[Scaffold] CSRF proteção em fluxo crítico",
+  "category": "appsec",
+  "difficulty": "medium",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "AppSec",
+    "Identity",
+    "Secure Coding"
+  ],
+  "learningObjectives": [
+    "Explicar CSRF",
+    "Aplicar token/headers e validar origem"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

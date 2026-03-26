@@ -1,0 +1,8 @@
+id: EXAMPLE-001
+title: "Configuração insegura fictícia"
+category: "devsecops"
+summary: "Descrição do achado no cenário do lab (sem referir sistemas reais)."
+expected_evidence:
+  - "Trecho do ficheiro no starter que demonstra o problema"
+  - "Explicação da causa raiz em linguagem própria"
+misconception: "Assumir que o sintoma é a causa raiz sem citar o config."

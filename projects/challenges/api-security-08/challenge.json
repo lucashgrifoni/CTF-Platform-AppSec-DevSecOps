@@ -1,0 +1,22 @@
+{
+  "id": "api-security-08",
+  "projectId": "api-security-fundamentals",
+  "title": "[Scaffold] CORS seguro e origins allowlist",
+  "category": "devsecops",
+  "difficulty": "easy",
+  "severity": "low",
+  "status": "draft",
+  "technicalTags": [
+    "API Security",
+    "Platform Security",
+    "Security Champion"
+  ],
+  "learningObjectives": [
+    "Evitar CORS wildcard",
+    "Aplicar allowlist consistente"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

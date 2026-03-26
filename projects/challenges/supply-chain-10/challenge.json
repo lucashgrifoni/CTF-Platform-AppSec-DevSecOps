@@ -1,0 +1,22 @@
+{
+  "id": "supply-chain-10",
+  "projectId": "software-supply-chain-security",
+  "title": "[Scaffold] Package scripts: risco e mitigação",
+  "category": "devsecops",
+  "difficulty": "easy",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "Supply Chain",
+    "Secure Coding",
+    "DevSecOps"
+  ],
+  "learningObjectives": [
+    "Identificar scripts perigosos",
+    "Aplicar políticas e sandbox"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

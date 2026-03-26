@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "packId": "edu.config.baselines",
+  "version": 1,
+  "title": "Secure config baselines (educacional)",
+  "description": "Checks locais para padrões comuns de configuração insegura (lab-only)."
+}
+

@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.base.json",
+  "include": [
+    "shared/**/*",
+    "platform/**/*",
+    "scoring/**/*",
+    "cli/**/*",
+    "ui/**/*",
+    "tests/**/*",
+    "scripts/**/*.ts"
+  ]
+}

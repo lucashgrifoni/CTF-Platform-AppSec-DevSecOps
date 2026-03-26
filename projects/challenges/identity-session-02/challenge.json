@@ -1,0 +1,22 @@
+{
+  "id": "identity-session-02",
+  "projectId": "identity-and-session-basics",
+  "title": "[Scaffold] Session fixation: renovação de sessão",
+  "category": "iam",
+  "difficulty": "medium",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "Identity",
+    "Product Security",
+    "AppSec"
+  ],
+  "learningObjectives": [
+    "Identificar fixation",
+    "Aplicar rotate session id no login"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

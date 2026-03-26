@@ -1,0 +1,22 @@
+{
+  "id": "identity-session-05",
+  "projectId": "identity-and-session-basics",
+  "title": "[Scaffold] CSRF + sessão: double submit vs tokens",
+  "category": "iam",
+  "difficulty": "easy",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "Identity",
+    "AppSec",
+    "Secure Coding"
+  ],
+  "learningObjectives": [
+    "Escolher estratégia",
+    "Aplicar validação robusta"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

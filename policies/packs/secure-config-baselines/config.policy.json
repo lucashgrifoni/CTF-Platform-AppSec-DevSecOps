@@ -1,0 +1,17 @@
+{
+  "id": "config-baseline",
+  "version": 1,
+  "title": "Config baseline",
+  "rules": [
+    {
+      "type": "forbidden_regex",
+      "ruleId": "forbidden-debug-flags",
+      "category": "config",
+      "severity": "low",
+      "pattern": "(DEBUG\\s*=\\s*true|debug\\s*:\\s*true)",
+      "extensions": [".env", ".yaml", ".yml", ".json"],
+      "pathTokensAny": ["config", "settings", "env"]
+    }
+  ]
+}
+

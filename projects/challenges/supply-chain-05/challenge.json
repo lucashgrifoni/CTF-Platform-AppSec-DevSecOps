@@ -1,0 +1,22 @@
+{
+  "id": "supply-chain-05",
+  "projectId": "software-supply-chain-security",
+  "title": "[Scaffold] Dependency confusion: mitigação",
+  "category": "devsecops",
+  "difficulty": "medium",
+  "severity": "critical",
+  "status": "draft",
+  "technicalTags": [
+    "Supply Chain",
+    "Platform Security",
+    "DevSecOps"
+  ],
+  "learningObjectives": [
+    "Modelar ataque",
+    "Aplicar registry scopes"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

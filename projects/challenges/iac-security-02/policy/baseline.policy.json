@@ -1,0 +1,16 @@
+{
+  "id": "baseline",
+  "version": 1,
+  "title": "Baseline Terraform policies",
+  "rules": [
+    {
+      "ruleId": "terraform-no-open-ingress",
+      "type": "terraform_open_ingress",
+      "category": "iac",
+      "severity": "high",
+      "pathTokensAny": [],
+      "extensions": []
+    }
+  ]
+}
+

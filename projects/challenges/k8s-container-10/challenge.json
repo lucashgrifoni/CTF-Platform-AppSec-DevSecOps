@@ -1,0 +1,22 @@
+{
+  "id": "k8s-container-10",
+  "projectId": "kubernetes-and-container-security",
+  "title": "[Scaffold] ServiceAccounts: automount tokens",
+  "category": "devsecops",
+  "difficulty": "medium",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "Kubernetes",
+    "Identity",
+    "Platform Security"
+  ],
+  "learningObjectives": [
+    "Desabilitar automount",
+    "Aplicar SA dedicada por workload"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

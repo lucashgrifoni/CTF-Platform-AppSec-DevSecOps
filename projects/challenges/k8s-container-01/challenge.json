@@ -1,0 +1,20 @@
+{
+  "id": "k8s-container-01",
+  "projectId": "kubernetes-and-container-security",
+  "title": "Kubernetes securityContext baseline (Fix-it)",
+  "category": "container",
+  "difficulty": "easy",
+  "severity": "medium",
+  "status": "published",
+  "technicalTags": ["Kubernetes", "Platform Security", "DevSecOps"],
+  "learningObjectives": [
+    "Aplicar securityContext básico (runAsNonRoot, no privilege escalation, not privileged)",
+    "Entender por que defaults inseguros aumentam risco"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "k8s-securitycontext-baseline"
+  }
+}
+

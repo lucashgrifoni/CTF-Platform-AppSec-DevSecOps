@@ -1,0 +1,22 @@
+{
+  "id": "k8s-container-05",
+  "projectId": "kubernetes-and-container-security",
+  "title": "[Scaffold] Pod security: privileged/hostPath",
+  "category": "devsecops",
+  "difficulty": "advanced",
+  "severity": "low",
+  "status": "draft",
+  "technicalTags": [
+    "Kubernetes",
+    "Platform Security",
+    "DevSecOps"
+  ],
+  "learningObjectives": [
+    "Evitar privileged",
+    "Bloquear host namespaces/paths"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

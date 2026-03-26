@@ -1,0 +1,22 @@
+{
+  "id": "ai-security-12",
+  "projectId": "ai-assisted-security-review-and-remediation",
+  "title": "[Scaffold] Governança: rastreabilidade e auditoria",
+  "category": "other",
+  "difficulty": "advanced",
+  "severity": "critical",
+  "status": "draft",
+  "technicalTags": [
+    "AI Governance",
+    "Product Security",
+    "Platform Security"
+  ],
+  "learningObjectives": [
+    "Rastrear uso de IA",
+    "Auditar decisões e dados"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

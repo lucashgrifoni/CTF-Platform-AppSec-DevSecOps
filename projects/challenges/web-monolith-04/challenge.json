@@ -1,0 +1,22 @@
+{
+  "id": "web-monolith-04",
+  "projectId": "web-monolith-security",
+  "title": "[Scaffold] SSRF allowlist e DNS hardening",
+  "category": "appsec",
+  "difficulty": "medium",
+  "severity": "critical",
+  "status": "draft",
+  "technicalTags": [
+    "AppSec",
+    "Platform Security",
+    "Secure Coding"
+  ],
+  "learningObjectives": [
+    "Modelar SSRF em cenário local",
+    "Implementar allowlist e validações robustas"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

@@ -1,0 +1,3 @@
+# Validation notes
+
+- (scaffold)

@@ -1,0 +1,22 @@
+{
+  "id": "cicd-security-06",
+  "projectId": "cicd-security",
+  "title": "[Scaffold] SAST config: evitar noise, focar high",
+  "category": "devsecops",
+  "difficulty": "easy",
+  "severity": "low",
+  "status": "draft",
+  "technicalTags": [
+    "CI/CD",
+    "Security Champion",
+    "DevSecOps"
+  ],
+  "learningObjectives": [
+    "Configurar baseline",
+    "Reduzir falsos positivos"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

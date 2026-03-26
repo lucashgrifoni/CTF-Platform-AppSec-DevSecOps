@@ -1,0 +1,17 @@
+{
+  "id": "baseline",
+  "version": 1,
+  "title": "Baseline",
+  "rules": [
+    {
+      "ruleId": "no-path-join-in-resolver",
+      "type": "forbidden_regex",
+      "category": "standards",
+      "severity": "high",
+      "pathTokensAny": ["lib"],
+      "extensions": [".js"],
+      "pattern": "path\\.join\\("
+    }
+  ]
+}
+

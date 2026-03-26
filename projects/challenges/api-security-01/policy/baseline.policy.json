@@ -1,0 +1,17 @@
+{
+  "id": "baseline",
+  "version": 1,
+  "title": "Baseline",
+  "rules": [
+    {
+      "ruleId": "no-bola-bypass-toggle",
+      "type": "forbidden_regex",
+      "category": "other",
+      "severity": "high",
+      "pathTokensAny": ["lib"],
+      "extensions": [".js"],
+      "pattern": "ALLOW_INSECURE_BOLA\\s*=\\s*true"
+    }
+  ]
+}
+

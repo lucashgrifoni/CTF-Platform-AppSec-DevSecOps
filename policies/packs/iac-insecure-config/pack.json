@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "packId": "edu.iac.insecure-config",
+  "version": 1,
+  "title": "IaC: insecure configuration (educacional)",
+  "description": "Checks heurísticos para ranges abertos e configurações inseguras em Terraform (lab-only)."
+}
+

@@ -1,0 +1,22 @@
+{
+  "id": "supply-chain-03",
+  "projectId": "software-supply-chain-security",
+  "title": "[Scaffold] SBOM generation baseline",
+  "category": "devsecops",
+  "difficulty": "medium",
+  "severity": "low",
+  "status": "draft",
+  "technicalTags": [
+    "Supply Chain",
+    "CI/CD",
+    "DevSecOps"
+  ],
+  "learningObjectives": [
+    "Gerar SBOM",
+    "Publicar/armazenar corretamente"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

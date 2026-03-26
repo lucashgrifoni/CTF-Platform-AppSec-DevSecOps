@@ -1,0 +1,22 @@
+{
+  "id": "web-monolith-11",
+  "projectId": "web-monolith-security",
+  "title": "[Scaffold] SSR/templating: proteção contra data leakage",
+  "category": "appsec",
+  "difficulty": "advanced",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "AppSec",
+    "Product Security",
+    "Observability"
+  ],
+  "learningObjectives": [
+    "Evitar leakage em SSR",
+    "Instrumentar logging seguro"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "business-logic-01",
+  "projectId": "business-logic-security",
+  "title": "[Scaffold] Race condition: double spend",
+  "category": "appsec",
+  "difficulty": "medium",
+  "severity": "critical",
+  "status": "draft",
+  "technicalTags": [
+    "AppSec",
+    "Product Security",
+    "Secure Coding"
+  ],
+  "learningObjectives": [
+    "Modelar condição de corrida",
+    "Aplicar locking/idempotência"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

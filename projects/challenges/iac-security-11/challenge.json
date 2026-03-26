@@ -1,0 +1,22 @@
+{
+  "id": "iac-security-11",
+  "projectId": "iac-security",
+  "title": "[Scaffold] Secrets manager: rotação baseline",
+  "category": "secrets",
+  "difficulty": "medium",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "IaC",
+    "DevSecOps",
+    "Identity"
+  ],
+  "learningObjectives": [
+    "Definir rotação",
+    "Evitar chaves long-lived"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

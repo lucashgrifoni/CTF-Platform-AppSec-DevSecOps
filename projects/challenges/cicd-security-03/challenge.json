@@ -1,0 +1,22 @@
+{
+  "id": "cicd-security-03",
+  "projectId": "cicd-security",
+  "title": "[Scaffold] Dependency scanning gate (educacional)",
+  "category": "devsecops",
+  "difficulty": "medium",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "CI/CD",
+    "Supply Chain",
+    "DevSecOps"
+  ],
+  "learningObjectives": [
+    "Interpretar findings",
+    "Definir gate proporcional"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "observability-12",
+  "projectId": "logging-monitoring-and-detection",
+  "title": "[Scaffold] Detection-as-code workflow",
+  "category": "devsecops",
+  "difficulty": "advanced",
+  "severity": "critical",
+  "status": "draft",
+  "technicalTags": [
+    "Observability",
+    "CI/CD",
+    "DevSecOps"
+  ],
+  "learningObjectives": [
+    "Versionar regras",
+    "Aplicar reviews e gates"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

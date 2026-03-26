@@ -1,0 +1,22 @@
+{
+  "id": "ai-security-02",
+  "projectId": "ai-assisted-security-review-and-remediation",
+  "title": "[Scaffold] AI code review: triage explicável",
+  "category": "other",
+  "difficulty": "easy",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "AI Governance",
+    "Secure Coding",
+    "Security Champion"
+  ],
+  "learningObjectives": [
+    "Avaliar sugestões",
+    "Manter rastreabilidade"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

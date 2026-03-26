@@ -1,0 +1,22 @@
+{
+  "id": "ai-security-04",
+  "projectId": "ai-assisted-security-review-and-remediation",
+  "title": "[Scaffold] Threat modeling: AI-assisted",
+  "category": "other",
+  "difficulty": "medium",
+  "severity": "low",
+  "status": "draft",
+  "technicalTags": [
+    "AI Governance",
+    "Product Security",
+    "Security Champion"
+  ],
+  "learningObjectives": [
+    "Modelar ameaças",
+    "Validar com revisão humana"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "observability-01",
+  "projectId": "logging-monitoring-and-detection",
+  "title": "[Scaffold] Log redaction: secrets/PII",
+  "category": "devsecops",
+  "difficulty": "easy",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "Observability",
+    "DevSecOps",
+    "Product Security"
+  ],
+  "learningObjectives": [
+    "Aplicar redaction",
+    "Evitar vazamento em logs"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

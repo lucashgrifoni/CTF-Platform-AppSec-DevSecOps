@@ -1,0 +1,22 @@
+{
+  "id": "identity-session-09",
+  "projectId": "identity-and-session-basics",
+  "title": "[Scaffold] JWT storage: evitar localStorage",
+  "category": "iam",
+  "difficulty": "easy",
+  "severity": "low",
+  "status": "draft",
+  "technicalTags": [
+    "Identity",
+    "Secure Coding",
+    "Security Champion"
+  ],
+  "learningObjectives": [
+    "Escolher storage seguro",
+    "Mitigar XSS/session theft"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

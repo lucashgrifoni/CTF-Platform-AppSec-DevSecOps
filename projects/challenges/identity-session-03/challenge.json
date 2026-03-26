@@ -1,0 +1,22 @@
+{
+  "id": "identity-session-03",
+  "projectId": "identity-and-session-basics",
+  "title": "[Scaffold] JWT: validação de alg e claims",
+  "category": "iam",
+  "difficulty": "medium",
+  "severity": "critical",
+  "status": "draft",
+  "technicalTags": [
+    "Identity",
+    "AppSec",
+    "Secure Coding"
+  ],
+  "learningObjectives": [
+    "Validar alg/iss/aud/exp",
+    "Evitar confusão de chaves"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

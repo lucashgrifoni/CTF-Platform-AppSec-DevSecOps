@@ -1,0 +1,22 @@
+{
+  "id": "observability-07",
+  "projectId": "logging-monitoring-and-detection",
+  "title": "[Scaffold] Sensitive actions: alerting",
+  "category": "devsecops",
+  "difficulty": "medium",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "Observability",
+    "Product Security",
+    "Platform Security"
+  ],
+  "learningObjectives": [
+    "Alertar ações sensíveis",
+    "Definir severidade e contexto"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

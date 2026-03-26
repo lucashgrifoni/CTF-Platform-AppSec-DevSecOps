@@ -1,0 +1,25 @@
+{
+  "id": "baseline",
+  "version": 1,
+  "title": "Baseline CI workflow policies",
+  "rules": [
+    {
+      "ruleId": "gha-permissions-least-privilege",
+      "type": "github_actions_permissions",
+      "category": "cicd",
+      "severity": "high",
+      "pathTokensAny": [".github", "workflows"],
+      "extensions": [".yml", ".yaml"]
+    },
+    {
+      "ruleId": "no-secrets-in-logs",
+      "type": "forbidden_regex",
+      "category": "config",
+      "severity": "critical",
+      "pathTokensAny": [".github", "workflows"],
+      "extensions": [".yml", ".yaml"],
+      "pattern": "secrets\\."
+    }
+  ]
+}
+

@@ -1,0 +1,12 @@
+{
+  "name": "@appsec/validation-runtime",
+  "private": true,
+  "version": "0.1.0",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@appsec/contracts": "0.1.0",
+    "@appsec/lab-tests-runtime": "0.1.0",
+    "@appsec/policy-runtime": "0.1.0"
+  }
+}

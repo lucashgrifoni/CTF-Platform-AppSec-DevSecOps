@@ -1,0 +1,22 @@
+{
+  "id": "iac-security-03",
+  "projectId": "iac-security",
+  "title": "[Scaffold] Encryption at rest: obrigatoriedade",
+  "category": "devsecops",
+  "difficulty": "medium",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "IaC",
+    "Platform Security",
+    "DevSecOps"
+  ],
+  "learningObjectives": [
+    "Configurar encryption",
+    "Evitar defaults inseguros"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

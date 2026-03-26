@@ -1,0 +1,22 @@
+{
+  "id": "api-security-09",
+  "projectId": "api-security-fundamentals",
+  "title": "[Scaffold] API schema drift e contrato (OpenAPI)",
+  "category": "devsecops",
+  "difficulty": "advanced",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "API Security",
+    "DevSecOps",
+    "Secure Coding"
+  ],
+  "learningObjectives": [
+    "Detectar drift",
+    "Aplicar contract-first"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

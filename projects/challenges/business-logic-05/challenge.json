@@ -1,0 +1,22 @@
+{
+  "id": "business-logic-05",
+  "projectId": "business-logic-security",
+  "title": "[Scaffold] Price tampering: validação server-side",
+  "category": "other",
+  "difficulty": "easy",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "Product Security",
+    "AppSec",
+    "Secure Coding"
+  ],
+  "learningObjectives": [
+    "Evitar confiança no cliente",
+    "Recalcular preço no servidor"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

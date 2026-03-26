@@ -1,0 +1,22 @@
+{
+  "id": "observability-11",
+  "projectId": "logging-monitoring-and-detection",
+  "title": "[Scaffold] AuthZ failures: logging seguro",
+  "category": "devsecops",
+  "difficulty": "medium",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "Observability",
+    "Identity",
+    "DevSecOps"
+  ],
+  "learningObjectives": [
+    "Logar failures úteis",
+    "Evitar PII e brute-force help"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "k8s-container-08",
+  "projectId": "kubernetes-and-container-security",
+  "title": "[Scaffold] Runtime: readOnlyRootFilesystem",
+  "category": "devsecops",
+  "difficulty": "easy",
+  "severity": "low",
+  "status": "draft",
+  "technicalTags": [
+    "Kubernetes",
+    "Platform Security",
+    "Security Champion"
+  ],
+  "learningObjectives": [
+    "Aplicar readonly FS",
+    "Reduzir persistência"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

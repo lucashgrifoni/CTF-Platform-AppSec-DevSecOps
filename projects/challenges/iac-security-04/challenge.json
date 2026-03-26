@@ -1,0 +1,22 @@
+{
+  "id": "iac-security-04",
+  "projectId": "iac-security",
+  "title": "[Scaffold] IAM policy: wildcard actions",
+  "category": "iam",
+  "difficulty": "advanced",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "IaC",
+    "Platform Security",
+    "Identity"
+  ],
+  "learningObjectives": [
+    "Reduzir permissões",
+    "Aplicar escopo mínimo"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

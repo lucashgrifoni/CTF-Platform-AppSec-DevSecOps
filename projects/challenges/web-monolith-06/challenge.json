@@ -1,0 +1,22 @@
+{
+  "id": "web-monolith-06",
+  "projectId": "web-monolith-security",
+  "title": "[Scaffold] File upload: validação e armazenamento seguro",
+  "category": "appsec",
+  "difficulty": "medium",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "AppSec",
+    "Secure Coding",
+    "Product Security"
+  ],
+  "learningObjectives": [
+    "Aplicar validação de tipo/tamanho",
+    "Evitar execução e path traversal indireto"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "iac-security-07",
+  "projectId": "iac-security",
+  "title": "[Scaffold] Private networking baseline",
+  "category": "network",
+  "difficulty": "medium",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "IaC",
+    "Platform Security",
+    "DevSecOps"
+  ],
+  "learningObjectives": [
+    "Reduzir exposição",
+    "Aplicar subnets privadas"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "business-logic-11",
+  "projectId": "business-logic-security",
+  "title": "[Scaffold] Admin actions: dual control e logging",
+  "category": "other",
+  "difficulty": "advanced",
+  "severity": "critical",
+  "status": "draft",
+  "technicalTags": [
+    "Product Security",
+    "Observability",
+    "Platform Security"
+  ],
+  "learningObjectives": [
+    "Reduzir risco de admin",
+    "Aplicar controles e auditoria"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

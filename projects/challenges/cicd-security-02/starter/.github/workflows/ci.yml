@@ -1,0 +1,21 @@
+name: ci
+
+on:
+  push:
+    branches: [ "main" ]
+
+# Inseguro (educacional): permissões excessivas.
+permissions: write-all
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          echo "Starting build..."
+          # Inseguro (educacional): não logue secrets.
+          echo "TOKEN=${{ secrets.GITHUB_TOKEN }}"
+          echo "Done."
+

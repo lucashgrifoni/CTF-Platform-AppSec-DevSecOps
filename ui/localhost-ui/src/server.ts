@@ -1,0 +1,265 @@
+import cors from "cors";
+import express from "express";
+import path from "node:path";
+import type { Request, Response } from "express";
+
+import {
+  bootstrapLab,
+  buildDashboardAggregateForProfile,
+  buildDashboardCohortView,
+  getActiveProfile,
+  getLeaderboardSnapshot,
+  getWorkshopState,
+  listProgressForProfile,
+  queryCatalogList,
+  queryChallengeShow,
+  runLabDoctor,
+  scoreSubmissionBundle,
+  startChallenge,
+  validateChallenge,
+  validateSubmissionBundle,
+  workshopStatus,
+  workshopSessionFromProgress,
+  workshopExport,
+} from "@appsec/platform-core";
+
+const severityValues = ["low", "medium", "high", "critical"] as const;
+const difficultyValues = ["easy", "medium", "advanced"] as const;
+const statusValues = ["draft", "published", "deprecated"] as const;
+
+function asString(value: unknown): string | undefined {
+  return typeof value === "string" && value.trim().length > 0 ? value.trim() : undefined;
+}
+
+function resolveSingleParam(value: string | string[]): string {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+function parseTagFilter(query: Request["query"]): string[] | undefined {
+  const raw = query.tag;
+  if (!raw) return undefined;
+  const items = Array.isArray(raw) ? raw : [raw];
+  const tags = items
+    .map((v) => {
+      if (typeof v === "string") return v;
+      if (typeof v === "number") return String(v);
+      return "";
+    })
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return tags.length ? tags : undefined;
+}
+
+async function requireProfile(res: Response) {
+  const profile = await getActiveProfile();
+  if (!profile) {
+    res.status(401).json({ error: "Nenhum perfil ativo. Use a CLI: ctf profile set \"Nome\"" });
+    return null;
+  }
+  return profile;
+}
+
+function requireUiMutationToken(req: Request, res: Response): boolean {
+  const expected = process.env.APPSEC_CTF_UI_TOKEN;
+  if (!expected || expected.trim().length === 0) return true;
+  const provided = req.header("x-appsec-ui-token");
+  if (provided && provided === expected) return true;
+  res.status(403).json({
+    error:
+      "Token inválido para ação mutável local. Defina header x-appsec-ui-token ou desative APPSEC_CTF_UI_TOKEN.",
+  });
+  return false;
+}
+
+async function ensureBootstrapped() {
+  try {
+    await bootstrapLab();
+  } catch (e) {
+    // eslint-disable-next-line no-console
+    console.warn("bootstrapLab falhou/foi parcialmente executado:", (e as { message?: string })?.message ?? String(e));
+  }
+}
+
+async function main() {
+  await ensureBootstrapped();
+
+  const app = express();
+  const allowedOrigins = new Set(["http://127.0.0.1:3000", "http://localhost:3000"]);
+  app.use(
+    cors({
+      origin(origin, cb) {
+        // Permite chamadas sem Origin (curl/CLI) e browser local explícito.
+        if (!origin || allowedOrigins.has(origin)) return cb(null, true);
+        return cb(new Error("Origin não permitido para esta UI local."), false);
+      },
+    }),
+  );
+  app.use(express.json({ limit: "1mb" }));
+
+  const port = Number(process.env.PORT ?? "3000");
+  const host = "127.0.0.1";
+  const publicDir = path.join(__dirname, "public");
+  app.use(express.static(publicDir));
+
+  app.get("/api/system/health", async (_req: Request, res: Response) => {
+    const doctor = await runLabDoctor();
+    const activeProfile = await getActiveProfile();
+    res.json({
+      ok: doctor.allOk,
+      mode: "lab-only-localhost",
+      localhostOnly: true,
+      checks: doctor.checks,
+      activeProfile,
+    });
+  });
+
+  app.get("/api/overview", async (_req: Request, res: Response) => {
+    const profile = await getActiveProfile();
+    const catalog = await queryCatalogList({});
+    const leaderboard = await getLeaderboardSnapshot();
+    const payload: Record<string, unknown> = {
+      projectsCount: catalog.projects.length,
+      challengesCount: catalog.challenges.length,
+      leaderboardEntries: leaderboard.entries.length,
+      activeProfile: profile,
+    };
+    if (profile) {
+      const progress = await listProgressForProfile({ profileId: profile.profileId });
+      const passed = progress.filter((p) => p.lastValidation?.finalDecision === "pass").length;
+      payload.progress = { started: progress.length, passed };
+      payload.dashboard = await buildDashboardAggregateForProfile({ profileId: profile.profileId });
+    }
+    res.json(payload);
+  });
+
+  app.get("/api/catalog/projects", async (_req: Request, res: Response) => {
+    const catalog = await queryCatalogList({});
+    res.json({ projects: catalog.projects });
+  });
+
+  app.get("/api/catalog/challenges", async (req: Request, res: Response) => {
+    const severity = asString(req.query.severity);
+    const difficulty = asString(req.query.difficulty);
+    const status = asString(req.query.status);
+    const filter = {
+      projectId: asString(req.query.project),
+      challengeId: asString(req.query.challenge),
+      severity: severityValues.includes(severity as (typeof severityValues)[number]) ? (severity as (typeof severityValues)[number]) : undefined,
+      difficulty: difficultyValues.includes(difficulty as (typeof difficultyValues)[number]) ? (difficulty as (typeof difficultyValues)[number]) : undefined,
+      status: statusValues.includes(status as (typeof statusValues)[number]) ? (status as (typeof statusValues)[number]) : undefined,
+      technicalTagsAny: parseTagFilter(req.query),
+    };
+    const catalog = await queryCatalogList(filter);
+    res.json(catalog);
+  });
+
+  app.get("/api/challenges/:challengeId", async (req: Request, res: Response) => {
+    const challengeId = resolveSingleParam(req.params.challengeId);
+    const detail = await queryChallengeShow(challengeId);
+    if (!detail) return res.status(404).json({ error: `Challenge não encontrado: ${challengeId}` });
+    return res.json(detail);
+  });
+
+  app.get("/api/progress", async (_req: Request, res: Response) => {
+    const profile = await requireProfile(res);
+    if (!profile) return;
+    const progress = await listProgressForProfile({ profileId: profile.profileId });
+    res.json({ profile, progress });
+  });
+
+  app.get("/api/dashboard", async (_req: Request, res: Response) => {
+    const profile = await requireProfile(res);
+    if (!profile) return;
+    const dashboard = await buildDashboardAggregateForProfile({ profileId: profile.profileId });
+    res.json({ profile, dashboard });
+  });
+
+  app.get("/api/dashboard/cohort", async (_req: Request, res: Response) => {
+    const view = await buildDashboardCohortView();
+    res.json(view);
+  });
+
+  app.get("/api/leaderboard", async (_req: Request, res: Response) => {
+    const { buildLocalLeaderboardView } = await import("@appsec/platform-core");
+    const view = await buildLocalLeaderboardView();
+    res.json(view);
+  });
+
+  app.get("/api/workshop", async (_req: Request, res: Response) => {
+    const profile = await requireProfile(res);
+    if (!profile) return;
+    const rows = await listProgressForProfile({ profileId: profile.profileId });
+    res.json({ profile, sessions: rows.map(workshopSessionFromProgress) });
+  });
+
+  app.get("/api/workshop/status", async (_req: Request, res: Response) => {
+    const st = await workshopStatus();
+    res.json(st);
+  });
+
+  app.post("/api/workshop/export", async (req: Request, res: Response) => {
+    if (!requireUiMutationToken(req, res)) return;
+    const outPath = asString(req.body?.outPath);
+    if (!outPath) return res.status(400).json({ error: "body.outPath é obrigatório." });
+    const ex = await workshopExport({ outPath });
+    res.json({ ok: true, exportedAt: ex.exportedAt, outPath });
+  });
+
+  app.get("/api/workshop/:challengeId", async (req: Request, res: Response) => {
+    const profile = await requireProfile(res);
+    if (!profile) return;
+    const challengeId = resolveSingleParam(req.params.challengeId);
+    const state = await getWorkshopState({ profileId: profile.profileId, challengeId });
+    if (!state) return res.status(404).json({ error: "Desafio não iniciado para este perfil." });
+    return res.json({ state, session: workshopSessionFromProgress(state) });
+  });
+
+  app.post("/api/workshop/:challengeId/start", async (req: Request, res: Response) => {
+    if (!requireUiMutationToken(req, res)) return;
+    const profile = await requireProfile(res);
+    if (!profile) return;
+    const challengeId = resolveSingleParam(req.params.challengeId);
+    const { workspacePath } = await startChallenge({ profileId: profile.profileId, challengeId });
+    return res.json({ workspacePath });
+  });
+
+  app.post("/api/workshop/:challengeId/validate", async (req: Request, res: Response) => {
+    if (!requireUiMutationToken(req, res)) return;
+    const profile = await requireProfile(res);
+    if (!profile) return;
+    const challengeId = resolveSingleParam(req.params.challengeId);
+    const { report, points } = await validateChallenge({ profileId: profile.profileId, challengeId });
+    return res.json({ report, points });
+  });
+
+  app.post("/api/submission/validate", async (req: Request, res: Response) => {
+    if (!requireUiMutationToken(req, res)) return;
+    const bundlePath = asString(req.body?.bundlePath);
+    if (!bundlePath) return res.status(400).json({ error: "body.bundlePath é obrigatório." });
+    const out = await validateSubmissionBundle({ bundlePath });
+    return res.json(out);
+  });
+
+  app.post("/api/submission/score", async (req: Request, res: Response) => {
+    if (!requireUiMutationToken(req, res)) return;
+    const bundlePath = asString(req.body?.bundlePath);
+    if (!bundlePath) return res.status(400).json({ error: "body.bundlePath é obrigatório." });
+    const out = await scoreSubmissionBundle({ bundlePath });
+    return res.json(out);
+  });
+
+  app.get("*", (_req: Request, res: Response) => {
+    res.sendFile(path.join(publicDir, "index.html"));
+  });
+
+  app.listen(port, host, () => {
+    // eslint-disable-next-line no-console
+    console.log(`UI local em http://${host}:${port} (localhost apenas).`);
+  });
+}
+
+main().catch((err) => {
+  // eslint-disable-next-line no-console
+  console.error((err as { stack?: string })?.stack ?? String(err));
+  process.exit(1);
+});

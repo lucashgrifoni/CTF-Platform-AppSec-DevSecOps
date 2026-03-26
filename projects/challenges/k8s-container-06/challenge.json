@@ -1,0 +1,22 @@
+{
+  "id": "k8s-container-06",
+  "projectId": "kubernetes-and-container-security",
+  "title": "[Scaffold] Admission controls: policies básicas",
+  "category": "devsecops",
+  "difficulty": "advanced",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "Kubernetes",
+    "DevSecOps",
+    "Platform Security"
+  ],
+  "learningObjectives": [
+    "Definir regras",
+    "Aplicar enforcement mínimo"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

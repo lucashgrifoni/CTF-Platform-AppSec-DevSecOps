@@ -1,0 +1,22 @@
+{
+  "id": "business-logic-02",
+  "projectId": "business-logic-security",
+  "title": "[Scaffold] Abuse case: coupon stacking",
+  "category": "other",
+  "difficulty": "easy",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "Product Security",
+    "Security Champion",
+    "AppSec"
+  ],
+  "learningObjectives": [
+    "Identificar abuso",
+    "Aplicar regras e validações"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

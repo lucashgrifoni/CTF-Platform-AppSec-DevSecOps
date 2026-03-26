@@ -1,0 +1,41 @@
+{
+  "name": "appsec-devsecops-ctf-platform",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AppSec & DevSecOps CTF Platform - lab-only, local-first, defensive educational platform.",
+  "workspaces": [
+    "shared/*",
+    "platform/*",
+    "scoring/*",
+    "cli/*",
+    "ui/*"
+  ],
+  "scripts": {
+    "ctf": "node \"node_modules/tsx/dist/cli.mjs\" cli/ctf-cli/src/main.ts",
+    "ui": "node \"node_modules/tsx/dist/cli.mjs\" ui/localhost-ui/src/server.ts",
+    "onboard": "node \"node_modules/tsx/dist/cli.mjs\" scripts/onboard.ts",
+    "typecheck": "node \"node_modules/typescript/bin/tsc\" -p tsconfig.json --noEmit",
+    "validate-catalog": "node \"node_modules/tsx/dist/cli.mjs\" scripts/validate-catalog.ts",
+    "quality:check": "node \"node_modules/tsx/dist/cli.mjs\" scripts/quality-check.ts",
+    "lint": "npm run quality:check",
+    "format": "node \"node_modules/prettier/bin/prettier.cjs\" --write package.json CONTRIBUTING.md scripts/quality-check.ts docs/MAINTAINABILITY_NOTES.md docs/RELEASE_READINESS_CHECKLIST.md",
+    "format:check": "node \"node_modules/prettier/bin/prettier.cjs\" --check package.json CONTRIBUTING.md scripts/quality-check.ts docs/MAINTAINABILITY_NOTES.md docs/RELEASE_READINESS_CHECKLIST.md",
+    "ci:check": "npm run validate-catalog && npm run quality:check && npm run typecheck && npm run test && npm run format:check",
+    "test": "node \"node_modules/vitest/vitest.mjs\" run"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.5.0",
+    "vitest": "^2.1.9",
+    "tsx": "^4.19.2",
+    "prettier": "^3.6.2",
+    "typescript": "^5.6.3"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "zod": "^3.24.1"
+  }
+}

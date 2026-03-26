@@ -1,0 +1,92 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  ChallengeIdSchema,
+  checkMasterMatrixIntegrity,
+  EvidenceBundleSchema,
+  validateEvidenceBundle,
+  buildValidationResultFromChallengePhase,
+  CONTRACT_SCHEMA_VERSION,
+} from "./index";
+
+describe("@appsec/contracts", () => {
+  it("ChallengeIdSchema rejeita IDs mal formados", () => {
+    expect(ChallengeIdSchema.safeParse("bad").success).toBe(false);
+    expect(ChallengeIdSchema.safeParse("noLeadingNumber-01").success).toBe(false);
+    expect(ChallengeIdSchema.safeParse("valid-id-01").success).toBe(true);
+  });
+
+  it("checkMasterMatrixIntegrity falha com id duplicado", () => {
+    const raw = {
+      schemaVersion: CONTRACT_SCHEMA_VERSION,
+      version: 1,
+      projects: [
+        {
+          id: "p-one",
+          title: "P1",
+          challengeIds: ["c-one-01", "c-one-02"],
+        },
+      ],
+      challenges: [
+        {
+          id: "c-one-01",
+          projectId: "p-one",
+          title: "A",
+          category: "appsec",
+          difficulty: "easy",
+          severity: "low",
+          validator: { entry: "v.js" },
+        },
+        {
+          id: "c-one-01",
+          projectId: "p-one",
+          title: "Dup",
+          category: "appsec",
+          difficulty: "easy",
+          severity: "low",
+          validator: { entry: "v.js" },
+        },
+        {
+          id: "c-one-02",
+          projectId: "p-one",
+          title: "B",
+          category: "appsec",
+          difficulty: "easy",
+          severity: "low",
+          validator: { entry: "v.js" },
+        },
+      ],
+    };
+    const r = checkMasterMatrixIntegrity(raw);
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.errors.some((e) => e.includes("duplicado"))).toBe(true);
+  });
+
+  it("validateEvidenceBundle exige anexo com path ou reference", () => {
+    const vr = buildValidationResultFromChallengePhase({
+      challengeId: "c-one-01",
+      aggregateValidatorId: "v",
+      ok: true,
+      findings: [],
+      executedAt: new Date(0).toISOString(),
+    });
+    const base = {
+      contractVersion: CONTRACT_SCHEMA_VERSION,
+      submissionId: "sub-12345",
+      challengeId: "c-one-01",
+      participant: { profileId: "p1" },
+      createdAt: new Date(0).toISOString(),
+      evidence: "texto",
+      rootCauseExplanation: "rc",
+      remediationProposal: "rem",
+      hardeningProposal: "hard",
+      validationResult: vr,
+      attachments: [{ label: "x" }],
+      validationResultHash: "a".repeat(32),
+    };
+    expect(validateEvidenceBundle(base).success).toBe(false);
+    const good = { ...base, attachments: [{ label: "x", reference: "docs/local.md" }] };
+    const parsed = EvidenceBundleSchema.safeParse(good);
+    expect(parsed.success).toBe(true);
+  });
+});

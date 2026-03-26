@@ -1,0 +1,22 @@
+{
+  "id": "observability-03",
+  "projectId": "logging-monitoring-and-detection",
+  "title": "[Scaffold] Detection rule: brute-force",
+  "category": "devsecops",
+  "difficulty": "medium",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "Observability",
+    "Identity",
+    "Platform Security"
+  ],
+  "learningObjectives": [
+    "Definir sinal",
+    "Minimizar falsos positivos"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

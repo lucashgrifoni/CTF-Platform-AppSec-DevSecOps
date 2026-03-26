@@ -1,0 +1,22 @@
+{
+  "id": "observability-04",
+  "projectId": "logging-monitoring-and-detection",
+  "title": "[Scaffold] Alert fatigue: tuning baseline",
+  "category": "devsecops",
+  "difficulty": "medium",
+  "severity": "low",
+  "status": "draft",
+  "technicalTags": [
+    "Observability",
+    "Security Champion",
+    "DevSecOps"
+  ],
+  "learningObjectives": [
+    "Reduzir ruído",
+    "Priorizar alertas úteis"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "supply-chain-04",
+  "projectId": "software-supply-chain-security",
+  "title": "[Scaffold] Provenance: build attestation",
+  "category": "devsecops",
+  "difficulty": "advanced",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "Supply Chain",
+    "CI/CD",
+    "Platform Security"
+  ],
+  "learningObjectives": [
+    "Criar attestation",
+    "Verificar provenance"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

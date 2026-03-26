@@ -1,0 +1,22 @@
+{
+  "id": "ai-security-09",
+  "projectId": "ai-assisted-security-review-and-remediation",
+  "title": "[Scaffold] AI in CI/CD: riscos e gates",
+  "category": "devsecops",
+  "difficulty": "advanced",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "AI Governance",
+    "CI/CD",
+    "DevSecOps"
+  ],
+  "learningObjectives": [
+    "Definir gates",
+    "Evitar autopush inseguro"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

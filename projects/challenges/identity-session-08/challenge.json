@@ -1,0 +1,22 @@
+{
+  "id": "identity-session-08",
+  "projectId": "identity-and-session-basics",
+  "title": "[Scaffold] OAuth: redirect_uri allowlist",
+  "category": "iam",
+  "difficulty": "medium",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "Identity",
+    "AppSec",
+    "Platform Security"
+  ],
+  "learningObjectives": [
+    "Evitar open redirect em OAuth",
+    "Aplicar allowlist e state"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

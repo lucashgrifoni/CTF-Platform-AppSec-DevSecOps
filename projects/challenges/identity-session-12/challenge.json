@@ -1,0 +1,22 @@
+{
+  "id": "identity-session-12",
+  "projectId": "identity-and-session-basics",
+  "title": "[Scaffold] SSO misconfig: claims mapping",
+  "category": "iam",
+  "difficulty": "advanced",
+  "severity": "critical",
+  "status": "draft",
+  "technicalTags": [
+    "Identity",
+    "Platform Security",
+    "Product Security"
+  ],
+  "learningObjectives": [
+    "Evitar privilege escalation",
+    "Validar mapping e defaults"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

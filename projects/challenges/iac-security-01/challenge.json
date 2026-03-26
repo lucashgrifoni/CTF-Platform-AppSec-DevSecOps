@@ -1,0 +1,22 @@
+{
+  "id": "iac-security-01",
+  "projectId": "iac-security",
+  "title": "[Scaffold] S3/public bucket: bloquear acesso público",
+  "category": "devsecops",
+  "difficulty": "easy",
+  "severity": "low",
+  "status": "draft",
+  "technicalTags": [
+    "IaC",
+    "Platform Security",
+    "DevSecOps"
+  ],
+  "learningObjectives": [
+    "Identificar exposição",
+    "Aplicar configuração segura"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

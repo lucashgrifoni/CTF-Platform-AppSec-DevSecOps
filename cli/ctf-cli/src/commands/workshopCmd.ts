@@ -1,0 +1,141 @@
+import fs from "node:fs/promises";
+
+import { Command } from "commander";
+
+import {
+  getActiveProfile,
+  listProgressForProfile,
+  startChallenge,
+  workshopSessionFromProgress,
+  workshopStatus,
+  workshopExport,
+  workshopTrackActivate,
+  workshopTrackCreate,
+  workshopTrackGetActive,
+  workshopTrackList,
+} from "@appsec/platform-core";
+
+import { catalogFilterFromOptions, collectOption } from "../commandUtils";
+import { cliExitFail, createWriter } from "../output";
+
+export function registerWorkshop(parent: Command) {
+  const ws = parent.command("workshop").description("Modo workshop (orquestração sobre o mesmo estado que a UI)");
+
+  const tracks = ws.command("tracks").description("Tracks (subconjuntos de desafios) para orquestração");
+
+  tracks
+    .command("list")
+    .description("Lista tracks locais")
+    .action(async function (this: Command) {
+      const w = createWriter(this);
+      const list = await workshopTrackList();
+      const active = await workshopTrackGetActive();
+      w.emitJson({ active, tracks: list });
+      w.line(`Tracks: ${list.length} | active=${active.activeTrackId ?? "(nenhum)"}`);
+      for (const t of list) w.line(`- ${t.trackId}: ${t.title}`);
+    });
+
+  tracks
+    .command("create")
+    .description("Cria um track por filtros (project/severity/difficulty/tag/status) e/ou ids explícitos")
+    .requiredOption("--id <trackId>", "ID do track")
+    .requiredOption("--title <title>", "Título")
+    .option("--project <id>", "Filtrar por projectId")
+    .option("--severity <s>", "Filtrar por severidade")
+    .option("--difficulty <d>", "Filtrar por dificuldade")
+    .option("--status <st>", "Filtrar por estado")
+    .option("--tag <t>", "Tag técnica (repetir)", collectOption, [] as string[])
+    .option("--challenge <id>", "ChallengeId explícito (repetir)", collectOption, [] as string[])
+    .option("--notes <text>", "Notas (opcional)")
+    .action(async function (this: Command) {
+      const w = createWriter(this);
+      const o = this.opts<any>();
+      const filter = catalogFilterFromOptions(o);
+      const track = await workshopTrackCreate({
+        trackId: String(o.id),
+        title: String(o.title),
+        filter: {
+          projectId: filter.projectId,
+          difficulty: filter.difficulty as any,
+          severity: filter.severity as any,
+          status: filter.status as any,
+          technicalTagsAny: (filter.technicalTagsAny ?? []) as any,
+          challengeIds: o.challenge ?? [],
+        },
+        notes: o.notes,
+      });
+      w.emitJson({ ok: true, track });
+      w.line(`Track criado: ${track.trackId}`);
+    });
+
+  tracks
+    .command("activate")
+    .description("Ativa um track")
+    .argument("<trackId>", "ID do track")
+    .action(async function (this: Command, trackId: string) {
+      const w = createWriter(this);
+      const t = await workshopTrackActivate({ trackId });
+      w.emitJson({ ok: true, activeTrackId: t.trackId });
+      w.line(`Track ativo: ${t.trackId}`);
+    });
+
+  ws.command("init")
+    .description("Inicia workshop: prepara workspace (equivalente a challenge start)")
+    .argument("<challengeId>", "ID do desafio")
+    .action(async function (this: Command, challengeId: string) {
+      const w = createWriter(this);
+      const profile = await getActiveProfile();
+      if (!profile) return cliExitFail(this, "Nenhum perfil activo. Use: ctf profile set \"nome\"");
+      const res = await startChallenge({ profileId: profile.profileId, challengeId });
+      w.emitJson({ ok: true, workspacePath: res.workspacePath });
+      w.line(`Workshop iniciado. Workspace: ${res.workspacePath}`);
+    });
+
+  ws.command("status")
+    .description("Estado workshop (ProgressState → WorkshopSession)")
+    .argument("[challengeId]", "Opcional: limitar a um desafio")
+    .action(async function (this: Command, challengeId?: string) {
+      const w = createWriter(this);
+      const profile = await getActiveProfile();
+      if (!profile) return cliExitFail(this, "Nenhum perfil activo. Use: ctf profile set \"nome\"");
+      const rows = await listProgressForProfile({ profileId: profile.profileId });
+      const filtered = challengeId ? rows.filter((r) => r.challengeId === challengeId) : rows;
+      const sessions = filtered.map(workshopSessionFromProgress);
+      w.emitJson({ profileId: profile.profileId, sessions });
+      if (!sessions.length) {
+        w.line(challengeId ? `Sem progresso para ${challengeId}.` : "Sem sessões de workshop registadas.");
+        return;
+      }
+      for (const s of sessions) {
+        w.line(`${s.challengeId}: passo=${s.currentStep} tentativas=${s.attemptCount}`);
+      }
+    });
+
+  ws.command("status-cohort")
+    .description("Resumo de coorte + desafios selecionados (usa track ativo se existir)")
+    .action(async function (this: Command) {
+      const w = createWriter(this);
+      const st = await workshopStatus();
+      w.emitJson(st);
+      w.line(`Track: ${st.activeTrack?.trackId ?? "(nenhum)"} | desafios: ${st.selectedChallenges.length}`);
+      const cd = st.cohortDashboard as any;
+      if (cd?.participants?.length) {
+        for (const p of cd.participants.slice(0, 20)) {
+          w.line(`- ${p.displayName}: ${p.totalScore} pts | completados ${p.completedChallengesCount} | sucesso ${(p.validationSuccessRate * 100).toFixed(1)}%`);
+        }
+      }
+    });
+
+  ws.command("export")
+    .description("Exporta resultados locais do workshop (coorte + leaderboard + track ativo)")
+    .requiredOption("--out <path>", "Ficheiro JSON de saída")
+    .action(async function (this: Command) {
+      const w = createWriter(this);
+      const o = this.opts<{ out: string }>();
+      // garantir diretório existe
+      await fs.mkdir(require("node:path").dirname(o.out), { recursive: true }).catch(() => undefined);
+      const ex = await workshopExport({ outPath: o.out });
+      w.emitJson({ ok: true, out: o.out, exportedAt: ex.exportedAt });
+      w.line(`Export escrito em: ${o.out}`);
+    });
+}

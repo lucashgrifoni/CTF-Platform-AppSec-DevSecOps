@@ -1,0 +1,22 @@
+{
+  "id": "cicd-security-04",
+  "projectId": "cicd-security",
+  "title": "[Scaffold] Artifact integrity: checksums",
+  "category": "devsecops",
+  "difficulty": "medium",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "CI/CD",
+    "Supply Chain",
+    "Platform Security"
+  ],
+  "learningObjectives": [
+    "Gerar/validar checksum",
+    "Evitar artifact swapping"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

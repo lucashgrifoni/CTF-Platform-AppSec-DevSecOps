@@ -1,0 +1,22 @@
+{
+  "id": "k8s-container-09",
+  "projectId": "kubernetes-and-container-security",
+  "title": "[Scaffold] Container scanning gate",
+  "category": "devsecops",
+  "difficulty": "medium",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "Kubernetes",
+    "Supply Chain",
+    "CI/CD"
+  ],
+  "learningObjectives": [
+    "Interpretar CVEs",
+    "Definir gate proporcional"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

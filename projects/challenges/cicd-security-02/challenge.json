@@ -1,0 +1,20 @@
+{
+  "id": "cicd-security-02",
+  "projectId": "cicd-security",
+  "title": "CI secrets leakage + permissions hardening (Fix-it)",
+  "category": "devsecops",
+  "difficulty": "easy",
+  "severity": "critical",
+  "status": "published",
+  "technicalTags": ["CI/CD", "DevSecOps", "Platform Security", "Supply Chain"],
+  "learningObjectives": [
+    "Reconhecer risco de vazamento de secrets em CI logs",
+    "Aplicar permissões mínimas em GitHub Actions (principle of least privilege)"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "cicd-secrets-and-permissions"
+  }
+}
+

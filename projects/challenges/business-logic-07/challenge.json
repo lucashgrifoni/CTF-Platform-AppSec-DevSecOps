@@ -1,0 +1,22 @@
+{
+  "id": "business-logic-07",
+  "projectId": "business-logic-security",
+  "title": "[Scaffold] Refund abuse: regras e auditoria",
+  "category": "other",
+  "difficulty": "medium",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "Product Security",
+    "Observability",
+    "Security Champion"
+  ],
+  "learningObjectives": [
+    "Modelar abuso",
+    "Aplicar trilha de auditoria"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

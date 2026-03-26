@@ -1,0 +1,22 @@
+{
+  "id": "api-security-10",
+  "projectId": "api-security-fundamentals",
+  "title": "[Scaffold] Logging seguro de requests/responses",
+  "category": "devsecops",
+  "difficulty": "easy",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "API Security",
+    "Observability",
+    "DevSecOps"
+  ],
+  "learningObjectives": [
+    "Evitar log de PII/secrets",
+    "Aplicar redaction"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

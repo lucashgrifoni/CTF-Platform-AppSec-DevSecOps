@@ -1,0 +1,29 @@
+{
+  "contractVersion": 1,
+  "submissionId": "sub-example-api-security-01",
+  "createdAt": "2026-03-26T00:00:00.000Z",
+  "challengeId": "api-security-01",
+  "participant": {
+    "profileId": "p-EXAMPLE",
+    "displayName": "Example Participant"
+  },
+  "evidence": "Demonstrei que o usuário u-1 conseguia obter order-2 apenas mudando o orderId (BOLA / ID enumeration). Depois do fix, getOrderForUser('u-1','order-2') retorna null e apenas o pedido do próprio usuário é retornado.",
+  "rootCauseExplanation": "A função retornava o objeto do pedido sem checar ownership (order.userId vs userId). Isso é Broken Object Level Authorization: a autorização não era aplicada no nível do objeto.",
+  "remediationProposal": "Aplicar deny-by-default: sempre validar que order.userId === userId antes de retornar. Remover o bypass ALLOW_INSECURE_BOLA e manter a checagem server-side como obrigatória.",
+  "hardeningProposal": "Adicionar testes de regressão para garantir que orderId não permite acesso cruzado, registrar tentativas de acesso negadas e considerar rate limiting/alertas para enumeração de IDs.",
+  "attachments": [],
+  "validationResult": {
+    "contractVersion": 1,
+    "challengeId": "api-security-01",
+    "finalDecision": "pass",
+    "structural": { "phaseStatus": "skipped", "validatorId": "skipped", "findings": [] },
+    "challengeSpecific": { "phaseStatus": "passed", "validatorId": "challenge-specific:example", "findings": [], "executedAt": "2026-03-26T00:00:00.000Z" },
+    "policy": { "phaseStatus": "passed", "validatorId": "policy:example", "findings": [], "executedAt": "2026-03-26T00:00:00.000Z" },
+    "executableTest": { "phaseStatus": "passed", "validatorId": "lab:example", "findings": [], "executedAt": "2026-03-26T00:00:00.000Z" },
+    "feedback": [],
+    "aggregateValidatorId": "example",
+    "executedAt": "2026-03-26T00:00:00.000Z"
+  },
+  "validationResultHash": "eabaf0f7c2e039c342e6bb313b37e2b2eed74c7b89ca352484d1da7c4b8722da"
+}
+

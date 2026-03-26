@@ -1,0 +1,93 @@
+import fs from "node:fs/promises";
+
+import { Command } from "commander";
+
+import {
+  generateEvidenceBundleTemplate,
+  getActiveProfile,
+  scoreSubmissionBundle,
+  validateSubmissionBundle,
+  validateSubmissionFileAllLayers,
+} from "@appsec/platform-core";
+
+import { createWriter } from "../output";
+
+export function registerSubmission(parent: Command) {
+  const sub = parent.command("submission").description("Validar e pontuar bundles sem gravar leaderboard");
+
+  sub.command("init")
+    .description("Gera um evidence bundle template a partir da última validação do desafio (hash correto)")
+    .requiredOption("--challenge <id>", "ChallengeId")
+    .requiredOption("--out <path>", "Ficheiro JSON de saída")
+    .option("--submission-id <id>", "submissionId (opcional)")
+    .option("--created-at <iso>", "createdAt ISO8601 (opcional; útil para determinismo)")
+    .option("--local-alias <alias>", "Alias local (opcional)")
+    .action(async function (this: Command) {
+      const w = createWriter(this);
+      const o = this.opts<{ challenge: string; out: string; submissionId?: string; createdAt?: string; localAlias?: string }>();
+      const profile = await getActiveProfile();
+      if (!profile) {
+        w.emitJson({ ok: false, error: "Nenhum perfil ativo. Use: ctf profile set \"Nome\"" });
+        process.exit(2);
+      }
+      const bundle = await generateEvidenceBundleTemplate({
+        challengeId: o.challenge,
+        profile,
+        createdAt: o.createdAt,
+        submissionId: o.submissionId,
+        localAlias: o.localAlias,
+      });
+      await fs.writeFile(o.out, `${JSON.stringify(bundle, null, 2)}\n`, "utf8");
+      w.emitJson({ ok: true, out: o.out, submissionId: bundle.submissionId, challengeId: bundle.challengeId });
+      w.line(`Bundle template escrito em: ${o.out}`);
+      w.line(`submissionId=${bundle.submissionId} challengeId=${bundle.challengeId}`);
+    });
+
+  sub.command("validate")
+    .description("Valida schema do evidence bundle + hash determinístico de validationResult")
+    .requiredOption("--bundle <path>", "Ficheiro JSON do bundle")
+    .action(async function (this: Command) {
+      const w = createWriter(this);
+      const { bundle } = this.opts<{ bundle: string }>();
+      const r = await validateSubmissionBundle({ bundlePath: bundle });
+      if (!r.ok) {
+        w.emitJson({ ok: false, errors: r.errors });
+        for (const e of r.errors) w.line(`erro: ${e}`);
+        process.exit(1);
+      }
+      w.emitJson({ ok: true, challengeId: r.bundle.challengeId, submissionId: r.bundle.submissionId });
+      w.line(`Bundle válido (${r.bundle.submissionId}) para desafio ${r.bundle.challengeId}.`);
+    });
+
+  sub.command("validate-full")
+    .description("Validação em camadas (structural + challenge-specific + policy + lab-tests)")
+    .requiredOption("--bundle <path>", "Ficheiro JSON do bundle")
+    .option("--workspace <path>", "Workspace do desafio (opcional; para policy/lab-tests)")
+    .action(async function (this: Command) {
+      const w = createWriter(this);
+      const o = this.opts<{ bundle: string; workspace?: string }>();
+      const out = await validateSubmissionFileAllLayers({ bundlePath: o.bundle, workspacePath: o.workspace });
+      w.emitJson(out);
+      w.line(`finalDecision=${out.result?.finalDecision ?? "n/a"}`);
+      if (out.result?.feedback?.length) {
+        for (const f of out.result.feedback) w.line(`- ${f.code} (${f.phase}, ${f.severity}): ${f.message}`);
+      }
+      if (!out.ok) process.exit(1);
+    });
+
+  sub.command("score")
+    .description("Calcula ScoreResult a partir do bundle (sem persistência)")
+    .requiredOption("--bundle <path>", "Ficheiro JSON do bundle")
+    .action(async function (this: Command) {
+      const w = createWriter(this);
+      const { bundle } = this.opts<{ bundle: string }>();
+      const r = await scoreSubmissionBundle({ bundlePath: bundle });
+      if (!r.ok) {
+        w.emitJson({ ok: false, errors: r.errors });
+        for (const e of r.errors) w.line(`erro: ${e}`);
+        process.exit(1);
+      }
+      w.emitJson({ ok: true, score: r.score, challengeId: r.bundle.challengeId });
+      w.line(`ok=${r.score.ok} totalPoints=${r.score.totalPoints}`);
+    });
+}

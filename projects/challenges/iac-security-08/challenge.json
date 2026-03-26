@@ -1,0 +1,22 @@
+{
+  "id": "iac-security-08",
+  "projectId": "iac-security",
+  "title": "[Scaffold] Terraform state secrets hygiene",
+  "category": "secrets",
+  "difficulty": "medium",
+  "severity": "critical",
+  "status": "draft",
+  "technicalTags": [
+    "IaC",
+    "DevSecOps",
+    "Supply Chain"
+  ],
+  "learningObjectives": [
+    "Evitar secrets em state",
+    "Aplicar data sources e vault patterns"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

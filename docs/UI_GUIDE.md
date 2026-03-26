@@ -1,0 +1,76 @@
+# Guia da UI
+
+## Âmbito
+
+- Servidor em `ui/localhost-ui/src/server.ts`.
+- Escuta **127.0.0.1** e porta `PORT` (default `3000`).
+- Assets estáticos em `ui/localhost-ui/src/public/`.
+- Roteamento local no browser por hash (`#/...`) para facilitar startup sem bundler.
+
+## Princípio
+
+Cada acção da UI deve mapear para a **mesma** camada de aplicação que a CLI (`@appsec/platform-core`), sem lógica de validação ou pontuação duplicada no cliente.
+
+## Views da v1
+
+- Home / Overview
+- Projects Catalog
+- Challenge Catalog
+- Challenge Details
+- Submission Validation Result
+- Progress Dashboard
+- Local Leaderboard
+- Workshop Overview
+- System Health / Setup Status
+
+## Filtros suportados no catálogo de challenges
+
+- `project`
+- `severity`
+- `difficulty`
+- `tag` (technical profile tags; pode repetir)
+- `status`
+
+## API local (camada fina)
+
+Consulte `ui/localhost-ui/src/server.ts` para lista actual. Endpoints principais:
+
+- `GET /api/overview`
+- `GET /api/catalog/projects`
+- `GET /api/catalog/challenges`
+- `GET /api/challenges/:challengeId`
+- `GET /api/progress`
+- `GET /api/dashboard`
+- `GET /api/dashboard/cohort`
+- `GET /api/leaderboard`
+- `GET /api/workshop`
+- `GET /api/workshop/status`
+- `GET /api/workshop/:challengeId`
+- `POST /api/workshop/export`
+- `POST /api/workshop/:challengeId/start`
+- `POST /api/workshop/:challengeId/validate`
+- `POST /api/submission/validate`
+- `POST /api/submission/score`
+- `GET /api/system/health`
+
+## Startup local
+
+```bash
+npm run ui
+```
+
+Abra `http://127.0.0.1:3000`.
+
+## Segurança operacional
+
+- Não exponha a UI à Internet pública.
+- O bind é explícito em loopback (`127.0.0.1`) para evitar exposição acidental.
+- Endpoints mutáveis (`POST`) aceitam hardening opcional com `APPSEC_CTF_UI_TOKEN`; quando definido, o cliente deve enviar `x-appsec-ui-token`.
+- O frontend envia automaticamente `x-appsec-ui-token` se `localStorage.appsecUiToken` existir.
+- Em ambientes partilhados, pare o processo após o laboratório.
+
+## Notas cross-platform
+
+- Funciona em Linux/macOS/Windows com Node 18+.
+- Caminhos com espaços são suportados porque a UI usa APIs Node/Express e não comandos shell para lógica de domínio.
+- Quando precisar de caminhos locais (ex.: validação de bundle), use caminho absoluto para reduzir ambiguidades entre shells.

@@ -1,0 +1,22 @@
+{
+  "id": "identity-session-11",
+  "projectId": "identity-and-session-basics",
+  "title": "[Scaffold] Device/session management",
+  "category": "iam",
+  "difficulty": "advanced",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "Identity",
+    "Product Security",
+    "Platform Security"
+  ],
+  "learningObjectives": [
+    "Listar e revogar sessões",
+    "Proteger endpoints de gestão"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "api-security-04",
+  "projectId": "api-security-fundamentals",
+  "title": "[Scaffold] Broken authentication: token handling",
+  "category": "appsec",
+  "difficulty": "medium",
+  "severity": "critical",
+  "status": "draft",
+  "technicalTags": [
+    "API Security",
+    "Identity",
+    "AppSec"
+  ],
+  "learningObjectives": [
+    "Evitar tokens fracos",
+    "Aplicar validação e rotação"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

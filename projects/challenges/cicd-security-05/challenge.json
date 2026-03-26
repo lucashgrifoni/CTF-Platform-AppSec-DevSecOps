@@ -1,0 +1,22 @@
+{
+  "id": "cicd-security-05",
+  "projectId": "cicd-security",
+  "title": "[Scaffold] Runner hardening baseline",
+  "category": "devsecops",
+  "difficulty": "advanced",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "CI/CD",
+    "Platform Security",
+    "DevSecOps"
+  ],
+  "learningObjectives": [
+    "Isolar runners",
+    "Reduzir risco de escape"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

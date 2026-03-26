@@ -1,0 +1,24 @@
+{
+  "id": "cicd-basics",
+  "version": 1,
+  "title": "CI/CD basics",
+  "rules": [
+    {
+      "type": "github_actions_permissions",
+      "ruleId": "github-actions-permissions",
+      "category": "cicd",
+      "severity": "medium",
+      "description": "Evitar permissões excessivas (write-all / contents: write) em workflows."
+    },
+    {
+      "type": "forbidden_regex",
+      "ruleId": "forbidden-plaintext-secrets",
+      "category": "cicd",
+      "severity": "high",
+      "pattern": "(AWS_SECRET_ACCESS_KEY|PRIVATE_KEY|BEGIN\\\\s+PRIVATE\\\\s+KEY|password\\s*:|token\\s*:)",
+      "extensions": [".yml", ".yaml", ".env", ".txt", ".md"],
+      "pathTokensAny": [".github", "workflows", "pipeline", "ci", "secrets"]
+    }
+  ]
+}
+

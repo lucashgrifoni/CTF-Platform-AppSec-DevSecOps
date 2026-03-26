@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+.appsec-ctf/
+.ctf/
+state/
+*.log
+.DS_Store
+.vscode/
+.idea/

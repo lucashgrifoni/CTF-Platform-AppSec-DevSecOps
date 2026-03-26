@@ -1,0 +1,22 @@
+{
+  "id": "supply-chain-08",
+  "projectId": "software-supply-chain-security",
+  "title": "[Scaffold] Integrity: signature verification",
+  "category": "devsecops",
+  "difficulty": "advanced",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "Supply Chain",
+    "Platform Security",
+    "CI/CD"
+  ],
+  "learningObjectives": [
+    "Verificar assinaturas",
+    "Bloquear artefatos não confiáveis"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

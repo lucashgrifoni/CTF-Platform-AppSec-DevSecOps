@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "packId": "edu.k8s.security-context",
+  "version": 1,
+  "title": "Kubernetes: securityContext baseline (educacional)",
+  "description": "Checks heurísticos para securityContext em manifests YAML (lab-only)."
+}
+

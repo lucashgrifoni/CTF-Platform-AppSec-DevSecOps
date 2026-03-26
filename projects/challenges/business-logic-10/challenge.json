@@ -1,0 +1,22 @@
+{
+  "id": "business-logic-10",
+  "projectId": "business-logic-security",
+  "title": "[Scaffold] Business invariants: consistency validation",
+  "category": "other",
+  "difficulty": "medium",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "Product Security",
+    "Secure Coding",
+    "AppSec"
+  ],
+  "learningObjectives": [
+    "Definir invariants",
+    "Aplicar validação server-side"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

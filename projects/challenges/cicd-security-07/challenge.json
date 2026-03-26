@@ -1,0 +1,22 @@
+{
+  "id": "cicd-security-07",
+  "projectId": "cicd-security",
+  "title": "[Scaffold] Branch protections e required checks",
+  "category": "devsecops",
+  "difficulty": "easy",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "CI/CD",
+    "Platform Security",
+    "Security Champion"
+  ],
+  "learningObjectives": [
+    "Definir proteções mínimas",
+    "Evitar bypass por permissões"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

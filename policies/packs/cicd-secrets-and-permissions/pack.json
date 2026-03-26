@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "packId": "edu.cicd.secrets-and-permissions",
+  "version": 1,
+  "title": "CI/CD: permissões e higiene de secrets (educacional)",
+  "description": "Checks locais e heurísticos para GitHub Actions e segredos em texto plano (lab-only)."
+}
+

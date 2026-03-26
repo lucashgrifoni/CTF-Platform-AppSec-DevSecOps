@@ -1,0 +1,22 @@
+{
+  "id": "iac-security-06",
+  "projectId": "iac-security",
+  "title": "[Scaffold] Cloud logging: habilitar audit logs",
+  "category": "logging",
+  "difficulty": "easy",
+  "severity": "low",
+  "status": "draft",
+  "technicalTags": [
+    "IaC",
+    "Observability",
+    "Security Champion"
+  ],
+  "learningObjectives": [
+    "Habilitar logs essenciais",
+    "Evitar PII em excesso"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "k8s-container-11",
+  "projectId": "kubernetes-and-container-security",
+  "title": "[Scaffold] Egress control + SSRF mitigation",
+  "category": "devsecops",
+  "difficulty": "easy",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "Kubernetes",
+    "AppSec",
+    "Platform Security"
+  ],
+  "learningObjectives": [
+    "Controlar egress",
+    "Mitigar SSRF via network policy"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

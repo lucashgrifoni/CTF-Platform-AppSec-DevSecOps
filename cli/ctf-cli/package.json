@@ -1,0 +1,11 @@
+{
+  "name": "@appsec/ctf-cli",
+  "private": true,
+  "version": "0.1.0",
+  "main": "src/main.ts",
+  "dependencies": {
+    "@appsec/platform-core": "0.1.0",
+    "commander": "^12.1.0"
+  }
+}
+

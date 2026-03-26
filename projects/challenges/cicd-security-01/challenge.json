@@ -1,0 +1,22 @@
+{
+  "id": "cicd-security-01",
+  "projectId": "cicd-security",
+  "title": "[Scaffold] Pipeline permissions: least privilege",
+  "category": "devsecops",
+  "difficulty": "easy",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "CI/CD",
+    "DevSecOps",
+    "Platform Security"
+  ],
+  "learningObjectives": [
+    "Reduzir permissões",
+    "Evitar token excessivo"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

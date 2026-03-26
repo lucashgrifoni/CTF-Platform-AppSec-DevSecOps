@@ -1,0 +1,22 @@
+{
+  "id": "iac-security-12",
+  "projectId": "iac-security",
+  "title": "[Scaffold] Breakglass: acesso emergencial seguro",
+  "category": "iam",
+  "difficulty": "advanced",
+  "severity": "critical",
+  "status": "draft",
+  "technicalTags": [
+    "IaC",
+    "Platform Security",
+    "Security Champion"
+  ],
+  "learningObjectives": [
+    "Definir breakglass",
+    "Auditar uso e expiração"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

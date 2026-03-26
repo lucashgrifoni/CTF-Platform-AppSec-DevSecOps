@@ -1,0 +1,22 @@
+{
+  "id": "supply-chain-06",
+  "projectId": "software-supply-chain-security",
+  "title": "[Scaffold] Review de dependências: policy pack",
+  "category": "devsecops",
+  "difficulty": "easy",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "Supply Chain",
+    "Security Champion",
+    "DevSecOps"
+  ],
+  "learningObjectives": [
+    "Definir políticas",
+    "Executar checks localmente"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

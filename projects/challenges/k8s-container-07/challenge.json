@@ -1,0 +1,22 @@
+{
+  "id": "k8s-container-07",
+  "projectId": "kubernetes-and-container-security",
+  "title": "[Scaffold] Secrets em K8s: evitar env var",
+  "category": "devsecops",
+  "difficulty": "easy",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "Kubernetes",
+    "DevSecOps",
+    "Security Champion"
+  ],
+  "learningObjectives": [
+    "Evitar exposição",
+    "Aplicar mount/rotation patterns"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

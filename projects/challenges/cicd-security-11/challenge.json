@@ -1,0 +1,22 @@
+{
+  "id": "cicd-security-11",
+  "projectId": "cicd-security",
+  "title": "[Scaffold] Policies-as-code pack (educacional)",
+  "category": "devsecops",
+  "difficulty": "medium",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "CI/CD",
+    "DevSecOps",
+    "Platform Security"
+  ],
+  "learningObjectives": [
+    "Criar policies mínimas",
+    "Executar localmente como gate"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

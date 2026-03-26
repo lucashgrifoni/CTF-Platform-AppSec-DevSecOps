@@ -1,0 +1,213 @@
+import type { ChallengeManifest, EvidenceBundle, ScoreResult, ValidationResult } from "@appsec/contracts";
+import { CONTRACT_SCHEMA_VERSION, isValidationSuccess, ScoreResultSchema } from "@appsec/contracts";
+
+const severityWeights: Record<ChallengeManifest["severity"], number> = {
+  critical: 100,
+  high: 70,
+  medium: 40,
+  low: 20,
+};
+
+const difficultyMultipliers: Record<ChallengeManifest["difficulty"], number> = {
+  easy: 1,
+  medium: 1.5,
+  advanced: 2,
+};
+
+function completenessFromEvidence(evidence?: EvidenceBundle): ScoreResult["completeness"] {
+  if (!evidence) {
+    return {
+      evidenceNarrative: false,
+      rootCause: false,
+      remediation: false,
+      hardening: false,
+      attachmentsPresent: false,
+    };
+  }
+  return {
+    evidenceNarrative: evidence.evidence.trim().length > 0,
+    rootCause: evidence.rootCauseExplanation.trim().length > 0,
+    remediation: evidence.remediationProposal.trim().length > 0,
+    hardening: evidence.hardeningProposal.trim().length > 0,
+    attachmentsPresent: evidence.attachments.length > 0,
+  };
+}
+
+function normalizeText(s: string): string {
+  return s.toLowerCase();
+}
+
+function qualityBonus(params: {
+  code: string;
+  reason: string;
+  points: number;
+  enabled: boolean;
+}): { code: string; reason: string; points: number } | null {
+  if (!params.enabled) return null;
+  if (params.points <= 0) return null;
+  return { code: params.code, reason: params.reason, points: params.points };
+}
+
+function hasKeywords(text: string, keywords: string[]): boolean {
+  const t = normalizeText(text);
+  return keywords.every((k) => t.includes(k));
+}
+
+export function calculateScore(params: {
+  manifest: ChallengeManifest;
+  result: ValidationResult;
+  evidence?: EvidenceBundle;
+}): ScoreResult {
+  const { manifest, result, evidence } = params;
+  const ok = isValidationSuccess(result);
+  const completeness = completenessFromEvidence(evidence);
+
+  if (!ok) {
+    const out: ScoreResult = {
+      contractVersion: CONTRACT_SCHEMA_VERSION,
+      challengeId: manifest.id,
+      ok: false,
+      totalPoints: 0,
+      pointsByCategory: { [manifest.category]: 0 },
+      deductions: [],
+      bonuses: [],
+      breakdown: { basePoints: 0, bonuses: [], deductions: [] },
+      explanation: [
+        "Pontuação = 0 porque finalDecision != pass.",
+        `finalDecision=${result.finalDecision}`,
+      ],
+      completeness,
+    };
+    return ScoreResultSchema.parse(out);
+  }
+
+  const basePointsRaw = severityWeights[manifest.severity] * difficultyMultipliers[manifest.difficulty];
+  const basePoints = Math.round(basePointsRaw);
+
+  const bonuses: ScoreResult["bonuses"] = [];
+  const deductions: ScoreResult["deductions"] = [];
+  const explanation: string[] = [];
+
+  explanation.push(`Base = weight(severity=${manifest.severity}) * multiplier(difficulty=${manifest.difficulty}) = ${basePointsRaw} → ${basePoints}`);
+
+  // Bónus por completude (educacional): só quando evidence existe.
+  if (evidence) {
+    const bonusFull = 10;
+    const bonusPartial = 4;
+    const full =
+      completeness.evidenceNarrative &&
+      completeness.rootCause &&
+      completeness.remediation &&
+      completeness.hardening;
+    const b = qualityBonus({
+      code: "bonus-completeness",
+      reason: full ? "Evidence completo (evidence/rootCause/remediation/hardening)" : "Evidence parcial",
+      points: full ? bonusFull : bonusPartial,
+      enabled: completeness.evidenceNarrative || completeness.rootCause || completeness.remediation || completeness.hardening,
+    });
+    if (b) {
+      bonuses.push(b);
+      explanation.push(`${b.code}: +${b.points} (${b.reason})`);
+    }
+
+    // Bónus por qualidade (heurístico, transparente): keywords mínimas.
+    const evidenceText = evidence.evidence ?? "";
+    const rootCauseText = evidence.rootCauseExplanation ?? "";
+    const remediationText = evidence.remediationProposal ?? "";
+    const hardeningText = evidence.hardeningProposal ?? "";
+
+    const q1 = qualityBonus({
+      code: "bonus-root-cause-specificity",
+      reason: "Causa raiz menciona elementos técnicos (ex.: baseDir + join/resolve + boundary)",
+      points: 6,
+      enabled: hasKeywords(rootCauseText, ["base"]) && (rootCauseText.toLowerCase().includes("join") || rootCauseText.toLowerCase().includes("resolve")),
+    });
+    if (q1) {
+      bonuses.push(q1);
+      explanation.push(`${q1.code}: +${q1.points} (${q1.reason})`);
+    }
+
+    const q2 = qualityBonus({
+      code: "bonus-remediation-quality",
+      reason: "Remediação propõe validação canônica + boundary (ex.: resolve + startsWith/prefix)",
+      points: 6,
+      enabled:
+        remediationText.toLowerCase().includes("resolve") &&
+        (remediationText.toLowerCase().includes("startswith") || remediationText.toLowerCase().includes("prefix") || remediationText.toLowerCase().includes("boundary")),
+    });
+    if (q2) {
+      bonuses.push(q2);
+      explanation.push(`${q2.code}: +${q2.points} (${q2.reason})`);
+    }
+
+    const q3 = qualityBonus({
+      code: "bonus-hardening-quality",
+      reason: "Hardening menciona testes/guardrails (ex.: regression test, policy, lint)",
+      points: 4,
+      enabled: hasKeywords(hardeningText, ["test"]) || hardeningText.toLowerCase().includes("policy") || hardeningText.toLowerCase().includes("guard"),
+    });
+    if (q3) {
+      bonuses.push(q3);
+      explanation.push(`${q3.code}: +${q3.points} (${q3.reason})`);
+    }
+
+    // Deduções transparentes por ausência de campos (quando evidence foi fornecido).
+    const missing = [
+      ["missing-evidence", completeness.evidenceNarrative],
+      ["missing-root-cause", completeness.rootCause],
+      ["missing-remediation", completeness.remediation],
+      ["missing-hardening", completeness.hardening],
+    ] as const;
+    for (const [code, present] of missing) {
+      if (!present) {
+        deductions.push({ code, reason: "Campo obrigatório de submissão está vazio (educacional)", points: -5 });
+        explanation.push(`${code}: -5 (campo vazio)`);
+      }
+    }
+    if (!completeness.attachmentsPresent) {
+      deductions.push({ code: "no-attachments", reason: "Sem anexos (opcional) — pequena dedução para incentivar evidência", points: -2 });
+      explanation.push("no-attachments: -2 (sem anexos)");
+    }
+    if (!evidenceText || evidenceText.trim().length < 80) {
+      deductions.push({ code: "evidence-too-short", reason: "Evidência curta demais", points: -3 });
+      explanation.push("evidence-too-short: -3");
+    }
+  } else {
+    explanation.push("Sem evidence bundle: sem bónus de completude/qualidade (apenas base).");
+  }
+
+  // Fatores de policy/test (quando aplicável): se o ValidationResult indicar falha de policy/test, aplica deduções.
+  // Nota: em validação em camadas, finalDecision tende a falhar; ainda assim deixamos a regra explícita.
+  if (result.policy?.phaseStatus === "failed") {
+    deductions.push({ code: "policy-failed", reason: "Policy validation falhou", points: -20 });
+    explanation.push("policy-failed: -20");
+  }
+  if (result.executableTest?.phaseStatus === "failed") {
+    deductions.push({ code: "lab-tests-failed", reason: "Lab-only tests falharam", points: -20 });
+    explanation.push("lab-tests-failed: -20");
+  }
+
+  const totalBonus = bonuses.reduce((a, b) => a + b.points, 0);
+  const totalDeduction = deductions.reduce((a, d) => a + d.points, 0); // negativo ou zero
+  const totalPoints = Math.max(0, Math.round(basePoints + totalBonus + totalDeduction));
+
+  const pointsByCategory: Record<string, number> = { [manifest.category]: totalPoints };
+
+  const out: ScoreResult = {
+    contractVersion: CONTRACT_SCHEMA_VERSION,
+    challengeId: manifest.id,
+    ok: true,
+    totalPoints,
+    pointsByCategory,
+    deductions,
+    bonuses,
+    breakdown: {
+      basePoints,
+      bonuses,
+      deductions,
+    },
+    explanation,
+    completeness,
+  };
+  return ScoreResultSchema.parse(out);
+}

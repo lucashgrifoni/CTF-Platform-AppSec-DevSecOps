@@ -1,0 +1,22 @@
+{
+  "id": "observability-02",
+  "projectId": "logging-monitoring-and-detection",
+  "title": "[Scaffold] Audit logging: eventos críticos",
+  "category": "devsecops",
+  "difficulty": "easy",
+  "severity": "critical",
+  "status": "draft",
+  "technicalTags": [
+    "Observability",
+    "Security Champion",
+    "Platform Security"
+  ],
+  "learningObjectives": [
+    "Escolher eventos",
+    "Garantir integridade mínima"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "business-logic-09",
+  "projectId": "business-logic-security",
+  "title": "[Scaffold] Access tiers: entitlement checks",
+  "category": "other",
+  "difficulty": "easy",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "Product Security",
+    "Identity",
+    "AppSec"
+  ],
+  "learningObjectives": [
+    "Implementar entitlements",
+    "Evitar escalation por missing checks"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

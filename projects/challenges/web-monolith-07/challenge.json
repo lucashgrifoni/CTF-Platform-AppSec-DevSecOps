@@ -1,0 +1,22 @@
+{
+  "id": "web-monolith-07",
+  "projectId": "web-monolith-security",
+  "title": "[Scaffold] SQL injection: parametrização e least privilege",
+  "category": "appsec",
+  "difficulty": "medium",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "AppSec",
+    "Secure Coding",
+    "Product Security"
+  ],
+  "learningObjectives": [
+    "Identificar concatenação perigosa",
+    "Aplicar queries parametrizadas"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

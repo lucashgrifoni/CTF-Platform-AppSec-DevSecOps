@@ -1,0 +1,15 @@
+{
+  "id": "k8s-baseline",
+  "version": 1,
+  "title": "Kubernetes baseline",
+  "rules": [
+    {
+      "type": "k8s_security_context_baseline",
+      "ruleId": "k8s-securitycontext-baseline",
+      "category": "kubernetes",
+      "severity": "medium",
+      "description": "Exige runAsNonRoot:true, allowPrivilegeEscalation:false e privileged:false em YAML."
+    }
+  ]
+}
+

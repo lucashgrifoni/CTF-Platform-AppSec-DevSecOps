@@ -1,0 +1,22 @@
+{
+  "id": "observability-10",
+  "projectId": "logging-monitoring-and-detection",
+  "title": "[Scaffold] Incident timeline: audit correlation",
+  "category": "devsecops",
+  "difficulty": "easy",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "Observability",
+    "DevSecOps",
+    "Platform Security"
+  ],
+  "learningObjectives": [
+    "Correlacionar eventos",
+    "Gerar timeline explicável"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

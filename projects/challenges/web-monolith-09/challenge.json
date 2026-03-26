@@ -1,0 +1,22 @@
+{
+  "id": "web-monolith-09",
+  "projectId": "web-monolith-security",
+  "title": "[Scaffold] Deserialização insegura / type confusion",
+  "category": "appsec",
+  "difficulty": "advanced",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "AppSec",
+    "Secure Coding",
+    "Platform Security"
+  ],
+  "learningObjectives": [
+    "Reconhecer padrões inseguros",
+    "Aplicar formatos seguros e validação"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

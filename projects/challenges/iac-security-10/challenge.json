@@ -1,0 +1,22 @@
+{
+  "id": "iac-security-10",
+  "projectId": "iac-security",
+  "title": "[Scaffold] TLS config: min version/ciphers",
+  "category": "network",
+  "difficulty": "easy",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "IaC",
+    "Security Champion",
+    "Platform Security"
+  ],
+  "learningObjectives": [
+    "Configurar TLS mínimo",
+    "Evitar ciphers fracos"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

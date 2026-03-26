@@ -1,0 +1,22 @@
+{
+  "id": "supply-chain-02",
+  "projectId": "software-supply-chain-security",
+  "title": "[Scaffold] Typosquatting: detecção e prevenção",
+  "category": "devsecops",
+  "difficulty": "easy",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "Supply Chain",
+    "Security Champion",
+    "DevSecOps"
+  ],
+  "learningObjectives": [
+    "Reconhecer risco",
+    "Aplicar allowlists e tooling"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

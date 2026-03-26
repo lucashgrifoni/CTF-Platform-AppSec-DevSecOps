@@ -1,0 +1,12 @@
+{
+  "id": "my-challenge-id",
+  "projectId": "my-project-id",
+  "title": "Título do desafio (defensivo)",
+  "difficulty": "easy",
+  "severity": "medium",
+  "tags": ["appsec", "lab-only"],
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "my-validator-id"
+  }
+}

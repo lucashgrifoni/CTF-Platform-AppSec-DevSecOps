@@ -1,0 +1,22 @@
+{
+  "id": "web-monolith-10",
+  "projectId": "web-monolith-security",
+  "title": "[Scaffold] Headers de segurança e hardening baseline",
+  "category": "appsec",
+  "difficulty": "easy",
+  "severity": "low",
+  "status": "draft",
+  "technicalTags": [
+    "AppSec",
+    "Security Champion",
+    "Secure Coding"
+  ],
+  "learningObjectives": [
+    "Aplicar headers relevantes",
+    "Evitar configurações inseguras"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

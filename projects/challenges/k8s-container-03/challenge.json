@@ -1,0 +1,22 @@
+{
+  "id": "k8s-container-03",
+  "projectId": "kubernetes-and-container-security",
+  "title": "[Scaffold] K8s RBAC: least privilege",
+  "category": "devsecops",
+  "difficulty": "medium",
+  "severity": "critical",
+  "status": "draft",
+  "technicalTags": [
+    "Kubernetes",
+    "Platform Security",
+    "Identity"
+  ],
+  "learningObjectives": [
+    "Reduzir verbs/resources",
+    "Evitar cluster-admin"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "identity-session-06",
+  "projectId": "identity-and-session-basics",
+  "title": "[Scaffold] MFA: enforcement e fallback seguro",
+  "category": "iam",
+  "difficulty": "medium",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "Identity",
+    "Product Security",
+    "Security Champion"
+  ],
+  "learningObjectives": [
+    "Definir enforcement",
+    "Evitar bypass por recovery fraco"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

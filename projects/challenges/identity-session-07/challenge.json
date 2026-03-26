@@ -1,0 +1,22 @@
+{
+  "id": "identity-session-07",
+  "projectId": "identity-and-session-basics",
+  "title": "[Scaffold] Password policy e rate limits",
+  "category": "iam",
+  "difficulty": "easy",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "Identity",
+    "Product Security",
+    "DevSecOps"
+  ],
+  "learningObjectives": [
+    "Aplicar rate limiting",
+    "Evitar cred stuffing"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "web-monolith-03",
+  "projectId": "web-monolith-security",
+  "title": "[Scaffold] Reflected XSS hardening baseline",
+  "category": "appsec",
+  "difficulty": "easy",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "AppSec",
+    "Secure Coding",
+    "Security Champion"
+  ],
+  "learningObjectives": [
+    "Identificar superfícies de XSS",
+    "Adicionar mitigação e teste de regressão"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

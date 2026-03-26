@@ -1,0 +1,22 @@
+{
+  "id": "api-security-03",
+  "projectId": "api-security-fundamentals",
+  "title": "[Scaffold] Rate limiting e abuse throttling",
+  "category": "devsecops",
+  "difficulty": "medium",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "API Security",
+    "Platform Security",
+    "Observability"
+  ],
+  "learningObjectives": [
+    "Definir limites seguros",
+    "Instrumentar métricas e bloqueios"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

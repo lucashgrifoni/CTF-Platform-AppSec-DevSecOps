@@ -1,0 +1,22 @@
+{
+  "id": "supply-chain-11",
+  "projectId": "software-supply-chain-security",
+  "title": "[Scaffold] Third-party code review baseline",
+  "category": "supply_chain",
+  "difficulty": "medium",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "Supply Chain",
+    "Product Security",
+    "Security Champion"
+  ],
+  "learningObjectives": [
+    "Definir checklist",
+    "Aplicar revisão proporcional"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

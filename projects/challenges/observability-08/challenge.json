@@ -1,0 +1,22 @@
+{
+  "id": "observability-08",
+  "projectId": "logging-monitoring-and-detection",
+  "title": "[Scaffold] Threat modeling: logging requirements",
+  "category": "logging",
+  "difficulty": "easy",
+  "severity": "low",
+  "status": "draft",
+  "technicalTags": [
+    "Observability",
+    "Security Champion",
+    "Product Security"
+  ],
+  "learningObjectives": [
+    "Definir requisitos",
+    "Evitar oversharing"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

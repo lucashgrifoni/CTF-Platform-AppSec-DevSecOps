@@ -1,0 +1,22 @@
+{
+  "id": "web-monolith-02",
+  "projectId": "web-monolith-security",
+  "title": "[Scaffold] Output encoding e templating baseline",
+  "category": "appsec",
+  "difficulty": "easy",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "AppSec",
+    "Secure Coding",
+    "Product Security"
+  ],
+  "learningObjectives": [
+    "Entender o vetor e a mitigação",
+    "Aplicar encoding/sanitização conforme contexto"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

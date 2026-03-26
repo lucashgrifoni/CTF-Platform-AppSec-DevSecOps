@@ -1,0 +1,22 @@
+{
+  "id": "observability-06",
+  "projectId": "logging-monitoring-and-detection",
+  "title": "[Scaffold] Tamper-evident logs baseline",
+  "category": "devsecops",
+  "difficulty": "advanced",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "Observability",
+    "Platform Security",
+    "DevSecOps"
+  ],
+  "learningObjectives": [
+    "Evitar alterações silenciosas",
+    "Definir retenção e integridade"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

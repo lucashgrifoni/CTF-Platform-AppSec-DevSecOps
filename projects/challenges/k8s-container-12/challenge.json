@@ -1,0 +1,22 @@
+{
+  "id": "k8s-container-12",
+  "projectId": "kubernetes-and-container-security",
+  "title": "[Scaffold] Cluster baseline: CIS-inspired checks",
+  "category": "devsecops",
+  "difficulty": "advanced",
+  "severity": "critical",
+  "status": "draft",
+  "technicalTags": [
+    "Kubernetes",
+    "Platform Security",
+    "DevSecOps"
+  ],
+  "learningObjectives": [
+    "Aplicar baseline",
+    "Documentar gaps e mitigação"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

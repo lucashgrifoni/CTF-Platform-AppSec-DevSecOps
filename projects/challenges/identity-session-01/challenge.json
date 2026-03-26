@@ -1,0 +1,22 @@
+{
+  "id": "identity-session-01",
+  "projectId": "identity-and-session-basics",
+  "title": "[Scaffold] Cookies: flags e escopo",
+  "category": "iam",
+  "difficulty": "easy",
+  "severity": "medium",
+  "status": "draft",
+  "technicalTags": [
+    "Identity",
+    "AppSec",
+    "Secure Coding"
+  ],
+  "learningObjectives": [
+    "Aplicar HttpOnly/SameSite/Secure",
+    "Evitar escopo excessivo"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

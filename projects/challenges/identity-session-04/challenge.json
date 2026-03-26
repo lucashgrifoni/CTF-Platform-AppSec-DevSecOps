@@ -1,0 +1,22 @@
+{
+  "id": "identity-session-04",
+  "projectId": "identity-and-session-basics",
+  "title": "[Scaffold] Logout e revogação (refresh tokens)",
+  "category": "iam",
+  "difficulty": "easy",
+  "severity": "low",
+  "status": "draft",
+  "technicalTags": [
+    "Identity",
+    "Security Champion",
+    "Product Security"
+  ],
+  "learningObjectives": [
+    "Definir revogação",
+    "Evitar sessões zumbi"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

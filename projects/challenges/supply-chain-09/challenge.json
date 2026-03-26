@@ -1,0 +1,22 @@
+{
+  "id": "supply-chain-09",
+  "projectId": "software-supply-chain-security",
+  "title": "[Scaffold] License policy: allow/deny",
+  "category": "supply_chain",
+  "difficulty": "easy",
+  "severity": "low",
+  "status": "draft",
+  "technicalTags": [
+    "Supply Chain",
+    "Product Security",
+    "Security Champion"
+  ],
+  "learningObjectives": [
+    "Aplicar política de licenças",
+    "Evitar bloqueios desnecessários"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

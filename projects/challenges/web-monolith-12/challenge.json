@@ -1,0 +1,22 @@
+{
+  "id": "web-monolith-12",
+  "projectId": "web-monolith-security",
+  "title": "[Scaffold] Dependência vulnerável: triage e patch",
+  "category": "devsecops",
+  "difficulty": "advanced",
+  "severity": "critical",
+  "status": "draft",
+  "technicalTags": [
+    "Supply Chain",
+    "DevSecOps",
+    "Secure Coding"
+  ],
+  "learningObjectives": [
+    "Identificar dependência vulnerável",
+    "Aplicar fix e validar sem breaking changes"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "supply-chain-07",
+  "projectId": "software-supply-chain-security",
+  "title": "[Scaffold] Private registry: config segura",
+  "category": "devsecops",
+  "difficulty": "medium",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "Supply Chain",
+    "Platform Security",
+    "DevSecOps"
+  ],
+  "learningObjectives": [
+    "Configurar registry",
+    "Aplicar authn/z e audit logs"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

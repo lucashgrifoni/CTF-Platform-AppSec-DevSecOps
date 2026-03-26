@@ -1,0 +1,22 @@
+{
+  "id": "k8s-container-04",
+  "projectId": "kubernetes-and-container-security",
+  "title": "[Scaffold] NetworkPolicy baseline",
+  "category": "devsecops",
+  "difficulty": "medium",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "Kubernetes",
+    "Platform Security",
+    "DevSecOps"
+  ],
+  "learningObjectives": [
+    "Definir deny-by-default",
+    "Permitir só tráfego necessário"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}

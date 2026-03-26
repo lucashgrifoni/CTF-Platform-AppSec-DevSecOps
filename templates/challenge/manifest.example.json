@@ -1,0 +1,12 @@
+{
+  "id": "challenge-id-kebab-case",
+  "projectId": "project-id-kebab-case",
+  "title": "Título curto (defensivo)",
+  "difficulty": "easy",
+  "severity": "medium",
+  "tags": ["appsec", "lab-only"],
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "unique-validator-name"
+  }
+}

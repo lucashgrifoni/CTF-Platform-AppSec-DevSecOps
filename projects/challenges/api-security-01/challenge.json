@@ -1,0 +1,20 @@
+{
+  "id": "api-security-01",
+  "projectId": "api-security-fundamentals",
+  "title": "BOLA: Object-level authorization (Fix-it)",
+  "category": "appsec",
+  "difficulty": "easy",
+  "severity": "high",
+  "status": "published",
+  "technicalTags": ["API Security", "AppSec", "Secure Coding", "Product Security"],
+  "learningObjectives": [
+    "Explicar BOLA (Broken Object Level Authorization) em uma API",
+    "Aplicar verificação de ownership antes de retornar objetos"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "api-bola-ownership-check"
+  }
+}
+

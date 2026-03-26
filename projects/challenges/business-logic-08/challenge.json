@@ -1,0 +1,22 @@
+{
+  "id": "business-logic-08",
+  "projectId": "business-logic-security",
+  "title": "[Scaffold] Inventory abuse: oversell prevention",
+  "category": "other",
+  "difficulty": "advanced",
+  "severity": "high",
+  "status": "draft",
+  "technicalTags": [
+    "Product Security",
+    "Secure Coding",
+    "Platform Security"
+  ],
+  "learningObjectives": [
+    "Evitar oversell",
+    "Aplicar transações/locking"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}
