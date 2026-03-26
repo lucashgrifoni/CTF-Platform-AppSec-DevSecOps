@@ -1,11 +1,11 @@
 {
   "id": "supply-chain-03",
   "projectId": "software-supply-chain-security",
-  "title": "[Scaffold] SBOM generation baseline",
+  "title": "SBOM generation baseline",
   "category": "devsecops",
   "difficulty": "medium",
   "severity": "low",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Supply Chain",
     "CI/CD",

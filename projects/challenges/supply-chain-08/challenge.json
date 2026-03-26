@@ -1,11 +1,11 @@
 {
   "id": "supply-chain-08",
   "projectId": "software-supply-chain-security",
-  "title": "[Scaffold] Integrity: signature verification",
+  "title": "Integrity: signature verification",
   "category": "devsecops",
   "difficulty": "advanced",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Supply Chain",
     "Platform Security",

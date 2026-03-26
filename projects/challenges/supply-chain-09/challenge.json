@@ -1,11 +1,11 @@
 {
   "id": "supply-chain-09",
   "projectId": "software-supply-chain-security",
-  "title": "[Scaffold] License policy: allow/deny",
+  "title": "License policy: allow/deny",
   "category": "supply_chain",
   "difficulty": "easy",
   "severity": "low",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Supply Chain",
     "Product Security",

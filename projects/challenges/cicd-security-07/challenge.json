@@ -1,11 +1,11 @@
 {
   "id": "cicd-security-07",
   "projectId": "cicd-security",
-  "title": "[Scaffold] Branch protections e required checks",
+  "title": "Branch protections e required checks",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "CI/CD",
     "Platform Security",

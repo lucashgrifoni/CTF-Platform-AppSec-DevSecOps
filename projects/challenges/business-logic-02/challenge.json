@@ -1,11 +1,11 @@
 {
   "id": "business-logic-02",
   "projectId": "business-logic-security",
-  "title": "[Scaffold] Abuse case: coupon stacking",
+  "title": "Abuse case: coupon stacking",
   "category": "other",
   "difficulty": "easy",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Product Security",
     "Security Champion",

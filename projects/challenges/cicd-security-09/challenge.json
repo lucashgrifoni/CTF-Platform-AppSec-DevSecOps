@@ -1,11 +1,11 @@
 {
   "id": "cicd-security-09",
   "projectId": "cicd-security",
-  "title": "[Scaffold] Build reproducível: checks básicos",
+  "title": "Build reproducível: checks básicos",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "CI/CD",
     "Supply Chain",

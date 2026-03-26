@@ -1,11 +1,11 @@
 {
   "id": "supply-chain-05",
   "projectId": "software-supply-chain-security",
-  "title": "[Scaffold] Dependency confusion: mitigação",
+  "title": "Dependency confusion: mitigação",
   "category": "devsecops",
   "difficulty": "medium",
   "severity": "critical",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Supply Chain",
     "Platform Security",

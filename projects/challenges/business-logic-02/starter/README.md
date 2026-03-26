@@ -1,13 +1,15 @@
-# [Scaffold] Abuse case: coupon stacking
+# Abuse case: coupon stacking
 
-Este challenge está **scaffolded** (status=`draft`) e ainda não possui implementação completa.
+Challenge focado em abuso de regra de negócio por empilhamento indevido de cupons.
 
-## O que existe agora
+## Objetivo
 
-- Starter minimalista para permitir `ctf challenge start`.
-- Validator placeholder que retorna um finding `not-implemented`.
+- Identificar bypass de regra de desconto.
+- Definir limite de combinação de cupons.
+- Aplicar validação defensiva no servidor.
 
-## Próximos passos (quando for implementado)
+## Evidência esperada
 
-- Adicionar código do laboratório em `starter/`
-- Implementar `validator/validator.js` e/ou políticas/testes
+- Cenário de abuso (stacking) e impacto em preço final.
+- Regra de bloqueio/limite explicitada.
+- Teste de regressão para impedir recidiva do bug.

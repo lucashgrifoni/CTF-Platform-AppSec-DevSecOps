@@ -1,11 +1,11 @@
 {
   "id": "iac-security-06",
   "projectId": "iac-security",
-  "title": "[Scaffold] Cloud logging: habilitar audit logs",
+  "title": "Cloud logging: habilitar audit logs",
   "category": "logging",
   "difficulty": "easy",
   "severity": "low",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "IaC",
     "Observability",

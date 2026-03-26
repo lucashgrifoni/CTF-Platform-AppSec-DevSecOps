@@ -1,13 +1,9 @@
-# [Scaffold] Artifact integrity: checksums
+# Artifact integrity: checksums
 
-Este challenge está **scaffolded** (status=`draft`) e ainda não possui implementação completa.
+Objetivo: evitar artifact swapping por verificação de integridade no CI/CD.
 
-## O que existe agora
+## Evidência esperada
 
-- Starter minimalista para permitir `ctf challenge start`.
-- Validator placeholder que retorna um finding `not-implemented`.
-
-## Próximos passos (quando for implementado)
-
-- Adicionar código do laboratório em `starter/`
-- Implementar `validator/validator.js` e/ou políticas/testes
+- Geração e verificação de checksum.
+- Gate de bloqueio quando artefato divergir.
+- Rastreabilidade de provenance no pipeline.

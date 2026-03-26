@@ -1,11 +1,11 @@
 {
   "id": "observability-01",
   "projectId": "logging-monitoring-and-detection",
-  "title": "[Scaffold] Log redaction: secrets/PII",
+  "title": "Log redaction: secrets/PII",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Observability",
     "DevSecOps",

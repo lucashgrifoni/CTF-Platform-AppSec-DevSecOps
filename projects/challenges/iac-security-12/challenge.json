@@ -1,11 +1,11 @@
 {
   "id": "iac-security-12",
   "projectId": "iac-security",
-  "title": "[Scaffold] Breakglass: acesso emergencial seguro",
+  "title": "Breakglass: acesso emergencial seguro",
   "category": "iam",
   "difficulty": "advanced",
   "severity": "critical",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "IaC",
     "Platform Security",

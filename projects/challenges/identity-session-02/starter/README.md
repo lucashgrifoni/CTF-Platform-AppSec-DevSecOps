@@ -1,13 +1,15 @@
-# [Scaffold] Session fixation: renovação de sessão
+# Session fixation: renovação de sessão
 
-Este challenge está **scaffolded** (status=`draft`) e ainda não possui implementação completa.
+Challenge focado em reduzir risco de session fixation em fluxo de autenticação.
 
-## O que existe agora
+## Objetivo
 
-- Starter minimalista para permitir `ctf challenge start`.
-- Validator placeholder que retorna um finding `not-implemented`.
+- Identificar quando uma sessão pré-login pode ser reaproveitada.
+- Aplicar rotação/regeneração de `sessionId` no login.
+- Definir hardening para impedir reuso indevido.
 
-## Próximos passos (quando for implementado)
+## Evidência esperada
 
-- Adicionar código do laboratório em `starter/`
-- Implementar `validator/validator.js` e/ou políticas/testes
+- Explicação do ataque de fixation.
+- Descrição da rotação de sessão e invalidação da sessão antiga.
+- Teste de regressão cobrindo autenticação e troca de sessão.

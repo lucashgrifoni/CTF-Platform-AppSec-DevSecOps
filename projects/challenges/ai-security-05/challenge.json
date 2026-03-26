@@ -1,11 +1,11 @@
 {
   "id": "ai-security-05",
   "projectId": "ai-assisted-security-review-and-remediation",
-  "title": "[Scaffold] Secure coding com IA: guardrails",
+  "title": "Secure coding com IA: guardrails",
   "category": "appsec",
   "difficulty": "medium",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "AI Governance",
     "Secure Coding",

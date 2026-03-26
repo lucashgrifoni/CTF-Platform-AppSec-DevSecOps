@@ -1,11 +1,11 @@
 {
   "id": "business-logic-12",
   "projectId": "business-logic-security",
-  "title": "[Scaffold] Negative testing: abuse cases pack",
+  "title": "Negative testing: abuse cases pack",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "low",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Security Champion",
     "DevSecOps",

@@ -1,11 +1,11 @@
 {
   "id": "supply-chain-02",
   "projectId": "software-supply-chain-security",
-  "title": "[Scaffold] Typosquatting: detecção e prevenção",
+  "title": "Typosquatting: detecção e prevenção",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Supply Chain",
     "Security Champion",

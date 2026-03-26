@@ -1,11 +1,11 @@
 {
   "id": "web-monolith-10",
   "projectId": "web-monolith-security",
-  "title": "[Scaffold] Headers de segurança e hardening baseline",
+  "title": "Headers de segurança e hardening baseline",
   "category": "appsec",
   "difficulty": "easy",
   "severity": "low",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "AppSec",
     "Security Champion",

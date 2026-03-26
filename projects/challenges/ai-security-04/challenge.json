@@ -1,11 +1,11 @@
 {
   "id": "ai-security-04",
   "projectId": "ai-assisted-security-review-and-remediation",
-  "title": "[Scaffold] Threat modeling: AI-assisted",
+  "title": "Threat modeling: AI-assisted",
   "category": "other",
   "difficulty": "medium",
   "severity": "low",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "AI Governance",
     "Product Security",

@@ -1,11 +1,11 @@
 {
   "id": "cicd-security-04",
   "projectId": "cicd-security",
-  "title": "[Scaffold] Artifact integrity: checksums",
+  "title": "Artifact integrity: checksums",
   "category": "devsecops",
   "difficulty": "medium",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "CI/CD",
     "Supply Chain",

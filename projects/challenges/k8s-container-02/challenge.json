@@ -1,11 +1,11 @@
 {
   "id": "k8s-container-02",
   "projectId": "kubernetes-and-container-security",
-  "title": "[Scaffold] Image pinning: tags vs digests",
+  "title": "Image pinning: tags vs digests",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Kubernetes",
     "Supply Chain",

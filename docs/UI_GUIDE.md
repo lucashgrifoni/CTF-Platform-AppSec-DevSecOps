@@ -11,6 +11,14 @@
 
 Cada acção da UI deve mapear para a **mesma** camada de aplicação que a CLI (`@appsec/platform-core`), sem lógica de validação ou pontuação duplicada no cliente.
 
+## Modularização incremental (estado atual)
+
+- `ui/localhost-ui/src/public/apiClient.js` concentra chamadas HTTP e token de mutação local.
+- `ui/localhost-ui/src/public/router.js` concentra parse/validação de rota hash (`#/...`).
+- `ui/localhost-ui/src/public/views.js` concentra views extraídas por domínio (atual: `home`, `health`, `projects`, `challenges`, `challenge details`, `dashboard`, `leaderboard`, `workshop`).
+- `ui/localhost-ui/src/public/app.js` permanece como orquestrador de rotas/renderização e wiring.
+- Objetivo: reduzir acoplamento sem alterar comportamento público da UI.
+
 ## Views da v1
 
 - Home / Overview
@@ -52,6 +60,12 @@ Consulte `ui/localhost-ui/src/server.ts` para lista actual. Endpoints principais
 - `POST /api/submission/validate`
 - `POST /api/submission/score`
 - `GET /api/system/health`
+
+### Nota de contrato para leaderboard
+
+- `GET /api/leaderboard` devolve o **read-model canônico de leitura** (`LeaderboardView` derivado).
+- `GET /api/overview` usa contagens rápidas para resumo; não substitui o contrato canônico de ranking.
+- Decisão formal: `docs/DECISIONS.md` (ADR-010).
 
 ## Startup local
 

@@ -1,11 +1,11 @@
 {
   "id": "identity-session-11",
   "projectId": "identity-and-session-basics",
-  "title": "[Scaffold] Device/session management",
+  "title": "Device/session management",
   "category": "iam",
   "difficulty": "advanced",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Identity",
     "Product Security",

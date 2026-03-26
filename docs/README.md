@@ -44,6 +44,7 @@
 | [AI_USAGE_GUIDELINES.md](./AI_USAGE_GUIDELINES.md) | Uso responsável de IA |
 | [SECURITY_GUARDRAILS.md](./SECURITY_GUARDRAILS.md) | Lab-only; não reuso ofensivo |
 | [DECISIONS.md](./DECISIONS.md) | ADRs leves |
+| [DOCUMENTATION_STATE_POLICY.md](./DOCUMENTATION_STATE_POLICY.md) | Política de “estado atual” vs “snapshot histórico” |
 | [01-foundation/DELIVERABLE-1-ARCHITECTURE.md](./01-foundation/DELIVERABLE-1-ARCHITECTURE.md) | Histórico primeira entrega |
 
 ## Compatibilidade

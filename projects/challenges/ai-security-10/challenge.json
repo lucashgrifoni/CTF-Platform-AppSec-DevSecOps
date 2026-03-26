@@ -1,11 +1,11 @@
 {
   "id": "ai-security-10",
   "projectId": "ai-assisted-security-review-and-remediation",
-  "title": "[Scaffold] Secure prompt templates: baseline",
+  "title": "Secure prompt templates: baseline",
   "category": "other",
   "difficulty": "easy",
   "severity": "low",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "AI Governance",
     "Security Champion",

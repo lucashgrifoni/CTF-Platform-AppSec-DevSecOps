@@ -1,11 +1,11 @@
 {
   "id": "iac-security-04",
   "projectId": "iac-security",
-  "title": "[Scaffold] IAM policy: wildcard actions",
+  "title": "IAM policy: wildcard actions",
   "category": "iam",
   "difficulty": "advanced",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "IaC",
     "Platform Security",

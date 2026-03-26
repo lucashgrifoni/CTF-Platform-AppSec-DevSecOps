@@ -1,11 +1,11 @@
 {
   "id": "k8s-container-03",
   "projectId": "kubernetes-and-container-security",
-  "title": "[Scaffold] K8s RBAC: least privilege",
+  "title": "K8s RBAC: least privilege",
   "category": "devsecops",
   "difficulty": "medium",
   "severity": "critical",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Kubernetes",
     "Platform Security",

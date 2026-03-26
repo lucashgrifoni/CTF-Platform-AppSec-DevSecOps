@@ -1,11 +1,11 @@
 {
   "id": "business-logic-06",
   "projectId": "business-logic-security",
-  "title": "[Scaffold] Fraud signals: logging e detecção",
+  "title": "Fraud signals: logging e detecção",
   "category": "devsecops",
   "difficulty": "advanced",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Observability",
     "DevSecOps",

@@ -1,11 +1,11 @@
 {
   "id": "ai-security-11",
   "projectId": "ai-assisted-security-review-and-remediation",
-  "title": "[Scaffold] AI remediation QA: verificação determinística",
+  "title": "AI remediation QA: verificação determinística",
   "category": "appsec",
   "difficulty": "easy",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "AI Governance",
     "Secure Coding",

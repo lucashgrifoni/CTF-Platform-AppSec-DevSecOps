@@ -1,11 +1,11 @@
 {
   "id": "ai-security-08",
   "projectId": "ai-assisted-security-review-and-remediation",
-  "title": "[Scaffold] Human-in-the-loop: approvals e logs",
+  "title": "Human-in-the-loop: approvals e logs",
   "category": "other",
   "difficulty": "medium",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "AI Governance",
     "Observability",

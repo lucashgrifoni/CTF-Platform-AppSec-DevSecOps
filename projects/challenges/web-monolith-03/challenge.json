@@ -1,11 +1,11 @@
 {
   "id": "web-monolith-03",
   "projectId": "web-monolith-security",
-  "title": "[Scaffold] Reflected XSS hardening baseline",
+  "title": "Reflected XSS hardening baseline",
   "category": "appsec",
   "difficulty": "easy",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "AppSec",
     "Secure Coding",

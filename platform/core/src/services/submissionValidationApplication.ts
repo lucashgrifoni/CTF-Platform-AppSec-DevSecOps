@@ -26,10 +26,16 @@ async function exists(filePath: string): Promise<boolean> {
   try {
     await fs.stat(filePath);
     return true;
-  } catch (e: any) {
-    if (e?.code === "ENOENT") return false;
+  } catch (e: unknown) {
+    if ((e as { code?: string } | null | undefined)?.code === "ENOENT") return false;
     throw e;
   }
+}
+
+function readChallengeId(raw: unknown): string | null {
+  if (!raw || typeof raw !== "object") return null;
+  const challengeId = (raw as { challengeId?: unknown }).challengeId;
+  return typeof challengeId === "string" && challengeId.trim().length > 0 ? challengeId : null;
 }
 
 async function resolvePolicyPackDir(challengePackagePath: string, explicit?: string): Promise<string | undefined> {
@@ -62,7 +68,7 @@ export async function validateSubmissionFileAllLayers(params: {
     return { ok: false, error: e instanceof Error ? e.message : "JSON inválido" };
   }
 
-  const challengeId = typeof (raw as any)?.challengeId === "string" ? String((raw as any).challengeId) : "";
+  const challengeId = readChallengeId(raw);
   if (!challengeId) return { ok: false, error: "bundle.challengeId ausente ou inválido." };
 
   let manifest: ChallengeManifest;

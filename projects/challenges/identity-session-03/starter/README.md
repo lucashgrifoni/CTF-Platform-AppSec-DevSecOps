@@ -1,13 +1,9 @@
-# [Scaffold] JWT: validação de alg e claims
+# JWT: validação de alg e claims
 
-Este challenge está **scaffolded** (status=`draft`) e ainda não possui implementação completa.
+Objetivo: validar JWT com algoritmo e claims obrigatórias.
 
-## O que existe agora
+## Evidência esperada
 
-- Starter minimalista para permitir `ctf challenge start`.
-- Validator placeholder que retorna um finding `not-implemented`.
-
-## Próximos passos (quando for implementado)
-
-- Adicionar código do laboratório em `starter/`
-- Implementar `validator/validator.js` e/ou políticas/testes
+- Validação de assinatura/algoritmo.
+- Checagem de `iss`, `aud` e `exp`.
+- Hardening contra confusão de chave/alg.

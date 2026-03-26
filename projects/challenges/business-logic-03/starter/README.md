@@ -1,13 +1,9 @@
-# [Scaffold] Workflow bypass: step skipping
+# Workflow bypass: step skipping
 
-Este challenge está **scaffolded** (status=`draft`) e ainda não possui implementação completa.
+Objetivo: impedir bypass de etapas obrigatórias do fluxo de negócio.
 
-## O que existe agora
+## Evidência esperada
 
-- Starter minimalista para permitir `ctf challenge start`.
-- Validator placeholder que retorna um finding `not-implemented`.
-
-## Próximos passos (quando for implementado)
-
-- Adicionar código do laboratório em `starter/`
-- Implementar `validator/validator.js` e/ou políticas/testes
+- Reprodução de step skipping.
+- Controles server-side por precondição de etapa.
+- Teste de regressão do fluxo completo.

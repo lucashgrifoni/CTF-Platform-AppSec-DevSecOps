@@ -1,11 +1,11 @@
 {
   "id": "cicd-security-01",
   "projectId": "cicd-security",
-  "title": "[Scaffold] Pipeline permissions: least privilege",
+  "title": "Pipeline permissions: least privilege",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "CI/CD",
     "DevSecOps",

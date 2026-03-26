@@ -1,11 +1,11 @@
 {
   "id": "iac-security-11",
   "projectId": "iac-security",
-  "title": "[Scaffold] Secrets manager: rotação baseline",
+  "title": "Secrets manager: rotação baseline",
   "category": "secrets",
   "difficulty": "medium",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "IaC",
     "DevSecOps",

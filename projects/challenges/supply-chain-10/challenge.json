@@ -1,11 +1,11 @@
 {
   "id": "supply-chain-10",
   "projectId": "software-supply-chain-security",
-  "title": "[Scaffold] Package scripts: risco e mitigação",
+  "title": "Package scripts: risco e mitigação",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Supply Chain",
     "Secure Coding",

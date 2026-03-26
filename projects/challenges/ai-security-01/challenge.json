@@ -1,11 +1,11 @@
 {
   "id": "ai-security-01",
   "projectId": "ai-assisted-security-review-and-remediation",
-  "title": "[Scaffold] Prompt hygiene: evitar leakage de secrets",
+  "title": "Prompt hygiene: evitar leakage de secrets",
   "category": "privacy",
   "difficulty": "easy",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "AI Governance",
     "Product Security",

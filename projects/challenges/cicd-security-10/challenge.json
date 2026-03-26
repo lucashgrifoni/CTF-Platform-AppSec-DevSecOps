@@ -1,11 +1,11 @@
 {
   "id": "cicd-security-10",
   "projectId": "cicd-security",
-  "title": "[Scaffold] DAST em ambiente local (lab-only)",
+  "title": "DAST em ambiente local (lab-only)",
   "category": "devsecops",
   "difficulty": "medium",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "CI/CD",
     "AppSec",

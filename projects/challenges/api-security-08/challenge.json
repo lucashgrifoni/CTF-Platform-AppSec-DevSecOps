@@ -1,11 +1,11 @@
 {
   "id": "api-security-08",
   "projectId": "api-security-fundamentals",
-  "title": "[Scaffold] CORS seguro e origins allowlist",
+  "title": "CORS seguro e origins allowlist",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "low",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "API Security",
     "Platform Security",

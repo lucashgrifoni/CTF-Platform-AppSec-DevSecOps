@@ -1,11 +1,11 @@
 {
   "id": "identity-session-05",
   "projectId": "identity-and-session-basics",
-  "title": "[Scaffold] CSRF + sessão: double submit vs tokens",
+  "title": "CSRF + sessão: double submit vs tokens",
   "category": "iam",
   "difficulty": "easy",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Identity",
     "AppSec",

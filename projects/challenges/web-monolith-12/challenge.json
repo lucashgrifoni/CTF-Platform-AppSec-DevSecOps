@@ -1,11 +1,11 @@
 {
   "id": "web-monolith-12",
   "projectId": "web-monolith-security",
-  "title": "[Scaffold] Dependência vulnerável: triage e patch",
+  "title": "Dependência vulnerável: triage e patch",
   "category": "devsecops",
   "difficulty": "advanced",
   "severity": "critical",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Supply Chain",
     "DevSecOps",

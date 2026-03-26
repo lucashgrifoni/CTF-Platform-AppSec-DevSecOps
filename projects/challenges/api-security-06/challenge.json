@@ -1,11 +1,11 @@
 {
   "id": "api-security-06",
   "projectId": "api-security-fundamentals",
-  "title": "[Scaffold] Excessive data exposure",
+  "title": "Excessive data exposure",
   "category": "appsec",
   "difficulty": "easy",
   "severity": "low",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "API Security",
     "Product Security",

@@ -1,11 +1,11 @@
 {
   "id": "iac-security-01",
   "projectId": "iac-security",
-  "title": "[Scaffold] S3/public bucket: bloquear acesso público",
+  "title": "S3/public bucket: bloquear acesso público",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "low",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "IaC",
     "Platform Security",

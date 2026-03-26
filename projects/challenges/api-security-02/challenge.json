@@ -1,11 +1,11 @@
 {
   "id": "api-security-02",
   "projectId": "api-security-fundamentals",
-  "title": "[Scaffold] Mass assignment / schema validation",
+  "title": "Mass assignment / schema validation",
   "category": "appsec",
   "difficulty": "easy",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "API Security",
     "Secure Coding",

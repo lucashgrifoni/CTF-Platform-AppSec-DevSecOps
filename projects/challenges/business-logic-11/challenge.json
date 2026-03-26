@@ -1,11 +1,11 @@
 {
   "id": "business-logic-11",
   "projectId": "business-logic-security",
-  "title": "[Scaffold] Admin actions: dual control e logging",
+  "title": "Admin actions: dual control e logging",
   "category": "other",
   "difficulty": "advanced",
   "severity": "critical",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Product Security",
     "Observability",

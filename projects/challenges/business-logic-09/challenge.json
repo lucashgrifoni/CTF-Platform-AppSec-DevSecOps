@@ -1,11 +1,11 @@
 {
   "id": "business-logic-09",
   "projectId": "business-logic-security",
-  "title": "[Scaffold] Access tiers: entitlement checks",
+  "title": "Access tiers: entitlement checks",
   "category": "other",
   "difficulty": "easy",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Product Security",
     "Identity",

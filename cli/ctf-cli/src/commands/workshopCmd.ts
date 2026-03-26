@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import path from "node:path";
 
 import { Command } from "commander";
 
@@ -14,9 +15,22 @@ import {
   workshopTrackGetActive,
   workshopTrackList,
 } from "@appsec/platform-core";
+import type { CatalogListFilter } from "@appsec/platform-core";
 
 import { catalogFilterFromOptions, collectOption } from "../commandUtils";
 import { cliExitFail, createWriter } from "../output";
+
+type WorkshopTrackCreateOptions = {
+  id: string;
+  title: string;
+  project?: string;
+  severity?: string;
+  difficulty?: string;
+  status?: string;
+  tag?: string[];
+  challenge?: string[];
+  notes?: string;
+};
 
 export function registerWorkshop(parent: Command) {
   const ws = parent.command("workshop").description("Modo workshop (orquestração sobre o mesmo estado que a UI)");
@@ -49,19 +63,33 @@ export function registerWorkshop(parent: Command) {
     .option("--notes <text>", "Notas (opcional)")
     .action(async function (this: Command) {
       const w = createWriter(this);
-      const o = this.opts<any>();
-      const filter = catalogFilterFromOptions(o);
+      const o = this.opts<WorkshopTrackCreateOptions>();
+      const filter = catalogFilterFromOptions({
+        project: o.project,
+        severity: o.severity,
+        difficulty: o.difficulty,
+        status: o.status,
+        tag: o.tag,
+      });
+      const trackFilter: {
+        projectId?: string;
+        difficulty?: CatalogListFilter["difficulty"];
+        severity?: CatalogListFilter["severity"];
+        status?: CatalogListFilter["status"];
+        technicalTagsAny: string[];
+        challengeIds: string[];
+      } = {
+        projectId: filter.projectId,
+        difficulty: filter.difficulty,
+        severity: filter.severity,
+        status: filter.status,
+        technicalTagsAny: filter.technicalTagsAny ?? [],
+        challengeIds: o.challenge ?? [],
+      };
       const track = await workshopTrackCreate({
         trackId: String(o.id),
         title: String(o.title),
-        filter: {
-          projectId: filter.projectId,
-          difficulty: filter.difficulty as any,
-          severity: filter.severity as any,
-          status: filter.status as any,
-          technicalTagsAny: (filter.technicalTagsAny ?? []) as any,
-          challengeIds: o.challenge ?? [],
-        },
+        filter: trackFilter,
         notes: o.notes,
       });
       w.emitJson({ ok: true, track });
@@ -118,9 +146,9 @@ export function registerWorkshop(parent: Command) {
       const st = await workshopStatus();
       w.emitJson(st);
       w.line(`Track: ${st.activeTrack?.trackId ?? "(nenhum)"} | desafios: ${st.selectedChallenges.length}`);
-      const cd = st.cohortDashboard as any;
-      if (cd?.participants?.length) {
-        for (const p of cd.participants.slice(0, 20)) {
+      const participants = st.cohortDashboard.participants;
+      if (participants.length) {
+        for (const p of participants.slice(0, 20)) {
           w.line(`- ${p.displayName}: ${p.totalScore} pts | completados ${p.completedChallengesCount} | sucesso ${(p.validationSuccessRate * 100).toFixed(1)}%`);
         }
       }
@@ -133,7 +161,7 @@ export function registerWorkshop(parent: Command) {
       const w = createWriter(this);
       const o = this.opts<{ out: string }>();
       // garantir diretório existe
-      await fs.mkdir(require("node:path").dirname(o.out), { recursive: true }).catch(() => undefined);
+      await fs.mkdir(path.dirname(o.out), { recursive: true }).catch(() => undefined);
       const ex = await workshopExport({ outPath: o.out });
       w.emitJson({ ok: true, out: o.out, exportedAt: ex.exportedAt });
       w.line(`Export escrito em: ${o.out}`);

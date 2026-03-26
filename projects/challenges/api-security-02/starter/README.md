@@ -1,13 +1,15 @@
-# [Scaffold] Mass assignment / schema validation
+# Mass assignment / schema validation
 
-Este challenge está **scaffolded** (status=`draft`) e ainda não possui implementação completa.
+Challenge focado em proteger APIs contra escrita de campos inesperados.
 
-## O que existe agora
+## Objetivo
 
-- Starter minimalista para permitir `ctf challenge start`.
-- Validator placeholder que retorna um finding `not-implemented`.
+- Reconhecer risco de mass assignment.
+- Aplicar validação de schema com allowlist.
+- Garantir deny-by-default para propriedades não autorizadas.
 
-## Próximos passos (quando for implementado)
+## Evidência esperada
 
-- Adicionar código do laboratório em `starter/`
-- Implementar `validator/validator.js` e/ou políticas/testes
+- Explicação do vetor (payload com campos extras).
+- Remediação server-side por schema.
+- Estratégia de hardening com testes de contrato da API.

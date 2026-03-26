@@ -1,11 +1,11 @@
 {
   "id": "ai-security-09",
   "projectId": "ai-assisted-security-review-and-remediation",
-  "title": "[Scaffold] AI in CI/CD: riscos e gates",
+  "title": "AI in CI/CD: riscos e gates",
   "category": "devsecops",
   "difficulty": "advanced",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "AI Governance",
     "CI/CD",

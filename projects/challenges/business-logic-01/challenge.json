@@ -1,11 +1,11 @@
 {
   "id": "business-logic-01",
   "projectId": "business-logic-security",
-  "title": "[Scaffold] Race condition: double spend",
+  "title": "Race condition: double spend",
   "category": "appsec",
   "difficulty": "medium",
   "severity": "critical",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "AppSec",
     "Product Security",

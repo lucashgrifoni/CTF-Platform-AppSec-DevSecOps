@@ -1,11 +1,11 @@
 {
   "id": "k8s-container-07",
   "projectId": "kubernetes-and-container-security",
-  "title": "[Scaffold] Secrets em K8s: evitar env var",
+  "title": "Secrets em K8s: evitar env var",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Kubernetes",
     "DevSecOps",

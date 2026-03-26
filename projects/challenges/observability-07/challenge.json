@@ -1,11 +1,11 @@
 {
   "id": "observability-07",
   "projectId": "logging-monitoring-and-detection",
-  "title": "[Scaffold] Sensitive actions: alerting",
+  "title": "Sensitive actions: alerting",
   "category": "devsecops",
   "difficulty": "medium",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Observability",
     "Product Security",

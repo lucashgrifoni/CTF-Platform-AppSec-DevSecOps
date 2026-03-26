@@ -1,11 +1,11 @@
 {
   "id": "supply-chain-06",
   "projectId": "software-supply-chain-security",
-  "title": "[Scaffold] Review de dependências: policy pack",
+  "title": "Review de dependências: policy pack",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Supply Chain",
     "Security Champion",

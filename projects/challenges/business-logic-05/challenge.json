@@ -1,11 +1,11 @@
 {
   "id": "business-logic-05",
   "projectId": "business-logic-security",
-  "title": "[Scaffold] Price tampering: validação server-side",
+  "title": "Price tampering: validação server-side",
   "category": "other",
   "difficulty": "easy",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Product Security",
     "AppSec",

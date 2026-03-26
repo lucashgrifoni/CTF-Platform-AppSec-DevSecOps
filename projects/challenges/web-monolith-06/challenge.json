@@ -1,11 +1,11 @@
 {
   "id": "web-monolith-06",
   "projectId": "web-monolith-security",
-  "title": "[Scaffold] File upload: validação e armazenamento seguro",
+  "title": "File upload: validação e armazenamento seguro",
   "category": "appsec",
   "difficulty": "medium",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "AppSec",
     "Secure Coding",

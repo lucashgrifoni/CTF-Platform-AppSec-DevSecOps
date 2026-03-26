@@ -1,11 +1,11 @@
 {
   "id": "iac-security-10",
   "projectId": "iac-security",
-  "title": "[Scaffold] TLS config: min version/ciphers",
+  "title": "TLS config: min version/ciphers",
   "category": "network",
   "difficulty": "easy",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "IaC",
     "Security Champion",

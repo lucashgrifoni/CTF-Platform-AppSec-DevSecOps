@@ -1,11 +1,11 @@
 {
   "id": "iac-security-09",
   "projectId": "iac-security",
-  "title": "[Scaffold] Policy-as-code para IaC (pack)",
+  "title": "Policy-as-code para IaC (pack)",
   "category": "devsecops",
   "difficulty": "advanced",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "IaC",
     "DevSecOps",

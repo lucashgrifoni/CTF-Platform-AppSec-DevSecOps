@@ -1,11 +1,11 @@
 {
   "id": "business-logic-04",
   "projectId": "business-logic-security",
-  "title": "[Scaffold] Limits: per-user quotas e burst",
+  "title": "Limits: per-user quotas e burst",
   "category": "other",
   "difficulty": "easy",
   "severity": "low",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Product Security",
     "Platform Security",

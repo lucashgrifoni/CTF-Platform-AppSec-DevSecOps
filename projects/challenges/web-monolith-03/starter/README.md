@@ -1,13 +1,9 @@
-# [Scaffold] Reflected XSS hardening baseline
+# Reflected XSS hardening baseline
 
-Este challenge está **scaffolded** (status=`draft`) e ainda não possui implementação completa.
+Objetivo: mitigar reflected XSS com validação e encoding de saída.
 
-## O que existe agora
+## Evidência esperada
 
-- Starter minimalista para permitir `ctf challenge start`.
-- Validator placeholder que retorna um finding `not-implemented`.
-
-## Próximos passos (quando for implementado)
-
-- Adicionar código do laboratório em `starter/`
-- Implementar `validator/validator.js` e/ou políticas/testes
+- Descrição do payload refletido.
+- Mitigação aplicada com escape/encoding.
+- Teste de regressão para prevenir retorno do bug.

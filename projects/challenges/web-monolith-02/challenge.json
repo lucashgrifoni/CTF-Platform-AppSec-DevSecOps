@@ -1,11 +1,11 @@
 {
   "id": "web-monolith-02",
   "projectId": "web-monolith-security",
-  "title": "[Scaffold] Output encoding e templating baseline",
+  "title": "Output encoding e templating baseline",
   "category": "appsec",
   "difficulty": "easy",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "AppSec",
     "Secure Coding",

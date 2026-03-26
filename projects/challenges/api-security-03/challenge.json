@@ -1,11 +1,11 @@
 {
   "id": "api-security-03",
   "projectId": "api-security-fundamentals",
-  "title": "[Scaffold] Rate limiting e abuse throttling",
+  "title": "Rate limiting e abuse throttling",
   "category": "devsecops",
   "difficulty": "medium",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "API Security",
     "Platform Security",

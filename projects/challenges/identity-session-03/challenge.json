@@ -1,11 +1,11 @@
 {
   "id": "identity-session-03",
   "projectId": "identity-and-session-basics",
-  "title": "[Scaffold] JWT: validação de alg e claims",
+  "title": "JWT: validação de alg e claims",
   "category": "iam",
   "difficulty": "medium",
   "severity": "critical",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Identity",
     "AppSec",

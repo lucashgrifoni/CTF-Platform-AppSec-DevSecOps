@@ -1,11 +1,11 @@
 {
   "id": "cicd-security-08",
   "projectId": "cicd-security",
-  "title": "[Scaffold] OIDC e tokens de curta duração",
+  "title": "OIDC e tokens de curta duração",
   "category": "devsecops",
   "difficulty": "advanced",
   "severity": "low",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "CI/CD",
     "Identity",

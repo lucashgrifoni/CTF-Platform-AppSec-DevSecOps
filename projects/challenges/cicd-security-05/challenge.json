@@ -1,11 +1,11 @@
 {
   "id": "cicd-security-05",
   "projectId": "cicd-security",
-  "title": "[Scaffold] Runner hardening baseline",
+  "title": "Runner hardening baseline",
   "category": "devsecops",
   "difficulty": "advanced",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "CI/CD",
     "Platform Security",

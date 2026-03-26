@@ -1,11 +1,11 @@
 {
   "id": "cicd-security-06",
   "projectId": "cicd-security",
-  "title": "[Scaffold] SAST config: evitar noise, focar high",
+  "title": "SAST config: evitar noise, focar high",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "low",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "CI/CD",
     "Security Champion",

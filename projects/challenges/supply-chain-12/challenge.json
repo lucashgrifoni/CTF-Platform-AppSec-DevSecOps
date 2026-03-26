@@ -1,11 +1,11 @@
 {
   "id": "supply-chain-12",
   "projectId": "software-supply-chain-security",
-  "title": "[Scaffold] Incident response: dependency compromise",
+  "title": "Incident response: dependency compromise",
   "category": "supply_chain",
   "difficulty": "advanced",
   "severity": "critical",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Supply Chain",
     "Observability",

@@ -1,11 +1,11 @@
 {
   "id": "observability-12",
   "projectId": "logging-monitoring-and-detection",
-  "title": "[Scaffold] Detection-as-code workflow",
+  "title": "Detection-as-code workflow",
   "category": "devsecops",
   "difficulty": "advanced",
   "severity": "critical",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Observability",
     "CI/CD",

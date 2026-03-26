@@ -1,11 +1,11 @@
 {
   "id": "iac-security-03",
   "projectId": "iac-security",
-  "title": "[Scaffold] Encryption at rest: obrigatoriedade",
+  "title": "Encryption at rest: obrigatoriedade",
   "category": "devsecops",
   "difficulty": "medium",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "IaC",
     "Platform Security",

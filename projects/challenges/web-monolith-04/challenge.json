@@ -1,11 +1,11 @@
 {
   "id": "web-monolith-04",
   "projectId": "web-monolith-security",
-  "title": "[Scaffold] SSRF allowlist e DNS hardening",
+  "title": "SSRF allowlist e DNS hardening",
   "category": "appsec",
   "difficulty": "medium",
   "severity": "critical",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "AppSec",
     "Platform Security",

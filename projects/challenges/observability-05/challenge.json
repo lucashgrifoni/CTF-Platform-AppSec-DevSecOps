@@ -1,11 +1,11 @@
 {
   "id": "observability-05",
   "projectId": "logging-monitoring-and-detection",
-  "title": "[Scaffold] Structured logging: correlation ids",
+  "title": "Structured logging: correlation ids",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Observability",
     "Secure Coding",

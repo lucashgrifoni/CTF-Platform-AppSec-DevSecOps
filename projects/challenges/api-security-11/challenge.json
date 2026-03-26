@@ -1,11 +1,11 @@
 {
   "id": "api-security-11",
   "projectId": "api-security-fundamentals",
-  "title": "[Scaffold] Security headers para APIs (cache/no-store)",
+  "title": "Security headers para APIs (cache/no-store)",
   "category": "appsec",
   "difficulty": "advanced",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "API Security",
     "Security Champion",

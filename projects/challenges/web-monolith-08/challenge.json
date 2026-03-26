@@ -1,11 +1,11 @@
 {
   "id": "web-monolith-08",
   "projectId": "web-monolith-security",
-  "title": "[Scaffold] Open redirect e validação de URL",
+  "title": "Open redirect e validação de URL",
   "category": "appsec",
   "difficulty": "easy",
   "severity": "low",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "AppSec",
     "Secure Coding",

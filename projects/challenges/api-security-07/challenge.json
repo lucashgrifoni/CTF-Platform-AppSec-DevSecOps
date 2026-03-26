@@ -1,11 +1,11 @@
 {
   "id": "api-security-07",
   "projectId": "api-security-fundamentals",
-  "title": "[Scaffold] Idempotência e replay protection",
+  "title": "Idempotência e replay protection",
   "category": "appsec",
   "difficulty": "medium",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "API Security",
     "Secure Coding",

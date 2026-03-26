@@ -20,6 +20,7 @@ import { runPolicyPack } from "@appsec/policy-runtime";
 import { runChallengeLabTests } from "@appsec/lab-tests-runtime";
 
 type PhaseName = "structural" | "challenge_specific" | "policy" | "executable_test";
+const PHASE_TIMEOUT_MS = 30_000;
 
 export type SubmissionValidationContext = {
   manifest: ChallengeManifest;
@@ -48,7 +49,7 @@ function stableStringify(value: unknown): string {
   if (value === null || typeof value !== "object") return JSON.stringify(value);
   if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
   const obj = value as Record<string, unknown>;
-  const keys = Object.keys(obj).sort();
+  const keys = Object.keys(obj).sort((a, b) => a.localeCompare(b));
   const items = keys.map((k) => `${JSON.stringify(k)}:${stableStringify(obj[k])}`);
   return `{${items.join(",")}}`;
 }
@@ -83,6 +84,18 @@ function findingsToFeedback(findings: ValidationFinding[], phase: PhaseName): Fe
 
 function failFinding(code: string, message: string, severity: ValidationFinding["severity"]): ValidationFinding {
   return { code, message, severity };
+}
+
+async function withTimeout<T>(promise: Promise<T>, timeoutMs: number, label: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeoutPromise = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${label} timed out after ${timeoutMs}ms`)), timeoutMs);
+  });
+  try {
+    return await Promise.race([promise, timeoutPromise]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
 }
 
 export async function structuralValidateEvidenceBundle(raw: unknown): Promise<SubmissionPhaseResult> {
@@ -197,9 +210,31 @@ export async function runChallengeSpecificSubmissionValidation(ctx: SubmissionVa
   }
 
   const executedAt = nowIso();
-  const result = SubmissionValidatorOutputSchema.parse(
-    await mod.validateSubmission({ bundle: ctx.bundle, manifest: ctx.manifest, workspacePath: ctx.workspacePath }),
-  );
+  let result: z.infer<typeof SubmissionValidatorOutputSchema>;
+  try {
+    result = SubmissionValidatorOutputSchema.parse(
+      await withTimeout(
+        Promise.resolve(mod.validateSubmission({ bundle: ctx.bundle, manifest: ctx.manifest, workspacePath: ctx.workspacePath })),
+        PHASE_TIMEOUT_MS,
+        "challenge-specific submission validator",
+      ),
+    );
+  } catch (e) {
+    const findings = [
+      failFinding(
+        "challenge-specific-execution-failed",
+        e instanceof Error ? e.message : "Falha ao executar submission validator.",
+        "high",
+      ),
+    ];
+    return {
+      phaseStatus: "failed",
+      validatorId: "challenge-specific:package",
+      findings,
+      executedAt,
+      feedback: findingsToFeedback(findings, "challenge_specific"),
+    };
+  }
   const findings: ValidationFinding[] = (result.findings ?? []).map((f) => ({
     code: String(f.code ?? "challenge"),
     message: String(f.message ?? "Finding"),
@@ -227,10 +262,29 @@ export async function runPolicyValidation(ctx: SubmissionValidationContext): Pro
     return { phaseStatus: "skipped", validatorId: "policy:skipped", findings: [] };
   }
   const executedAt = nowIso();
-  const result = await runPolicyPack({ packDir: ctx.policyPackDir, workspacePath: ctx.workspacePath });
-  const findings: ValidationFinding[] = result.findings.map((f) =>
-    failFinding(`policy:${f.ruleId}`, `${f.message}${f.filePath ? ` (${f.filePath})` : ""}`, f.severity),
-  );
+  let result: Awaited<ReturnType<typeof runPolicyPack>>;
+  try {
+    result = await withTimeout(
+      runPolicyPack({ packDir: ctx.policyPackDir, workspacePath: ctx.workspacePath }),
+      PHASE_TIMEOUT_MS,
+      "policy validation",
+    );
+  } catch (e) {
+    const findings = [
+      failFinding("policy-execution-failed", e instanceof Error ? e.message : "Falha ao executar policy runtime.", "high"),
+    ];
+    return {
+      phaseStatus: "failed",
+      validatorId: "policy:pack",
+      findings,
+      executedAt,
+      feedback: findingsToFeedback(findings, "policy"),
+    };
+  }
+  const findings: ValidationFinding[] = result.findings.map((f) => {
+    const suffix = f.filePath ? ` (${f.filePath})` : "";
+    return failFinding(`policy:${f.ruleId}`, `${f.message}${suffix}`, f.severity);
+  });
   const ok = result.ok;
   return {
     phaseStatus: ok ? "passed" : "failed",
@@ -245,12 +299,30 @@ export async function runExecutableLabTests(ctx: SubmissionValidationContext): P
   if (!ctx.workspacePath) return { phaseStatus: "skipped", validatorId: "lab-tests:skipped", findings: [] };
 
   const executedAt = nowIso();
-  const r = await runChallengeLabTests({
-    manifest: ctx.manifest,
-    challengePackagePath: ctx.challengePackagePath,
-    workspacePath: ctx.workspacePath,
-    bundle: ctx.bundle,
-  });
+  let r: Awaited<ReturnType<typeof runChallengeLabTests>>;
+  try {
+    r = await withTimeout(
+      runChallengeLabTests({
+        manifest: ctx.manifest,
+        challengePackagePath: ctx.challengePackagePath,
+        workspacePath: ctx.workspacePath,
+        bundle: ctx.bundle,
+      }),
+      PHASE_TIMEOUT_MS,
+      "executable lab tests",
+    );
+  } catch (e) {
+    const findings = [
+      failFinding("lab-tests-execution-failed", e instanceof Error ? e.message : "Falha ao executar lab-tests runtime.", "high"),
+    ];
+    return {
+      phaseStatus: "failed",
+      validatorId: "lab-tests:package",
+      findings,
+      executedAt,
+      feedback: findingsToFeedback(findings, "executable_test"),
+    };
+  }
   if (r.kind === "skipped") return { phaseStatus: "skipped", validatorId: "lab-tests:skipped", findings: [] };
 
   const findings: ValidationFinding[] = r.result.cases

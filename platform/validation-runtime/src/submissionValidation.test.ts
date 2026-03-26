@@ -5,8 +5,7 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import type { ChallengeManifest } from "@appsec/contracts";
-import { CONTRACT_SCHEMA_VERSION, type ValidationResult } from "@appsec/contracts";
+import { CONTRACT_SCHEMA_VERSION, type ChallengeManifest, type ValidationResult } from "@appsec/contracts";
 
 import { validateSubmissionAllLayers } from "./submissionValidation";
 
@@ -14,7 +13,7 @@ function stableStringify(value: unknown): string {
   if (value === null || typeof value !== "object") return JSON.stringify(value);
   if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
   const obj = value as Record<string, unknown>;
-  const keys = Object.keys(obj).sort();
+  const keys = Object.keys(obj).sort((a, b) => a.localeCompare(b));
   const items = keys.map((k) => `${JSON.stringify(k)}:${stableStringify(obj[k])}`);
   return `{${items.join(",")}}`;
 }
@@ -146,13 +145,14 @@ describe("submission validation (layered)", () => {
       references: [],
       validationResultHash: hashJsonDeterministic(validationResult),
     };
-    await expect(
-      validateSubmissionAllLayers({
-        rawBundle,
-        manifest,
-        challengePackagePath: tempChallenge,
-      }),
-    ).rejects.toThrow(/Expected|invalid_type|Invalid/);
+    const out = await validateSubmissionAllLayers({
+      rawBundle,
+      manifest,
+      challengePackagePath: tempChallenge,
+    });
+    expect(out.finalDecision).toBe("fail");
+    expect(out.challengeSpecific.phaseStatus).toBe("failed");
+    expect(out.challengeSpecific.findings.some((f) => f.code === "challenge-specific-execution-failed")).toBe(true);
     await fs.rm(tempChallenge, { recursive: true, force: true }).catch(() => undefined);
   });
 });

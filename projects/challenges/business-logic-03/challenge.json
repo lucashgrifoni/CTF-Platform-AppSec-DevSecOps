@@ -1,11 +1,11 @@
 {
   "id": "business-logic-03",
   "projectId": "business-logic-security",
-  "title": "[Scaffold] Workflow bypass: step skipping",
+  "title": "Workflow bypass: step skipping",
   "category": "other",
   "difficulty": "medium",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Product Security",
     "Secure Coding",

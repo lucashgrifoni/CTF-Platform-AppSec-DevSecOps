@@ -10,6 +10,8 @@ import {
   type ValidationResult,
 } from "@appsec/contracts";
 
+const VALIDATOR_TIMEOUT_MS = 30_000;
+
 type ValidatorModule = {
   validate: (workspacePath: string) => Promise<{
     ok: boolean;
@@ -43,6 +45,18 @@ function coerceSeverity(value: unknown): Severity {
   return r.success ? r.data : "medium";
 }
 
+async function withTimeout<T>(promise: Promise<T>, timeoutMs: number, label: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeoutPromise = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${label} timed out after ${timeoutMs}ms`)), timeoutMs);
+  });
+  try {
+    return await Promise.race([promise, timeoutPromise]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
 export async function runChallengeValidator(params: {
   workspacePath: string;
   manifest: ChallengeManifest;
@@ -51,17 +65,65 @@ export async function runChallengeValidator(params: {
   const { workspacePath, manifest, challengePackagePath } = params;
   const validatorEntry = manifest.validator.entry;
   const validatorId = manifest.validator.validatorId ?? validatorEntry;
+  const executedAt = new Date().toISOString();
 
   const entryPath = path.join(challengePackagePath, "validator", validatorEntry);
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const mod: ValidatorModule = require(entryPath);
-
-  if (!mod?.validate || typeof mod.validate !== "function") {
-    throw new Error(`Validator module missing validate(): ${entryPath}`);
+  let mod: ValidatorModule;
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    mod = require(entryPath);
+  } catch (e) {
+    return buildValidationResultFromChallengePhase({
+      challengeId: manifest.id,
+      aggregateValidatorId: validatorId,
+      ok: false,
+      findings: [
+        {
+          code: "validator-load-failed",
+          message: e instanceof Error ? e.message : `Falha ao carregar validator: ${entryPath}`,
+          severity: "high",
+        },
+      ],
+      executedAt,
+    });
   }
 
-  const result = ValidatorOutputSchema.parse(await mod.validate(workspacePath));
-  const executedAt = new Date().toISOString();
+  if (!mod?.validate || typeof mod.validate !== "function") {
+    return buildValidationResultFromChallengePhase({
+      challengeId: manifest.id,
+      aggregateValidatorId: validatorId,
+      ok: false,
+      findings: [
+        {
+          code: "validator-missing-entrypoint",
+          message: `Validator module missing validate(): ${entryPath}`,
+          severity: "high",
+        },
+      ],
+      executedAt,
+    });
+  }
+
+  let result: z.infer<typeof ValidatorOutputSchema>;
+  try {
+    result = ValidatorOutputSchema.parse(
+      await withTimeout(Promise.resolve(mod.validate(workspacePath)), VALIDATOR_TIMEOUT_MS, "validator execution"),
+    );
+  } catch (e) {
+    return buildValidationResultFromChallengePhase({
+      challengeId: manifest.id,
+      aggregateValidatorId: validatorId,
+      ok: false,
+      findings: [
+        {
+          code: "validator-execution-failed",
+          message: e instanceof Error ? e.message : "Falha ao executar validator.",
+          severity: "high",
+        },
+      ],
+      executedAt,
+    });
+  }
 
   const findings: ValidationFinding[] = (result.findings ?? []).map((f) => ({
     code: String(f.code ?? "validation"),

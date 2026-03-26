@@ -83,7 +83,7 @@ describe("validation-runtime", () => {
     expect(report.challengeSpecific.findings.length).toBeGreaterThan(0);
   });
 
-  it("falha quando plugin retorna contrato inválido", async () => {
+  it("falha de forma explícita quando plugin retorna contrato inválido", async () => {
     const workspaceRoot = await fs.mkdtemp(path.join(os.tmpdir(), "appsec-ctf-"));
     const workspacePath = path.join(workspaceRoot, "workspace");
     const challengePackagePath = path.join(workspaceRoot, "challenge");
@@ -105,6 +105,8 @@ describe("validation-runtime", () => {
       validator: { entry: "validator.js", validatorId: "test-validator" },
     });
 
-    await expect(runChallengeValidator({ workspacePath, manifest, challengePackagePath })).rejects.toThrow(/Expected|invalid_type|Invalid/);
+    const report = await runChallengeValidator({ workspacePath, manifest, challengePackagePath });
+    expect(report.finalDecision).toBe("fail");
+    expect(report.challengeSpecific.findings.some((f) => f.code === "validator-execution-failed")).toBe(true);
   });
 });

@@ -1,11 +1,11 @@
 {
   "id": "supply-chain-07",
   "projectId": "software-supply-chain-security",
-  "title": "[Scaffold] Private registry: config segura",
+  "title": "Private registry: config segura",
   "category": "devsecops",
   "difficulty": "medium",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Supply Chain",
     "Platform Security",

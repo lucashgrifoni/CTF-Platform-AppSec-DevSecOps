@@ -1,11 +1,11 @@
 {
   "id": "cicd-security-11",
   "projectId": "cicd-security",
-  "title": "[Scaffold] Policies-as-code pack (educacional)",
+  "title": "Policies-as-code pack (educacional)",
   "category": "devsecops",
   "difficulty": "medium",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "CI/CD",
     "DevSecOps",

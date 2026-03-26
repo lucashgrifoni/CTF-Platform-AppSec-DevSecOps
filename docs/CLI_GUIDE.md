@@ -49,7 +49,7 @@ npm run ctf -- <comando> [subcomando] [opções]
 
 | Comando | Descrição |
 |---------|-----------|
-| `leaderboard show` | Snapshot local ordenado por `totalPoints`. |
+| `leaderboard show` | `LeaderboardView` derivado (source-of-truth de leitura), ordenado por `totalPoints`. |
 | `dashboard build` | `DashboardAggregate` para o perfil activo. |
 | `dashboard cohort` | Visão de coorte local (`DashboardCohortView`). |
 

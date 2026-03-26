@@ -1,11 +1,11 @@
 {
   "id": "ai-security-03",
   "projectId": "ai-assisted-security-review-and-remediation",
-  "title": "[Scaffold] Policy: uso de IA no SDLC",
+  "title": "Policy: uso de IA no SDLC",
   "category": "devsecops",
   "difficulty": "medium",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "AI Governance",
     "DevSecOps",

@@ -1,11 +1,11 @@
 {
   "id": "api-security-04",
   "projectId": "api-security-fundamentals",
-  "title": "[Scaffold] Broken authentication: token handling",
+  "title": "Broken authentication: token handling",
   "category": "appsec",
   "difficulty": "medium",
   "severity": "critical",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "API Security",
     "Identity",

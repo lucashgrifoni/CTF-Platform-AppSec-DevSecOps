@@ -1,11 +1,11 @@
 {
   "id": "identity-session-10",
   "projectId": "identity-and-session-basics",
-  "title": "[Scaffold] Audit trail de autenticação",
+  "title": "Audit trail de autenticação",
   "category": "logging",
   "difficulty": "advanced",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Identity",
     "Observability",

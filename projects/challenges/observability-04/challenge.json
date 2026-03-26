@@ -1,11 +1,11 @@
 {
   "id": "observability-04",
   "projectId": "logging-monitoring-and-detection",
-  "title": "[Scaffold] Alert fatigue: tuning baseline",
+  "title": "Alert fatigue: tuning baseline",
   "category": "devsecops",
   "difficulty": "medium",
   "severity": "low",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Observability",
     "Security Champion",

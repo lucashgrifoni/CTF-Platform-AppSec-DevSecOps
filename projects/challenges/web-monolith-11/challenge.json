@@ -1,11 +1,11 @@
 {
   "id": "web-monolith-11",
   "projectId": "web-monolith-security",
-  "title": "[Scaffold] SSR/templating: proteção contra data leakage",
+  "title": "SSR/templating: proteção contra data leakage",
   "category": "appsec",
   "difficulty": "advanced",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "AppSec",
     "Product Security",

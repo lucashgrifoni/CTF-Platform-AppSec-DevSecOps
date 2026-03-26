@@ -91,3 +91,21 @@ Registro **conciso** de decisões que guiam implementação incremental. Cada en
 **Decisão:** Conteúdo versionado sob `projects/challenges/`; `projects/catalog/master-challenge-matrix.json` lista inventário; `templates/` para cópia segura.
 
 **Consequências:** CI pode validar integridade referencial (`scripts/validate-catalog.mjs` e evoluções).
+
+---
+
+## ADR-010 — Source-of-truth de leaderboard para consumo externo
+
+**Contexto:** O repositório possui duas representações relacionadas a leaderboard:
+- store incremental (`leaderboard-store`, arquivo `leaderboard.json`) atualizado no fluxo de submissão;
+- read-model derivado (`buildLocalLeaderboardView`) calculado a partir de submissões validadas + catálogo.
+
+Isso pode gerar ambiguidade sobre qual representação deve ser consumida por CLI/UI e por integrações futuras.
+
+**Decisão:** Definir o **read-model derivado** (`LeaderboardView`) como fonte canônica de **consumo externo** (CLI/UI/APIs de leitura).  
+O store incremental permanece como mecanismo interno de persistência/compatibilidade do fluxo de submissão.
+
+**Consequências:**
+- CLI e endpoint de leaderboard permanecem alinhados com visão determinística derivada.
+- O store incremental não deve ser tratado como API pública de leitura canônica.
+- Mudanças futuras devem preservar coerência entre submissões persistidas e projeção derivada, com testes focados.

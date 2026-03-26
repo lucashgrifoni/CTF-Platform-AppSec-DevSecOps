@@ -1,5 +1,11 @@
 # Leaderboard (local)
 
+## Status de contrato (consumo)
+
+- **Fonte canônica de leitura para CLI/UI:** `LeaderboardView` derivado por `buildLocalLeaderboardView`.
+- **Store incremental (`leaderboard.json`):** persistência interna usada no fluxo de submissão e compatibilidade; não é a fonte canônica para consumo externo.
+- Decisão formal: `docs/DECISIONS.md` (ADR-010).
+
 ## Comportamento actual (implementado)
 
 O leaderboard exibido pela CLI/UI é um **read-model determinístico** derivado de:

@@ -44,11 +44,24 @@ O **scoring** consome apenas o **ValidationReport** (e metadados do manifest), n
 
 A UI escuta em **127.0.0.1**. Não há requisito de exposição pública. Ver [LOCAL_EXECUTION_MODEL.md](./LOCAL_EXECUTION_MODEL.md) e [UI_GUIDE.md](./UI_GUIDE.md).
 
+## Leaderboard (contrato de consumo)
+
+- Para leitura externa (CLI/UI/API), a fonte canônica é o **read-model derivado** (`LeaderboardView`).
+- O `leaderboard-store` permanece como persistência interna incremental do fluxo de submissão.
+- Decisão registrada em [DECISIONS.md](./DECISIONS.md) (ADR-010).
+
 ## Documentação histórica
 
 [01-foundation/DELIVERABLE-1-ARCHITECTURE.md](./01-foundation/DELIVERABLE-1-ARCHITECTURE.md) descreve a primeira iteração; este ficheiro substitui path `packages/` / `apps/` / `data/`.
 
 ## Dívida arquitetural conhecida
 
-- `appsecCtfPlatform.ts` ainda concentra responsabilidades amplas; a decomposição em slices segue no backlog.
-- A base segue funcional e testada, mas "estrita" Clean Architecture ainda está em evolução incremental.
+- **Status Note (Historical vs Current):**
+  - O hotspot R-005 (`appsecCtfPlatform.ts` como god service) foi **fechado** e está documentado em `docs/R005_FINAL_CLOSURE_REPORT.md`.
+  - Este documento reflete estado atual; análises que citam o hotspot aberto devem ser lidas como snapshot histórico da auditoria.
+- Dívida arquitetural remanescente:
+  - modularização incremental do frontend local (`ui/localhost-ui/src/public/app.js`);
+  - clarificação/contrato explícito de consumo do leaderboard (store incremental vs read-model derivado);
+  - endurecimento de contratos tipados em fronteiras CLI/workshop;
+  - hardening incremental de execução dinâmica de validators/plugins.
+- A base segue funcional e testada, mas "estrita" Clean Architecture continua em evolução controlada.

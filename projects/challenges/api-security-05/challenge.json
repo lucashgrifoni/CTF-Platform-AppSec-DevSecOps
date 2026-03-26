@@ -1,11 +1,11 @@
 {
   "id": "api-security-05",
   "projectId": "api-security-fundamentals",
-  "title": "[Scaffold] Injection em parâmetros (NoSQL/SQL)",
+  "title": "Injection em parâmetros (NoSQL/SQL)",
   "category": "appsec",
   "difficulty": "medium",
   "severity": "critical",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "API Security",
     "Secure Coding",

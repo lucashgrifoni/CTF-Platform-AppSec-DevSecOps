@@ -1,11 +1,11 @@
 {
   "id": "supply-chain-04",
   "projectId": "software-supply-chain-security",
-  "title": "[Scaffold] Provenance: build attestation",
+  "title": "Provenance: build attestation",
   "category": "devsecops",
   "difficulty": "advanced",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Supply Chain",
     "CI/CD",

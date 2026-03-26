@@ -1,11 +1,11 @@
 {
   "id": "business-logic-10",
   "projectId": "business-logic-security",
-  "title": "[Scaffold] Business invariants: consistency validation",
+  "title": "Business invariants: consistency validation",
   "category": "other",
   "difficulty": "medium",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Product Security",
     "Secure Coding",

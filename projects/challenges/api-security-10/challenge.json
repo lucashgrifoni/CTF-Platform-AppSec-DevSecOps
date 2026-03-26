@@ -1,11 +1,11 @@
 {
   "id": "api-security-10",
   "projectId": "api-security-fundamentals",
-  "title": "[Scaffold] Logging seguro de requests/responses",
+  "title": "Logging seguro de requests/responses",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "API Security",
     "Observability",

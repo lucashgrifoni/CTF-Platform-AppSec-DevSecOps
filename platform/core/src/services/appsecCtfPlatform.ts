@@ -1,21 +1,15 @@
 import fs from "node:fs/promises";
 
 import {
-  ProgressStateSchema,
-  validateEvidenceBundle,
   type ChallengeManifest,
-  type EvidenceBundle as EvidenceBundleT,
   type Leaderboard,
-  type LeaderboardEntry,
   type MasterChallengeMatrix,
   type ProgressState,
   type Profile,
   type ValidationResult,
 } from "@appsec/contracts";
 
-import { runChallengeValidator } from "@appsec/validation-runtime";
-import { calculateScore } from "@appsec/scoring-engine";
-import { loadLeaderboard, mergeLeaderboardEntry, saveLeaderboard } from "@appsec/leaderboard-store";
+import { loadLeaderboard } from "@appsec/leaderboard-store";
 
 import {
   catalogCachePath,
@@ -26,7 +20,6 @@ import {
   workspacesRootPath,
 } from "../infrastructure/state/statePaths";
 import { jsonFileStore } from "../infrastructure/state/jsonFileStore";
-import { hashJsonDeterministic } from "../infrastructure/crypto/hash";
 import { ensureOfficialCatalogScaffold } from "./officialCatalogScaffold";
 import { getCatalogMatrixView, getChallengeManifest, readMasterCatalogMatrix } from "./internal/catalogService";
 import { startChallenge as startChallengeLifecycle } from "./internal/challengeLifecycleService";
@@ -34,8 +27,9 @@ import {
   getProgress,
   listAllProgress as listAllProgressFromService,
   listProgressForProfile as listProgressForProfileFromService,
-  upsertProgress,
 } from "./internal/progressService";
+import { submitEvidence as submitEvidenceOrchestration } from "./internal/submissionOrchestrationService";
+import { validateChallenge as validateChallengeOrchestration } from "./internal/validationOrchestrationService";
 import {
   createProfile,
   findProfileByDisplayName,
@@ -152,31 +146,12 @@ export async function validateChallenge(params: {
   challengeId: string;
 }): Promise<{ report: ValidationResult; points: number }> {
   const stateDir = getStateDir();
-  const progress = await getProgress({ stateDir, profileId: params.profileId, challengeId: params.challengeId });
-  if (!progress) throw new Error(`Challenge not started. Run start first: ${params.challengeId}`);
-
-  const manifest = await getChallengeManifest(stateDir, params.challengeId);
-  const challengePackagePath = getChallengePackagePath(manifest.id);
-
-  const report = await runChallengeValidator({
-    workspacePath: progress.workspacePath,
-    manifest,
-    challengePackagePath,
+  return validateChallengeOrchestration({
+    stateDir,
+    profileId: params.profileId,
+    challengeId: params.challengeId,
+    nowIso,
   });
-
-  const score = calculateScore({ manifest, result: report });
-
-  const updated: ProgressState = {
-    ...progress,
-    workshopStep: "validate",
-    attempts: progress.attempts + 1,
-    lastValidation: report,
-    updatedAt: nowIso(),
-  };
-
-  await upsertProgress(stateDir, updated);
-
-  return { report, points: score.totalPoints };
 }
 
 export async function submitEvidence(params: {
@@ -185,60 +160,13 @@ export async function submitEvidence(params: {
   evidenceBundlePath: string;
 }): Promise<{ points: number; leaderboard: Leaderboard }> {
   const stateDir = getStateDir();
-  const progress = await getProgress({ stateDir, profileId: params.profileId, challengeId: params.challengeId });
-  if (!progress) throw new Error(`Challenge not started. Run start first: ${params.challengeId}`);
-
-  const manifest = await getChallengeManifest(stateDir, params.challengeId);
-  const raw = await fs.readFile(params.evidenceBundlePath, "utf8");
-  const parsed = validateEvidenceBundle(JSON.parse(raw));
-  if (!parsed.success) throw new Error(`Evidence bundle inválido: ${parsed.error.message}`);
-  const evidence: EvidenceBundleT = parsed.data;
-
-  if (evidence.challengeId !== params.challengeId) throw new Error(`Evidence bundle challengeId mismatch.`);
-  if (evidence.participant.profileId !== params.profileId) throw new Error(`Evidence bundle profileId mismatch.`);
-
-  const computedHash = hashJsonDeterministic(evidence.validationResult);
-  if (computedHash !== evidence.validationResultHash) throw new Error(`Evidence bundle validationResultHash invalid.`);
-
-  const score = calculateScore({ manifest, result: evidence.validationResult, evidence });
-
-  const submissionDir = path.join(stateDir, "submissions");
-  await fs.mkdir(submissionDir, { recursive: true });
-  const storedPath = path.join(submissionDir, `${evidence.submissionId}.json`);
-  await fs.writeFile(storedPath, JSON.stringify(evidence, null, 2), "utf8");
-
-  const updatedProgress: ProgressState = {
-    ...progress,
-    workshopStep: "submit",
-    updatedAt: nowIso(),
-  };
-  await upsertProgress(stateDir, updatedProgress);
-
-  // Update leaderboard only on pass in this foundation.
-  const current = await loadLeaderboard(stateDir);
-  const nextEntry: Omit<LeaderboardEntry, "bestSubmittedAt" | "bestValidationAt"> & {
-    bestValidationAt: string;
-    bestSubmittedAt: string;
-  } = {
+  return submitEvidenceOrchestration({
+    stateDir,
     profileId: params.profileId,
-    displayName: evidence.participant.displayName ?? "Participant",
     challengeId: params.challengeId,
-    totalPoints: score.totalPoints,
-    pointsByCategory: score.pointsByCategory,
-    bestValidationAt: evidence.createdAt,
-    bestSubmittedAt: nowIso(),
-  };
-
-  const merged =
-    score.ok
-      ? mergeLeaderboardEntry({
-          current,
-          next: nextEntry,
-        })
-      : current;
-
-  await saveLeaderboard(stateDir, merged);
-  return { points: score.totalPoints, leaderboard: merged };
+    evidenceBundlePath: params.evidenceBundlePath,
+    nowIso,
+  });
 }
 
 export async function getWorkshopState(params: { profileId: string; challengeId: string }): Promise<ProgressState | null> {

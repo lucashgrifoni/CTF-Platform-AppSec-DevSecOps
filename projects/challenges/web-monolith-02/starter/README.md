@@ -1,13 +1,15 @@
-# [Scaffold] Output encoding e templating baseline
+# Output encoding e templating baseline
 
-Este challenge está **scaffolded** (status=`draft`) e ainda não possui implementação completa.
+Challenge focado em reforçar mitigação de XSS por output encoding e escape em template.
 
-## O que existe agora
+## Objetivo
 
-- Starter minimalista para permitir `ctf challenge start`.
-- Validator placeholder que retorna um finding `not-implemented`.
+- Identificar contexto de saída vulnerável.
+- Aplicar encoding/escape por contexto.
+- Registrar evidência defensiva para validação e submissão.
 
-## Próximos passos (quando for implementado)
+## Evidência esperada
 
-- Adicionar código do laboratório em `starter/`
-- Implementar `validator/validator.js` e/ou políticas/testes
+- Referência a risco de XSS/reflected injection.
+- Explicação de por que encoding depende do contexto.
+- Proposta de hardening com testes de regressão.

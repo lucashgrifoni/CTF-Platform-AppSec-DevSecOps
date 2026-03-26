@@ -1,11 +1,11 @@
 {
   "id": "supply-chain-01",
   "projectId": "software-supply-chain-security",
-  "title": "[Scaffold] Lockfile hygiene e updates seguros",
+  "title": "Lockfile hygiene e updates seguros",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Supply Chain",
     "DevSecOps",

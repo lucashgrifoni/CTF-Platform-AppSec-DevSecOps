@@ -1,11 +1,11 @@
 {
   "id": "identity-session-01",
   "projectId": "identity-and-session-basics",
-  "title": "[Scaffold] Cookies: flags e escopo",
+  "title": "Cookies: flags e escopo",
   "category": "iam",
   "difficulty": "easy",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Identity",
     "AppSec",

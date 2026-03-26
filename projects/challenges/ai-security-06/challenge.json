@@ -1,11 +1,11 @@
 {
   "id": "ai-security-06",
   "projectId": "ai-assisted-security-review-and-remediation",
-  "title": "[Scaffold] Data governance: classificação e redaction",
+  "title": "Data governance: classificação e redaction",
   "category": "privacy",
   "difficulty": "easy",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "AI Governance",
     "Product Security",

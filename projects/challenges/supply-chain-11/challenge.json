@@ -1,11 +1,11 @@
 {
   "id": "supply-chain-11",
   "projectId": "software-supply-chain-security",
-  "title": "[Scaffold] Third-party code review baseline",
+  "title": "Third-party code review baseline",
   "category": "supply_chain",
   "difficulty": "medium",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Supply Chain",
     "Product Security",

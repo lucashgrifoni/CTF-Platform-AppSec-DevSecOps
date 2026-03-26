@@ -1,11 +1,11 @@
 {
   "id": "observability-08",
   "projectId": "logging-monitoring-and-detection",
-  "title": "[Scaffold] Threat modeling: logging requirements",
+  "title": "Threat modeling: logging requirements",
   "category": "logging",
   "difficulty": "easy",
   "severity": "low",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Observability",
     "Security Champion",

@@ -1,11 +1,11 @@
 {
   "id": "business-logic-08",
   "projectId": "business-logic-security",
-  "title": "[Scaffold] Inventory abuse: oversell prevention",
+  "title": "Inventory abuse: oversell prevention",
   "category": "other",
   "difficulty": "advanced",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Product Security",
     "Secure Coding",

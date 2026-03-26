@@ -1,11 +1,11 @@
 {
   "id": "api-security-12",
   "projectId": "api-security-fundamentals",
-  "title": "[Scaffold] API gateway policy pack",
+  "title": "API gateway policy pack",
   "category": "devsecops",
   "difficulty": "advanced",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "API Security",
     "DevSecOps",

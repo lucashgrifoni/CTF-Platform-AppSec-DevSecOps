@@ -1,11 +1,11 @@
 {
   "id": "cicd-security-12",
   "projectId": "cicd-security",
-  "title": "[Scaffold] Release signing: provenance baseline",
+  "title": "Release signing: provenance baseline",
   "category": "devsecops",
   "difficulty": "advanced",
   "severity": "critical",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Supply Chain",
     "CI/CD",

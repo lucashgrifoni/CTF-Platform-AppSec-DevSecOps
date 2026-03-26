@@ -1,11 +1,11 @@
 {
   "id": "ai-security-07",
   "projectId": "ai-assisted-security-review-and-remediation",
-  "title": "[Scaffold] Model output: injection e sanitização",
+  "title": "Model output: injection e sanitização",
   "category": "appsec",
   "difficulty": "advanced",
   "severity": "critical",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "AI Governance",
     "AppSec",

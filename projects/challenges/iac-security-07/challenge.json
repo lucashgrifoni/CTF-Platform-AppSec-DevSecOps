@@ -1,11 +1,11 @@
 {
   "id": "iac-security-07",
   "projectId": "iac-security",
-  "title": "[Scaffold] Private networking baseline",
+  "title": "Private networking baseline",
   "category": "network",
   "difficulty": "medium",
   "severity": "high",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "IaC",
     "Platform Security",

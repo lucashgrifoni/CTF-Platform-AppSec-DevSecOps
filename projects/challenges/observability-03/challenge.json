@@ -1,11 +1,11 @@
 {
   "id": "observability-03",
   "projectId": "logging-monitoring-and-detection",
-  "title": "[Scaffold] Detection rule: brute-force",
+  "title": "Detection rule: brute-force",
   "category": "devsecops",
   "difficulty": "medium",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Observability",
     "Identity",

@@ -1,13 +1,9 @@
-# [Scaffold] Prompt hygiene: evitar leakage de secrets
+# Prompt hygiene: evitar leakage de secrets
 
-Este challenge está **scaffolded** (status=`draft`) e ainda não possui implementação completa.
+Objetivo: reforçar prática defensiva deste desafio de forma local e reproduzível.
 
-## O que existe agora
+## Evidência esperada
 
-- Starter minimalista para permitir `ctf challenge start`.
-- Validator placeholder que retorna um finding `not-implemented`.
-
-## Próximos passos (quando for implementado)
-
-- Adicionar código do laboratório em `starter/`
-- Implementar `validator/validator.js` e/ou políticas/testes
+- Descrição objetiva do cenário e do risco.
+- Proposta de remediação concreta e verificável.
+- Estratégia de hardening com teste de regressão.

@@ -1,11 +1,11 @@
 {
   "id": "api-security-09",
   "projectId": "api-security-fundamentals",
-  "title": "[Scaffold] API schema drift e contrato (OpenAPI)",
+  "title": "API schema drift e contrato (OpenAPI)",
   "category": "devsecops",
   "difficulty": "advanced",
   "severity": "medium",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "API Security",
     "DevSecOps",

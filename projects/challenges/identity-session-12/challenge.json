@@ -1,11 +1,11 @@
 {
   "id": "identity-session-12",
   "projectId": "identity-and-session-basics",
-  "title": "[Scaffold] SSO misconfig: claims mapping",
+  "title": "SSO misconfig: claims mapping",
   "category": "iam",
   "difficulty": "advanced",
   "severity": "critical",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Identity",
     "Platform Security",

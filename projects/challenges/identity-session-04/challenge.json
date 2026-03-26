@@ -1,11 +1,11 @@
 {
   "id": "identity-session-04",
   "projectId": "identity-and-session-basics",
-  "title": "[Scaffold] Logout e revogação (refresh tokens)",
+  "title": "Logout e revogação (refresh tokens)",
   "category": "iam",
   "difficulty": "easy",
   "severity": "low",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Identity",
     "Security Champion",

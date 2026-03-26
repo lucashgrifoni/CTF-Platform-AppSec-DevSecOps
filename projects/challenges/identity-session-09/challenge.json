@@ -1,11 +1,11 @@
 {
   "id": "identity-session-09",
   "projectId": "identity-and-session-basics",
-  "title": "[Scaffold] JWT storage: evitar localStorage",
+  "title": "JWT storage: evitar localStorage",
   "category": "iam",
   "difficulty": "easy",
   "severity": "low",
-  "status": "draft",
+  "status": "published",
   "technicalTags": [
     "Identity",
     "Secure Coding",
