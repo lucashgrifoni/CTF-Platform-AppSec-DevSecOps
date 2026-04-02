@@ -79,7 +79,7 @@ A UI escuta em **127.0.0.1**. Não há requisito de exposição pública. Ver [L
 ## Dívida arquitetural conhecida
 
 - **Status Note (Historical vs Current):**
-  - O hotspot R-005 (`appsecCtfPlatform.ts` como god service) foi **fechado** e está documentado em `docs/R005_FINAL_CLOSURE_REPORT.md`.
+  - O hotspot R-005 (`appsecCtfPlatform.ts` como god service) foi **fechado** (composição + serviços internos; relatório R-005 arquivado na higienização doc v1.0.0).
   - Este documento reflete estado atual; análises que citam o hotspot aberto devem ser lidas como snapshot histórico da auditoria.
 - Dívida / evolução remanescente (honesta):
   - UI local: `app.js` ainda concentra orquestração e wiring; módulos `apiClient.js`, `router.js` e `views.js` já isolam responsabilidades (evolução opcional: menos wiring no ficheiro principal).

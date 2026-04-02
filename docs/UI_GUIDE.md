@@ -11,7 +11,7 @@
 
 - **Documentação:** `docs/UI_LOCALHOST_DESIGN_SYSTEM.md` (cores da paleta oficial, espaçamento, padrões de botão/cartão/alerts).
 - **Implementação:** `ui/localhost-ui/src/public/styles.css` — custom properties em `:root` e classes reutilizáveis; sem framework CSS adicional.
-- **Relatórios do refinamento visual/UX:** `docs/UI_REFINEMENT_EXECUTION_REPORT.md`, `docs/UI_REFINEMENT_VALIDATION.md`.
+- **Design system localhost:** `docs/UI_LOCALHOST_DESIGN_SYSTEM.md`.
 
 ## Princípio
 

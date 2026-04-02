@@ -86,8 +86,13 @@ async function ensureBootstrapped() {
 async function main() {
   await ensureBootstrapped();
 
+  const port = Number(process.env.PORT ?? "3000");
   const app = express();
-  const allowedOrigins = new Set(["http://127.0.0.1:3000", "http://localhost:3000"]);
+  // Origem do browser deve coincidir com a porta efectiva (default 3000 ou E2E/PORT alternativo).
+  const allowedOrigins = new Set([
+    `http://127.0.0.1:${port}`,
+    `http://localhost:${port}`,
+  ]);
   app.use(
     cors({
       origin(origin, cb) {
@@ -98,8 +103,6 @@ async function main() {
     }),
   );
   app.use(express.json({ limit: "1mb" }));
-
-  const port = Number(process.env.PORT ?? "3000");
   const host = "127.0.0.1";
   const publicDir = path.join(__dirname, "public");
   app.use(express.static(publicDir));

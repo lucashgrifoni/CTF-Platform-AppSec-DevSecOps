@@ -25,7 +25,7 @@ Itens **não reclamados** como concluídos até estarem no código e testados.
 
 ## Execução incremental de conteúdo
 
-- [x] Tracker de evolução criado em `docs/PRODUCT_EVOLUTION_EXECUTION_TRACKER.md`.
+- [x] Evolução de conteúdo por ondas documentada neste roadmap (tracker legado removido na higienização v1.0.0).
 - [x] Wave 1 de conteúdo (`web-monolith-02`, `api-security-02`, `identity-session-02`, `business-logic-02`, `cicd-security-03`) concluída com promoção controlada para `published`.
 - [x] Wave 2 de conteúdo (`web-monolith-03`, `api-security-03`, `identity-session-03`, `business-logic-03`, `cicd-security-04`) concluída com promoção controlada para `published`.
 

@@ -1,7 +1,7 @@
 {
   "name": "appsec-devsecops-ctf-platform",
   "private": true,
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "AppSec & DevSecOps CTF Platform - lab-only, local-first, defensive educational platform.",
   "workspaces": [
     "shared/*",
@@ -21,9 +21,12 @@
     "format": "node \"node_modules/prettier/bin/prettier.cjs\" --write package.json CONTRIBUTING.md scripts/quality-check.ts docs/MAINTAINABILITY_NOTES.md docs/RELEASE_READINESS_CHECKLIST.md",
     "format:check": "node \"node_modules/prettier/bin/prettier.cjs\" --check package.json CONTRIBUTING.md scripts/quality-check.ts docs/MAINTAINABILITY_NOTES.md docs/RELEASE_READINESS_CHECKLIST.md",
     "ci:check": "npm run validate-catalog && npm run quality:check && npm run typecheck && npm run test && npm run format:check",
-    "test": "node \"node_modules/vitest/vitest.mjs\" run"
+    "test": "node \"node_modules/vitest/vitest.mjs\" run",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui"
   },
   "devDependencies": {
+    "@playwright/test": "^1.50.1",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^25.5.0",

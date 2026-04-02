@@ -4,6 +4,22 @@ Todas as alterações notáveis ao projeto serão documentadas aqui.
 
 O formato segue [Keep a Changelog](https://keepachangelog.com/) e o versionamento é semântico quando aplicável ao conjunto do monorepo.
 
+## [Unreleased]
+
+_Nada planeado._
+
+## [1.0.0] — 2026-03-30
+
+### Added
+
+- `docs/DOCUMENTATION_HYGIENE_v1.0.md` — registo da higienização de documentação.
+- `docs/GITHUB_RELEASE_v1.0_TEMPLATE_EN.md` — texto modelo (inglês) para o formulário de **GitHub Release**.
+
+### Changed
+
+- Higienização de `docs/`: remoção de planos de ciclo intermédios duplicados (ficheiros `NEXT_ENGINEERING_CYCLE_PLAN_V2.md` … `V5.md`), artefactos CY2/CY3 pontuais, relatórios de auditoria one-off redundantes, `PA009`/`PA010` standalone, `R005_*` standalone, relatórios de refinamento UI duplicados, `STRICT_GO_CLOSURE_PLAN.md`, `GIT_STATUS_RELEASE_CLEANUP.md`. Actualização de referências nos documentos hub (`NEXT_ENGINEERING_CYCLE_PLAN.md`, `CURRENT_PROJECT_STATE.md`, `NEXT_CYCLE_DECISION.md`, etc.).
+- `package.json`: versão **1.0.0** (release de linha de produto **lab-only**; sem alteração de garantias — ver `WHAT_EXISTS_WHAT_DOES_NOT.md`).
+
 ## [0.2.0] — 2026-03-30
 
 ### Added
@@ -20,11 +36,19 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/) e o versionament
 - `docs/FINAL_RELEASE_READINESS_ASSESSMENT.md`: remoção de contagens fixas obsoletas de testes; remissão a `FINAL_RELEASE_VERIFICATION.md`.
 - `docs/FINAL_AUDIT_SKEPTICAL_REVIEW.md`: §7 — contexto histórico «5/120 published» obsoleto face ao catálogo actual.
 
-## [Unreleased]
+## [0.1.0] — 2026-03-25
 
 ### Added
 
-- Refino da **UI operacional localhost** (`ui/localhost-ui/`): tokens CSS (`:root`), identidade alinhada à paleta `Paleta_Cores_CTF_Plataform.png`, componentes (alertas, badges, tabelas, leaderboard, métricas), melhorias de acessibilidade e submissão com resumo semântico + JSON; documentação em `docs/UI_LOCALHOST_DESIGN_SYSTEM.md`, `docs/UI_REFINEMENT_EXECUTION_REPORT.md`, `docs/UI_REFINEMENT_VALIDATION.md`.
+- Fundação inicial: contratos, core, validation-runtime, scoring, leaderboard, CLI, UI localhost, desafio exemplo, testes Vitest.
+
+## Histórico de trabalho (pré-consolidação no changelog)
+
+_As entradas abaixo citam ficheiros `.md` que podem ter sido removidos na higienização **v1.0.0**; ver `docs/DOCUMENTATION_HYGIENE_v1.0.md`._
+
+### Added
+
+- Refino da **UI operacional localhost** (`ui/localhost-ui/`): tokens CSS (`:root`), identidade alinhada à paleta `Paleta_Cores_CTF_Plataform.png`, componentes (alertas, badges, tabelas, leaderboard, métricas), melhorias de acessibilidade e submissão com resumo semântico + JSON; documentação em `docs/UI_LOCALHOST_DESIGN_SYSTEM.md` (relatórios de refinamento one-off posteriores arquivados/removidos em v1.0.0).
 - `docs/NEXT_CYCLE_DECISION.md`, `docs/V5_CANDIDATE_OPTIONS.md`, `docs/V5_RECOMMENDED_DIRECTION.md`: decisão pós-CY4 (fecho V4, opções V5, direcção recomendada «lab target realism»).
 - `docs/NEXT_ENGINEERING_CYCLE_PLAN_V5.md`: Ciclo 5 (placeholder) — tema recomendado e ligações à decisão.
 - `docs/CY3_CLI_UI_TYPING_INVENTORY.md`: inventário CY3-002 (`any` / supressões TS em CLI e UI localhost; sem achados em TS; `server.ts` alinhado a `catch (e: unknown)`).
@@ -64,9 +88,3 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/) e o versionament
 - Documentação (Ciclo 4 / CY4-005): `ARCHITECTURE.md` — secção «Validação» com pipeline de submissão (`validateSubmissionAllLayers`) e gates `ci:check`; `VALIDATION_ARCHITECTURE.md` com remissão; `ROADMAP.md` — item de pipeline unificado marcado com evidência.
 - Documentação (Ciclo 4 / CY4-006): `CLI_GUIDE.md` — `ctf submission init`, fluxo mínimo assistido, remoção da flag inexistente `--policy-pack` em `validate-full`; `ROADMAP.md` — item de geração assistida de `EvidenceBundle` marcado (comportamento já em `evidenceTemplateApplication` / `submission init`).
 - Documentação (Ciclo 4 / CY4-007): `DASHBOARD_GUIDE.md` — read-model consolidado (fontes `progress.json`, submissões, catálogo; caminhos `dashboardApplication` / `dashboardBuilders`); `ARCHITECTURE.md` — secção Dashboard; `ROADMAP.md` — item read-model marcado.
-
-## [0.1.0] — 2026-03-25
-
-### Added
-
-- Fundação inicial: contratos, core, validation-runtime, scoring, leaderboard, CLI, UI localhost, desafio exemplo, testes Vitest.
