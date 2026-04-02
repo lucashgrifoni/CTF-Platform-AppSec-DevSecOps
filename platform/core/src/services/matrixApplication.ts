@@ -12,7 +12,7 @@ export async function validateMasterMatrixFile(params?: { filePath?: string }): 
   let raw: unknown;
   try {
     raw = JSON.parse(await readFile(p, "utf8"));
-  } catch (e) {
+  } catch (e: unknown) {
     return { ok: false, errors: [e instanceof Error ? e.message : "Leitura/parsing JSON falhou"] };
   }
   const r = checkMasterMatrixIntegrity(raw);

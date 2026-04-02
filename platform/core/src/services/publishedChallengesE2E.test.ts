@@ -123,5 +123,89 @@ describe("published challenges e2e loop", () => {
       await fs.rm(tempHome, { recursive: true, force: true }).catch(() => undefined);
     }
   });
+
+  it("cobre variações de submissão inválida (hash e challengeId mismatch)", async () => {
+    const prevHome = process.env.APPSEC_CTF_HOME;
+    const tempHome = await fs.mkdtemp(path.join(os.tmpdir(), "appsec-ctf-e2e-invalid-"));
+    process.env.APPSEC_CTF_HOME = tempHome;
+    try {
+      await bootstrapLab();
+      const profile = await createOrActivateProfile({ displayName: "E2E Runner Invalid" });
+      const { challenges } = await listChallenges();
+      const challenge = challenges.find((c) => c.status === "published");
+      expect(challenge).toBeDefined();
+      if (!challenge) return;
+
+      await startChallenge({ profileId: profile.profileId, challengeId: challenge.id });
+      await validateChallenge({ profileId: profile.profileId, challengeId: challenge.id });
+
+      const bundle = await generateEvidenceBundleTemplate({
+        challengeId: challenge.id,
+        profile,
+      });
+      const text = getRichSubmissionText(challenge.id);
+      bundle.evidence = text.evidence;
+      bundle.rootCauseExplanation = text.rootCauseExplanation;
+      bundle.remediationProposal = text.remediationProposal;
+      bundle.hardeningProposal = text.hardeningProposal;
+
+      const invalidHashPath = path.join(tempHome, `${bundle.submissionId}-invalid-hash.json`);
+      await fs.writeFile(
+        invalidHashPath,
+        JSON.stringify(
+          {
+            ...bundle,
+            validationResultHash: "0".repeat(64),
+          },
+          null,
+          2,
+        ),
+        "utf8",
+      );
+
+      const invalidHashValidation = await validateSubmissionBundle({ bundlePath: invalidHashPath });
+      expect(invalidHashValidation.ok).toBe(false);
+      if (!invalidHashValidation.ok) {
+        expect(invalidHashValidation.errors.some((e) => e.includes("validationResultHash"))).toBe(true);
+      }
+
+      const invalidHashScore = await scoreSubmissionBundle({ bundlePath: invalidHashPath });
+      expect(invalidHashScore.ok).toBe(false);
+      await expect(
+        submitEvidence({
+          profileId: profile.profileId,
+          challengeId: challenge.id,
+          evidenceBundlePath: invalidHashPath,
+        }),
+      ).rejects.toThrow("validationResultHash invalid");
+
+      const mismatchPath = path.join(tempHome, `${bundle.submissionId}-mismatch.json`);
+      await fs.writeFile(
+        mismatchPath,
+        JSON.stringify(
+          {
+            ...bundle,
+            challengeId: `${challenge.id}-other`,
+          },
+          null,
+          2,
+        ),
+        "utf8",
+      );
+
+      const mismatchValidation = await validateSubmissionBundle({ bundlePath: mismatchPath });
+      expect(mismatchValidation.ok).toBe(true);
+      await expect(
+        submitEvidence({
+          profileId: profile.profileId,
+          challengeId: challenge.id,
+          evidenceBundlePath: mismatchPath,
+        }),
+      ).rejects.toThrow("challengeId mismatch");
+    } finally {
+      process.env.APPSEC_CTF_HOME = prevHome;
+      await fs.rm(tempHome, { recursive: true, force: true }).catch(() => undefined);
+    }
+  });
 });
 

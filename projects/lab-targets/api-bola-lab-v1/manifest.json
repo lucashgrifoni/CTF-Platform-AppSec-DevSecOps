@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "api-bola-lab-v1",
+  "title": "API de pedidos sem verificação de ownership (laboratório BOLA)",
+  "description": "Referência educativa para api-security-01. Apenas ambiente local controlado.",
+  "linkedChallengeIds": ["api-security-01"]
+}

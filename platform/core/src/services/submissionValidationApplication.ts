@@ -13,6 +13,12 @@ export type FullSubmissionValidationOutcome =
   | { ok: true; result: ValidationResult }
   | { ok: false; error: string; result?: ValidationResult };
 
+function summarizeFailure(result: ValidationResult): string {
+  const first = result.feedback[0];
+  if (!first) return "Validação falhou em uma ou mais camadas.";
+  return `Validação falhou (${first.phase}:${first.code}) - ${first.message}`;
+}
+
 function defaultPolicyPackDir(): string {
   // Fallback operacional: pack válido de baseline (evita template incompatível no runtime).
   return path.join(getRepoRootDir(), "policies", "packs", "secure-config-baselines");
@@ -64,7 +70,7 @@ export async function validateSubmissionFileAllLayers(params: {
   let raw: unknown;
   try {
     raw = JSON.parse(await fs.readFile(params.bundlePath, "utf8"));
-  } catch (e) {
+  } catch (e: unknown) {
     return { ok: false, error: e instanceof Error ? e.message : "JSON inválido" };
   }
 
@@ -74,7 +80,7 @@ export async function validateSubmissionFileAllLayers(params: {
   let manifest: ChallengeManifest;
   try {
     manifest = await loadManifest(challengeId);
-  } catch (e) {
+  } catch (e: unknown) {
     return { ok: false, error: e instanceof Error ? e.message : "Falha ao resolver manifest do desafio." };
   }
 
@@ -104,6 +110,6 @@ export async function validateSubmissionFileAllLayers(params: {
   });
 
   if (result.finalDecision === "pass") return { ok: true, result };
-  return { ok: false, error: "Validação falhou em uma ou mais camadas.", result };
+  return { ok: false, error: summarizeFailure(result), result };
 }
 

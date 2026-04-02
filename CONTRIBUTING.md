@@ -6,7 +6,8 @@ Obrigado por considerar contribuir. Este projeto é **lab-only** e **defensivo**
 
 1. Leia [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) e [docs/MODULE_BOUNDARIES.md](docs/MODULE_BOUNDARIES.md).
 2. Use [docs/MAINTAINER_GUIDE.md](docs/MAINTAINER_GUIDE.md) para adicionar desafios ou alterar o catálogo.
-3. Execute `npm run ci:check` antes de abrir PR.
+3. Consulte [docs/CROSS_PLATFORM_CONTRIBUTOR_CHECKLIST.md](docs/CROSS_PLATFORM_CONTRIBUTOR_CHECKLIST.md) para fluxo operacional em Windows/Linux/macOS.
+4. Execute `npm run ci:check` antes de abrir PR.
 
 ## Fluxo sugerido
 
@@ -17,7 +18,7 @@ Obrigado por considerar contribuir. Este projeto é **lab-only** e **defensivo**
 
 ## Guardrails automáticos (obrigatório em PR)
 
-- `npm run validate-catalog` — valida schema/integridade do master matrix
+- `npm run validate-catalog` — integridade da matriz (`checkMasterMatrixIntegrity`), pastas `projects/challenges/<id>` e `challenge.json` por package (Zod `ChallengeManifestInputSchema`)
 - `npm run quality:check` — valida estrutura de projeto, limites arquiteturais básicos, consistência matrix/packages/docs
 - `npm run typecheck` — contrato de tipos
 - `npm run test` — regressão funcional

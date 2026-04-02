@@ -12,6 +12,19 @@ import {
 
 import { createWriter } from "../output";
 
+function printFeedbackSummary(w: ReturnType<typeof createWriter>, feedback: Array<{ code: string; phase: string; severity: string; message: string }>) {
+  if (!feedback.length) return;
+  const byPhase = new Map<string, number>();
+  const bySeverity = new Map<string, number>();
+  for (const item of feedback) {
+    byPhase.set(item.phase, (byPhase.get(item.phase) ?? 0) + 1);
+    bySeverity.set(item.severity, (bySeverity.get(item.severity) ?? 0) + 1);
+  }
+  const phases = [...byPhase.entries()].map(([k, v]) => `${k}:${v}`).join(", ");
+  const severities = [...bySeverity.entries()].map(([k, v]) => `${k}:${v}`).join(", ");
+  w.line(`Resumo feedback -> phases[${phases}] severities[${severities}]`);
+}
+
 export function registerSubmission(parent: Command) {
   const sub = parent.command("submission").description("Validar e pontuar bundles sem gravar leaderboard");
 
@@ -69,7 +82,9 @@ export function registerSubmission(parent: Command) {
       const out = await validateSubmissionFileAllLayers({ bundlePath: o.bundle, workspacePath: o.workspace });
       w.emitJson(out);
       w.line(`finalDecision=${out.result?.finalDecision ?? "n/a"}`);
+      if (!out.ok) w.line(`erro=${out.error}`);
       if (out.result?.feedback?.length) {
+        printFeedbackSummary(w, out.result.feedback);
         for (const f of out.result.feedback) w.line(`- ${f.code} (${f.phase}, ${f.severity}): ${f.message}`);
       }
       if (!out.ok) process.exit(1);

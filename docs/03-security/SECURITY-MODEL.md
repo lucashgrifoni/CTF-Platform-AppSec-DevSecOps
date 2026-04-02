@@ -8,8 +8,23 @@ Este projeto é educacional e **defensivo** por design.
 - **Sem endpoints de produção**: validações são locais.
 - **Sem “instruções ofensivas”**: challenges focam em remediação/hardening e entendimento de causa raiz.
 - **Validação safe-by-default**:
-  - a fundação usa validação estática (inspeção de arquivos e padrões).
-  - execução dinâmica de código do participante só será introduzida com sandbox explícito e políticas claras.
+  - validação estrutural e contratos explícitos por schema;
+  - execução dinâmica com timeout e falha contextualizada por fase;
+  - falha operacional em plugin/validator resulta em `fail` rastreável, não em erro opaco.
+
+## Execução dinâmica: garantias e limites
+
+### Garantias atuais
+- timeouts em fases dinâmicas críticas de validação;
+- códigos de erro/finding explícitos para load/execução inválida;
+- feedback por fase (`challenge_specific`, `policy`, `executable_test`).
+
+### Limites atuais (não-garantias)
+- não há sandbox de processo/SO nesta fase;
+- partes do runtime ainda executam no mesmo processo Node;
+- bridge legado de lab-tests permanece por compatibilidade.
+
+Consulte o detalhe operacional em `docs/PA011_VALIDATOR_PLUGIN_SECURITY_MODEL.md`.
 
 ## Evidências
 

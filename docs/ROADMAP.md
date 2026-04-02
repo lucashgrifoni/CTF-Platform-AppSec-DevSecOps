@@ -5,14 +5,16 @@ Itens **não reclamados** como concluídos até estarem no código e testados.
 ## Curto prazo
 
 - [x] Cobertura E2E dos `published` no loop `start -> validate -> validate-full -> score -> submit` com projeções (`leaderboard`/`dashboard`).
-- [ ] Pipeline de validação unificado: estrutural → políticas → desafio → testes declarados (onde aplicável).
-- [ ] Geração assistida de `EvidenceBundle` na CLI alinhada a `shared/contracts`.
-- [ ] `npm run validate-catalog` evoluído: existência de pastas `projects/challenges/<id>`, schema Zod opcional.
-- [ ] Read-model de dashboard (agregação de `progress.json` + últimas validações).
+- [x] Pipeline de validação **documentado de forma unificada**: ordem real de submissão (estrutural → desafio → políticas → testes executáveis) + ordem dos gates `ci:check` — ver `docs/ARCHITECTURE.md` § Validação (Ciclo 4 / CY4-005).
+- [x] Geração assistida de `EvidenceBundle` na CLI alinhada a `shared/contracts` — `ctf submission init` + `generateEvidenceBundleTemplate` (`EvidenceBundleSchema.parse`); documentado em `docs/CLI_GUIDE.md` e [QUICKSTART.md](../QUICKSTART.md) (Ciclo 4 / CY4-006).
+- [x] `npm run validate-catalog`: existência de pastas `projects/challenges/<id>` por id na matriz (Ciclo 4 / CY4-003; `scripts/challengePackageDirs.ts` + testes).
+- [x] `npm run validate-catalog`: validação Zod de `projects/challenges/<id>/challenge.json` com `ChallengeManifestInputSchema` + check `id` vs pasta (`scripts/challengeManifestGate.ts`; Ciclo 4 / CY4-008). O `quality-check` mantém checagens adicionais (matrix vs ficheiro, starter, validator).
+- [x] Read-model de dashboard (agregação de `progress.json` + `lastValidation` + submissões) — implementado em `dashboardApplication` / `dashboardBuilders`; documentado em `docs/DASHBOARD_GUIDE.md` e `docs/ARCHITECTURE.md` (Ciclo 4 / CY4-007).
 
 ## Médio prazo
 
-- [ ] Preencher **projetos vulneráveis** sob `projects/` (código alvo) e ligar desafios ao código correspondente.
+- [x] Primeira onda: **lab targets** em `projects/lab-targets/` com ligação explícita (`labTargetProjectId`) — ver [`V5_CLOSURE_REPORT.md`](./V5_CLOSURE_REPORT.md) e [`V5_LINKING_STRATEGY.md`](./V5_LINKING_STRATEGY.md).
+- [ ] Expandir lab targets a mais desafios / categorias (incremental).
 - [ ] Políticas executáveis referenciadas no manifest.
 - [ ] Suporte a testes executáveis isolados (sandbox documentado por SO).
 

@@ -18,6 +18,9 @@ Veja [QUICKSTART.md](./QUICKSTART.md).
 | Segurança | [SECURITY.md](./SECURITY.md) |
 | Código de conduta | [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) |
 | Changelog | [CHANGELOG.md](./CHANGELOG.md) |
+| Licença | [LICENSE](./LICENSE) (MIT) |
+| Lançamento / versão | [docs/RELEASE_VERSIONING.md](docs/RELEASE_VERSIONING.md) |
+| Verificação de lançamento | [docs/FINAL_RELEASE_VERIFICATION.md](docs/FINAL_RELEASE_VERIFICATION.md), [docs/FINAL_RELEASE_DECISION.md](docs/FINAL_RELEASE_DECISION.md) |
 
 ## Estrutura do repositório
 
@@ -52,4 +55,8 @@ npm run validate-catalog
 
 ## Estado implementado hoje
 
-Monorepo funcional: bootstrap, catálogo em `projects/catalog/`, um desafio exemplo em `projects/challenges/`, validação lab-only, scoring local, leaderboard JSON, CLI e UI. Itens futuros estão descritos no [docs/ROADMAP.md](docs/ROADMAP.md) sem serem apresentados como concluídos.
+Monorepo funcional **local-first / lab-only**: bootstrap, catálogo em `projects/catalog/master-challenge-matrix.json` com **10** projectos lógicos e **120** desafios em estado **`published`** (pacotes em `projects/challenges/<id>/`), validação em camadas, scoring local, leaderboard e dashboard no âmbito documentado, CLI e UI **localhost**. Classificação de maturidade: **evolução controlada verificável** — ver [docs/FINAL_RELEASE_READINESS_ASSESSMENT.md](docs/FINAL_RELEASE_READINESS_ASSESSMENT.md) e [docs/WHAT_EXISTS_WHAT_DOES_NOT.md](docs/WHAT_EXISTS_WHAT_DOES_NOT.md); **não** produto enterprise nem SaaS.
+
+**Lab targets (opcional):** **quatro** desafios têm código de referência adicional em `projects/lab-targets/` ligado por `labTargetProjectId` (lista em [projects/lab-targets/README.md](projects/lab-targets/README.md)). Os restantes desafios usam apenas o pacote starter + validador; isso **não** implica conteúdo em falta no catálogo.
+
+Itens futuros estão no [docs/ROADMAP.md](docs/ROADMAP.md) sem serem apresentados como concluídos.

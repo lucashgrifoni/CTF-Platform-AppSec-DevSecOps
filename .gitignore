@@ -8,3 +8,14 @@ state/
 .DS_Store
 .vscode/
 .idea/
+
+# IDE / scanners — not part of the release tree
+.cursor/
+.scannerwork/
+
+# Local design draft (repo root)
+Paleta_Cores_CTF_Plataform.png
+
+# Optional gitpage subsite — deps and build output are local-only
+gitpage/node_modules/
+gitpage/dist/

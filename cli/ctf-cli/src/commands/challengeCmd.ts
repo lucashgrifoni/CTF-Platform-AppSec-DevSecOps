@@ -11,6 +11,19 @@ import {
 
 import { cliExitFail, createWriter } from "../output";
 
+function printFeedbackSummary(w: ReturnType<typeof createWriter>, feedback: Array<{ code: string; phase: string; severity: string; message: string }>) {
+  if (!feedback.length) return;
+  const byPhase = new Map<string, number>();
+  const bySeverity = new Map<string, number>();
+  for (const item of feedback) {
+    byPhase.set(item.phase, (byPhase.get(item.phase) ?? 0) + 1);
+    bySeverity.set(item.severity, (bySeverity.get(item.severity) ?? 0) + 1);
+  }
+  const phases = [...byPhase.entries()].map(([k, v]) => `${k}:${v}`).join(", ");
+  const severities = [...bySeverity.entries()].map(([k, v]) => `${k}:${v}`).join(", ");
+  w.line(`Resumo feedback -> phases[${phases}] severities[${severities}]`);
+}
+
 export function registerChallenge(parent: Command) {
   const ch = parent.command("challenge").description("Fluxo de desafio (workspace, validação, submissão)");
 
@@ -52,6 +65,7 @@ export function registerChallenge(parent: Command) {
       w.emitJson({ ok: true, finalDecision: res.report.finalDecision, points: res.points, report: res.report });
       w.line(`Validation: ${res.report.finalDecision} | points=${res.points}`);
       if (res.report.finalDecision !== "pass") {
+        printFeedbackSummary(w, res.report.feedback);
         for (const f of res.report.feedback) {
           w.line(`- ${f.code} (${f.phase}, ${f.severity}): ${f.message}`);
         }
@@ -66,7 +80,7 @@ export function registerChallenge(parent: Command) {
       const w = createWriter(this);
       const profile = await getActiveProfile();
       if (!profile) return cliExitFail(this, "Nenhum perfil activo. Use: ctf profile set \"nome\"");
-      const evidencePath = (this.opts() as { evidence: string }).evidence;
+      const evidencePath = this.opts<{ evidence: string }>().evidence;
       try {
         await fs.stat(evidencePath);
       } catch {

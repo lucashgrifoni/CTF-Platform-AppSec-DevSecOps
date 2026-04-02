@@ -21,7 +21,7 @@ export async function runLabDoctor(): Promise<{ checks: DoctorCheck[]; allOk: bo
     await mkdir(stateDir, { recursive: true });
     await access(stateDir, constants.W_OK);
     push("state-writable", true, stateDir);
-  } catch (e) {
+  } catch (e: unknown) {
     push("state-writable", false, e instanceof Error ? e.message : String(e));
   }
 
@@ -34,7 +34,7 @@ export async function runLabDoctor(): Promise<{ checks: DoctorCheck[]; allOk: bo
     sourceOk = integ.ok;
     if (integ.ok) sourceVersion = integ.data.version;
     push("matrix-integrity", integ.ok, integ.ok ? `matrix em disco ok (versão ${integ.data.version})` : integ.errors.join("; "));
-  } catch (e) {
+  } catch (e: unknown) {
     push("matrix-integrity", false, e instanceof Error ? e.message : String(e));
   }
 
@@ -56,7 +56,7 @@ export async function runLabDoctor(): Promise<{ checks: DoctorCheck[]; allOk: bo
         push("catalog-cache", true, `Cache válido (versão ${c.data.version}).`);
       }
     }
-  } catch (e) {
+  } catch (e: unknown) {
     push("catalog-cache", false, e instanceof Error ? e.message : String(e));
   }
 
@@ -65,7 +65,7 @@ export async function runLabDoctor(): Promise<{ checks: DoctorCheck[]; allOk: bo
   try {
     await access(challengesDir);
     push("challenges-dir", true, challengesDir);
-  } catch (e) {
+  } catch (e: unknown) {
     push("challenges-dir", false, e instanceof Error ? e.message : String(e));
   }
 
@@ -73,7 +73,7 @@ export async function runLabDoctor(): Promise<{ checks: DoctorCheck[]; allOk: bo
   try {
     await access(templatesDir);
     push("templates-dir", true, templatesDir);
-  } catch (e) {
+  } catch (e: unknown) {
     push("templates-dir", false, e instanceof Error ? e.message : String(e));
   }
 
@@ -86,7 +86,7 @@ export async function runLabDoctor(): Promise<{ checks: DoctorCheck[]; allOk: bo
     try {
       await access(p);
       push(`template:${path.basename(p)}`, true, p);
-    } catch (e) {
+    } catch (e: unknown) {
       push(`template:${path.basename(p)}`, false, e instanceof Error ? e.message : String(e));
     }
   }
@@ -96,14 +96,14 @@ export async function runLabDoctor(): Promise<{ checks: DoctorCheck[]; allOk: bo
   try {
     await access(uiPublicDir);
     push("ui-public-dir", true, uiPublicDir);
-  } catch (e) {
+  } catch (e: unknown) {
     push("ui-public-dir", false, e instanceof Error ? e.message : String(e));
   }
   for (const p of uiFiles) {
     try {
       await access(p);
       push(`ui-asset:${path.basename(p)}`, true, p);
-    } catch (e) {
+    } catch (e: unknown) {
       push(`ui-asset:${path.basename(p)}`, false, e instanceof Error ? e.message : String(e));
     }
   }
@@ -112,7 +112,7 @@ export async function runLabDoctor(): Promise<{ checks: DoctorCheck[]; allOk: bo
   try {
     await access(cliEntrypoint);
     push("cli-entrypoint", true, cliEntrypoint);
-  } catch (e) {
+  } catch (e: unknown) {
     push("cli-entrypoint", false, e instanceof Error ? e.message : String(e));
   }
 

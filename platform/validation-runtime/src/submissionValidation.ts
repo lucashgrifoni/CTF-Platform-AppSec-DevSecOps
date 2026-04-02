@@ -219,7 +219,7 @@ export async function runChallengeSpecificSubmissionValidation(ctx: SubmissionVa
         "challenge-specific submission validator",
       ),
     );
-  } catch (e) {
+  } catch (e: unknown) {
     const findings = [
       failFinding(
         "challenge-specific-execution-failed",
@@ -269,7 +269,7 @@ export async function runPolicyValidation(ctx: SubmissionValidationContext): Pro
       PHASE_TIMEOUT_MS,
       "policy validation",
     );
-  } catch (e) {
+  } catch (e: unknown) {
     const findings = [
       failFinding("policy-execution-failed", e instanceof Error ? e.message : "Falha ao executar policy runtime.", "high"),
     ];
@@ -311,7 +311,7 @@ export async function runExecutableLabTests(ctx: SubmissionValidationContext): P
       PHASE_TIMEOUT_MS,
       "executable lab tests",
     );
-  } catch (e) {
+  } catch (e: unknown) {
     const findings = [
       failFinding("lab-tests-execution-failed", e instanceof Error ? e.message : "Falha ao executar lab-tests runtime.", "high"),
     ];

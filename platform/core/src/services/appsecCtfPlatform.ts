@@ -56,7 +56,7 @@ export async function bootstrapLab(): Promise<BootstrapResult> {
   const progress = await jsonFileStore.readJsonFile<ProgressState[]>(progressPath(stateDir));
   if (!progress) await jsonFileStore.writeJsonAtomic(progressPath(stateDir), []);
 
-  const settings = await jsonFileStore.readJsonFile<any>(settingsPath(stateDir));
+  const settings = await jsonFileStore.readJsonFile<unknown>(settingsPath(stateDir));
   if (!settings) await jsonFileStore.writeJsonAtomic(settingsPath(stateDir), { activeProfileId: null });
 
   const masterMatrix = await readMasterCatalogMatrix();

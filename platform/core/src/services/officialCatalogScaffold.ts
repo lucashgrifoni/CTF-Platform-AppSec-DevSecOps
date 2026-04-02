@@ -9,8 +9,8 @@ async function exists(p: string): Promise<boolean> {
   try {
     await fs.stat(p);
     return true;
-  } catch (e: any) {
-    if (e?.code === "ENOENT") return false;
+  } catch (e: unknown) {
+    if ((e as { code?: string } | null | undefined)?.code === "ENOENT") return false;
     throw e;
   }
 }

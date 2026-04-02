@@ -6,7 +6,11 @@ Este repositório descreve uma plataforma **educacional** e **local**. O código
 
 ## Como reportar vulnerabilidades no projeto
 
-Se encontrar uma vulnerabilidade **acidental** no código da plataforma (por exemplo, exposição indevida fora do modelo lab-only), abra um issue privado ou contacte os maintainers conforme indicado no repositório quando disponível.
+Se encontrar uma vulnerabilidade **acidental** no código da plataforma (por exemplo, exposição indevida fora do modelo lab-only):
+
+1. **Repositório em GitHub (público):** use [**Security advisories**](https://docs.github.com/en/code-security/security-advisories) do próprio repositório, se estiver activado; caso contrário, abra um **issue** público com título prefixado `[security]` e **sem** incluir exploit completo contra terceiros — descreva o impacto no modelo *localhost / lab-only*.
+2. **Outros forges:** abra um ticket privado ao mantenedor ou um issue com o prefixo `[security]`, conforme a política do projeto.
+3. **Contribuintes:** não use o repositório para coordenar ataques a sistemas sem autorização; ver [docs/SECURITY_GUARDRAILS.md](docs/SECURITY_GUARDRAILS.md).
 
 Inclua:
 

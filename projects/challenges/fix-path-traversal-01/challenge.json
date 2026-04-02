@@ -15,5 +15,6 @@
   "validator": {
     "entry": "validator.js",
     "validatorId": "static-path-traversal-check"
-  }
+  },
+  "labTargetProjectId": "path-traversal-lab-v1"
 }

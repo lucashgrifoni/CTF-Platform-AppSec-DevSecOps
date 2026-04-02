@@ -218,7 +218,8 @@
       "validator": {
         "entry": "validator.js",
         "validatorId": "static-path-traversal-check"
-      }
+      },
+      "labTargetProjectId": "path-traversal-lab-v1"
     },
     {
       "id": "web-monolith-02",
@@ -240,7 +241,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "web-output-encoding-lab-v1"
     },
     {
       "id": "web-monolith-03",
@@ -262,7 +264,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "reflected-xss-lab-v1"
     },
     {
       "id": "web-monolith-04",
@@ -484,7 +487,8 @@
       "validator": {
         "entry": "validator.js",
         "validatorId": "api-bola-ownership-check"
-      }
+      },
+      "labTargetProjectId": "api-bola-lab-v1"
     },
     {
       "id": "api-security-02",

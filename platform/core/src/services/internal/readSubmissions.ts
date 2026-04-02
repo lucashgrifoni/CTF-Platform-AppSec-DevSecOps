@@ -8,8 +8,8 @@ export async function readValidatedSubmissions(stateDir: string): Promise<Eviden
   let names: string[] = [];
   try {
     names = await fs.readdir(dir);
-  } catch (e: any) {
-    if (e?.code === "ENOENT") return [];
+  } catch (e: unknown) {
+    if ((e as { code?: string } | null | undefined)?.code === "ENOENT") return [];
     throw e;
   }
   const files = names.filter((n) => n.toLowerCase().endsWith(".json")).sort((a, b) => a.localeCompare(b));

@@ -5,6 +5,8 @@
 1. Siga [QUICKSTART.md](../QUICKSTART.md).
 2. Defina um perfil local (`profile-set-name`) — usado só **na sua máquina**.
 
+O catálogo actual inclui **120** desafios `published` (ver `projects/catalog/master-challenge-matrix.json`). Nem todos têm pasta opcional em `projects/lab-targets/`; a maior parte usa só o pacote em `projects/challenges/<id>/`.
+
 ## Fluxo típico
 
 1. `bootstrap` — inicializa estado e cache do catálogo.

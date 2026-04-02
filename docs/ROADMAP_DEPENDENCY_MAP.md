@@ -1,5 +1,7 @@
 # Roadmap Dependency Map
 
+**Estado (2026-03-30):** o backlog **PA-000…PA-020** está concluído; este mapa permanece como referência das dependências **históricas**. Parecer de encerramento: [`PA021_FOCUSED_REAUDIT_POST_WAVE2.md`](./PA021_FOCUSED_REAUDIT_POST_WAVE2.md).
+
 ## 1. Architectural prerequisites
 - `PA-000` é pré-requisito de alinhamento semântico para decisões subsequentes.
 - `PA-001` é pré-requisito para `PA-002` e recomendado antes de `PA-017`.

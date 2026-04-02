@@ -7,6 +7,12 @@
 - Assets estáticos em `ui/localhost-ui/src/public/`.
 - Roteamento local no browser por hash (`#/...`) para facilitar startup sem bundler.
 
+## Design system (tokens e componentes)
+
+- **Documentação:** `docs/UI_LOCALHOST_DESIGN_SYSTEM.md` (cores da paleta oficial, espaçamento, padrões de botão/cartão/alerts).
+- **Implementação:** `ui/localhost-ui/src/public/styles.css` — custom properties em `:root` e classes reutilizáveis; sem framework CSS adicional.
+- **Relatórios do refinamento visual/UX:** `docs/UI_REFINEMENT_EXECUTION_REPORT.md`, `docs/UI_REFINEMENT_VALIDATION.md`.
+
 ## Princípio
 
 Cada acção da UI deve mapear para a **mesma** camada de aplicação que a CLI (`@appsec/platform-core`), sem lógica de validação ou pontuação duplicada no cliente.
@@ -15,9 +21,12 @@ Cada acção da UI deve mapear para a **mesma** camada de aplicação que a CLI 
 
 - `ui/localhost-ui/src/public/apiClient.js` concentra chamadas HTTP e token de mutação local.
 - `ui/localhost-ui/src/public/router.js` concentra parse/validação de rota hash (`#/...`).
+- `ui/localhost-ui/src/public/formWiring.js` concentra HTML e event handlers de filtros do catálogo e do formulário de submissão (`createFormWiring` → `appsecFormWiring`).
+- `ui/localhost-ui/src/public/workshopWiring.js` concentra handlers de start/validate/export do workshop (`createWorkshopWiring` → `appsecWorkshopWiring`).
 - `ui/localhost-ui/src/public/views.js` concentra views extraídas por domínio (atual: `home`, `health`, `projects`, `challenges`, `challenge details`, `dashboard`, `leaderboard`, `workshop`).
-- `ui/localhost-ui/src/public/app.js` permanece como orquestrador de rotas/renderização e wiring.
+- `ui/localhost-ui/src/public/app.js` permanece como orquestrador de rotas/renderização e wiring (workshop actions, tabs, título).
 - Objetivo: reduzir acoplamento sem alterar comportamento público da UI.
+- QoL / acessibilidade leve (skip link, foco visível, `aria-busy` / `aria-current`, título por rota): ver `docs/PA018_UI_QOL_ACCESSIBILITY.md`.
 
 ## Views da v1
 

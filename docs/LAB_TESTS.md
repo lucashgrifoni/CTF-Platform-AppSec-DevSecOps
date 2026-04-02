@@ -18,6 +18,9 @@ Pode retornar:
 1) **Novo contrato (preferido)**: `LabTestRunResult` (ver `shared/contracts/src/lab-tests.ts`)
 2) **Legacy** (compatível): `{ ok: boolean, findings: Array<{code,message,severity}> }`
 
+> Regra de evolução: para **novos challenges**, use apenas o contrato novo (`LabTestRunResult`).
+> O formato legacy é mantido temporariamente apenas para compatibilidade com pacotes já existentes.
+
 ## Runner reutilizável
 
 `@appsec/lab-tests-runtime` (`platform/lab-tests-runtime`) carrega e normaliza o resultado:

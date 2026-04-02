@@ -26,11 +26,18 @@ Ficheiro inicial: `projects/catalog/master-challenge-matrix.json`.
 
 - **Schema**: `ChallengeManifestSchema` (+ input com defaults em `ChallengeManifestInputSchema`) em `challenge-metadata.ts`.
 - **Campos obrigatórios / derivados**: `id`, `project`, `title`, `category`, `severity`, `difficulty`, `status`, `technicalTags`, `learningObjectives`, `validationType` (alias de entrada `tags` → `technicalTags` quando aplicável).
+- **Opcional**: `labTargetProjectId` — referência a um projecto alvo em `projects/lab-targets/<id>/` (ver `lab-target.ts`, `V5_TARGET_PROJECT_MODEL.md`).
+
+## Lab target (projecto alvo local)
+
+- **Schema**: `LabTargetManifestSchema` em `lab-target.ts`; ficheiro `projects/lab-targets/<id>/manifest.json`.
+- **Ligação**: bidireccional com desafios (`linkedChallengeIds` no manifest ↔ `labTargetProjectId` no manifest do desafio); verificação em `scripts/labTargetIntegrity.ts` + `npm run quality:check`.
 
 ## Evidence bundle (submissão)
 
 - **Schema**: `EvidenceBundleSchema`; função **`validateEvidenceBundle(input: unknown)`** em `evidence-bundle.ts`.
 - **Inclui**: `challengeId`, participante (`profileId`, opcional `localAlias` / `displayName`), narrativa `evidence`, `rootCauseExplanation`, `remediationProposal`, `hardeningProposal`, `validationResult`, `validationResultHash` (deve corresponder ao hash canónico do `validationResult`), `attachments` e `references` opcionais.
+- **CLI (template válido)**: `ctf submission init --challenge <id> --out <path>` após `challenge validate` — ver [CLI_GUIDE.md](../CLI_GUIDE.md).
 
 ## Resultado de validação
 
@@ -69,7 +76,7 @@ Ficheiro inicial: `projects/catalog/master-challenge-matrix.json`.
 ## Testes
 
 - `shared/contracts/src/contracts.test.ts` — validação de IDs, matriz, evidence bundle.
-- Scripts: `npm run validate-catalog` — matriz + integridade.
+- Scripts: `npm run validate-catalog` — matriz, integridade referencial (`checkMasterMatrixIntegrity`), pastas `projects/challenges/<id>` e `challenge.json` por package (`ChallengeManifestInputSchema`).
 
 ## Separação contrato / infra
 

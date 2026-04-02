@@ -19,8 +19,8 @@ export async function loadLeaderboard(stateDir: string): Promise<Leaderboard> {
   try {
     const raw = await fs.readFile(filePath, "utf8");
     return LeaderboardSchema.parse(JSON.parse(raw));
-  } catch (err: any) {
-    if (err?.code === "ENOENT") {
+  } catch (err: unknown) {
+    if ((err as { code?: string } | null | undefined)?.code === "ENOENT") {
       return { schemaVersion: CONTRACT_SCHEMA_VERSION, version: 1, entries: [] };
     }
     throw err;

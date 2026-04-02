@@ -41,9 +41,12 @@ npm run ctf -- <comando> [subcomando] [opções]
 
 | Comando | Descrição |
 |---------|-----------|
+| `submission init --challenge <id> --out <path>` | **Geração assistida** de `EvidenceBundle` alinhado a `@appsec/contracts`: usa `lastValidation` do progresso (exige `challenge validate` prévio), preenche texto placeholder e `validationResultHash` coerente. Opções: `--submission-id`, `--created-at`, `--local-alias`. |
 | `submission validate --bundle <path>` | Valida schema + `validationResultHash` determinístico. |
 | `submission score --bundle <path>` | Calcula `ScoreResult` sem gravar ficheiros. |
-| `submission validate-full --bundle <path> [--workspace <dir>] [--policy-pack <dir>]` | Validação em camadas: estrutural + challenge-specific + policy + lab-tests. |
+| `submission validate-full --bundle <path> [--workspace <dir>]` | Validação em camadas: estrutural + challenge-specific + policy + lab-tests. O pack de políticas é **resolvido automaticamente** (pacote `projects/challenges/<id>/policy/` quando existe, senão fallback em `policies/packs/` do repo). |
+
+Fluxo mínimo (bundle assistido → submeter): `challenge start` → `challenge validate` → `submission init --challenge <id> --out evidence.json` → editar campos de texto/anexos no JSON → `submission validate` / `validate-full` → `challenge submit <id> --evidence evidence.json`. Ver também [QUICKSTART.md](../QUICKSTART.md).
 
 ### Placar e agregados
 

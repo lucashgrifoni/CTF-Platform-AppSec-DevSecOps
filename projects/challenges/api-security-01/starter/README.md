@@ -6,6 +6,10 @@ Você tem uma função de “API” local que retorna pedidos por `orderId`. Hoj
 
 Isso demonstra **BOLA**: ausência de checagem de autorização no nível do objeto.
 
+## Código de referência (lab target)
+
+- Projecto alvo relacionado: `projects/lab-targets/api-bola-lab-v1/` (cenário de leitura; o fix é no `lib/orders.js` deste starter).
+
 ## Componente afetado
 
 - `lib/orders.js`

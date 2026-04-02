@@ -1,5 +1,7 @@
 # Arquitetura de validação (camadas)
 
+**Ordem de orquestração** (submissão): alinhada a `validateSubmissionAllLayers` em `platform/validation-runtime/src/submissionValidation.ts` e ao panorama em [ARCHITECTURE.md](./ARCHITECTURE.md) (§ Validação — pipeline A vs. gates `ci:check`).
+
 Objetivo: validar submissões de forma **forte, explicável, determinística e local-first**, com separação clara entre:
 
 - **orquestração** (runtime comum)
@@ -44,6 +46,13 @@ Implementação em `platform/validation-runtime/src/submissionValidation.ts`:
    - tenta carregar `lab-tests/run.js` do package do desafio e executar testes seguros no workspace
 
 Camadas são **componíveis**: se uma camada não tem inputs suficientes (ex.: sem `workspacePath`), ela retorna `skipped`.
+
+## Guardrails de execução dinâmica (estado atual)
+
+- Timeouts aplicados em fases dinâmicas (challenge-specific/policy/executable tests).
+- Falhas de execução/carga retornam findings com códigos explícitos (ex.: `validator-execution-failed`, `policy-execution-failed`), mantendo `ValidationResult` íntegro.
+- Em caso de erro operacional, o comportamento padrão é `fail` com feedback acionável por fase.
+- Limite conhecido: ainda sem sandbox forte de processo/SO (mesmo processo Node em partes do runtime).
 
 ## Como adicionar validação específica de submissão a um desafio
 

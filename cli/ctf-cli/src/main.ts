@@ -27,7 +27,11 @@ async function main() {
   await program.parseAsync(process.argv);
 }
 
-main().catch((err) => {
-  console.error(err?.stack ?? String(err));
+main().catch((err: unknown) => {
+  if (err instanceof Error) {
+    console.error(err.stack ?? err.message);
+  } else {
+    console.error(String(err));
+  }
   process.exit(1);
 });

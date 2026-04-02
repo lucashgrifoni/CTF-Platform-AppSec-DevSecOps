@@ -72,7 +72,7 @@ export async function runChallengeValidator(params: {
   try {
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     mod = require(entryPath);
-  } catch (e) {
+  } catch (e: unknown) {
     return buildValidationResultFromChallengePhase({
       challengeId: manifest.id,
       aggregateValidatorId: validatorId,
@@ -109,7 +109,7 @@ export async function runChallengeValidator(params: {
     result = ValidatorOutputSchema.parse(
       await withTimeout(Promise.resolve(mod.validate(workspacePath)), VALIDATOR_TIMEOUT_MS, "validator execution"),
     );
-  } catch (e) {
+  } catch (e: unknown) {
     return buildValidationResultFromChallengePhase({
       challengeId: manifest.id,
       aggregateValidatorId: validatorId,

@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-deep text-mist antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  ::selection {
+    @apply bg-accent/30 text-mist;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .glass-panel {
+    @apply border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+  }
+  .skip-link {
+    @apply sr-only;
+  }
+  .skip-link:focus {
+    @apply fixed left-4 top-4 z-[100] m-0 block h-auto w-auto overflow-visible whitespace-normal rounded-lg bg-accent px-4 py-2 font-mono text-sm font-semibold text-deep shadow-lg outline-none ring-2 ring-white/40;
+    clip: auto;
+    clip-path: none;
+  }
+}

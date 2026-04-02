@@ -74,9 +74,12 @@ function requireUiMutationToken(req: Request, res: Response): boolean {
 async function ensureBootstrapped() {
   try {
     await bootstrapLab();
-  } catch (e) {
+  } catch (e: unknown) {
     // eslint-disable-next-line no-console
-    console.warn("bootstrapLab falhou/foi parcialmente executado:", (e as { message?: string })?.message ?? String(e));
+    console.warn(
+      "bootstrapLab falhou/foi parcialmente executado:",
+      e instanceof Error ? e.message : String(e),
+    );
   }
 }
 

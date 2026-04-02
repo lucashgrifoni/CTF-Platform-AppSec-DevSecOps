@@ -3,12 +3,24 @@ import path from "node:path";
 
 import { checkMasterMatrixIntegrity, type ChallengeManifest, type MasterChallengeMatrix } from "@appsec/contracts";
 
+import { collectLabTargetConsistencyIssues } from "./labTargetIntegrity";
+
 type CheckIssue = { code: string; message: string };
 
 const repoRoot = process.cwd();
 const matrixPath = path.join(repoRoot, "projects", "catalog", "master-challenge-matrix.json");
 const docsDir = path.join(repoRoot, "docs");
 const officialDistributionDoc = path.join(docsDir, "OFFICIAL_CATALOG_DISTRIBUTION.md");
+const challengePackagesRoot = path.join(repoRoot, "projects", "challenges");
+
+// Compatibilidade temporária: challenges já existentes com formato legado.
+const legacyLabTestsAllowList = new Set([
+  "fix-path-traversal-01",
+  "api-security-01",
+  "cicd-security-02",
+  "iac-security-02",
+  "k8s-container-01",
+]);
 
 function readJson(p: string): unknown {
   return JSON.parse(fs.readFileSync(p, "utf8"));
@@ -43,18 +55,121 @@ function checkTopLevelStructure(issues: CheckIssue[]): void {
   }
 }
 
-function checkArchitectureImports(issues: CheckIssue[]): void {
-  const coreRoot = path.join(repoRoot, "platform", "core", "src");
-  const files = listFilesRecursive(coreRoot).filter((f) => f.endsWith(".ts") || f.endsWith(".js"));
-  for (const f of files) {
-    const rel = path.relative(repoRoot, f).split(path.sep).join("/");
-    const raw = fs.readFileSync(f, "utf8");
-    if (raw.includes('from "../ui') || raw.includes('from "../../ui') || raw.includes('from "../cli') || raw.includes('from "../../cli')) {
+function normalizePath(value: string): string {
+  return value.split(path.sep).join("/");
+}
+
+function isInDir(absFile: string, segments: string[]): boolean {
+  const rel = normalizePath(path.relative(repoRoot, absFile));
+  return rel.startsWith(`${segments.join("/")}/`);
+}
+
+function isPackageRef(target: string, prefix: string): boolean {
+  return target === prefix || target.startsWith(`${prefix}/`);
+}
+
+function relativeResolvesUnder(absFile: string, target: string, rootSegments: string[]): boolean {
+  if (!target.startsWith(".")) return false;
+  const resolved = normalizePath(path.resolve(path.dirname(absFile), target));
+  const rootAbs = normalizePath(path.join(repoRoot, ...rootSegments));
+  return resolved.startsWith(rootAbs);
+}
+
+function importTargets(raw: string): string[] {
+  const targets: string[] = [];
+  const re = /\b(?:from\s+|import\s*\()\s*["']([^"']+)["']/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(raw))) {
+    const target = m[1]?.trim();
+    if (target) targets.push(target);
+  }
+  return targets;
+}
+
+function checkCoreDependsOnUiCli(filePath: string, rel: string, targets: string[], issues: CheckIssue[]): void {
+  if (!isInDir(filePath, ["platform", "core", "src"])) return;
+  for (const t of targets) {
+    if (
+      isPackageRef(t, "@appsec/ctf-cli") ||
+      isPackageRef(t, "@appsec/localhost-ui") ||
+      relativeResolvesUnder(filePath, t, ["cli"]) ||
+      relativeResolvesUnder(filePath, t, ["ui"])
+    ) {
       issues.push({
         code: "architecture-boundary-violation",
-        message: `Import proibido em core (dependência de UI/CLI): ${rel}`,
+        message: `Import proibido em core (dependência de CLI/UI): ${rel} -> ${t}`,
       });
     }
+  }
+}
+
+function checkContractsIsolation(filePath: string, rel: string, targets: string[], issues: CheckIssue[]): void {
+  if (!isInDir(filePath, ["shared", "contracts", "src"])) return;
+  for (const t of targets) {
+    if (
+      isPackageRef(t, "@appsec/platform-core") ||
+      isPackageRef(t, "@appsec/validation-runtime") ||
+      isPackageRef(t, "@appsec/scoring-engine") ||
+      isPackageRef(t, "@appsec/leaderboard-store") ||
+      isPackageRef(t, "@appsec/ctf-cli") ||
+      isPackageRef(t, "@appsec/localhost-ui") ||
+      relativeResolvesUnder(filePath, t, ["platform"]) ||
+      relativeResolvesUnder(filePath, t, ["cli"]) ||
+      relativeResolvesUnder(filePath, t, ["ui"])
+    ) {
+      issues.push({
+        code: "architecture-boundary-violation",
+        message: `Import proibido em contracts (dependência externa de camada): ${rel} -> ${t}`,
+      });
+    }
+  }
+}
+
+function checkDomainIsolation(filePath: string, rel: string, targets: string[], issues: CheckIssue[]): void {
+  const isDomain = isInDir(filePath, ["platform", "core", "src", "domain"]);
+  const isTestFile = rel.endsWith(".test.ts") || rel.endsWith(".test.js");
+  if (!isDomain || isTestFile) return;
+  for (const t of targets) {
+    if (
+      relativeResolvesUnder(filePath, t, ["platform", "core", "src", "infrastructure"]) ||
+      relativeResolvesUnder(filePath, t, ["platform", "core", "src", "application"]) ||
+      relativeResolvesUnder(filePath, t, ["platform", "core", "src", "services"])
+    ) {
+      issues.push({
+        code: "architecture-boundary-violation",
+        message: `Import proibido em domain (dependência de camada superior): ${rel} -> ${t}`,
+      });
+    }
+  }
+}
+
+function checkNoInterfaceFrameworkInAppServices(filePath: string, rel: string, targets: string[], issues: CheckIssue[]): void {
+  const isAppOrService =
+    isInDir(filePath, ["platform", "core", "src", "application"]) || isInDir(filePath, ["platform", "core", "src", "services"]);
+  if (!isAppOrService) return;
+  for (const t of targets) {
+    if (t === "commander" || t === "express" || t === "@types/express") {
+      issues.push({
+        code: "architecture-boundary-violation",
+        message: `Import proibido em application/services (framework de interface): ${rel} -> ${t}`,
+      });
+    }
+  }
+}
+
+function checkArchitectureImports(issues: CheckIssue[]): void {
+  const sourceFiles = listFilesRecursive(repoRoot).filter(
+    (f) => (f.endsWith(".ts") || f.endsWith(".js")) && !f.includes(`${path.sep}node_modules${path.sep}`),
+  );
+
+  for (const filePath of sourceFiles) {
+    const rel = normalizePath(path.relative(repoRoot, filePath));
+    const raw = fs.readFileSync(filePath, "utf8");
+    const targets = importTargets(raw);
+    checkCoreDependsOnUiCli(filePath, rel, targets, issues);
+    checkContractsIsolation(filePath, rel, targets, issues);
+    checkDomainIsolation(filePath, rel, targets, issues);
+    checkNoInterfaceFrameworkInAppServices(filePath, rel, targets, issues);
   }
 }
 
@@ -82,6 +197,17 @@ function validateChallengePackage(manifest: ChallengeManifest, issues: CheckIssu
       issues.push({
         code: "challenge-json-status-mismatch",
         message: `${manifest.id}: status difere do matrix (${raw.status} != ${manifest.status})`,
+      });
+    }
+    const rawLab =
+      raw && typeof raw === "object" && "labTargetProjectId" in raw
+        ? (raw as { labTargetProjectId?: unknown }).labTargetProjectId
+        : undefined;
+    const rawLabStr = typeof rawLab === "string" ? rawLab : undefined;
+    if (rawLabStr !== manifest.labTargetProjectId) {
+      issues.push({
+        code: "challenge-json-lab-target-mismatch",
+        message: `${manifest.id}: labTargetProjectId na matriz (${manifest.labTargetProjectId ?? "undefined"}) difere de challenge.json (${rawLabStr ?? "undefined"})`,
       });
     }
   } else {
@@ -135,12 +261,34 @@ function checkDocsConsistency(matrix: MasterChallengeMatrix | null, issues: Chec
   }
 }
 
+function checkLabTestsContractForNewChallenges(issues: CheckIssue[]): void {
+  const files = listFilesRecursive(challengePackagesRoot).filter((f) => f.endsWith(path.join("lab-tests", "run.js")));
+  for (const filePath of files) {
+    const rel = path.relative(repoRoot, filePath).split(path.sep).join("/");
+    const challengeId = path.basename(path.dirname(path.dirname(filePath)));
+    if (legacyLabTestsAllowList.has(challengeId)) continue;
+
+    const raw = fs.readFileSync(filePath, "utf8");
+    const appearsNewContract = raw.includes("contractVersion") && raw.includes("cases") && raw.includes("summary");
+    if (!appearsNewContract) {
+      issues.push({
+        code: "lab-tests-legacy-not-allowed",
+        message: `Challenge ${challengeId} usa lab-tests legado. Novos challenges devem retornar LabTestRunResult (${rel}).`,
+      });
+    }
+  }
+}
+
 function main(): void {
   const issues: CheckIssue[] = [];
   checkTopLevelStructure(issues);
   checkArchitectureImports(issues);
   const matrix = checkMatrixAndPackages(issues);
+  if (matrix) {
+    for (const i of collectLabTargetConsistencyIssues(matrix)) issues.push(i);
+  }
   checkDocsConsistency(matrix, issues);
+  checkLabTestsContractForNewChallenges(issues);
 
   if (issues.length > 0) {
     console.error(`[quality-check] Falha: ${issues.length} problema(s) encontrado(s).`);
@@ -151,7 +299,7 @@ function main(): void {
   const projects = matrix?.projects.length ?? 0;
   const challenges = matrix?.challenges.length ?? 0;
   console.log(
-    `[quality-check] OK — estrutura, arquitetura, matrix/packages e docs consistentes (${projects} projetos / ${challenges} desafios).`,
+    `[quality-check] OK — estrutura, arquitetura, matrix/packages, lab-targets e docs consistentes (${projects} projetos / ${challenges} desafios).`,
   );
 }
 

@@ -1,3 +1,17 @@
+const DOC_TITLE_BASE = "AppSec & DevSecOps CTF — Local UI";
+
+const ROUTE_DOC_TITLE = {
+  home: "Início",
+  projects: "Catálogo de projetos",
+  challenges: "Catálogo de desafios",
+  challenge: "Detalhe do desafio",
+  submission: "Validação de submissão",
+  dashboard: "Dashboard de progresso",
+  leaderboard: "Leaderboard local",
+  workshop: "Workshop",
+  health: "Estado do sistema",
+};
+
 const tabs = [
   { path: "#/home", label: "Home / Overview" },
   { path: "#/projects", label: "Projects Catalog" },
@@ -9,10 +23,6 @@ const tabs = [
   { path: "#/workshop", label: "Workshop Overview" },
   { path: "#/health", label: "System Health / Setup Status" },
 ];
-
-const severityValues = ["", "low", "medium", "high", "critical"];
-const difficultyValues = ["", "easy", "medium", "advanced"];
-const statusValues = ["", "draft", "published", "deprecated"];
 
 function $(id) {
   return document.getElementById(id);
@@ -29,16 +39,33 @@ const api =
         throw new Error("API client não inicializado.");
       };
 
+function currentHashPath() {
+  return (location.hash || "#/home").split("?")[0] || "#/home";
+}
+
 function renderTabs() {
   const nav = $("tabs");
-  const active = location.hash || "#/home";
+  const pathOnly = currentHashPath();
+  nav.setAttribute("aria-label", "Navegação principal");
   nav.innerHTML = tabs
-    .map((t) => `<a class="tab ${active.startsWith(t.path) ? "active" : ""}" href="${t.path}">${esc(t.label)}</a>`)
+    .map((t) => {
+      const current = pathOnly === t.path;
+      const aria = current ? ' aria-current="page"' : "";
+      return `<a class="tab ${current ? "active" : ""}" href="${t.path}"${aria}>${esc(t.label)}</a>`;
+    })
     .join("");
 }
 
-function card(title, bodyHtml) {
-  return `<section class="card"><h3>${esc(title)}</h3>${bodyHtml}</section>`;
+/**
+ * @param {string} title
+ * @param {string} bodyHtml HTML já escapado ou estático produzido pelo renderizador
+ * @param {{ className?: string, titleTag?: "h2"|"h3", sectionAttrs?: string }=} options
+ */
+function card(title, bodyHtml, options = {}) {
+  const { className = "", titleTag = "h3", sectionAttrs = "" } = options;
+  const safeTag = titleTag === "h2" ? "h2" : "h3";
+  const cls = className.trim() ? `card ${className.trim()}` : "card";
+  return `<section class="${cls}"${sectionAttrs}><${safeTag} class="card__title">${esc(title)}</${safeTag}><div class="card__body">${bodyHtml}</div></section>`;
 }
 
 const router =
@@ -48,6 +75,18 @@ const router =
         parseRoute: () => ({ name: "home", params: {} }),
         isKnownRoute: (name) => name === "home",
       };
+
+const formWiring =
+  typeof globalThis.appsecFormWiring?.createFormWiring === "function"
+    ? globalThis.appsecFormWiring.createFormWiring({ $, esc, api })
+    : {
+        challengeFiltersUi: () => '<section class="card"><p class="muted">Filtros não inicializados.</p></section>',
+        wireChallengeFilters: () => {},
+        submissionForm: () => '<section class="card"><p class="muted">Submissão não inicializada.</p></section>',
+        wireSubmission: () => {},
+      };
+
+const { challengeFiltersUi, wireChallengeFilters, submissionForm, wireSubmission } = formWiring;
 
 const viewsFactory =
   typeof globalThis.appsecViews?.createViews === "function"
@@ -65,121 +104,33 @@ const viewsFactory =
 
 const views = viewsFactory({ api, esc, card, challengeFiltersUi });
 
+const workshopWiring =
+  typeof globalThis.appsecWorkshopWiring?.createWorkshopWiring === "function"
+    ? globalThis.appsecWorkshopWiring.createWorkshopWiring({
+        api,
+        afterMutation: () => {
+          void render();
+        },
+      })
+    : { wireWorkshopActions: () => {} };
+
 function viewError(e) {
-  return `<section class="card"><h3>Erro</h3><p class="error">${esc(e.message || e)}</p></section>`;
+  return `<section class="card card--emphasis" role="alert"><h3 class="card__title">Erro ao carregar vista</h3><div class="card__body"><p class="error">${esc(e.message || e)}</p><p class="muted" style="margin-top:8px;">Verifique o estado do laboratório em <a class="link-inline" href="#/health">System Health</a> e tente novamente.</p></div></section>`;
 }
 
-function challengeFiltersUi(current) {
-  return `<section class="card">
-    <h3>Filtros</h3>
-    <div class="filters">
-      <div><label>Project</label><input id="fProject" value="${esc(current.project || "")}" /></div>
-      <div><label>Challenge</label><input id="fChallenge" value="${esc(current.challenge || "")}" /></div>
-      <div><label>Severity</label><select id="fSeverity">${severityValues.map((v) => `<option ${v === (current.severity || "") ? "selected" : ""} value="${v}">${v || "-"}</option>`).join("")}</select></div>
-      <div><label>Difficulty</label><select id="fDifficulty">${difficultyValues.map((v) => `<option ${v === (current.difficulty || "") ? "selected" : ""} value="${v}">${v || "-"}</option>`).join("")}</select></div>
-      <div><label>Status</label><select id="fStatus">${statusValues.map((v) => `<option ${v === (current.status || "") ? "selected" : ""} value="${v}">${v || "-"}</option>`).join("")}</select></div>
-      <div><label>Technical tags (csv)</label><input id="fTags" value="${esc(current.tags || "")}" /></div>
-    </div>
-    <div class="inline-actions">
-      <button class="primary" id="applyFilters">Aplicar filtros</button>
-      <button id="clearFilters">Limpar</button>
-    </div>
-  </section>`;
-}
-
-function wireChallengeFilters() {
-  $("applyFilters").onclick = () => {
-    const q = new URLSearchParams();
-    const add = (k, v) => v && q.append(k, v);
-    add("project", $("fProject").value.trim());
-    add("challenge", $("fChallenge").value.trim());
-    add("severity", $("fSeverity").value);
-    add("difficulty", $("fDifficulty").value);
-    add("status", $("fStatus").value);
-    const tags = $("fTags").value.split(",").map((s) => s.trim()).filter(Boolean);
-    tags.forEach((t) => q.append("tag", t));
-    location.hash = `#/challenges?${q.toString()}`;
-  };
-  $("clearFilters").onclick = () => {
-    location.hash = "#/challenges";
-  };
-}
-
-function submissionForm() {
-  return `<section class="card">
-    <h3>Submission Validation Result</h3>
-    <p class="muted">Informe caminho local de um evidence bundle JSON.</p>
-    <label>Bundle path</label>
-    <input id="bundlePath" placeholder="C:\\caminho\\evidence.json" />
-    <div class="inline-actions" style="margin-top:10px;">
-      <button class="primary" id="btnBundleValidate">Validar schema</button>
-      <button id="btnBundleScore">Calcular score</button>
-    </div>
-    <pre id="bundleResult" class="mono muted"></pre>
-  </section>`;
-}
-
-function wireSubmission() {
-  const run = async (path, endpoint) => {
-    const out = $("bundleResult");
-    out.textContent = "A processar...";
-    try {
-      const data = await api(endpoint, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ bundlePath: path }),
-      });
-      out.textContent = JSON.stringify(data, null, 2);
-    } catch (e) {
-      out.textContent = String(e.message || e);
-      out.className = "mono error";
-    }
-  };
-  $("btnBundleValidate").onclick = () => run($("bundlePath").value.trim(), "/api/submission/validate");
-  $("btnBundleScore").onclick = () => run($("bundlePath").value.trim(), "/api/submission/score");
-}
-
-
-function wireWorkshopActions() {
-  document.querySelectorAll("[data-start]").forEach((b) => {
-    b.onclick = async () => {
-      const id = b.getAttribute("data-start");
-      await api(`/api/workshop/${encodeURIComponent(id)}/start`, { method: "POST" });
-      render();
-    };
-  });
-  document.querySelectorAll("[data-validate]").forEach((b) => {
-    b.onclick = async () => {
-      const id = b.getAttribute("data-validate");
-      await api(`/api/workshop/${encodeURIComponent(id)}/validate`, { method: "POST" });
-      render();
-    };
-  });
-
-  const btn = document.getElementById("wsExportBtn");
-  if (btn) {
-    btn.onclick = async () => {
-      const out = document.getElementById("wsExportOut");
-      out.textContent = "A exportar...";
-      try {
-        const outPath = document.getElementById("wsExportPath").value.trim();
-        const r = await api("/api/workshop/export", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ outPath }),
-        });
-        out.textContent = JSON.stringify(r, null, 2);
-      } catch (e) {
-        out.textContent = String(e.message || e);
-        out.className = "mono error";
-      }
-    };
+function setDocumentTitleForRoute(routeName, isKnown) {
+  if (!isKnown) {
+    document.title = `Rota desconhecida · ${DOC_TITLE_BASE}`;
+    return;
   }
+  const part = ROUTE_DOC_TITLE[routeName] || routeName;
+  document.title = `${part} · ${DOC_TITLE_BASE}`;
 }
 
 async function render() {
   renderTabs();
   const app = $("app");
+  app.setAttribute("aria-busy", "true");
   app.innerHTML = $("loadingTpl").innerHTML;
   const route = router.parseRoute();
   try {
@@ -195,12 +146,23 @@ async function render() {
     else if (!router.isKnownRoute(route.name)) app.innerHTML = `<section class="card"><p class="muted">Rota desconhecida.</p></section>`;
     if (route.name === "challenges") wireChallengeFilters();
     if (route.name === "submission") wireSubmission();
-    if (route.name === "workshop") wireWorkshopActions();
+    if (route.name === "workshop") workshopWiring.wireWorkshopActions();
+    setDocumentTitleForRoute(route.name, router.isKnownRoute(route.name));
   } catch (e) {
     app.innerHTML = viewError(e);
+    document.title = `Erro · ${DOC_TITLE_BASE}`;
+  } finally {
+    app.setAttribute("aria-busy", "false");
   }
 }
 
-window.addEventListener("hashchange", render);
+document.querySelector(".skip-link")?.addEventListener("click", () => {
+  requestAnimationFrame(() => {
+    const el = $("app");
+    if (el) el.focus({ preventScroll: false });
+  });
+});
+
+globalThis.addEventListener("hashchange", render);
 if (!location.hash) location.hash = "#/home";
 render();

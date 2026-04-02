@@ -7,9 +7,29 @@ import {
   validateEvidenceBundle,
   buildValidationResultFromChallengePhase,
   CONTRACT_SCHEMA_VERSION,
+  LabTargetManifestSchema,
 } from "./index";
 
 describe("@appsec/contracts", () => {
+  it("LabTargetManifestSchema aceita manifest mínimo válido", () => {
+    const r = LabTargetManifestSchema.safeParse({
+      schemaVersion: CONTRACT_SCHEMA_VERSION,
+      id: "path-traversal-lab-v1",
+      title: "Lab",
+      linkedChallengeIds: ["fix-path-traversal-01"],
+    });
+    expect(r.success).toBe(true);
+  });
+
+  it("LabTargetManifestSchema rejeita id inválido", () => {
+    const r = LabTargetManifestSchema.safeParse({
+      id: "BadId",
+      title: "Lab",
+      linkedChallengeIds: [],
+    });
+    expect(r.success).toBe(false);
+  });
+
   it("ChallengeIdSchema rejeita IDs mal formados", () => {
     expect(ChallengeIdSchema.safeParse("bad").success).toBe(false);
     expect(ChallengeIdSchema.safeParse("noLeadingNumber-01").success).toBe(false);

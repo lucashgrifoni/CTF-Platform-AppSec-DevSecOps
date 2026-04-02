@@ -4,7 +4,9 @@ Objetivo: **clonar**, fazer **bootstrap**, validar integridade e obter um **prim
 
 ## Pré-requisitos
 
-- Node.js **18+**
+- Node.js **18+** (o CI do repositório valida também com Node **20**; ver `.github/workflows/ci.yml`.)
+
+**Escala do catálogo:** a matriz em `projects/catalog/master-challenge-matrix.json` contém **120** desafios `published` em **10** projectos — o fluxo abaixo funciona para qualquer `challengeId` válido no catálogo.
 
 ## 1) Instalar e fazer onboarding automático
 

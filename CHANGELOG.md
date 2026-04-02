@@ -4,10 +4,32 @@ Todas as alterações notáveis ao projeto serão documentadas aqui.
 
 O formato segue [Keep a Changelog](https://keepachangelog.com/) e o versionamento é semântico quando aplicável ao conjunto do monorepo.
 
+## [0.2.0] — 2026-03-30
+
+### Added
+
+- `LICENSE` (MIT) no root.
+- `docs/RELEASE_VERSIONING.md`: política de versão e tags para release de código-fonte (`private` npm permanece; distribuição por clone/fonte).
+- `docs/LAUNCH_BLOCKER_REMEDIATION_LOG.md`, `docs/FINAL_RELEASE_VERIFICATION.md`, `docs/FINAL_RELEASE_DECISION.md`: remediação de blockers de lançamento e decisão pós-verificação.
+
+### Changed
+
+- `README.md`, `docs/CTF_OVERVIEW.md`: alinhamento ao catálogo **120×** `published`, **10** projectos; **4** desafios com lab target opcional em `projects/lab-targets/`.
+- `SECURITY.md`: instruções de reporte para repos GitHub (Security Advisories ou issue `[security]`).
+- `QUICKSTART.md`, `docs/PLAYER_GUIDE.md`: escala do catálogo; nota Node 18+ vs CI Node 20.
+- `docs/FINAL_RELEASE_READINESS_ASSESSMENT.md`: remoção de contagens fixas obsoletas de testes; remissão a `FINAL_RELEASE_VERIFICATION.md`.
+- `docs/FINAL_AUDIT_SKEPTICAL_REVIEW.md`: §7 — contexto histórico «5/120 published» obsoleto face ao catálogo actual.
+
 ## [Unreleased]
 
 ### Added
 
+- Refino da **UI operacional localhost** (`ui/localhost-ui/`): tokens CSS (`:root`), identidade alinhada à paleta `Paleta_Cores_CTF_Plataform.png`, componentes (alertas, badges, tabelas, leaderboard, métricas), melhorias de acessibilidade e submissão com resumo semântico + JSON; documentação em `docs/UI_LOCALHOST_DESIGN_SYSTEM.md`, `docs/UI_REFINEMENT_EXECUTION_REPORT.md`, `docs/UI_REFINEMENT_VALIDATION.md`.
+- `docs/NEXT_CYCLE_DECISION.md`, `docs/V5_CANDIDATE_OPTIONS.md`, `docs/V5_RECOMMENDED_DIRECTION.md`: decisão pós-CY4 (fecho V4, opções V5, direcção recomendada «lab target realism»).
+- `docs/NEXT_ENGINEERING_CYCLE_PLAN_V5.md`: Ciclo 5 (placeholder) — tema recomendado e ligações à decisão.
+- `docs/CY3_CLI_UI_TYPING_INVENTORY.md`: inventário CY3-002 (`any` / supressões TS em CLI e UI localhost; sem achados em TS; `server.ts` alinhado a `catch (e: unknown)`).
+- `docs/PA021_FOCUSED_REAUDIT_POST_WAVE2.md`: parecer de encerramento do backlog post-audit **PA-000…PA-020** (decisão GO; maturidade do repositório mantém-se *controlled evolution*).
+- `docs/NEXT_ENGINEERING_CYCLE_PLAN_V2.md`: plano explícito do ciclo pós-PA (itens **CY2-*** — tipagem residual, opcional UI wiring, exclusões de escopo).
 - Estrutura de monorepo alinhada a áreas de topo: `projects/`, `platform/`, `scoring/`, `shared/`, `cli/`, `ui/`, `tests/`, `examples/`, `local-data/`, `.github/`.
 - Documentação de fundação: guias CTF, jogador, instrutor, maintainer, CLI/UI, compatibilidade, matriz mestre de vulnerabilidades (planeamento), modelos de dificuldade/severidade/scoring.
 - Templates sob `templates/` para expansão segura (challenge, finding, remediation, validation, hint, policy, test, project).
@@ -15,6 +37,13 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/) e o versionament
 
 ### Changed
 
+- Planeamento: `docs/NEXT_ENGINEERING_CYCLE_PLAN_V4.md` concluído; `docs/NEXT_ENGINEERING_CYCLE_PLAN.md` aponta para Ciclo V5 e `docs/NEXT_CYCLE_DECISION.md`.
+- Tipagem: `readJsonFile<unknown>` no bootstrap de settings e na cache do catálogo em `leaderboardApplication` (Ciclo 2 / CY2-001); plano em `docs/NEXT_ENGINEERING_CYCLE_PLAN_V2.md`.
+- Tipagem (CY2-002 — scope core completo): `catch (e: unknown)` em `matrixApplication.ts`, `submissionApplication.ts`, `submissionValidationApplication.ts`, `doctorApplication.ts`; cobertura anterior em `jsonFileStore`, dashboard, readSubmissions, officialCatalogScaffold e `leaderboard-store`. **CY3-004:** mesmo padrão em `platform/validation-runtime` (`validatorRunner.ts`, `submissionValidation.ts`); defer CY2-002 fechado — `docs/CY2_002_RISK_MAP.md`.
+- UI localhost: filtros do catálogo e formulário de submissão movidos para `ui/localhost-ui/src/public/formWiring.js` (Ciclo 2 / CY2-003).
+- Documentação: revisão CY2-004 do `quality-check` (`docs/CY2_QUALITY_CHECK_REVIEW.md`); **Ciclo 2** do plano V2 encerrado sem nova regra no gate (`docs/NEXT_ENGINEERING_CYCLE_PLAN_V2.md`).
+- UI localhost: wiring do workshop em `workshopWiring.js` (`appsecWorkshopWiring`); `hashchange` em `globalThis`; plano Ciclo 3 em `docs/NEXT_ENGINEERING_CYCLE_PLAN_V3.md` (CY3-001).
+- UI localhost: `ensureBootstrapped` em `ui/localhost-ui/src/server.ts` usa `catch (e: unknown)` e mensagem consistente com o core (CY3-002).
 - **Breaking (estrutura):** código movido de `packages/*` e `apps/*` para `shared/`, `platform/`, `scoring/`, `cli/`, `ui/`.
 - Paths de dados versionados: de `data/` para `projects/catalog` e `projects/challenges`.
 - Remediação R-011 concluída: `publishedChallengesE2E.test.ts` cobre o loop `start -> validate -> validate-full -> score -> submit` para todos os challenges `published`, com verificação de projeções em leaderboard/dashboard.
@@ -25,6 +54,16 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/) e o versionament
 - Alinhamento documental pós-escala concluído para relatórios centrais (`IMPLEMENTATION_VERIFICATION_REPORT`, `FINAL_POST_REMEDIATION_AUDIT_REPORT`, `FINAL_POST_REMEDIATION_SCORECARD`, `ROADMAP`).
 - Política de documentação publicada em `docs/DOCUMENTATION_STATE_POLICY.md` para separar “estado atual” de “snapshot histórico”.
 - Backlog pós-auditoria refinado com slices de execução em `docs/POST_AUDIT_EXECUTION_BACKLOG.md`.
+- Backlog **PA-000…PA-020** marcado como concluído em `docs/POST_AUDIT_EXECUTION_BACKLOG.md`; `PA-002` explicitado nas *execution updates*; `POST_AUDIT_ROADMAP.md`, `ARCHITECTURE.md`, `NEXT_ENGINEERING_CYCLE_PLAN.md`, `ROADMAP_DEPENDENCY_MAP.md` e `ROADMAP_PRIORITIZATION_RATIONALE.md` alinhados ao encerramento (2026-03-30).
+- Documentação: Ciclo V3 encerrado formalmente (`NEXT_ENGINEERING_CYCLE_PLAN_V3.md`); Ciclo V4 placeholder (`NEXT_ENGINEERING_CYCLE_PLAN_V4.md`); `NEXT_CONTINUATION_POINT.md` e `NEXT_ENGINEERING_CYCLE_PLAN.md` actualizados.
+- Tipagem (Ciclo 4 / CY4-001): `cli/ctf-cli/src/main.ts` — `main().catch((err: unknown) => …)` com `instanceof Error` para stack/mensagem; plano em `docs/NEXT_ENGINEERING_CYCLE_PLAN_V4.md`.
+- Tipagem (Ciclo 4 / CY4-002): `shared/contracts/src/matrix-integrity.ts` — `catch (e: unknown)` em `checkMasterMatrixIntegrity` (parse Zod); mensagens de erro inalteradas.
+- Gate `validate-catalog` (Ciclo 4 / CY4-003): após integridade da matriz, verifica existência de diretório `projects/challenges/<id>` para cada desafio; `scripts/challengePackageDirs.ts` + `scripts/challengePackageDirs.test.ts`; roadmap em `docs/ROADMAP.md`.
+- Gate `validate-catalog` (Ciclo 4 / CY4-008): cada `challenge.json` validado com `ChallengeManifestInputSchema` e `id` consistente com a pasta; `scripts/challengeManifestGate.ts` + testes; `docs/ROADMAP.md` (item opcional fechado).
+- Documentação (Ciclo 4 / CY4-004): `ARCHITECTURE.md`, `DECISIONS.md` (ADR-009), `contracts/SCHEMAS.md` — referências ao script de catálogo alinhadas a `scripts/validate-catalog.ts` e ao check de pastas (sem `validate-catalog.mjs` obsoleto).
+- Documentação (Ciclo 4 / CY4-005): `ARCHITECTURE.md` — secção «Validação» com pipeline de submissão (`validateSubmissionAllLayers`) e gates `ci:check`; `VALIDATION_ARCHITECTURE.md` com remissão; `ROADMAP.md` — item de pipeline unificado marcado com evidência.
+- Documentação (Ciclo 4 / CY4-006): `CLI_GUIDE.md` — `ctf submission init`, fluxo mínimo assistido, remoção da flag inexistente `--policy-pack` em `validate-full`; `ROADMAP.md` — item de geração assistida de `EvidenceBundle` marcado (comportamento já em `evidenceTemplateApplication` / `submission init`).
+- Documentação (Ciclo 4 / CY4-007): `DASHBOARD_GUIDE.md` — read-model consolidado (fontes `progress.json`, submissões, catálogo; caminhos `dashboardApplication` / `dashboardBuilders`); `ARCHITECTURE.md` — secção Dashboard; `ROADMAP.md` — item read-model marcado.
 
 ## [0.1.0] — 2026-03-25
 

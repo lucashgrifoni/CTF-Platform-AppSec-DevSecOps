@@ -17,7 +17,7 @@ Plataforma **lab-only**, **local-first**, **CLI obrigatória**, **UI complementa
 | `scoring/engine/` | Pontuação a partir de `ValidationReport` (`@appsec/scoring-engine`). |
 | `cli/` | Interface linha de comando. |
 | `ui/` | Servidor HTTP em **127.0.0.1** + assets. |
-| `scripts/` | Ferramentas locais (ex.: `validate-catalog.mjs`). |
+| `scripts/` | Ferramentas locais (ex.: `validate-catalog.ts`, `quality-check.ts`, `challengePackageDirs.ts`). |
 | `tests/` | Testes que atravessam módulos (além de `*.test.ts` nos pacotes). |
 | `examples/` | Exemplos mínimos para extensões. |
 | `local-data/` | Documentação de estado opcional no repo; estado padrão do participante **fora** do git. |
@@ -31,14 +31,30 @@ Plataforma **lab-only**, **local-first**, **CLI obrigatória**, **UI complementa
 
 **Dependências:** `cli` / `ui` → `platform/core` → `shared/contracts`, `platform/validation-runtime`, `scoring/engine`, `platform/leaderboard-store`. Ver [MODULE_BOUNDARIES.md](./MODULE_BOUNDARIES.md).
 
-## Validação (pipeline conceptual)
+## Validação (dois “pipelines” distintos)
 
-1. **Estrutural:** integridade do catálogo e paths (scripts + bootstrap).
-2. **Específica do desafio:** módulo em `projects/challenges/<id>/validator/`.
-3. **Políticas:** packs executáveis em `policies/packs/*` (fonte operacional atual).
-4. **Testes executáveis lab-only:** execução local via `platform/lab-tests-runtime` e `projects/challenges/<id>/lab-tests/run.js` (quando presente).
+### A) Submissão em runtime (`validateSubmissionAllLayers`)
 
-O **scoring** consome apenas o **ValidationReport** (e metadados do manifest), não re-implementa validadores.
+Ordem **fixa** implementada em `platform/validation-runtime/src/submissionValidation.ts` (fail-fast após a fase estrutural):
+
+1. **Estrutural** — `EvidenceBundle` + hash determinístico (`structuralValidateEvidenceBundle`).
+2. **Específica do desafio** — `validator/submissionValidator.js` do package ou checks genéricos (`runChallengeSpecificSubmissionValidation`).
+3. **Políticas** — packs JSON executáveis quando `workspacePath` / `policyPackDir` existem (`runPolicyValidation`).
+4. **Testes executáveis (lab-only)** — `lab-tests/run.js` via `platform/lab-tests-runtime` (`runExecutableLabTests`).
+
+Detalhe por fase, contratos e guardrails: [VALIDATION_ARCHITECTURE.md](./VALIDATION_ARCHITECTURE.md).
+
+### B) Gates do repositório (`npm run ci:check`)
+
+Ordem em `package.json` (barreira local antes de contribuir / CI):
+
+1. `validate-catalog` — matriz + pastas `projects/challenges/<id>` + `challenge.json` por package (Zod `ChallengeManifestInputSchema`).
+2. `quality:check` — estrutura, packages de desafio, guardrails de imports.
+3. `typecheck` — TypeScript (`tsconfig.json`).
+4. `test` — Vitest (inclui testes em `scripts/*.test.ts` e pacotes).
+5. `format:check` — Prettier (conjunto limitado de ficheiros no script).
+
+O **scoring** em tempo de jogo consome apenas o **ValidationReport** normalizado, não re-implementa validadores.
 
 ## Localhost-only
 
@@ -50,6 +66,12 @@ A UI escuta em **127.0.0.1**. Não há requisito de exposição pública. Ver [L
 - O `leaderboard-store` permanece como persistência interna incremental do fluxo de submissão.
 - Decisão registrada em [DECISIONS.md](./DECISIONS.md) (ADR-010).
 
+## Dashboard (read-model)
+
+- `DashboardAggregate` e `DashboardCohortView` são **derivados** (não persistidos como fonte de verdade): catálogo + linhas de `progress.json` (`lastValidation` por desafio) + bundles em `submissions/`.
+- Implementação: `platform/core/src/services/dashboardApplication.ts` (leitura de estado + catálogo) e `platform/core/src/domain/dashboardBuilders.ts` (agregação pura).
+- Detalhe funcional: [DASHBOARD_GUIDE.md](./DASHBOARD_GUIDE.md).
+
 ## Documentação histórica
 
 [01-foundation/DELIVERABLE-1-ARCHITECTURE.md](./01-foundation/DELIVERABLE-1-ARCHITECTURE.md) descreve a primeira iteração; este ficheiro substitui path `packages/` / `apps/` / `data/`.
@@ -59,9 +81,9 @@ A UI escuta em **127.0.0.1**. Não há requisito de exposição pública. Ver [L
 - **Status Note (Historical vs Current):**
   - O hotspot R-005 (`appsecCtfPlatform.ts` como god service) foi **fechado** e está documentado em `docs/R005_FINAL_CLOSURE_REPORT.md`.
   - Este documento reflete estado atual; análises que citam o hotspot aberto devem ser lidas como snapshot histórico da auditoria.
-- Dívida arquitetural remanescente:
-  - modularização incremental do frontend local (`ui/localhost-ui/src/public/app.js`);
-  - clarificação/contrato explícito de consumo do leaderboard (store incremental vs read-model derivado);
-  - endurecimento de contratos tipados em fronteiras CLI/workshop;
-  - hardening incremental de execução dinâmica de validators/plugins.
-- A base segue funcional e testada, mas "estrita" Clean Architecture continua em evolução controlada.
+- Dívida / evolução remanescente (honesta):
+  - UI local: `app.js` ainda concentra orquestração e wiring; módulos `apiClient.js`, `router.js` e `views.js` já isolam responsabilidades (evolução opcional: menos wiring no ficheiro principal).
+  - Leaderboard: contrato de **consumo externo** fechado (read-model `LeaderboardView`, ADR-010); `leaderboard-store` permanece mecanismo interno de submissão — não é ambiguidade pendente, é separação de papéis.
+  - Tipagem: cortes principais em CLI/workshop/submissão (PA-007/PA-008); inventário residual em `docs/PA006_CLI_WORKSHOP_TYPING_INVENTORY.md` se se quiser continuar a reduzir `any`.
+  - Execução dinâmica: timeouts e erros por fase (PA-010); modelo de segurança e **não**-garantias em `docs/PA011_VALIDATOR_PLUGIN_SECURITY_MODEL.md`.
+- A base segue funcional e testada; Clean Architecture estrita continua em **evolução controlada**, não em estado “final”.

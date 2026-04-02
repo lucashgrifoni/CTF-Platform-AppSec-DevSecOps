@@ -15,6 +15,7 @@
   "validator": {
     "entry": "validator.js",
     "validatorId": "api-bola-ownership-check"
-  }
+  },
+  "labTargetProjectId": "api-bola-lab-v1"
 }
 

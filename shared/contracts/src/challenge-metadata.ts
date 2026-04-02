@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { ChallengeIdSchema, ProjectIdSchema } from "./ids";
+import { LabTargetProjectIdSchema } from "./lab-target";
 import {
   ChallengeCategorySchema,
   ChallengeStatusSchema,
@@ -25,6 +26,8 @@ export const ChallengeManifestSchema = z
       entry: z.string().min(1),
       validatorId: z.string().min(1).optional(),
     }),
+    /** Opcional: projecto alvo em `projects/lab-targets/<id>/` (laboratório local). */
+    labTargetProjectId: LabTargetProjectIdSchema.optional(),
   })
   .superRefine((v, ctx) => {
     if (v.technicalTags.length > 32) {

@@ -12,6 +12,10 @@ O arquivo `lib/pathResolver.js` contém uma implementação vulnerável.
 2. Reescreva a função para resolver o caminho de forma segura (por exemplo, usando `path.resolve`).
 3. Garanta que o caminho resolvido ainda está dentro de `baseDir` antes de permitir acesso.
 
+## Código de referência (lab target)
+
+- Projecto alvo relacionado: `projects/lab-targets/path-traversal-lab-v1/` (cenário de leitura; não substitui o fix no `starter/`).
+
 ## Como validar
 
 - Use a CLI para iniciar e validar o challenge.

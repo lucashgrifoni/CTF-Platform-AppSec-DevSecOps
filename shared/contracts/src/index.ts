@@ -5,6 +5,7 @@ export * from "./findings";
 export * from "./phase-validation";
 export * from "./validation-result";
 export * from "./challenge-metadata";
+export * from "./lab-target";
 export * from "./matrix";
 export * from "./matrix-integrity";
 export * from "./evidence-bundle";

@@ -90,7 +90,7 @@ Registro **conciso** de decisões que guiam implementação incremental. Cada en
 
 **Decisão:** Conteúdo versionado sob `projects/challenges/`; `projects/catalog/master-challenge-matrix.json` lista inventário; `templates/` para cópia segura.
 
-**Consequências:** CI pode validar integridade referencial (`scripts/validate-catalog.mjs` e evoluções).
+**Consequências:** CI pode validar integridade referencial (`scripts/validate-catalog.ts` — matriz via `checkMasterMatrixIntegrity` e pastas `projects/challenges/<id>`; `scripts/quality-check.ts` para packages completos).
 
 ---
 

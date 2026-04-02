@@ -12,7 +12,7 @@ export function checkMasterMatrixIntegrity(raw: unknown): MatrixIntegrityResult 
   let data: MasterChallengeMatrixParsed;
   try {
     data = parseMasterChallengeMatrix(raw);
-  } catch (e) {
+  } catch (e: unknown) {
     return {
       ok: false,
       errors: [e instanceof Error ? e.message : String(e)],

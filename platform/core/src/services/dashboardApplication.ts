@@ -12,8 +12,8 @@ async function readProfiles(stateDir: string): Promise<Profile[]> {
     const raw = JSON.parse(await fs.readFile(profilesPath(stateDir), "utf8"));
     const list = Array.isArray(raw) ? raw : [];
     return list.map((p) => ProfileSchema.parse(p));
-  } catch (e: any) {
-    if (e?.code === "ENOENT") return [];
+  } catch (e: unknown) {
+    if ((e as { code?: string } | null | undefined)?.code === "ENOENT") return [];
     throw e;
   }
 }
