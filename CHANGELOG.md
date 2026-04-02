@@ -8,6 +8,25 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/) e o versionament
 
 _Nada planeado._
 
+## [2.0.0] — 2026-03-30
+
+### Added
+
+- **CY6-002:** lab target `mass-assignment-lab-v1` ↔ `api-security-02` (`projects/lab-targets/mass-assignment-lab-v1/`).
+- Artefactos de reconciliação e continuidade: `docs/POST_V1_RELEASE_DOC_RECONCILIATION.md`, `docs/CURRENT_METRICS_RECONCILIATION.md`, `docs/TECHNICAL_DEBT_RECONCILIATION_POST_PA021.md`, `docs/ROADMAP_THEME_BOUNDARIES.md`, `docs/CY6_002_EXECUTION_REPORT.md`, `docs/CY6_003_HANDOFF.md`, `docs/GENERAL_PROJECT_RAY_X_ACTION_REPORT.md`.
+- Testes **E2E** da UI localhost com **Playwright** (`e2e/ui-localhost.spec.ts`, `playwright.config.ts`); scripts `npm run test:e2e`, `test:e2e:ui`, `test:e2e:install`; job CI `e2e-ui-localhost` (Ubuntu + Chromium).
+- Documentação em `docs/UI_GUIDE.md` e `docs/UI_REFINEMENT_VALIDATION.md`.
+
+### Changed
+
+- Documentos de release **v0.2.0** / strict GO: banners de arquivo + verdade actual (`STRICT_GO_FINAL_REPORT`, `FINAL_RELEASE_*`, `L10_FINAL_CLOSURE`, `LAUNCH_BLOCKER_REMEDIATION_LOG`, `TAG_V0_2_0_RELEASE_STEPS`, `UI_SMOKE_CHECKLIST_V0_2_0`).
+- `docs/CURRENT_PROJECT_STATE.md`: métricas Vitest **25** ficheiros / **52** testes; remissão a `CURRENT_METRICS_RECONCILIATION.md`.
+- `docs/FINAL_TECHNICAL_DEBT_REGISTER.md`: apêndice de reconciliação pós-PA021.
+- `README.md`: **cinco** desafios com lab target; `projects/lab-targets/README.md`, `FINAL_LAUNCH_CHECKLIST.md` alinhados.
+- `docs/NEXT_CONTINUATION_POINT.md`, `docs/V6_EXECUTION_BACKLOG.md`, `docs/NEXT_ENGINEERING_CYCLE_PLAN_V6.md`, `docs/ROADMAP.md` (ligação a limites V6).
+- `ui/localhost-ui/src/server.ts`: CORS permite `Origin` em `127.0.0.1`/`localhost` na **mesma porta** que `PORT` (suporta E2E em 3100 sem colidir com UI manual em 3000).
+- `package.json`: versão **2.0.0**.
+
 ## [1.0.0] — 2026-03-30
 
 ### Added

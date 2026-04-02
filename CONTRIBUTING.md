@@ -23,6 +23,7 @@ Obrigado por considerar contribuir. Este projeto é **lab-only** e **defensivo**
 - `npm run typecheck` — contrato de tipos
 - `npm run test` — regressão funcional
 - `npm run format:check` — consistência de formatação
+- `npm run test:e2e` — E2E da UI localhost (Playwright; requer `npm run test:e2e:install` na primeira vez). O CI executa estes testes no job `e2e-ui-localhost` (não faz parte de `ci:check` local para manter o ciclo rápido).
 
 Atalho recomendado: `npm run ci:check`
 

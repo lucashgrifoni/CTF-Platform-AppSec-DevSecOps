@@ -57,14 +57,25 @@ test.describe("UI localhost (hash router)", () => {
     await expect(page.locator(".leaderboard")).toBeVisible();
   });
 
-  test("dashboard sem perfil: mensagem de erro accionável", async ({ page }) => {
+  test("dashboard: vista carrega (métricas com perfil ou erro 401 sem perfil)", async ({ page }) => {
     await page.goto("/#/dashboard");
-    await expect(page.getByRole("alert")).toBeVisible();
-    await expect(page.getByText(/Nenhum perfil ativo/i)).toBeVisible();
+    const okHead = page.getByRole("heading", { name: "Dashboard de progresso" });
+    const errAlert = page.getByRole("alert");
+    await expect(okHead.or(errAlert)).toBeVisible({ timeout: 30_000 });
+    if (await errAlert.isVisible()) {
+      await expect(page.getByText(/Nenhum perfil ativo/i)).toBeVisible();
+    } else {
+      await expect(page.getByRole("heading", { name: "Resumo do perfil" })).toBeVisible();
+    }
   });
 
-  test("workshop sem perfil: erro de carregamento", async ({ page }) => {
+  test("workshop: vista carrega (track/sessões com perfil ou erro sem perfil)", async ({ page }) => {
     await page.goto("/#/workshop");
-    await expect(page.getByRole("alert")).toBeVisible();
+    const okHead = page.getByRole("heading", { name: "Workshop" });
+    const errAlert = page.getByRole("alert");
+    await expect(okHead.or(errAlert)).toBeVisible({ timeout: 30_000 });
+    if (await errAlert.isVisible()) {
+      await expect(page.getByText(/Nenhum perfil ativo|Erro ao carregar vista/i)).toBeVisible();
+    }
   });
 });

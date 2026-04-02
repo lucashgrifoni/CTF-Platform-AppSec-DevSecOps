@@ -57,6 +57,6 @@ npm run validate-catalog
 
 Monorepo funcional **local-first / lab-only**: bootstrap, catálogo em `projects/catalog/master-challenge-matrix.json` com **10** projectos lógicos e **120** desafios em estado **`published`** (pacotes em `projects/challenges/<id>/`), validação em camadas, scoring local, leaderboard e dashboard no âmbito documentado, CLI e UI **localhost**. Classificação de maturidade: **evolução controlada verificável** — ver [docs/FINAL_RELEASE_READINESS_ASSESSMENT.md](docs/FINAL_RELEASE_READINESS_ASSESSMENT.md) e [docs/WHAT_EXISTS_WHAT_DOES_NOT.md](docs/WHAT_EXISTS_WHAT_DOES_NOT.md); **não** produto enterprise nem SaaS.
 
-**Lab targets (opcional):** **quatro** desafios têm código de referência adicional em `projects/lab-targets/` ligado por `labTargetProjectId` (lista em [projects/lab-targets/README.md](projects/lab-targets/README.md)). Os restantes desafios usam apenas o pacote starter + validador; isso **não** implica conteúdo em falta no catálogo.
+**Lab targets (opcional):** **cinco** desafios têm código de referência adicional em `projects/lab-targets/` ligado por `labTargetProjectId` (lista em [projects/lab-targets/README.md](projects/lab-targets/README.md)). Os restantes desafios usam apenas o pacote starter + validador; isso **não** implica conteúdo em falta no catálogo.
 
 Itens futuros estão no [docs/ROADMAP.md](docs/ROADMAP.md) sem serem apresentados como concluídos.

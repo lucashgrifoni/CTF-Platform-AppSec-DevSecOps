@@ -510,7 +510,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "mass-assignment-lab-v1"
     },
     {
       "id": "api-security-03",

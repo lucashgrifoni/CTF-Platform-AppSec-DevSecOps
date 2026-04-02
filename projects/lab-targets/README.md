@@ -14,4 +14,5 @@ Projectos de código **fictícios / educativos** usados como alvo de leitura ou 
 | `web-output-encoding-lab-v1` | `web-monolith-02` |
 | `api-bola-lab-v1` | `api-security-01` |
 | `reflected-xss-lab-v1` | `web-monolith-03` |
+| `mass-assignment-lab-v1` | `api-security-02` |
 

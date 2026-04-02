@@ -11,7 +11,14 @@
 
 - **Documentação:** `docs/UI_LOCALHOST_DESIGN_SYSTEM.md` (cores da paleta oficial, espaçamento, padrões de botão/cartão/alerts).
 - **Implementação:** `ui/localhost-ui/src/public/styles.css` — custom properties em `:root` e classes reutilizáveis; sem framework CSS adicional.
-- **Design system localhost:** `docs/UI_LOCALHOST_DESIGN_SYSTEM.md`.
+
+## Testes E2E (Playwright)
+
+- **Comando:** `npm run test:e2e` — sobe a UI em `127.0.0.1:3100` (via `webServer` do Playwright) e executa `e2e/ui-localhost.spec.ts`.
+- **Instalação do Chromium (uma vez por máquina/CI):** `npm run test:e2e:install`.
+- **Modo UI interactivo:** `npm run test:e2e:ui`.
+- **CORS:** o servidor aceita `Origin` correspondente à porta efectiva (`PORT`); necessário para o browser falar com a API na mesma origem em portas ≠ 3000.
+- **Validação / relatório:** `docs/UI_REFINEMENT_VALIDATION.md`.
 
 ## Princípio
 
