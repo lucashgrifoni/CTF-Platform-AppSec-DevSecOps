@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "session-fixation-no-rotate-lab-v1",
+  "title": "Login sem rotação de id de sessão (fixação)",
+  "description": "Referência educativa para identity-session-02: após autenticação bem-sucedida mantém-se o mesmo session id pré-login. Apenas ambiente local controlado.",
+  "linkedChallengeIds": ["identity-session-02"]
+}

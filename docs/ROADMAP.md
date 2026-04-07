@@ -4,6 +4,8 @@ Itens **não reclamados** como concluídos até estarem no código e testados.
 
 **Limites V6 vs temas médio/longo prazo:** [`ROADMAP_THEME_BOUNDARIES.md`](./ROADMAP_THEME_BOUNDARIES.md) — lab-target slices **não** substituem políticas no manifest, sandbox OS, workshop avançado nem CY3-003 sem critérios.
 
+**Alvo de release (planeamento):** **v3.0.0** — higiene **H1** antes de **CY6-004** — [`V3_TRANSITION_REPORT.md`](./V3_TRANSITION_REPORT.md).
+
 ## Curto prazo
 
 - [x] Cobertura E2E dos `published` no loop `start -> validate -> validate-full -> score -> submit` com projeções (`leaderboard`/`dashboard`).

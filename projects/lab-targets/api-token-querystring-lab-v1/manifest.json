@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "api-token-querystring-lab-v1",
+  "title": "Token de API lido da query string",
+  "description": "Referência educativa para api-security-04: credencial (token) aceite via parâmetro de URL em vez de cabeçalho Authorization ou corpo seguro — risco de leakage em logs, historial e Referer. Apenas função pura em laboratório; não valida assinatura nem expiração.",
+  "linkedChallengeIds": ["api-security-04"]
+}

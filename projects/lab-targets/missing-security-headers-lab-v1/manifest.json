@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "missing-security-headers-lab-v1",
+  "title": "Baseline de cabeçalhos de segurança incompleto",
+  "description": "Referência educativa para web-monolith-10: conjunto de cabeçalhos HTTP omitindo defesas habituais (HSTS, CSP, frame control, MIME sniffing). Apenas objecto de leitura em laboratório; não envia resposta HTTP.",
+  "linkedChallengeIds": ["web-monolith-10"]
+}

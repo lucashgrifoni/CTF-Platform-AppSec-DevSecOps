@@ -2,6 +2,10 @@
 
 Challenge focado em reduzir risco de session fixation em fluxo de autenticação.
 
+## Código de referência (lab target)
+
+- Projecto alvo relacionado: `projects/lab-targets/session-fixation-no-rotate-lab-v1/` (cenário de leitura; o trabalho principal permanece no `starter/`).
+
 ## Objetivo
 
 - Identificar quando uma sessão pré-login pode ser reaproveitada.

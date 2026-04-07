@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "unsafe-json-parse-lab-v1",
+  "title": "Parse de corpo JSON sem validação de esquema",
+  "description": "Referência educativa para web-monolith-09: deserialização de entrada não confiável com JSON.parse sem schema, allowlist de chaves ou verificação de tipos — risco de lógica insegura e confusão de tipos a jusante. Apenas função pura em laboratório; não persiste dados.",
+  "linkedChallengeIds": ["web-monolith-09"]
+}

@@ -287,7 +287,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "ssrf-unsafe-fetch-lab-v1"
     },
     {
       "id": "web-monolith-05",
@@ -309,7 +310,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "csrf-missing-token-lab-v1"
     },
     {
       "id": "web-monolith-06",
@@ -331,7 +333,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "unsafe-upload-filename-lab-v1"
     },
     {
       "id": "web-monolith-07",
@@ -353,7 +356,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "sql-string-concat-lab-v1"
     },
     {
       "id": "web-monolith-08",
@@ -375,7 +379,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "open-redirect-query-lab-v1"
     },
     {
       "id": "web-monolith-09",
@@ -397,7 +402,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "unsafe-json-parse-lab-v1"
     },
     {
       "id": "web-monolith-10",
@@ -419,7 +425,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "missing-security-headers-lab-v1"
     },
     {
       "id": "web-monolith-11",
@@ -441,7 +448,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "ssr-overexposed-context-lab-v1"
     },
     {
       "id": "web-monolith-12",
@@ -463,7 +471,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "dependency-audit-gate-weak-lab-v1"
     },
     {
       "id": "api-security-01",
@@ -533,7 +542,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "no-rate-limit-lab-v1"
     },
     {
       "id": "api-security-04",
@@ -555,7 +565,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "api-token-querystring-lab-v1"
     },
     {
       "id": "api-security-05",
@@ -753,7 +764,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "session-cookie-flags-lab-v1"
     },
     {
       "id": "identity-session-02",
@@ -775,7 +787,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "session-fixation-no-rotate-lab-v1"
     },
     {
       "id": "identity-session-03",

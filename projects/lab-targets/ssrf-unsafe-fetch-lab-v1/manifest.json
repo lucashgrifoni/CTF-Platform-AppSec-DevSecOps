@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "ssrf-unsafe-fetch-lab-v1",
+  "title": "Destino de fetch derivado de input sem allowlist (SSRF)",
+  "description": "Referência educativa para web-monolith-04: URL de pedido aceite do utilizador sem validação de host nem hardening DNS. Apenas leitura em laboratório; não executa rede real.",
+  "linkedChallengeIds": ["web-monolith-04"]
+}

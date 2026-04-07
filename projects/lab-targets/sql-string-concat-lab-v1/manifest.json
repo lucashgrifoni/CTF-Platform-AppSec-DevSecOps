@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "sql-string-concat-lab-v1",
+  "title": "SQL por concatenação de strings (sem parametrização)",
+  "description": "Referência educativa para web-monolith-07: consulta SQL montada por interpolação/concatenação de entrada do pedido, sem placeholders nem prepared statements. Apenas geração de string em laboratório; não executa contra base de dados.",
+  "linkedChallengeIds": ["web-monolith-07"]
+}

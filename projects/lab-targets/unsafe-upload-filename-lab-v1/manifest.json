@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "unsafe-upload-filename-lab-v1",
+  "title": "Upload com caminho derivado do nome do cliente (sem validação)",
+  "description": "Referência educativa para web-monolith-06: caminho de armazenamento construído a partir do nome de ficheiro fornecido pelo utilizador sem sanitização, allowlist de extensão ou verificação de conteúdo. Apenas leitura em laboratório; não grava ficheiros.",
+  "linkedChallengeIds": ["web-monolith-06"]
+}

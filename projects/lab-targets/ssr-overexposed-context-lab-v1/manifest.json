@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "ssr-overexposed-context-lab-v1",
+  "title": "Contexto SSR com objecto de domínio completo",
+  "description": "Referência educativa para web-monolith-11: o contexto passado ao motor de templates inclui o registo de utilizador (ou DTO) inteiro sem projeção nem allowlist — risco de data leakage no HTML serializado. Apenas função pura em laboratório; não renderiza templates.",
+  "linkedChallengeIds": ["web-monolith-11"]
+}

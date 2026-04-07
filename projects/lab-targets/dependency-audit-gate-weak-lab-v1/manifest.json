@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "dependency-audit-gate-weak-lab-v1",
+  "title": "Política de gate que trata avisos de supply chain como ruído",
+  "description": "Referência educativa para web-monolith-12: lógica fictícia de ‘triage’ que filtra ou ignora achados de auditoria sem fluxo de remediação — risco de manter CVEs conhecidos. Apenas função pura em laboratório; não altera package.json nem lockfile do monorepo.",
+  "linkedChallengeIds": ["web-monolith-12"]
+}

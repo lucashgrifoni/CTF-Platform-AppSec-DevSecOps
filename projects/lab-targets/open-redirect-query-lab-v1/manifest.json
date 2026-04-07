@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "open-redirect-query-lab-v1",
+  "title": "Redirect para URL do parâmetro sem allowlist",
+  "description": "Referência educativa para web-monolith-08: destino de redireccionamento tomado de parâmetro do pedido sem validação de host, esquema ou caminho permitido. Apenas lógica de resolução em laboratório; não emite cabeçalhos HTTP.",
+  "linkedChallengeIds": ["web-monolith-08"]
+}

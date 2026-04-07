@@ -22,6 +22,10 @@ Inclua:
 - Não fornecemos suporte para usar os materiais contra sistemas sem autorização.
 - Não aceitamos relatórios de “como explorar” infra-estruturas reais usando este repo.
 
+## Dependências e alertas (Dependabot / npm audit)
+
+O repositório pode apresentar **avisos** no GitHub (**Dependabot**) ou em `npm audit`. **Não** assuma “zero vulnerabilidades” só porque o produto é lab-only — ver triagem em [**docs/DEPENDABOT_TRIAGE_v2_0_0.md**](docs/DEPENDABOT_TRIAGE_v2_0_0.md). A **sequência de remediação** planeada para o próximo marco (**v3.0.0**) está em [**docs/V3_EXECUTION_ORDER.md**](docs/V3_EXECUTION_ORDER.md) e [**docs/H1_PREPARATION_PLAN.md**](docs/H1_PREPARATION_PLAN.md).
+
 ## Relação com [docs/SECURITY_GUARDRAILS.md](docs/SECURITY_GUARDRAILS.md)
 
 Os guardrails explicam limites éticos e técnicos do laboratório; leia-os antes de contribuir com conteúdo ou código.

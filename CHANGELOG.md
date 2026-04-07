@@ -6,7 +6,33 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/) e o versionament
 
 ## [Unreleased]
 
-_Nada planeado._
+### Added
+
+- **CY6-016:** lab target `api-token-querystring-lab-v1` ↔ `api-security-04` (`projects/lab-targets/api-token-querystring-lab-v1/`); relatório `docs/CY6_016_EXECUTION_REPORT.md`.
+- **CY6-015:** lab target `dependency-audit-gate-weak-lab-v1` ↔ `web-monolith-12` (`projects/lab-targets/dependency-audit-gate-weak-lab-v1/`); relatório `docs/CY6_015_EXECUTION_REPORT.md`.
+- **CY6-014:** lab target `ssr-overexposed-context-lab-v1` ↔ `web-monolith-11` (`projects/lab-targets/ssr-overexposed-context-lab-v1/`); relatório `docs/CY6_014_EXECUTION_REPORT.md`.
+- **CY6-013:** lab target `missing-security-headers-lab-v1` ↔ `web-monolith-10` (`projects/lab-targets/missing-security-headers-lab-v1/`); relatório `docs/CY6_013_EXECUTION_REPORT.md`.
+- **CY6-012:** lab target `unsafe-json-parse-lab-v1` ↔ `web-monolith-09` (`projects/lab-targets/unsafe-json-parse-lab-v1/`); relatório `docs/CY6_012_EXECUTION_REPORT.md`.
+- **CY6-011:** lab target `open-redirect-query-lab-v1` ↔ `web-monolith-08` (`projects/lab-targets/open-redirect-query-lab-v1/`); relatório `docs/CY6_011_EXECUTION_REPORT.md`.
+- **CY6-010:** lab target `sql-string-concat-lab-v1` ↔ `web-monolith-07` (`projects/lab-targets/sql-string-concat-lab-v1/`); relatório `docs/CY6_010_EXECUTION_REPORT.md`.
+- **CY6-009:** lab target `unsafe-upload-filename-lab-v1` ↔ `web-monolith-06` (`projects/lab-targets/unsafe-upload-filename-lab-v1/`); relatório `docs/CY6_009_EXECUTION_REPORT.md`.
+- **CY6-008:** lab target `csrf-missing-token-lab-v1` ↔ `web-monolith-05` (`projects/lab-targets/csrf-missing-token-lab-v1/`); relatório `docs/CY6_008_EXECUTION_REPORT.md`.
+- **CY6-007:** lab target `session-fixation-no-rotate-lab-v1` ↔ `identity-session-02` (`projects/lab-targets/session-fixation-no-rotate-lab-v1/`); relatório `docs/CY6_007_EXECUTION_REPORT.md`.
+- **CY6-006:** lab target `ssrf-unsafe-fetch-lab-v1` ↔ `web-monolith-04` (`projects/lab-targets/ssrf-unsafe-fetch-lab-v1/`); relatório `docs/CY6_006_EXECUTION_REPORT.md`.
+- **CY6-005:** lab target `no-rate-limit-lab-v1` ↔ `api-security-03` (`projects/lab-targets/no-rate-limit-lab-v1/`); relatório `docs/CY6_005_EXECUTION_REPORT.md`.
+- **CY6-004:** lab target `session-cookie-flags-lab-v1` ↔ `identity-session-01` (`projects/lab-targets/session-cookie-flags-lab-v1/`); relatório `docs/CY6_004_EXECUTION_REPORT.md`.
+- **Planeamento v3.0.0:** estado de preparação (`docs/V3_RELEASE_PREPARATION_STATE.md`), âmbito e critérios (`docs/V3_SCOPE.md`, `docs/V3_SUCCESS_CRITERIA.md`, `docs/V3_RELEASE_THEMES.md`), ordem de execução H1→CY6-004→release (`docs/V3_EXECUTION_ORDER.md`), plano **H1** (`docs/H1_PREPARATION_PLAN.md`), relatório de transição (`docs/V3_TRANSITION_REPORT.md`).
+- Pós-release **v2.0.0** (higiene documental, **não** tratada como publicação imediata): triagem Dependabot (`docs/DEPENDABOT_TRIAGE_v2_0_0.md`), higiene (`docs/POST_RELEASE_HYGIENE_v2_0_0.md`), notas/checklist v2.0.0 **de referência** (`docs/FINAL_PUBLIC_RELEASE_NOTES_v2_0_0.md`, `docs/RELEASE_PUBLICATION_CHECKLIST_v2_0_0.md`), política de smoke (`docs/RELEASE_SMOKE_POLICY.md`), disciplina (`docs/NEXT_CYCLE_DISCIPLINE.md`), plano CY6-004 (`docs/CY6_004_PREPARATION_PLAN.md`), relatório pós-release v2 (`docs/POST_RELEASE_ACTION_REPORT_v2_0_0.md`).
+
+### Changed
+
+- **Estratégia:** **adiados** commit/push/publicação imediata da linha de higiene; **alvo de release activo** documental: **v3.0.0**; **H1** antes de **CY6-004** (`docs/NEXT_CONTINUATION_POINT.md`, `docs/V6_EXECUTION_BACKLOG.md`).
+- `README.md`, `projects/lab-targets/README.md`: **dezoito** desafios com lab target após CY6-016.
+
+### Fixed
+
+- **H1 (v3):** `path-to-regexp` **0.1.13** via `overrides` no `package.json` — mitiga [GHSA-37ch-88jc-xwx2](https://github.com/advisories/GHSA-37ch-88jc-xwx2); Express mantém-se em **4.x**. Ver `docs/H1_EXECUTION_REPORT.md`.
+- **H2 (v3):** `vitest` **^3.2.4** (de **2.x**) — cadeia **Vite/esbuild** actualizada; `npm audit` **0** no root. Ver `docs/H2_EXECUTION_REPORT.md`.
 
 ## [2.0.0] — 2026-03-30
 
