@@ -18,5 +18,6 @@
   "validationType": "static_analysis",
   "validator": {
     "entry": "validator.js"
-  }
+  },
+  "labTargetProjectId": "policies-as-code-gate-noop-lab-v1"
 }

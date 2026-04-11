@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "debit-check-then-act-race-lab-v1",
+  "title": "Débito check-then-act sem atomicidade (double spend)",
+  "description": "Referência educativa para business-logic-01: o saldo é lido, comparado e só depois actualizado — padrão TOCTOU que permite duas débitos concorrentes quando não há transacção única, lock ou idempotência. Laboratório local (objecto em memória).",
+  "linkedChallengeIds": ["business-logic-01"]
+}

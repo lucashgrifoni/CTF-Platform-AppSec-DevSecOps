@@ -18,5 +18,6 @@
   "validationType": "static_analysis",
   "validator": {
     "entry": "validator.js"
-  }
+  },
+  "labTargetProjectId": "pod-security-privileged-hostpath-weak-lab-v1"
 }

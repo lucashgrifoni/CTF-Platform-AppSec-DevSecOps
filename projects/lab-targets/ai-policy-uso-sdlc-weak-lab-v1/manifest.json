@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "ai-policy-uso-sdlc-weak-lab-v1",
+  "title": "Policy: uso de IA no SDLC (referência fraca)",
+  "description": "Sem política definida para uso de IA no SDLC. Mitigação: definir policy de uso com checkpoints e accountability.",
+  "linkedChallengeIds": [
+    "ai-security-03"
+  ]
+}

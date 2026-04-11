@@ -2,6 +2,10 @@
 
 Challenge focado em abuso de regra de negócio por empilhamento indevido de cupons.
 
+## Código de referência (lab target)
+
+- Projecto alvo relacionado: `projects/lab-targets/coupon-stacking-lab-v1/` (cenário de leitura; o trabalho principal permanece no `starter/`).
+
 ## Objetivo
 
 - Identificar bypass de regra de desconto.
@@ -11,5 +15,5 @@ Challenge focado em abuso de regra de negócio por empilhamento indevido de cupo
 ## Evidência esperada
 
 - Cenário de abuso (stacking) e impacto em preço final.
-- Regra de bloqueio/limite explicitada.
+- **Business rule** de bloqueio/limite explicitada (tecto de desconto, exclusividade entre cupões).
 - Teste de regressão para impedir recidiva do bug.

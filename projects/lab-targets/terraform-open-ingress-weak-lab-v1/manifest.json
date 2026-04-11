@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "terraform-open-ingress-weak-lab-v1",
+  "title": "IaC (Terraform): security group com ingress 0.0.0.0/0",
+  "description": "Referência educativa para iac-security-02: regra de ingress aberta ao mundo em HCL estilo Terraform. Mitigação: restringir CIDR (least privilege), revisão policy-as-code e gates em PR.",
+  "linkedChallengeIds": ["iac-security-02"]
+}

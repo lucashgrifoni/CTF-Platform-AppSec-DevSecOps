@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "gateway-policy-bypass-lab-v1",
+  "title": "Pacote de policies do gateway como no-op",
+  "description": "Referência educativa para api-security-12: decisão de gateway ignora o policy pack e autoriza qualquer pedido. Função pura em laboratório; não implementa proxy, WAF ou integração com fornecedor.",
+  "linkedChallengeIds": ["api-security-12"]
+}

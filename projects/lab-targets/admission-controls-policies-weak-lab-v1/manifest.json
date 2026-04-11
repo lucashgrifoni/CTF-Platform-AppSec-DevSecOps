@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "admission-controls-policies-weak-lab-v1",
+  "title": "Admission controls: policies básicas (referência fraca)",
+  "description": "Sem admission controls ativos. Mitigação: ativar admission controls com policies básicas.",
+  "linkedChallengeIds": [
+    "k8s-container-06"
+  ]
+}

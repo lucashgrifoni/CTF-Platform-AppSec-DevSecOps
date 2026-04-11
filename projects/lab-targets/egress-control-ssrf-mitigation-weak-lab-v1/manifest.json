@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "egress-control-ssrf-mitigation-weak-lab-v1",
+  "title": "Egress control + SSRF mitigation (referência fraca)",
+  "description": "Sem NetworkPolicy de egress; sem proteção SSRF para endpoints internos. Mitigação: aplicar egress control e SSRF mitigation.",
+  "linkedChallengeIds": [
+    "k8s-container-11"
+  ]
+}

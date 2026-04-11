@@ -18,5 +18,6 @@
   "validationType": "static_analysis",
   "validator": {
     "entry": "validator.js"
-  }
+  },
+  "labTargetProjectId": "threat-modeling-ai-assisted-weak-lab-v1"
 }

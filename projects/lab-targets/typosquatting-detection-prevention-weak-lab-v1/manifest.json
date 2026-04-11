@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "typosquatting-detection-prevention-weak-lab-v1",
+  "title": "Typosquatting: detecção e prevenção (referência fraca)",
+  "description": "Sem controlos de detecção e prevenção de typosquatting. Mitigação: implementar detecção e prevenção no pipeline.",
+  "linkedChallengeIds": [
+    "supply-chain-02"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "tls-min-version-ciphers-weak-lab-v1",
+  "title": "TLS config: versão mínima e ciphers fracos (referência fraca)",
+  "description": "Referência educativa para iac-security-10: configuração TLS sem min version forçada e com ciphers fracos habilitados. Mitigação: definir minProtocolVersion TLSv1.2 (ou TLSv1.3), remover ciphers obsoletos (RC4, DES, 3DES, NULL), validar com scan externo.",
+  "linkedChallengeIds": ["iac-security-10"]
+}

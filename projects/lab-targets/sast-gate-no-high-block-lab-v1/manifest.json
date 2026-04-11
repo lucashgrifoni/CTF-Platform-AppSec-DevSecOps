@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "sast-gate-no-high-block-lab-v1",
+  "title": "CI: SAST sem falha em severidade high (config fraca)",
+  "description": "Referência educativa para cicd-security-06: gate ignora findings de prioridade alta para evitar fricção, em vez de afinar regras e baseline. Mitigação: política explícita por severidade; triagem de falsos positivos documentada; falhar pipeline em high/critical acordados.",
+  "linkedChallengeIds": ["cicd-security-06"]
+}

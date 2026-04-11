@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "abuse-case-pack-happy-only-lab-v1",
+  "title": "Negative testing: pack de abuse cases só documentado (happy path na CI)",
+  "description": "Referência educativa para business-logic-12: cenários de abuso listados mas não executados na suíte; a CI corre apenas casos positivos. Mitigação: property/fuzz mínimo, testes negativos por história de abuso, gates que falham quando falta cobertura de abuse cases.",
+  "linkedChallengeIds": ["business-logic-12"]
+}

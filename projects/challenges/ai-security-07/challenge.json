@@ -18,5 +18,6 @@
   "validationType": "static_analysis",
   "validator": {
     "entry": "validator.js"
-  }
+  },
+  "labTargetProjectId": "model-output-injection-sanitization-weak-lab-v1"
 }

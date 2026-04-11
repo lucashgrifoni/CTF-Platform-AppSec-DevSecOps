@@ -18,5 +18,6 @@
   "validationType": "static_analysis",
   "validator": {
     "entry": "validator.js"
-  }
+  },
+  "labTargetProjectId": "gateway-policy-bypass-lab-v1"
 }

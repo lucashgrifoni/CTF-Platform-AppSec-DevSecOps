@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "refund-double-apply-lab-v1",
+  "title": "Reembolso sem idempotência nem trilha de auditoria",
+  "description": "Referência educativa para business-logic-07: créditos de refund acumulam-se por encomenda sem verificar elegibilidade, duplicados ou estado do pagamento original — abuso por múltiplos pedidos. Falta trilha de auditoria imutável e regras de negócio aplicadas no servidor.",
+  "linkedChallengeIds": ["business-logic-07"]
+}

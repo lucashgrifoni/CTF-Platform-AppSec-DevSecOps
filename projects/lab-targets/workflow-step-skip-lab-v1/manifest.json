@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "workflow-step-skip-lab-v1",
+  "title": "Workflow: transição sem ordem nem estado persistido",
+  "description": "Referência educativa para business-logic-03: o pedido pode saltar para qualquer etapa reconhecida sem verificar a etapa actual persistida no servidor — bypass por step skipping. Correcção típica: state machine server-side com pré-condições e uma única fonte de verdade do fluxo.",
+  "linkedChallengeIds": ["business-logic-03"]
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "threat-modeling-ai-assisted-weak-lab-v1",
+  "title": "Threat modeling: AI-assisted (referência fraca)",
+  "description": "Threat modeling com IA sem revisão humana. Mitigação: adicionar review gates e output estruturado.",
+  "linkedChallengeIds": [
+    "ai-security-04"
+  ]
+}

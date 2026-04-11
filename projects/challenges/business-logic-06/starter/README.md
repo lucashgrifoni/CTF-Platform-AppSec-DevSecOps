@@ -1,9 +1,13 @@
 # Fraud signals: logging e detecção
 
-Objetivo: reforçar prática defensiva deste desafio de forma local e reproduzível.
+Objetivo: definir **fraud signals** acionáveis — **logging** estruturado (sem ruído excessivo nem PII desnecessária) e regras de **detecção** testáveis (velocidade, montante, geografia, etc.).
+
+## Código de referência (lab target)
+
+- Projecto alvo relacionado: `projects/lab-targets/fraud-signals-unstructured-log-lab-v1/` (cenário de leitura; o trabalho principal permanece no `starter/`).
 
 ## Evidência esperada
 
-- Descrição objetiva do cenário e do risco.
-- Proposta de remediação concreta e verificável.
-- Estratégia de hardening com teste de regressão.
+- Catálogo de **signals** relevantes ao negócio e mapa para **logging** + alertas.
+- Desenho de **detecção** (regras, limiares, falsos positivos) e privacidade nos eventos.
+- Teste de regressão para formato de evento e cobertura mínima de regras.

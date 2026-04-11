@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "ai-governance-rastreabilidade-auditoria-weak-lab-v1",
+  "title": "Governança: rastreabilidade e auditoria (referência fraca)",
+  "description": "Decisões de IA sem rastreabilidade nem auditoria. Mitigação: implementar governance com rastreabilidade e auditoria.",
+  "linkedChallengeIds": [
+    "ai-security-12"
+  ]
+}

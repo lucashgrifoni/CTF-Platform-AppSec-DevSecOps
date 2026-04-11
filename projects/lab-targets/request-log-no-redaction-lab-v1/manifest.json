@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "request-log-no-redaction-lab-v1",
+  "title": "Observabilidade sem redacção de pedidos",
+  "description": "Referência educativa para api-security-10: serialização de pedido (cabeçalhos/corpo) para log sem remover PII, tokens ou segredos. Função pura em laboratório; não escreve em disco nem envia a sinks reais.",
+  "linkedChallengeIds": ["api-security-10"]
+}

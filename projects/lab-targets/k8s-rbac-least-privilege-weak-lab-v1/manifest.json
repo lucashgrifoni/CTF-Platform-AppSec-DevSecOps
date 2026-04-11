@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "k8s-rbac-least-privilege-weak-lab-v1",
+  "title": "K8s RBAC: least privilege (referência fraca)",
+  "description": "ClusterRole com wildcard verbs e resources; ServiceAccount ligado a cluster-admin. Mitigação: aplicar RBAC least privilege.",
+  "linkedChallengeIds": [
+    "k8s-container-03"
+  ]
+}

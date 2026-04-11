@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "inventory-oversell-check-then-act-lab-v1",
+  "title": "Stock: reserva check-then-act sem atomicidade (oversell)",
+  "description": "Referência educativa para business-logic-08: o disponível é lido, comparado e só depois decrementado em passos separados — sob pedidos concorrentes, dois fluxos podem reservar a mesma unidade (oversell). Mitigação: transacção única, locking optimista/pessimista, ou fila serializada de reservas.",
+  "linkedChallengeIds": ["business-logic-08"]
+}

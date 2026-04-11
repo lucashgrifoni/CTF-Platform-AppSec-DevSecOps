@@ -1,9 +1,13 @@
 # Limits: per-user quotas e burst
 
-Objetivo: reforçar prática defensiva deste desafio de forma local e reproduzível.
+Objetivo: definir **limits** justos **per user**, com **quotas** claras e política de **burst** (ex.: token bucket ou leaky bucket) verificada no servidor.
+
+## Código de referência (lab target)
+
+- Projecto alvo relacionado: `projects/lab-targets/per-user-quota-burst-lab-v1/` (cenário de leitura; o trabalho principal permanece no `starter/`).
 
 ## Evidência esperada
 
-- Descrição objetiva do cenário e do risco.
-- Proposta de remediação concreta e verificável.
-- Estratégia de hardening com teste de regressão.
+- Cenário de abuso (quota bypass ou **burst** excessivo) e impacto.
+- **Per user** quotas com janela e métricas no servidor (sem confiar no cliente para a janela).
+- Proposta de remediação e teste de regressão.

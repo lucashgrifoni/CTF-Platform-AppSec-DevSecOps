@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "secure-prompt-templates-baseline-weak-lab-v1",
+  "title": "Secure prompt templates: baseline (referência fraca)",
+  "description": "Templates de prompt construídos dinamicamente sem validação de input. Mitigação: estabelecer baseline seguro com validação e sandbox.",
+  "linkedChallengeIds": [
+    "ai-security-10"
+  ]
+}

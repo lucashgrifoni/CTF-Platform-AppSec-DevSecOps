@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "auth-audit-leaks-pii-lab-v1",
+  "title": "Audit de autenticação com PII e segredos em claro",
+  "description": "Referência educativa para identity-session-10: eventos de autenticação são serializados para trilho de audit com email e tentativa de password em texto plano, aumentando exposição em agregadores e backups. Laboratório local (array em memória).",
+  "linkedChallengeIds": ["identity-session-10"]
+}

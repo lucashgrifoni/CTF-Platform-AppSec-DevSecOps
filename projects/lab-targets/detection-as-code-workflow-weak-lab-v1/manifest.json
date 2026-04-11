@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "detection-as-code-workflow-weak-lab-v1",
+  "title": "Detection-as-code: workflow ausente (referência fraca)",
+  "description": "Referência educativa para observability-12: regras de detecção geridas manualmente sem pipeline de detection-as-code — sem versionamento, testes ou CI/CD para as regras. Mitigação: versionar regras em repositório, adicionar testes de detecção, integrar em CI/CD workflow.",
+  "linkedChallengeIds": ["observability-12"]
+}

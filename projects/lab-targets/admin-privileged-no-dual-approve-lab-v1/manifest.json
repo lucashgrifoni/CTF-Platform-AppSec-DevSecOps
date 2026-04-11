@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "admin-privileged-no-dual-approve-lab-v1",
+  "title": "Admin: acção privilegiada sem dual control nem logging de auditoria",
+  "description": "Referência educativa para business-logic-11: um único admin dispara efeito sensível sem segundo aprovador, sem janela de confirmação e sem evento de logging imutável. Mitigação: dual control / maker-checker, tickets de break-glass, trilho de auditoria append-only e alertas.",
+  "linkedChallengeIds": ["business-logic-11"]
+}

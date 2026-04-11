@@ -15,6 +15,7 @@
   "validator": {
     "entry": "validator.js",
     "validatorId": "terraform-open-ingress"
-  }
+  },
+  "labTargetProjectId": "terraform-open-ingress-weak-lab-v1"
 }
 

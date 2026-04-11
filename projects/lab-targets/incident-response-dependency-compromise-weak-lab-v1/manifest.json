@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "incident-response-dependency-compromise-weak-lab-v1",
+  "title": "Incident response: dependency compromise (referência fraca)",
+  "description": "Sem plano de incident response para dependency compromise. Mitigação: definir plano e controlos de detecção e resposta.",
+  "linkedChallengeIds": [
+    "supply-chain-12"
+  ]
+}

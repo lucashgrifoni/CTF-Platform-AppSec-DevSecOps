@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "prompt-hygiene-leakage-secrets-weak-lab-v1",
+  "title": "Prompt hygiene: evitar leakage de secrets (referência fraca)",
+  "description": "Secrets e PII enviados diretamente para o LLM sem sanitização. Mitigação: aplicar prompt hygiene com redaction.",
+  "linkedChallengeIds": [
+    "ai-security-01"
+  ]
+}

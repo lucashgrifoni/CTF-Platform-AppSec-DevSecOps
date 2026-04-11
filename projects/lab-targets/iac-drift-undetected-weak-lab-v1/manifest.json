@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "iac-drift-undetected-weak-lab-v1",
+  "title": "IaC sem detecção activa de drift (referência fraca)",
+  "description": "Referência educativa para iac-security-05: baseline onde alterações na cloud não são comparadas ao código declarado. Mitigação: scans periódicos, plan/apply disciplinado, remediação e gates que negam divergência crítica.",
+  "linkedChallengeIds": ["iac-security-05"]
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "private-registry-config-weak-lab-v1",
+  "title": "Private registry: config segura (referência fraca)",
+  "description": "Registry privado sem TLS, pull anónimo permitido, credenciais hardcoded. Mitigação: aplicar config segura.",
+  "linkedChallengeIds": [
+    "supply-chain-07"
+  ]
+}

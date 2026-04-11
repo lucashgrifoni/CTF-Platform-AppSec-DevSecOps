@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "sso-role-claim-default-admin-lab-v1",
+  "title": "Mapping SSO: default admin quando roles em falta",
+  "description": "Referência educativa para identity-session-12: o mapeamento de claims para papéis da aplicação atribui ['admin'] quando claims de grupo/role estão ausentes ou vazias — escalação por omissão. Laboratório local (objecto plain; sem validação criptográfica de token).",
+  "linkedChallengeIds": ["identity-session-12"]
+}

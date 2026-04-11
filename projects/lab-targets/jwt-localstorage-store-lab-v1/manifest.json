@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "jwt-localstorage-store-lab-v1",
+  "title": "Persistência de JWT em localStorage (XSS-friendly)",
+  "description": "Referência educativa para identity-session-09: o token JWT é guardado num armazenamento equivalente a localStorage, legível por qualquer script na origem — pior opção face a httpOnly cookies ou memória volátil. Laboratório local (API simulada, sem DOM).",
+  "linkedChallengeIds": ["identity-session-09"]
+}

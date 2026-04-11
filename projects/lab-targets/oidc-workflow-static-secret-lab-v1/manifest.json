@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "oidc-workflow-static-secret-lab-v1",
+  "title": "CI: credenciais estáticas em vez de OIDC / tokens de curta duração",
+  "description": "Referência educativa para cicd-security-08: pipeline confia em PAT ou segredo de longa duração no repositório em vez de workload identity (OIDC) com audience e emissor validados. Mitigação: federated credentials; tokens de curta duração; rotação; sem secrets de cloud em variáveis permanentes salvo excepção documentada.",
+  "linkedChallengeIds": ["cicd-security-08"]
+}

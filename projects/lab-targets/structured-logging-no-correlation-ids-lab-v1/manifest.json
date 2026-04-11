@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "structured-logging-no-correlation-ids-lab-v1",
+  "title": "Structured logging: sem correlation IDs (referência fraca)",
+  "description": "Referência educativa para observability-05: logging não-estruturado e sem correlation IDs — impossível rastrear uma request através de múltiplos serviços. Mitigação: adoptar structured logging JSON, propagar X-Correlation-ID / trace_id em todos os logs.",
+  "linkedChallengeIds": ["observability-05"]
+}

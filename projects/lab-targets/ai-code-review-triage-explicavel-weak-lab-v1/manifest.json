@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "ai-code-review-triage-explicavel-weak-lab-v1",
+  "title": "AI code review: triage explicável (referência fraca)",
+  "description": "Output de code review por IA sem raciocínio explicável. Mitigação: exigir rationale, confidence score e evidência.",
+  "linkedChallengeIds": [
+    "ai-security-02"
+  ]
+}

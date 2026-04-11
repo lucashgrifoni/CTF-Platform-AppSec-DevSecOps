@@ -18,5 +18,6 @@
   "validationType": "static_analysis",
   "validator": {
     "entry": "validator.js"
-  }
+  },
+  "labTargetProjectId": "ai-governance-rastreabilidade-auditoria-weak-lab-v1"
 }

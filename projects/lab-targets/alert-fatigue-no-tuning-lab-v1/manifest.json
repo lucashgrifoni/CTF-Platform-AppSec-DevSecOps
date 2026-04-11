@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "alert-fatigue-no-tuning-lab-v1",
+  "title": "Alert fatigue: sem tuning baseline (referência fraca)",
+  "description": "Referência educativa para observability-04: sistema de alertas sem tuning — thresholds genéricos geram alert fatigue, alertas reais são ignorados. Mitigação: definir baseline de ruído, ajustar thresholds por severidade, documentar SLA de resposta por nível.",
+  "linkedChallengeIds": ["observability-04"]
+}

@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "tamper-evident-logs-baseline-weak-lab-v1",
+  "title": "Tamper-evident logs: baseline ausente (referência fraca)",
+  "description": "Referência educativa para observability-06: logs sem protecção contra adulteração — arquivos locais mutáveis, sem hash chain nem forwarding para sink imutável. Mitigação: encaminhar logs para sink write-once, adicionar hash baseline por batch, verificar integridade periodicamente.",
+  "linkedChallengeIds": ["observability-06"]
+}

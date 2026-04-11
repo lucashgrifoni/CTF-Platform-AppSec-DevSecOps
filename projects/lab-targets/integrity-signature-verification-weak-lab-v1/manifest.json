@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "integrity-signature-verification-weak-lab-v1",
+  "title": "Integrity: signature verification (referência fraca)",
+  "description": "Sem verificação de integridade ou assinatura de artefactos. Mitigação: adicionar signature verification e checksum validation.",
+  "linkedChallengeIds": [
+    "supply-chain-08"
+  ]
+}

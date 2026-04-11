@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "dependency-review-policy-pack-weak-lab-v1",
+  "title": "Review de dependências: policy pack (referência fraca)",
+  "description": "Sem policy pack de review de dependências. Mitigação: definir e enforcar policy pack.",
+  "linkedChallengeIds": [
+    "supply-chain-06"
+  ]
+}

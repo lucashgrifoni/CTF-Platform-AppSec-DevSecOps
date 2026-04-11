@@ -1,9 +1,13 @@
 # Release signing: provenance baseline
 
-Objetivo: reforçar prática defensiva deste desafio de forma local e reproduzível.
+Objetivo: cada **release** deve ter **signing** (identidade verificável) e **provenance** (rastreabilidade do **build**) como **baseline** mínima de supply chain.
+
+## Código de referência (lab target)
+
+- Projecto relacionado: `projects/lab-targets/release-no-provenance-attest-lab-v1/` (cenário de leitura; evidência e política de **release** continuam neste `starter/`).
 
 ## Evidência esperada
 
 - Descrição objetiva do cenário e do risco.
 - Proposta de remediação concreta e verificável.
-- Estratégia de hardening com teste de regressão.
+- Passos para um consumidor validar **signing** e **provenance** antes de confiar no artefacto.

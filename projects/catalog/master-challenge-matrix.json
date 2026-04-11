@@ -588,7 +588,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "unsafe-nosql-filter-lab-v1"
     },
     {
       "id": "api-security-06",
@@ -610,7 +611,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "api-raw-entity-response-lab-v1"
     },
     {
       "id": "api-security-07",
@@ -632,7 +634,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "idempotency-key-ignored-lab-v1"
     },
     {
       "id": "api-security-08",
@@ -654,7 +657,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "cors-origin-echo-lab-v1"
     },
     {
       "id": "api-security-09",
@@ -676,7 +680,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "openapi-drift-ignored-lab-v1"
     },
     {
       "id": "api-security-10",
@@ -698,7 +703,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "request-log-no-redaction-lab-v1"
     },
     {
       "id": "api-security-11",
@@ -720,7 +726,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "sensitive-api-cache-public-lab-v1"
     },
     {
       "id": "api-security-12",
@@ -742,7 +749,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "gateway-policy-bypass-lab-v1"
     },
     {
       "id": "identity-session-01",
@@ -810,7 +818,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "jwt-payload-trust-lab-v1"
     },
     {
       "id": "identity-session-04",
@@ -832,7 +841,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "logout-no-server-revoke-lab-v1"
     },
     {
       "id": "identity-session-05",
@@ -854,7 +864,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "csrf-synchronizer-omitted-lab-v1"
     },
     {
       "id": "identity-session-06",
@@ -876,7 +887,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "mfa-enrollment-gap-lab-v1"
     },
     {
       "id": "identity-session-07",
@@ -898,7 +910,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "password-policy-login-unthrottled-lab-v1"
     },
     {
       "id": "identity-session-08",
@@ -920,7 +933,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "oauth-redirect-prefix-only-lab-v1"
     },
     {
       "id": "identity-session-09",
@@ -942,7 +956,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "jwt-localstorage-store-lab-v1"
     },
     {
       "id": "identity-session-10",
@@ -964,7 +979,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "auth-audit-leaks-pii-lab-v1"
     },
     {
       "id": "identity-session-11",
@@ -986,7 +1002,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "session-revoke-without-ownership-lab-v1"
     },
     {
       "id": "identity-session-12",
@@ -1008,7 +1025,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "sso-role-claim-default-admin-lab-v1"
     },
     {
       "id": "business-logic-01",
@@ -1030,7 +1048,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "debit-check-then-act-race-lab-v1"
     },
     {
       "id": "business-logic-02",
@@ -1052,7 +1071,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "coupon-stacking-lab-v1"
     },
     {
       "id": "business-logic-03",
@@ -1074,7 +1094,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "workflow-step-skip-lab-v1"
     },
     {
       "id": "business-logic-04",
@@ -1096,7 +1117,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "per-user-quota-burst-lab-v1"
     },
     {
       "id": "business-logic-05",
@@ -1118,7 +1140,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "client-declared-price-lab-v1"
     },
     {
       "id": "business-logic-06",
@@ -1140,7 +1163,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "fraud-signals-unstructured-log-lab-v1"
     },
     {
       "id": "business-logic-07",
@@ -1162,7 +1186,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "refund-double-apply-lab-v1"
     },
     {
       "id": "business-logic-08",
@@ -1184,7 +1209,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "inventory-oversell-check-then-act-lab-v1"
     },
     {
       "id": "business-logic-09",
@@ -1206,7 +1232,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "entitlement-declared-tier-trust-lab-v1"
     },
     {
       "id": "business-logic-10",
@@ -1228,7 +1255,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "order-total-invariant-bypass-lab-v1"
     },
     {
       "id": "business-logic-11",
@@ -1250,7 +1278,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "admin-privileged-no-dual-approve-lab-v1"
     },
     {
       "id": "business-logic-12",
@@ -1272,7 +1301,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "abuse-case-pack-happy-only-lab-v1"
     },
     {
       "id": "cicd-security-01",
@@ -1294,7 +1324,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "workflow-token-overprivileged-lab-v1"
     },
     {
       "id": "cicd-security-02",
@@ -1318,7 +1349,8 @@
       "validator": {
         "entry": "validator.js",
         "validatorId": "cicd-secrets-and-permissions"
-      }
+      },
+      "labTargetProjectId": "ci-workflow-secret-echo-lab-v1"
     },
     {
       "id": "cicd-security-03",
@@ -1340,7 +1372,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "dependency-scan-gate-always-pass-lab-v1"
     },
     {
       "id": "cicd-security-04",
@@ -1362,7 +1395,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "artifact-checksum-not-verified-lab-v1"
     },
     {
       "id": "cicd-security-05",
@@ -1384,7 +1418,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "ci-runner-weak-isolation-lab-v1"
     },
     {
       "id": "cicd-security-06",
@@ -1406,7 +1441,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "sast-gate-no-high-block-lab-v1"
     },
     {
       "id": "cicd-security-07",
@@ -1428,7 +1464,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "branch-protection-weak-defaults-lab-v1"
     },
     {
       "id": "cicd-security-08",
@@ -1450,7 +1487,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "oidc-workflow-static-secret-lab-v1"
     },
     {
       "id": "cicd-security-09",
@@ -1472,7 +1510,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "build-repro-nonpinned-base-lab-v1"
     },
     {
       "id": "cicd-security-10",
@@ -1494,7 +1533,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "dast-nonlocal-target-lab-v1"
     },
     {
       "id": "cicd-security-11",
@@ -1516,7 +1556,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "policies-as-code-gate-noop-lab-v1"
     },
     {
       "id": "cicd-security-12",
@@ -1538,7 +1579,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "release-no-provenance-attest-lab-v1"
     },
     {
       "id": "iac-security-01",
@@ -1560,7 +1602,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "s3-bucket-public-access-weak-lab-v1"
     },
     {
       "id": "iac-security-02",
@@ -1583,7 +1626,8 @@
       "validator": {
         "entry": "validator.js",
         "validatorId": "terraform-open-ingress"
-      }
+      },
+      "labTargetProjectId": "terraform-open-ingress-weak-lab-v1"
     },
     {
       "id": "iac-security-03",
@@ -1605,7 +1649,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "encryption-at-rest-disabled-weak-lab-v1"
     },
     {
       "id": "iac-security-04",
@@ -1627,7 +1672,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "iam-wildcard-actions-weak-lab-v1"
     },
     {
       "id": "iac-security-05",
@@ -1649,7 +1695,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "iac-drift-undetected-weak-lab-v1"
     },
     {
       "id": "iac-security-06",
@@ -1671,7 +1718,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "cloud-audit-logging-disabled-weak-lab-v1"
     },
     {
       "id": "iac-security-07",
@@ -1693,7 +1741,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "private-networking-missing-baseline-weak-lab-v1"
     },
     {
       "id": "iac-security-08",
@@ -1715,7 +1764,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "terraform-state-secrets-plaintext-weak-lab-v1"
     },
     {
       "id": "iac-security-09",
@@ -1737,7 +1787,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "iac-policy-pack-noop-weak-lab-v1"
     },
     {
       "id": "iac-security-10",
@@ -1759,7 +1810,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "tls-min-version-ciphers-weak-lab-v1"
     },
     {
       "id": "iac-security-11",
@@ -1781,7 +1833,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "secrets-manager-no-rotation-weak-lab-v1"
     },
     {
       "id": "iac-security-12",
@@ -1803,7 +1856,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "breakglass-no-expiry-weak-lab-v1"
     },
     {
       "id": "observability-01",
@@ -1825,7 +1879,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "log-redaction-secrets-pii-weak-lab-v1"
     },
     {
       "id": "observability-02",
@@ -1847,7 +1902,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "audit-logging-critical-events-weak-lab-v1"
     },
     {
       "id": "observability-03",
@@ -1869,7 +1925,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "detection-rule-brute-force-missing-lab-v1"
     },
     {
       "id": "observability-04",
@@ -1891,7 +1948,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "alert-fatigue-no-tuning-lab-v1"
     },
     {
       "id": "observability-05",
@@ -1913,7 +1971,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "structured-logging-no-correlation-ids-lab-v1"
     },
     {
       "id": "observability-06",
@@ -1935,7 +1994,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "tamper-evident-logs-baseline-weak-lab-v1"
     },
     {
       "id": "observability-07",
@@ -1957,7 +2017,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "sensitive-actions-no-alerting-lab-v1"
     },
     {
       "id": "observability-08",
@@ -1979,7 +2040,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "threat-modeling-logging-requirements-weak-lab-v1"
     },
     {
       "id": "observability-09",
@@ -2001,7 +2063,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "detection-ssrf-egress-anomalies-weak-lab-v1"
     },
     {
       "id": "observability-10",
@@ -2023,7 +2086,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "incident-timeline-audit-correlation-weak-lab-v1"
     },
     {
       "id": "observability-11",
@@ -2045,7 +2109,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "authz-failures-logging-weak-lab-v1"
     },
     {
       "id": "observability-12",
@@ -2067,7 +2132,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "detection-as-code-workflow-weak-lab-v1"
     },
     {
       "id": "k8s-container-01",
@@ -2090,7 +2156,8 @@
       "validator": {
         "entry": "validator.js",
         "validatorId": "k8s-securitycontext-baseline"
-      }
+      },
+      "labTargetProjectId": "k8s-security-context-baseline-weak-lab-v1"
     },
     {
       "id": "k8s-container-02",
@@ -2112,7 +2179,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "image-pinning-tags-vs-digests-weak-lab-v1"
     },
     {
       "id": "k8s-container-03",
@@ -2134,7 +2202,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "k8s-rbac-least-privilege-weak-lab-v1"
     },
     {
       "id": "k8s-container-04",
@@ -2156,7 +2225,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "networkpolicy-baseline-weak-lab-v1"
     },
     {
       "id": "k8s-container-05",
@@ -2178,7 +2248,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "pod-security-privileged-hostpath-weak-lab-v1"
     },
     {
       "id": "k8s-container-06",
@@ -2200,7 +2271,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "admission-controls-policies-weak-lab-v1"
     },
     {
       "id": "k8s-container-07",
@@ -2222,7 +2294,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "k8s-secrets-env-var-weak-lab-v1"
     },
     {
       "id": "k8s-container-08",
@@ -2244,7 +2317,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "runtime-readonly-rootfs-weak-lab-v1"
     },
     {
       "id": "k8s-container-09",
@@ -2266,7 +2340,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "container-scanning-gate-weak-lab-v1"
     },
     {
       "id": "k8s-container-10",
@@ -2288,7 +2363,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "serviceaccounts-automount-tokens-weak-lab-v1"
     },
     {
       "id": "k8s-container-11",
@@ -2310,7 +2386,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "egress-control-ssrf-mitigation-weak-lab-v1"
     },
     {
       "id": "k8s-container-12",
@@ -2332,7 +2409,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "cluster-baseline-cis-inspired-weak-lab-v1"
     },
     {
       "id": "supply-chain-01",
@@ -2354,7 +2432,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "lockfile-hygiene-updates-weak-lab-v1"
     },
     {
       "id": "supply-chain-02",
@@ -2376,7 +2455,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "typosquatting-detection-prevention-weak-lab-v1"
     },
     {
       "id": "supply-chain-03",
@@ -2398,7 +2478,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "sbom-generation-baseline-weak-lab-v1"
     },
     {
       "id": "supply-chain-04",
@@ -2420,7 +2501,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "provenance-build-attestation-weak-lab-v1"
     },
     {
       "id": "supply-chain-05",
@@ -2442,7 +2524,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "dependency-confusion-mitigation-weak-lab-v1"
     },
     {
       "id": "supply-chain-06",
@@ -2464,7 +2547,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "dependency-review-policy-pack-weak-lab-v1"
     },
     {
       "id": "supply-chain-07",
@@ -2486,7 +2570,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "private-registry-config-weak-lab-v1"
     },
     {
       "id": "supply-chain-08",
@@ -2508,7 +2593,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "integrity-signature-verification-weak-lab-v1"
     },
     {
       "id": "supply-chain-09",
@@ -2530,7 +2616,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "license-policy-allow-deny-weak-lab-v1"
     },
     {
       "id": "supply-chain-10",
@@ -2552,7 +2639,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "package-scripts-risk-mitigation-weak-lab-v1"
     },
     {
       "id": "supply-chain-11",
@@ -2574,7 +2662,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "third-party-code-review-baseline-weak-lab-v1"
     },
     {
       "id": "supply-chain-12",
@@ -2596,7 +2685,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "incident-response-dependency-compromise-weak-lab-v1"
     },
     {
       "id": "ai-security-01",
@@ -2618,7 +2708,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "prompt-hygiene-leakage-secrets-weak-lab-v1"
     },
     {
       "id": "ai-security-02",
@@ -2640,7 +2731,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "ai-code-review-triage-explicavel-weak-lab-v1"
     },
     {
       "id": "ai-security-03",
@@ -2662,7 +2754,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "ai-policy-uso-sdlc-weak-lab-v1"
     },
     {
       "id": "ai-security-04",
@@ -2684,7 +2777,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "threat-modeling-ai-assisted-weak-lab-v1"
     },
     {
       "id": "ai-security-05",
@@ -2706,7 +2800,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "secure-coding-ai-guardrails-weak-lab-v1"
     },
     {
       "id": "ai-security-06",
@@ -2728,7 +2823,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "data-governance-classification-redaction-weak-lab-v1"
     },
     {
       "id": "ai-security-07",
@@ -2750,7 +2846,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "model-output-injection-sanitization-weak-lab-v1"
     },
     {
       "id": "ai-security-08",
@@ -2772,7 +2869,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "human-in-the-loop-approvals-logs-weak-lab-v1"
     },
     {
       "id": "ai-security-09",
@@ -2794,7 +2892,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "ai-cicd-riscos-gates-weak-lab-v1"
     },
     {
       "id": "ai-security-10",
@@ -2816,7 +2915,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "secure-prompt-templates-baseline-weak-lab-v1"
     },
     {
       "id": "ai-security-11",
@@ -2838,7 +2938,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "ai-remediation-qa-verification-weak-lab-v1"
     },
     {
       "id": "ai-security-12",
@@ -2860,7 +2961,8 @@
       "validationType": "static_analysis",
       "validator": {
         "entry": "validator.js"
-      }
+      },
+      "labTargetProjectId": "ai-governance-rastreabilidade-auditoria-weak-lab-v1"
     }
   ]
 }

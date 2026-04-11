@@ -1,5 +1,9 @@
 # CI/CD: secrets leakage + permissions hardening (Fix-it)
 
+## Código de referência (lab target)
+
+- Projecto relacionado: `projects/lab-targets/ci-workflow-secret-echo-lab-v1/` (anti-padrões em JS; o exercício continua no `starter/.github/workflows/ci.yml`).
+
 ## Cenário (lab-only, educativo)
 
 Este repositório simula um workflow de GitHub Actions com dois problemas comuns:

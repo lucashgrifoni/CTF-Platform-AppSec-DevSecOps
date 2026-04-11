@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "session-revoke-without-ownership-lab-v1",
+  "title": "Revogação de sessão sem verificação de dono",
+  "description": "Referência educativa para identity-session-11: o endpoint de gestão de sessões remove qualquer session id conhecido sem confirmar que pertence ao utilizador autenticado nem exigir re-autenticação/MFA. Laboratório local (Map em memória).",
+  "linkedChallengeIds": ["identity-session-11"]
+}

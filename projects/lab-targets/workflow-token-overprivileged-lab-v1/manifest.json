@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "workflow-token-overprivileged-lab-v1",
+  "title": "CI: permissões de pipeline largas (não least privilege)",
+  "description": "Referência educativa para cicd-security-01: job/workflow com permissions implícitas ou explícitas demasiado amplas (ex.: contents/packages write sem necessidade). Mitigação: permissions mínimas por job, GITHUB_TOKEN read-only por defeito, scopes explícitos e revistos.",
+  "linkedChallengeIds": ["cicd-security-01"]
+}

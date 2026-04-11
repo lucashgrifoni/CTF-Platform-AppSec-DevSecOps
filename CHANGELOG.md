@@ -6,8 +6,112 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/) e o versionament
 
 ## [Unreleased]
 
+## [3.0.0] — 2026-04-11
+
 ### Added
 
+- **CY6-118:** lab target `ai-governance-rastreabilidade-auditoria-weak-lab-v1` ↔ `ai-security-12` (`projects/lab-targets/ai-governance-rastreabilidade-auditoria-weak-lab-v1/`); relatório `docs/CY6_118_EXECUTION_REPORT.md`.
+- **CY6-117:** lab target `ai-remediation-qa-verification-weak-lab-v1` ↔ `ai-security-11` (`projects/lab-targets/ai-remediation-qa-verification-weak-lab-v1/`); relatório `docs/CY6_117_EXECUTION_REPORT.md`.
+- **CY6-116:** lab target `secure-prompt-templates-baseline-weak-lab-v1` ↔ `ai-security-10` (`projects/lab-targets/secure-prompt-templates-baseline-weak-lab-v1/`); relatório `docs/CY6_116_EXECUTION_REPORT.md`.
+- **CY6-115:** lab target `ai-cicd-riscos-gates-weak-lab-v1` ↔ `ai-security-09` (`projects/lab-targets/ai-cicd-riscos-gates-weak-lab-v1/`); relatório `docs/CY6_115_EXECUTION_REPORT.md`.
+- **CY6-114:** lab target `human-in-the-loop-approvals-logs-weak-lab-v1` ↔ `ai-security-08` (`projects/lab-targets/human-in-the-loop-approvals-logs-weak-lab-v1/`); relatório `docs/CY6_114_EXECUTION_REPORT.md`.
+- **CY6-113:** lab target `model-output-injection-sanitization-weak-lab-v1` ↔ `ai-security-07` (`projects/lab-targets/model-output-injection-sanitization-weak-lab-v1/`); relatório `docs/CY6_113_EXECUTION_REPORT.md`.
+- **CY6-112:** lab target `data-governance-classification-redaction-weak-lab-v1` ↔ `ai-security-06` (`projects/lab-targets/data-governance-classification-redaction-weak-lab-v1/`); relatório `docs/CY6_112_EXECUTION_REPORT.md`.
+- **CY6-111:** lab target `secure-coding-ai-guardrails-weak-lab-v1` ↔ `ai-security-05` (`projects/lab-targets/secure-coding-ai-guardrails-weak-lab-v1/`); relatório `docs/CY6_111_EXECUTION_REPORT.md`.
+- **CY6-110:** lab target `threat-modeling-ai-assisted-weak-lab-v1` ↔ `ai-security-04` (`projects/lab-targets/threat-modeling-ai-assisted-weak-lab-v1/`); relatório `docs/CY6_110_EXECUTION_REPORT.md`.
+- **CY6-109:** lab target `ai-policy-uso-sdlc-weak-lab-v1` ↔ `ai-security-03` (`projects/lab-targets/ai-policy-uso-sdlc-weak-lab-v1/`); relatório `docs/CY6_109_EXECUTION_REPORT.md`.
+- **CY6-108:** lab target `ai-code-review-triage-explicavel-weak-lab-v1` ↔ `ai-security-02` (`projects/lab-targets/ai-code-review-triage-explicavel-weak-lab-v1/`); relatório `docs/CY6_108_EXECUTION_REPORT.md`.
+- **CY6-107:** lab target `prompt-hygiene-leakage-secrets-weak-lab-v1` ↔ `ai-security-01` (`projects/lab-targets/prompt-hygiene-leakage-secrets-weak-lab-v1/`); relatório `docs/CY6_107_EXECUTION_REPORT.md`.
+- **CY6-106:** lab target `incident-response-dependency-compromise-weak-lab-v1` ↔ `supply-chain-12` (`projects/lab-targets/incident-response-dependency-compromise-weak-lab-v1/`); relatório `docs/CY6_106_EXECUTION_REPORT.md`.
+- **CY6-105:** lab target `third-party-code-review-baseline-weak-lab-v1` ↔ `supply-chain-11` (`projects/lab-targets/third-party-code-review-baseline-weak-lab-v1/`); relatório `docs/CY6_105_EXECUTION_REPORT.md`.
+- **CY6-104:** lab target `package-scripts-risk-mitigation-weak-lab-v1` ↔ `supply-chain-10` (`projects/lab-targets/package-scripts-risk-mitigation-weak-lab-v1/`); relatório `docs/CY6_104_EXECUTION_REPORT.md`.
+- **CY6-103:** lab target `license-policy-allow-deny-weak-lab-v1` ↔ `supply-chain-09` (`projects/lab-targets/license-policy-allow-deny-weak-lab-v1/`); relatório `docs/CY6_103_EXECUTION_REPORT.md`.
+- **CY6-102:** lab target `integrity-signature-verification-weak-lab-v1` ↔ `supply-chain-08` (`projects/lab-targets/integrity-signature-verification-weak-lab-v1/`); relatório `docs/CY6_102_EXECUTION_REPORT.md`.
+- **CY6-101:** lab target `private-registry-config-weak-lab-v1` ↔ `supply-chain-07` (`projects/lab-targets/private-registry-config-weak-lab-v1/`); relatório `docs/CY6_101_EXECUTION_REPORT.md`.
+- **CY6-100:** lab target `dependency-review-policy-pack-weak-lab-v1` ↔ `supply-chain-06` (`projects/lab-targets/dependency-review-policy-pack-weak-lab-v1/`); relatório `docs/CY6_100_EXECUTION_REPORT.md`.
+- **CY6-099:** lab target `dependency-confusion-mitigation-weak-lab-v1` ↔ `supply-chain-05` (`projects/lab-targets/dependency-confusion-mitigation-weak-lab-v1/`); relatório `docs/CY6_099_EXECUTION_REPORT.md`.
+- **CY6-098:** lab target `provenance-build-attestation-weak-lab-v1` ↔ `supply-chain-04` (`projects/lab-targets/provenance-build-attestation-weak-lab-v1/`); relatório `docs/CY6_098_EXECUTION_REPORT.md`.
+- **CY6-097:** lab target `sbom-generation-baseline-weak-lab-v1` ↔ `supply-chain-03` (`projects/lab-targets/sbom-generation-baseline-weak-lab-v1/`); relatório `docs/CY6_097_EXECUTION_REPORT.md`.
+- **CY6-096:** lab target `typosquatting-detection-prevention-weak-lab-v1` ↔ `supply-chain-02` (`projects/lab-targets/typosquatting-detection-prevention-weak-lab-v1/`); relatório `docs/CY6_096_EXECUTION_REPORT.md`.
+- **CY6-095:** lab target `lockfile-hygiene-updates-weak-lab-v1` ↔ `supply-chain-01` (`projects/lab-targets/lockfile-hygiene-updates-weak-lab-v1/`); relatório `docs/CY6_095_EXECUTION_REPORT.md`.
+- **CY6-094:** lab target `cluster-baseline-cis-inspired-weak-lab-v1` ↔ `k8s-container-12` (`projects/lab-targets/cluster-baseline-cis-inspired-weak-lab-v1/`); relatório `docs/CY6_094_EXECUTION_REPORT.md`.
+- **CY6-093:** lab target `egress-control-ssrf-mitigation-weak-lab-v1` ↔ `k8s-container-11` (`projects/lab-targets/egress-control-ssrf-mitigation-weak-lab-v1/`); relatório `docs/CY6_093_EXECUTION_REPORT.md`.
+- **CY6-092:** lab target `serviceaccounts-automount-tokens-weak-lab-v1` ↔ `k8s-container-10` (`projects/lab-targets/serviceaccounts-automount-tokens-weak-lab-v1/`); relatório `docs/CY6_092_EXECUTION_REPORT.md`.
+- **CY6-091:** lab target `container-scanning-gate-weak-lab-v1` ↔ `k8s-container-09` (`projects/lab-targets/container-scanning-gate-weak-lab-v1/`); relatório `docs/CY6_091_EXECUTION_REPORT.md`.
+- **CY6-090:** lab target `runtime-readonly-rootfs-weak-lab-v1` ↔ `k8s-container-08` (`projects/lab-targets/runtime-readonly-rootfs-weak-lab-v1/`); relatório `docs/CY6_090_EXECUTION_REPORT.md`.
+- **CY6-089:** lab target `k8s-secrets-env-var-weak-lab-v1` ↔ `k8s-container-07` (`projects/lab-targets/k8s-secrets-env-var-weak-lab-v1/`); relatório `docs/CY6_089_EXECUTION_REPORT.md`.
+- **CY6-088:** lab target `admission-controls-policies-weak-lab-v1` ↔ `k8s-container-06` (`projects/lab-targets/admission-controls-policies-weak-lab-v1/`); relatório `docs/CY6_088_EXECUTION_REPORT.md`.
+- **CY6-087:** lab target `pod-security-privileged-hostpath-weak-lab-v1` ↔ `k8s-container-05` (`projects/lab-targets/pod-security-privileged-hostpath-weak-lab-v1/`); relatório `docs/CY6_087_EXECUTION_REPORT.md`.
+- **CY6-086:** lab target `networkpolicy-baseline-weak-lab-v1` ↔ `k8s-container-04` (`projects/lab-targets/networkpolicy-baseline-weak-lab-v1/`); relatório `docs/CY6_086_EXECUTION_REPORT.md`.
+- **CY6-085:** lab target `k8s-rbac-least-privilege-weak-lab-v1` ↔ `k8s-container-03` (`projects/lab-targets/k8s-rbac-least-privilege-weak-lab-v1/`); relatório `docs/CY6_085_EXECUTION_REPORT.md`.
+- **CY6-084:** lab target `image-pinning-tags-vs-digests-weak-lab-v1` ↔ `k8s-container-02` (`projects/lab-targets/image-pinning-tags-vs-digests-weak-lab-v1/`); relatório `docs/CY6_084_EXECUTION_REPORT.md`.
+- **CY6-083:** lab target `k8s-security-context-baseline-weak-lab-v1` ↔ `k8s-container-01` (`projects/lab-targets/k8s-security-context-baseline-weak-lab-v1/`); relatório `docs/CY6_083_EXECUTION_REPORT.md`.
+- **CY6-082:** lab target `detection-as-code-workflow-weak-lab-v1` ↔ `observability-12` (`projects/lab-targets/detection-as-code-workflow-weak-lab-v1/`); relatório `docs/CY6_082_EXECUTION_REPORT.md`.
+- **CY6-081:** lab target `authz-failures-logging-weak-lab-v1` ↔ `observability-11` (`projects/lab-targets/authz-failures-logging-weak-lab-v1/`); relatório `docs/CY6_081_EXECUTION_REPORT.md`.
+- **CY6-080:** lab target `incident-timeline-audit-correlation-weak-lab-v1` ↔ `observability-10` (`projects/lab-targets/incident-timeline-audit-correlation-weak-lab-v1/`); relatório `docs/CY6_080_EXECUTION_REPORT.md`.
+- **CY6-079:** lab target `detection-ssrf-egress-anomalies-weak-lab-v1` ↔ `observability-09` (`projects/lab-targets/detection-ssrf-egress-anomalies-weak-lab-v1/`); relatório `docs/CY6_079_EXECUTION_REPORT.md`.
+- **CY6-078:** lab target `threat-modeling-logging-requirements-weak-lab-v1` ↔ `observability-08` (`projects/lab-targets/threat-modeling-logging-requirements-weak-lab-v1/`); relatório `docs/CY6_078_EXECUTION_REPORT.md`.
+- **CY6-077:** lab target `sensitive-actions-no-alerting-lab-v1` ↔ `observability-07` (`projects/lab-targets/sensitive-actions-no-alerting-lab-v1/`); relatório `docs/CY6_077_EXECUTION_REPORT.md`.
+- **CY6-076:** lab target `tamper-evident-logs-baseline-weak-lab-v1` ↔ `observability-06` (`projects/lab-targets/tamper-evident-logs-baseline-weak-lab-v1/`); relatório `docs/CY6_076_EXECUTION_REPORT.md`.
+- **CY6-075:** lab target `structured-logging-no-correlation-ids-lab-v1` ↔ `observability-05` (`projects/lab-targets/structured-logging-no-correlation-ids-lab-v1/`); relatório `docs/CY6_075_EXECUTION_REPORT.md`.
+- **CY6-074:** lab target `alert-fatigue-no-tuning-lab-v1` ↔ `observability-04` (`projects/lab-targets/alert-fatigue-no-tuning-lab-v1/`); relatório `docs/CY6_074_EXECUTION_REPORT.md`.
+- **CY6-073:** lab target `detection-rule-brute-force-missing-lab-v1` ↔ `observability-03` (`projects/lab-targets/detection-rule-brute-force-missing-lab-v1/`); relatório `docs/CY6_073_EXECUTION_REPORT.md`.
+- **CY6-072:** lab target `audit-logging-critical-events-weak-lab-v1` ↔ `observability-02` (`projects/lab-targets/audit-logging-critical-events-weak-lab-v1/`); relatório `docs/CY6_072_EXECUTION_REPORT.md`.
+- **CY6-071:** lab target `log-redaction-secrets-pii-weak-lab-v1` ↔ `observability-01` (`projects/lab-targets/log-redaction-secrets-pii-weak-lab-v1/`); relatório `docs/CY6_071_EXECUTION_REPORT.md`.
+- **CY6-070:** lab target `breakglass-no-expiry-weak-lab-v1` ↔ `iac-security-12` (`projects/lab-targets/breakglass-no-expiry-weak-lab-v1/`); relatório `docs/CY6_070_EXECUTION_REPORT.md`.
+- **CY6-069:** lab target `secrets-manager-no-rotation-weak-lab-v1` ↔ `iac-security-11` (`projects/lab-targets/secrets-manager-no-rotation-weak-lab-v1/`); relatório `docs/CY6_069_EXECUTION_REPORT.md`.
+- **CY6-068:** lab target `tls-min-version-ciphers-weak-lab-v1` ↔ `iac-security-10` (`projects/lab-targets/tls-min-version-ciphers-weak-lab-v1/`); relatório `docs/CY6_068_EXECUTION_REPORT.md`.
+- **CY6-067:** lab target `iac-policy-pack-noop-weak-lab-v1` ↔ `iac-security-09` (`projects/lab-targets/iac-policy-pack-noop-weak-lab-v1/`); relatório `docs/CY6_067_EXECUTION_REPORT.md`.
+- **CY6-066:** lab target `terraform-state-secrets-plaintext-weak-lab-v1` ↔ `iac-security-08` (`projects/lab-targets/terraform-state-secrets-plaintext-weak-lab-v1/`); relatório `docs/CY6_066_EXECUTION_REPORT.md`.
+- **CY6-065:** lab target `private-networking-missing-baseline-weak-lab-v1` ↔ `iac-security-07` (`projects/lab-targets/private-networking-missing-baseline-weak-lab-v1/`); relatório `docs/CY6_065_EXECUTION_REPORT.md`.
+- **CY6-064:** lab target `cloud-audit-logging-disabled-weak-lab-v1` ↔ `iac-security-06` (`projects/lab-targets/cloud-audit-logging-disabled-weak-lab-v1/`); relatório `docs/CY6_064_EXECUTION_REPORT.md`.
+- **CY6-063:** lab target `iac-drift-undetected-weak-lab-v1` ↔ `iac-security-05` (`projects/lab-targets/iac-drift-undetected-weak-lab-v1/`); relatório `docs/CY6_063_EXECUTION_REPORT.md`.
+- **CY6-062:** lab target `iam-wildcard-actions-weak-lab-v1` ↔ `iac-security-04` (`projects/lab-targets/iam-wildcard-actions-weak-lab-v1/`); relatório `docs/CY6_062_EXECUTION_REPORT.md`.
+- **CY6-061:** lab target `encryption-at-rest-disabled-weak-lab-v1` ↔ `iac-security-03` (`projects/lab-targets/encryption-at-rest-disabled-weak-lab-v1/`); relatório `docs/CY6_061_EXECUTION_REPORT.md`.
+- **CY6-060:** lab target `terraform-open-ingress-weak-lab-v1` ↔ `iac-security-02` (`projects/lab-targets/terraform-open-ingress-weak-lab-v1/`); relatório `docs/CY6_060_EXECUTION_REPORT.md`.
+- **CY6-059:** lab target `s3-bucket-public-access-weak-lab-v1` ↔ `iac-security-01` (`projects/lab-targets/s3-bucket-public-access-weak-lab-v1/`); relatório `docs/CY6_059_EXECUTION_REPORT.md`.
+- **CY6-058:** lab target `release-no-provenance-attest-lab-v1` ↔ `cicd-security-12` (`projects/lab-targets/release-no-provenance-attest-lab-v1/`); relatório `docs/CY6_058_EXECUTION_REPORT.md`.
+- **CY6-057:** lab target `policies-as-code-gate-noop-lab-v1` ↔ `cicd-security-11` (`projects/lab-targets/policies-as-code-gate-noop-lab-v1/`); relatório `docs/CY6_057_EXECUTION_REPORT.md`.
+- **CY6-056:** lab target `dast-nonlocal-target-lab-v1` ↔ `cicd-security-10` (`projects/lab-targets/dast-nonlocal-target-lab-v1/`); relatório `docs/CY6_056_EXECUTION_REPORT.md`.
+- **CY6-055:** lab target `build-repro-nonpinned-base-lab-v1` ↔ `cicd-security-09` (`projects/lab-targets/build-repro-nonpinned-base-lab-v1/`); relatório `docs/CY6_055_EXECUTION_REPORT.md`.
+- **CY6-054:** lab target `oidc-workflow-static-secret-lab-v1` ↔ `cicd-security-08` (`projects/lab-targets/oidc-workflow-static-secret-lab-v1/`); relatório `docs/CY6_054_EXECUTION_REPORT.md`.
+- **CY6-053:** lab target `branch-protection-weak-defaults-lab-v1` ↔ `cicd-security-07` (`projects/lab-targets/branch-protection-weak-defaults-lab-v1/`); relatório `docs/CY6_053_EXECUTION_REPORT.md`.
+- **CY6-052:** lab target `sast-gate-no-high-block-lab-v1` ↔ `cicd-security-06` (`projects/lab-targets/sast-gate-no-high-block-lab-v1/`); relatório `docs/CY6_052_EXECUTION_REPORT.md`.
+- **CY6-051:** lab target `ci-runner-weak-isolation-lab-v1` ↔ `cicd-security-05` (`projects/lab-targets/ci-runner-weak-isolation-lab-v1/`); relatório `docs/CY6_051_EXECUTION_REPORT.md`.
+- **CY6-050:** lab target `artifact-checksum-not-verified-lab-v1` ↔ `cicd-security-04` (`projects/lab-targets/artifact-checksum-not-verified-lab-v1/`); relatório `docs/CY6_050_EXECUTION_REPORT.md`.
+- **CY6-049:** lab target `dependency-scan-gate-always-pass-lab-v1` ↔ `cicd-security-03` (`projects/lab-targets/dependency-scan-gate-always-pass-lab-v1/`); relatório `docs/CY6_049_EXECUTION_REPORT.md`.
+- **CY6-048:** lab target `ci-workflow-secret-echo-lab-v1` ↔ `cicd-security-02` (`projects/lab-targets/ci-workflow-secret-echo-lab-v1/`); relatório `docs/CY6_048_EXECUTION_REPORT.md`.
+- **CY6-047:** lab target `workflow-token-overprivileged-lab-v1` ↔ `cicd-security-01` (`projects/lab-targets/workflow-token-overprivileged-lab-v1/`); relatório `docs/CY6_047_EXECUTION_REPORT.md`.
+- **CY6-046:** lab target `abuse-case-pack-happy-only-lab-v1` ↔ `business-logic-12` (`projects/lab-targets/abuse-case-pack-happy-only-lab-v1/`); relatório `docs/CY6_046_EXECUTION_REPORT.md`.
+- **CY6-045:** lab target `admin-privileged-no-dual-approve-lab-v1` ↔ `business-logic-11` (`projects/lab-targets/admin-privileged-no-dual-approve-lab-v1/`); relatório `docs/CY6_045_EXECUTION_REPORT.md`.
+- **CY6-044:** lab target `order-total-invariant-bypass-lab-v1` ↔ `business-logic-10` (`projects/lab-targets/order-total-invariant-bypass-lab-v1/`); relatório `docs/CY6_044_EXECUTION_REPORT.md`.
+- **CY6-043:** lab target `entitlement-declared-tier-trust-lab-v1` ↔ `business-logic-09` (`projects/lab-targets/entitlement-declared-tier-trust-lab-v1/`); relatório `docs/CY6_043_EXECUTION_REPORT.md`.
+- **CY6-042:** lab target `inventory-oversell-check-then-act-lab-v1` ↔ `business-logic-08` (`projects/lab-targets/inventory-oversell-check-then-act-lab-v1/`); relatório `docs/CY6_042_EXECUTION_REPORT.md`.
+- **CY6-041:** lab target `refund-double-apply-lab-v1` ↔ `business-logic-07` (`projects/lab-targets/refund-double-apply-lab-v1/`); relatório `docs/CY6_041_EXECUTION_REPORT.md`.
+- **CY6-040:** lab target `fraud-signals-unstructured-log-lab-v1` ↔ `business-logic-06` (`projects/lab-targets/fraud-signals-unstructured-log-lab-v1/`); relatório `docs/CY6_040_EXECUTION_REPORT.md`.
+- **CY6-039:** lab target `client-declared-price-lab-v1` ↔ `business-logic-05` (`projects/lab-targets/client-declared-price-lab-v1/`); relatório `docs/CY6_039_EXECUTION_REPORT.md`.
+- **CY6-038:** lab target `per-user-quota-burst-lab-v1` ↔ `business-logic-04` (`projects/lab-targets/per-user-quota-burst-lab-v1/`); relatório `docs/CY6_038_EXECUTION_REPORT.md`.
+- **CY6-037:** lab target `workflow-step-skip-lab-v1` ↔ `business-logic-03` (`projects/lab-targets/workflow-step-skip-lab-v1/`); relatório `docs/CY6_037_EXECUTION_REPORT.md`.
+- **CY6-036:** lab target `coupon-stacking-lab-v1` ↔ `business-logic-02` (`projects/lab-targets/coupon-stacking-lab-v1/`); relatório `docs/CY6_036_EXECUTION_REPORT.md`.
+- **CY6-035:** lab target `debit-check-then-act-race-lab-v1` ↔ `business-logic-01` (`projects/lab-targets/debit-check-then-act-race-lab-v1/`); relatório `docs/CY6_035_EXECUTION_REPORT.md`.
+- **CY6-034:** lab target `sso-role-claim-default-admin-lab-v1` ↔ `identity-session-12` (`projects/lab-targets/sso-role-claim-default-admin-lab-v1/`); relatório `docs/CY6_034_EXECUTION_REPORT.md`.
+- **CY6-033:** lab target `session-revoke-without-ownership-lab-v1` ↔ `identity-session-11` (`projects/lab-targets/session-revoke-without-ownership-lab-v1/`); relatório `docs/CY6_033_EXECUTION_REPORT.md`.
+- **CY6-032:** lab target `auth-audit-leaks-pii-lab-v1` ↔ `identity-session-10` (`projects/lab-targets/auth-audit-leaks-pii-lab-v1/`); relatório `docs/CY6_032_EXECUTION_REPORT.md`.
+- **CY6-031:** lab target `jwt-localstorage-store-lab-v1` ↔ `identity-session-09` (`projects/lab-targets/jwt-localstorage-store-lab-v1/`); relatório `docs/CY6_031_EXECUTION_REPORT.md`.
+- **CY6-030:** lab target `oauth-redirect-prefix-only-lab-v1` ↔ `identity-session-08` (`projects/lab-targets/oauth-redirect-prefix-only-lab-v1/`); relatório `docs/CY6_030_EXECUTION_REPORT.md`.
+- **CY6-029:** lab target `password-policy-login-unthrottled-lab-v1` ↔ `identity-session-07` (`projects/lab-targets/password-policy-login-unthrottled-lab-v1/`); relatório `docs/CY6_029_EXECUTION_REPORT.md`.
+- **CY6-028:** lab target `mfa-enrollment-gap-lab-v1` ↔ `identity-session-06` (`projects/lab-targets/mfa-enrollment-gap-lab-v1/`); relatório `docs/CY6_028_EXECUTION_REPORT.md`.
+- **CY6-027:** lab target `csrf-synchronizer-omitted-lab-v1` ↔ `identity-session-05` (`projects/lab-targets/csrf-synchronizer-omitted-lab-v1/`); relatório `docs/CY6_027_EXECUTION_REPORT.md`.
+- **CY6-026:** lab target `logout-no-server-revoke-lab-v1` ↔ `identity-session-04` (`projects/lab-targets/logout-no-server-revoke-lab-v1/`); relatório `docs/CY6_026_EXECUTION_REPORT.md`.
+- **CY6-025:** lab target `jwt-payload-trust-lab-v1` ↔ `identity-session-03` (`projects/lab-targets/jwt-payload-trust-lab-v1/`); relatório `docs/CY6_025_EXECUTION_REPORT.md`.
+- **CY6-024:** lab target `gateway-policy-bypass-lab-v1` ↔ `api-security-12` (`projects/lab-targets/gateway-policy-bypass-lab-v1/`); relatório `docs/CY6_024_EXECUTION_REPORT.md`.
+- **CY6-023:** lab target `sensitive-api-cache-public-lab-v1` ↔ `api-security-11` (`projects/lab-targets/sensitive-api-cache-public-lab-v1/`); relatório `docs/CY6_023_EXECUTION_REPORT.md`.
+- **CY6-022:** lab target `request-log-no-redaction-lab-v1` ↔ `api-security-10` (`projects/lab-targets/request-log-no-redaction-lab-v1/`); relatório `docs/CY6_022_EXECUTION_REPORT.md`.
+- **CY6-021:** lab target `openapi-drift-ignored-lab-v1` ↔ `api-security-09` (`projects/lab-targets/openapi-drift-ignored-lab-v1/`); relatório `docs/CY6_021_EXECUTION_REPORT.md`.
+- **CY6-020:** lab target `cors-origin-echo-lab-v1` ↔ `api-security-08` (`projects/lab-targets/cors-origin-echo-lab-v1/`); relatório `docs/CY6_020_EXECUTION_REPORT.md`.
+- **CY6-019:** lab target `idempotency-key-ignored-lab-v1` ↔ `api-security-07` (`projects/lab-targets/idempotency-key-ignored-lab-v1/`); relatório `docs/CY6_019_EXECUTION_REPORT.md`.
+- **CY6-018:** lab target `api-raw-entity-response-lab-v1` ↔ `api-security-06` (`projects/lab-targets/api-raw-entity-response-lab-v1/`); relatório `docs/CY6_018_EXECUTION_REPORT.md`.
+- **CY6-017:** lab target `unsafe-nosql-filter-lab-v1` ↔ `api-security-05` (`projects/lab-targets/unsafe-nosql-filter-lab-v1/`); relatório `docs/CY6_017_EXECUTION_REPORT.md`.
 - **CY6-016:** lab target `api-token-querystring-lab-v1` ↔ `api-security-04` (`projects/lab-targets/api-token-querystring-lab-v1/`); relatório `docs/CY6_016_EXECUTION_REPORT.md`.
 - **CY6-015:** lab target `dependency-audit-gate-weak-lab-v1` ↔ `web-monolith-12` (`projects/lab-targets/dependency-audit-gate-weak-lab-v1/`); relatório `docs/CY6_015_EXECUTION_REPORT.md`.
 - **CY6-014:** lab target `ssr-overexposed-context-lab-v1` ↔ `web-monolith-11` (`projects/lab-targets/ssr-overexposed-context-lab-v1/`); relatório `docs/CY6_014_EXECUTION_REPORT.md`.
@@ -27,7 +131,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/) e o versionament
 ### Changed
 
 - **Estratégia:** **adiados** commit/push/publicação imediata da linha de higiene; **alvo de release activo** documental: **v3.0.0**; **H1** antes de **CY6-004** (`docs/NEXT_CONTINUATION_POINT.md`, `docs/V6_EXECUTION_BACKLOG.md`).
-- `README.md`, `projects/lab-targets/README.md`: **dezoito** desafios com lab target após CY6-016.
+- `README.md`, `projects/lab-targets/README.md`: **sessenta e nove** desafios com lab target após CY6-067.
 
 ### Fixed
 

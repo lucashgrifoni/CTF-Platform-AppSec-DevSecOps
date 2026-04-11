@@ -1,9 +1,13 @@
 # Refund abuse: regras e auditoria
 
-Objetivo: reforçar prática defensiva deste desafio de forma local e reproduzível.
+Objetivo: modelar **abuse** de **refund** (reembolsos duplicados, montantes indevidos) e fechar com **regras** de negócio no servidor mais trilha de **auditoria** reprodutível.
+
+## Código de referência (lab target)
+
+- Projecto alvo relacionado: `projects/lab-targets/refund-double-apply-lab-v1/` (cenário de leitura; o trabalho principal permanece no `starter/`).
 
 ## Evidência esperada
 
-- Descrição objetiva do cenário e do risco.
-- Proposta de remediação concreta e verificável.
-- Estratégia de hardening com teste de regressão.
+- Cenário de **abuse** e impacto financeiro / operacional.
+- **Regras** explícitas (elegibilidade, limites, prazos) e eventos de **auditoria** (quem, quando, o quê).
+- Teste de regressão para idempotência e duplicados.

@@ -1,9 +1,13 @@
 # Pipeline permissions: least privilege
 
-Objetivo: reforçar prática defensiva deste desafio de forma local e reproduzível.
+Objetivo: aplicar **least** **privilege** na **pipeline** de CI/CD: **permissions** explícitas e mínimas por job, evitando tokens ou scopes largos “por conveniência”.
+
+## Código de referência (lab target)
+
+- Projecto alvo relacionado: `projects/lab-targets/workflow-token-overprivileged-lab-v1/` (cenário de leitura; o trabalho principal permanece no `starter/`).
 
 ## Evidência esperada
 
-- Descrição objetiva do cenário e do risco.
-- Proposta de remediação concreta e verificável.
-- Estratégia de hardening com teste de regressão.
+- Inventário de jobs e **permissions** reais vs necessárias.
+- Política de `GITHUB_TOKEN` (read-only por defeito quando possível) e PATs com scope mínimo.
+- Teste ou revisão que falha quando novos scopes **privilege** são adicionados sem justificação.

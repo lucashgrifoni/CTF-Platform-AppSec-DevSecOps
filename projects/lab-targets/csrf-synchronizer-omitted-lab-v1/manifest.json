@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "csrf-synchronizer-omitted-lab-v1",
+  "title": "Mutação de estado com sessão por cookie sem anti-CSRF",
+  "description": "Referência educativa para identity-session-05: pedidos que alteram estado são aceites quando existe cookie de sessão, sem validar token synchronizer nem padrão double-submit. Ambiente de laboratório local.",
+  "linkedChallengeIds": ["identity-session-05"]
+}

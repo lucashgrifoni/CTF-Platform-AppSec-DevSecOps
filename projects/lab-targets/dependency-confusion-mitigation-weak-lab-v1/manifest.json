@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "dependency-confusion-mitigation-weak-lab-v1",
+  "title": "Dependency confusion: mitigação (referência fraca)",
+  "description": "Sem controlos de mitigação de dependency confusion. Mitigação: scoped packages e precedência de registry privado.",
+  "linkedChallengeIds": [
+    "supply-chain-05"
+  ]
+}

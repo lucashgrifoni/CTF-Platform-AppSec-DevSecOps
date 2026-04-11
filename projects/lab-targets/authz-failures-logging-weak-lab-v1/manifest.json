@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "authz-failures-logging-weak-lab-v1",
+  "title": "AuthZ failures: logging seguro ausente (referência fraca)",
+  "description": "Referência educativa para observability-11: falhas de autorização sem logging seguro — tentativas de acesso não-autorizado passam sem registo nem alerta. Mitigação: logar toda falha AuthZ com user, resource, action e outcome; alertar em padrões anómalos.",
+  "linkedChallengeIds": ["observability-11"]
+}

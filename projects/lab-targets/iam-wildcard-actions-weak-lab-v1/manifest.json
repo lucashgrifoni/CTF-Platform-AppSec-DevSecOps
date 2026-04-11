@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "iam-wildcard-actions-weak-lab-v1",
+  "title": "IAM policy com actions em wildcard (referência fraca)",
+  "description": "Referência educativa para iac-security-04: documento de policy com Action * ou prefixos amplos. Mitigação: enumerar actions mínimas, policy-as-code, deny explícitas e revisão de permissões.",
+  "linkedChallengeIds": ["iac-security-04"]
+}

@@ -1,6 +1,10 @@
 # Dependency scanning gate (educacional)
 
-Challenge focado em critérios de gate de segurança para dependências no CI.
+## Código de referência (lab target)
+
+- Projecto relacionado: `projects/lab-targets/dependency-scan-gate-always-pass-lab-v1/` (cenário de leitura; critérios de **gate** continuam a ser documentados aqui).
+
+Challenge focado em critérios de gate de segurança para **dependency** scan no CI.
 
 ## Objetivo
 

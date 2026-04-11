@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "release-no-provenance-attest-lab-v1",
+  "title": "Release sem signing nem provenance verificável",
+  "description": "Referência educativa para cicd-security-12: artefacto de release publicado sem assinatura nem atestação de provenance consumível. Mitigação: assinar releases (cosign/sigstore ou equivalente educativo); SLSA/provenance como baseline; verificação no consumo.",
+  "linkedChallengeIds": ["cicd-security-12"]
+}

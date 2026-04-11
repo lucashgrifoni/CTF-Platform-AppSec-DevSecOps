@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "image-pinning-tags-vs-digests-weak-lab-v1",
+  "title": "Image pinning: tags vs digests (referência fraca)",
+  "description": "Imagens referenciadas por tags mutáveis em vez de digests imutáveis. Mitigação: usar digests SHA256.",
+  "linkedChallengeIds": [
+    "k8s-container-02"
+  ]
+}

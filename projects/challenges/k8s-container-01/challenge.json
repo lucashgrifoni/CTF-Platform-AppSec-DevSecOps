@@ -6,7 +6,11 @@
   "difficulty": "easy",
   "severity": "medium",
   "status": "published",
-  "technicalTags": ["Kubernetes", "Platform Security", "DevSecOps"],
+  "technicalTags": [
+    "Kubernetes",
+    "Platform Security",
+    "DevSecOps"
+  ],
   "learningObjectives": [
     "Aplicar securityContext básico (runAsNonRoot, no privilege escalation, not privileged)",
     "Entender por que defaults inseguros aumentam risco"
@@ -15,6 +19,6 @@
   "validator": {
     "entry": "validator.js",
     "validatorId": "k8s-securitycontext-baseline"
-  }
+  },
+  "labTargetProjectId": "k8s-security-context-baseline-weak-lab-v1"
 }
-

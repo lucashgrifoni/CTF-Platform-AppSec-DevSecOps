@@ -15,6 +15,7 @@
   "validator": {
     "entry": "validator.js",
     "validatorId": "cicd-secrets-and-permissions"
-  }
+  },
+  "labTargetProjectId": "ci-workflow-secret-echo-lab-v1"
 }
 

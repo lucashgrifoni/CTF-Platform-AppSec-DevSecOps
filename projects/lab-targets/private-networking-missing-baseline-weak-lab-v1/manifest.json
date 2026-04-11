@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "private-networking-missing-baseline-weak-lab-v1",
+  "title": "Rede sem baseline de subnets privadas (referência fraca)",
+  "description": "Referência educativa para iac-security-07: topologia onde workloads ficam em segmentos públicos por defeito. Mitigação: baseline de private networking, subnets privadas, egress controlado e políticas deny para exposição indevida.",
+  "linkedChallengeIds": ["iac-security-07"]
+}

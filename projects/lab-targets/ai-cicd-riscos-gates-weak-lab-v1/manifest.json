@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "ai-cicd-riscos-gates-weak-lab-v1",
+  "title": "AI in CI/CD: riscos e gates (referência fraca)",
+  "description": "Steps de CI/CD gerados por IA executados sem gates de validação. Mitigação: adicionar gates para validar output de IA.",
+  "linkedChallengeIds": [
+    "ai-security-09"
+  ]
+}

@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: weak-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: weak-app
+  template:
+    metadata:
+      labels:
+        app: weak-app
+    spec:
+      containers:
+        - name: app
+          image: nginx:latest
+          securityContext:
+            runAsNonRoot: false
+            allowPrivilegeEscalation: true
+            privileged: true

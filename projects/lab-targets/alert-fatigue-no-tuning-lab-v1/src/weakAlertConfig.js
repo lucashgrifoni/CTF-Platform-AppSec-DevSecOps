@@ -1,0 +1,17 @@
+/**
+ * Lab-only: alertas sem tuning — thresholds genéricos causam alert fatigue (educational).
+ * Contrast with observability-04: tune thresholds per baseline, define severity SLAs, suppress noise.
+ */
+
+module.exports = {
+  alertFatigueAwarenessEnabled: false,
+  baselineMeasured: false,         // should measure noise baseline before setting thresholds
+  tuningApplied: false,            // should tune per-signal thresholds
+  suppressionRules: [],            // should define known-good suppressions
+  severityLevels: {
+    critical: { responseSlaSecs: null },  // should be e.g. 300s
+    high:     { responseSlaSecs: null },
+    medium:   { responseSlaSecs: null },
+  },
+  alertVolumeSlaReview: false,     // should review alert volume weekly
+};

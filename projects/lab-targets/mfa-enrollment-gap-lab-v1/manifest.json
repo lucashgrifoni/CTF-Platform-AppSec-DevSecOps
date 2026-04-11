@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "mfa-enrollment-gap-lab-v1",
+  "title": "Operações sensíveis sem MFA até ao enrolamento",
+  "description": "Referência educativa para identity-session-06: acções de alto risco são aceites sem segundo factor enquanto o utilizador não completou o enrolamento MFA, abrindo bypass e fallback inseguro por omissão. Ambiente de laboratório local.",
+  "linkedChallengeIds": ["identity-session-06"]
+}

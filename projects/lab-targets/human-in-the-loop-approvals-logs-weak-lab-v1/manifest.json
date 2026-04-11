@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "human-in-the-loop-approvals-logs-weak-lab-v1",
+  "title": "Human-in-the-loop: approvals e logs (referência fraca)",
+  "description": "Ações de IA executadas sem aprovação humana e sem logs de auditoria. Mitigação: implementar approvals workflow e audit logs.",
+  "linkedChallengeIds": [
+    "ai-security-08"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "ci-workflow-secret-echo-lab-v1",
+  "title": "CI: echo de secrets e permissões de workflow excessivas",
+  "description": "Referência educativa para cicd-security-02: snippet conceptual com permissions amplas e interpolação de secrets em comando de log (echo). Mitigação: least privilege explícito, secrets só em env sem imprimir, máscaras e políticas de revisão de workflow.",
+  "linkedChallengeIds": ["cicd-security-02"]
+}

@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "threat-modeling-logging-requirements-weak-lab-v1",
+  "title": "Threat modeling: logging requirements ausentes (referência fraca)",
+  "description": "Referência educativa para observability-08: threat model sem secção de logging requirements — adversary actions não mapeados a eventos detectáveis. Mitigação: incluir logging requirements no threat model, mapear cada threat a um evento de detecção correspondente.",
+  "linkedChallengeIds": ["observability-08"]
+}

@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "idempotency-key-ignored-lab-v1",
+  "title": "Pedidos mutáveis sem deduplicação por chave",
+  "description": "Referência educativa para api-security-07: operação financeira ou de estado ignora Idempotency-Key (ou equivalente), permitindo replay e double-spend. Apenas função pura em laboratório; não persiste estado nem integra gateway.",
+  "linkedChallengeIds": ["api-security-07"]
+}

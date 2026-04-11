@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "build-repro-nonpinned-base-lab-v1",
+  "title": "CI: build sem imagem/base reprodutível (drift)",
+  "description": "Referência educativa para cicd-security-09: Dockerfile ou job usa tag flutuante (:latest) sem digest, impedindo checks básicos de reprodutibilidade. Mitigação: pin por digest; lock de toolchain; verificação de drift entre ambientes.",
+  "linkedChallengeIds": ["cicd-security-09"]
+}

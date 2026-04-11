@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: weak-pod
+spec:
+  containers:
+    - name: app
+      image: busybox:latest
+      securityContext:
+        privileged: true
+        runAsUser: 0
+      volumeMounts:
+        - name: host-vol
+          mountPath: /host
+  volumes:
+    - name: host-vol
+      hostPath:
+        path: /
+        type: Directory
