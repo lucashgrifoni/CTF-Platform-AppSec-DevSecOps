@@ -20,24 +20,22 @@ Veja [QUICKSTART.md](./QUICKSTART.md).
 | Changelog | [CHANGELOG.md](./CHANGELOG.md) |
 | Licença | [LICENSE](./LICENSE) (MIT) |
 | Lançamento / versão | [docs/RELEASE_VERSIONING.md](docs/RELEASE_VERSIONING.md) |
-| Verificação de lançamento | [docs/FINAL_RELEASE_VERIFICATION.md](docs/FINAL_RELEASE_VERIFICATION.md), [docs/FINAL_RELEASE_DECISION.md](docs/FINAL_RELEASE_DECISION.md) |
 
 ## Estrutura do repositório
 
 ```
 docs/           Documentação do produto e governança
-templates/      Modelos para challenges, findings, policies, testes, etc.
+templates/      Modelos para challenges, findings, policies e testes
 projects/       Catálogo (`catalog/`) e pacotes de desafio (`challenges/`)
 platform/       Core, validation-runtime, leaderboard-store
 scoring/        Motor de pontuação (consome ValidationReport)
-shared/         Contratos (schemas/tipos)
-cli/            Interface linha de comando (operacionalmente completa)
+shared/         Contratos TypeScript (schemas/tipos)
+cli/            Interface de linha de comando
 ui/             Interface web localhost-only
-scripts/        Automação local
-tests/          Testes de integração / smoke (além de testes por pacote)
-examples/       Exemplos mínimos para extensão
-local-data/     Placeholder opcional; estado real padrão em ~/.appsec-ctf
-.github/        Workflows de qualidade
+scripts/        Automação e validação local
+policies/       Policy packs (IaC, CI/CD, Kubernetes, config)
+local-data/     Estado local opcional; padrão em ~/.appsec-ctf
+.github/        Workflows de CI/CD
 ```
 
 ## Comandos comuns
@@ -55,7 +53,7 @@ npm run validate-catalog
 
 ## Estado implementado hoje
 
-Monorepo funcional **local-first / lab-only**: bootstrap, catálogo em `projects/catalog/master-challenge-matrix.json` com **10** projectos lógicos e **120** desafios em estado **`published`** (pacotes em `projects/challenges/<id>/`), validação em camadas, scoring local, leaderboard e dashboard no âmbito documentado, CLI e UI **localhost**. Classificação de maturidade: **evolução controlada verificável** — ver [docs/FINAL_RELEASE_READINESS_ASSESSMENT.md](docs/FINAL_RELEASE_READINESS_ASSESSMENT.md) e [docs/WHAT_EXISTS_WHAT_DOES_NOT.md](docs/WHAT_EXISTS_WHAT_DOES_NOT.md); **não** produto enterprise nem SaaS.
+Monorepo funcional **local-first / lab-only**: bootstrap, catálogo em `projects/catalog/master-challenge-matrix.json` com **10** projectos lógicos e **120** desafios em estado **`published`** (pacotes em `projects/challenges/<id>/`), validação em camadas, scoring local, leaderboard e dashboard, CLI e UI **localhost**. Não é produto enterprise nem SaaS.
 
 **Lab targets (opcional):** **cento e vinte** desafios têm código de referência adicional em `projects/lab-targets/` ligado por `labTargetProjectId` — cobertura **100%** (lista em [projects/lab-targets/README.md](projects/lab-targets/README.md)).
 
