@@ -3,7 +3,7 @@ dist/
 build/
 .appsec-ctf/
 .ctf/
-state/
+/state/
 *.log
 .DS_Store
 
