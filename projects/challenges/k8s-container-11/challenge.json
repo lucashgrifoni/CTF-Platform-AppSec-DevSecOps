@@ -19,5 +19,8 @@
   "validator": {
     "entry": "validator.js"
   },
-  "labTargetProjectId": "egress-control-ssrf-mitigation-weak-lab-v1"
+  "labTargetProjectId": "egress-control-ssrf-mitigation-weak-lab-v1",
+  "policyPackIds": [
+    "edu.k8s.security-context"
+  ]
 }

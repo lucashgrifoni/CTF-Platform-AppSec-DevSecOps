@@ -19,5 +19,8 @@
   "validator": {
     "entry": "validator.js"
   },
-  "labTargetProjectId": "ci-runner-weak-isolation-lab-v1"
+  "labTargetProjectId": "ci-runner-weak-isolation-lab-v1",
+  "policyPackIds": [
+    "edu.cicd.secrets-and-permissions"
+  ]
 }

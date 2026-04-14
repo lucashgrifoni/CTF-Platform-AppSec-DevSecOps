@@ -38,3 +38,7 @@ export function workspacePath(stateDir: string, ids: { profileId: string; challe
 export function workshopTracksPath(stateDir: string): string {
   return path.join(stateDir, "workshop-tracks.json");
 }
+
+export function workshopProjectSessionsPath(stateDir: string): string {
+  return path.join(stateDir, "workshop-project-sessions.json");
+}

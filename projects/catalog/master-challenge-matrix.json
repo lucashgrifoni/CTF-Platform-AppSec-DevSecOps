@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "version": 2,
-  "generatedAt": "2026-03-26T00:00:00.000Z",
+  "generatedAt": "2026-04-14T00:00:00.000Z",
   "projects": [
     {
       "id": "web-monolith-security",
@@ -1325,7 +1325,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "workflow-token-overprivileged-lab-v1"
+      "labTargetProjectId": "workflow-token-overprivileged-lab-v1",
+      "policyPackIds": [
+        "edu.cicd.secrets-and-permissions"
+      ]
     },
     {
       "id": "cicd-security-02",
@@ -1350,7 +1353,10 @@
         "entry": "validator.js",
         "validatorId": "cicd-secrets-and-permissions"
       },
-      "labTargetProjectId": "ci-workflow-secret-echo-lab-v1"
+      "labTargetProjectId": "ci-workflow-secret-echo-lab-v1",
+      "policyPackIds": [
+        "edu.cicd.secrets-and-permissions"
+      ]
     },
     {
       "id": "cicd-security-03",
@@ -1373,7 +1379,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "dependency-scan-gate-always-pass-lab-v1"
+      "labTargetProjectId": "dependency-scan-gate-always-pass-lab-v1",
+      "policyPackIds": [
+        "edu.cicd.secrets-and-permissions"
+      ]
     },
     {
       "id": "cicd-security-04",
@@ -1396,7 +1405,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "artifact-checksum-not-verified-lab-v1"
+      "labTargetProjectId": "artifact-checksum-not-verified-lab-v1",
+      "policyPackIds": [
+        "edu.cicd.secrets-and-permissions"
+      ]
     },
     {
       "id": "cicd-security-05",
@@ -1419,7 +1431,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "ci-runner-weak-isolation-lab-v1"
+      "labTargetProjectId": "ci-runner-weak-isolation-lab-v1",
+      "policyPackIds": [
+        "edu.cicd.secrets-and-permissions"
+      ]
     },
     {
       "id": "cicd-security-06",
@@ -1442,7 +1457,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "sast-gate-no-high-block-lab-v1"
+      "labTargetProjectId": "sast-gate-no-high-block-lab-v1",
+      "policyPackIds": [
+        "edu.cicd.secrets-and-permissions"
+      ]
     },
     {
       "id": "cicd-security-07",
@@ -1465,7 +1483,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "branch-protection-weak-defaults-lab-v1"
+      "labTargetProjectId": "branch-protection-weak-defaults-lab-v1",
+      "policyPackIds": [
+        "edu.cicd.secrets-and-permissions"
+      ]
     },
     {
       "id": "cicd-security-08",
@@ -1488,7 +1509,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "oidc-workflow-static-secret-lab-v1"
+      "labTargetProjectId": "oidc-workflow-static-secret-lab-v1",
+      "policyPackIds": [
+        "edu.cicd.secrets-and-permissions"
+      ]
     },
     {
       "id": "cicd-security-09",
@@ -1511,7 +1535,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "build-repro-nonpinned-base-lab-v1"
+      "labTargetProjectId": "build-repro-nonpinned-base-lab-v1",
+      "policyPackIds": [
+        "edu.cicd.secrets-and-permissions"
+      ]
     },
     {
       "id": "cicd-security-10",
@@ -1534,7 +1561,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "dast-nonlocal-target-lab-v1"
+      "labTargetProjectId": "dast-nonlocal-target-lab-v1",
+      "policyPackIds": [
+        "edu.cicd.secrets-and-permissions"
+      ]
     },
     {
       "id": "cicd-security-11",
@@ -1557,7 +1587,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "policies-as-code-gate-noop-lab-v1"
+      "labTargetProjectId": "policies-as-code-gate-noop-lab-v1",
+      "policyPackIds": [
+        "edu.cicd.secrets-and-permissions"
+      ]
     },
     {
       "id": "cicd-security-12",
@@ -1580,7 +1613,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "release-no-provenance-attest-lab-v1"
+      "labTargetProjectId": "release-no-provenance-attest-lab-v1",
+      "policyPackIds": [
+        "edu.cicd.secrets-and-permissions"
+      ]
     },
     {
       "id": "iac-security-01",
@@ -1603,7 +1639,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "s3-bucket-public-access-weak-lab-v1"
+      "labTargetProjectId": "s3-bucket-public-access-weak-lab-v1",
+      "policyPackIds": [
+        "edu.iac.insecure-config"
+      ]
     },
     {
       "id": "iac-security-02",
@@ -1627,7 +1666,10 @@
         "entry": "validator.js",
         "validatorId": "terraform-open-ingress"
       },
-      "labTargetProjectId": "terraform-open-ingress-weak-lab-v1"
+      "labTargetProjectId": "terraform-open-ingress-weak-lab-v1",
+      "policyPackIds": [
+        "edu.iac.insecure-config"
+      ]
     },
     {
       "id": "iac-security-03",
@@ -1650,7 +1692,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "encryption-at-rest-disabled-weak-lab-v1"
+      "labTargetProjectId": "encryption-at-rest-disabled-weak-lab-v1",
+      "policyPackIds": [
+        "edu.iac.insecure-config"
+      ]
     },
     {
       "id": "iac-security-04",
@@ -1673,7 +1718,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "iam-wildcard-actions-weak-lab-v1"
+      "labTargetProjectId": "iam-wildcard-actions-weak-lab-v1",
+      "policyPackIds": [
+        "edu.iac.insecure-config"
+      ]
     },
     {
       "id": "iac-security-05",
@@ -1696,7 +1744,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "iac-drift-undetected-weak-lab-v1"
+      "labTargetProjectId": "iac-drift-undetected-weak-lab-v1",
+      "policyPackIds": [
+        "edu.iac.insecure-config"
+      ]
     },
     {
       "id": "iac-security-06",
@@ -1719,7 +1770,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "cloud-audit-logging-disabled-weak-lab-v1"
+      "labTargetProjectId": "cloud-audit-logging-disabled-weak-lab-v1",
+      "policyPackIds": [
+        "edu.iac.insecure-config"
+      ]
     },
     {
       "id": "iac-security-07",
@@ -1742,7 +1796,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "private-networking-missing-baseline-weak-lab-v1"
+      "labTargetProjectId": "private-networking-missing-baseline-weak-lab-v1",
+      "policyPackIds": [
+        "edu.iac.insecure-config"
+      ]
     },
     {
       "id": "iac-security-08",
@@ -1765,7 +1822,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "terraform-state-secrets-plaintext-weak-lab-v1"
+      "labTargetProjectId": "terraform-state-secrets-plaintext-weak-lab-v1",
+      "policyPackIds": [
+        "edu.iac.insecure-config"
+      ]
     },
     {
       "id": "iac-security-09",
@@ -1788,7 +1848,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "iac-policy-pack-noop-weak-lab-v1"
+      "labTargetProjectId": "iac-policy-pack-noop-weak-lab-v1",
+      "policyPackIds": [
+        "edu.iac.insecure-config"
+      ]
     },
     {
       "id": "iac-security-10",
@@ -1811,7 +1874,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "tls-min-version-ciphers-weak-lab-v1"
+      "labTargetProjectId": "tls-min-version-ciphers-weak-lab-v1",
+      "policyPackIds": [
+        "edu.iac.insecure-config"
+      ]
     },
     {
       "id": "iac-security-11",
@@ -1834,7 +1900,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "secrets-manager-no-rotation-weak-lab-v1"
+      "labTargetProjectId": "secrets-manager-no-rotation-weak-lab-v1",
+      "policyPackIds": [
+        "edu.iac.insecure-config"
+      ]
     },
     {
       "id": "iac-security-12",
@@ -1857,7 +1926,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "breakglass-no-expiry-weak-lab-v1"
+      "labTargetProjectId": "breakglass-no-expiry-weak-lab-v1",
+      "policyPackIds": [
+        "edu.iac.insecure-config"
+      ]
     },
     {
       "id": "observability-01",
@@ -2157,7 +2229,10 @@
         "entry": "validator.js",
         "validatorId": "k8s-securitycontext-baseline"
       },
-      "labTargetProjectId": "k8s-security-context-baseline-weak-lab-v1"
+      "labTargetProjectId": "k8s-security-context-baseline-weak-lab-v1",
+      "policyPackIds": [
+        "edu.k8s.security-context"
+      ]
     },
     {
       "id": "k8s-container-02",
@@ -2180,7 +2255,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "image-pinning-tags-vs-digests-weak-lab-v1"
+      "labTargetProjectId": "image-pinning-tags-vs-digests-weak-lab-v1",
+      "policyPackIds": [
+        "edu.k8s.security-context"
+      ]
     },
     {
       "id": "k8s-container-03",
@@ -2203,7 +2281,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "k8s-rbac-least-privilege-weak-lab-v1"
+      "labTargetProjectId": "k8s-rbac-least-privilege-weak-lab-v1",
+      "policyPackIds": [
+        "edu.k8s.security-context"
+      ]
     },
     {
       "id": "k8s-container-04",
@@ -2226,7 +2307,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "networkpolicy-baseline-weak-lab-v1"
+      "labTargetProjectId": "networkpolicy-baseline-weak-lab-v1",
+      "policyPackIds": [
+        "edu.k8s.security-context"
+      ]
     },
     {
       "id": "k8s-container-05",
@@ -2249,7 +2333,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "pod-security-privileged-hostpath-weak-lab-v1"
+      "labTargetProjectId": "pod-security-privileged-hostpath-weak-lab-v1",
+      "policyPackIds": [
+        "edu.k8s.security-context"
+      ]
     },
     {
       "id": "k8s-container-06",
@@ -2272,7 +2359,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "admission-controls-policies-weak-lab-v1"
+      "labTargetProjectId": "admission-controls-policies-weak-lab-v1",
+      "policyPackIds": [
+        "edu.k8s.security-context"
+      ]
     },
     {
       "id": "k8s-container-07",
@@ -2295,7 +2385,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "k8s-secrets-env-var-weak-lab-v1"
+      "labTargetProjectId": "k8s-secrets-env-var-weak-lab-v1",
+      "policyPackIds": [
+        "edu.k8s.security-context"
+      ]
     },
     {
       "id": "k8s-container-08",
@@ -2318,7 +2411,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "runtime-readonly-rootfs-weak-lab-v1"
+      "labTargetProjectId": "runtime-readonly-rootfs-weak-lab-v1",
+      "policyPackIds": [
+        "edu.k8s.security-context"
+      ]
     },
     {
       "id": "k8s-container-09",
@@ -2341,7 +2437,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "container-scanning-gate-weak-lab-v1"
+      "labTargetProjectId": "container-scanning-gate-weak-lab-v1",
+      "policyPackIds": [
+        "edu.k8s.security-context"
+      ]
     },
     {
       "id": "k8s-container-10",
@@ -2364,7 +2463,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "serviceaccounts-automount-tokens-weak-lab-v1"
+      "labTargetProjectId": "serviceaccounts-automount-tokens-weak-lab-v1",
+      "policyPackIds": [
+        "edu.k8s.security-context"
+      ]
     },
     {
       "id": "k8s-container-11",
@@ -2387,7 +2489,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "egress-control-ssrf-mitigation-weak-lab-v1"
+      "labTargetProjectId": "egress-control-ssrf-mitigation-weak-lab-v1",
+      "policyPackIds": [
+        "edu.k8s.security-context"
+      ]
     },
     {
       "id": "k8s-container-12",
@@ -2410,7 +2515,10 @@
       "validator": {
         "entry": "validator.js"
       },
-      "labTargetProjectId": "cluster-baseline-cis-inspired-weak-lab-v1"
+      "labTargetProjectId": "cluster-baseline-cis-inspired-weak-lab-v1",
+      "policyPackIds": [
+        "edu.k8s.security-context"
+      ]
     },
     {
       "id": "supply-chain-01",

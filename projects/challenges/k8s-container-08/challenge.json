@@ -19,5 +19,8 @@
   "validator": {
     "entry": "validator.js"
   },
-  "labTargetProjectId": "runtime-readonly-rootfs-weak-lab-v1"
+  "labTargetProjectId": "runtime-readonly-rootfs-weak-lab-v1",
+  "policyPackIds": [
+    "edu.k8s.security-context"
+  ]
 }

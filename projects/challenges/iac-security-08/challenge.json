@@ -19,5 +19,8 @@
   "validator": {
     "entry": "validator.js"
   },
-  "labTargetProjectId": "terraform-state-secrets-plaintext-weak-lab-v1"
+  "labTargetProjectId": "terraform-state-secrets-plaintext-weak-lab-v1",
+  "policyPackIds": [
+    "edu.iac.insecure-config"
+  ]
 }

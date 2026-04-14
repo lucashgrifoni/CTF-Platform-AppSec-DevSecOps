@@ -19,5 +19,8 @@
   "validator": {
     "entry": "validator.js"
   },
-  "labTargetProjectId": "dast-nonlocal-target-lab-v1"
+  "labTargetProjectId": "dast-nonlocal-target-lab-v1",
+  "policyPackIds": [
+    "edu.cicd.secrets-and-permissions"
+  ]
 }

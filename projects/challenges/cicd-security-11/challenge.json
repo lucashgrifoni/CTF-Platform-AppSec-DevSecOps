@@ -19,5 +19,8 @@
   "validator": {
     "entry": "validator.js"
   },
-  "labTargetProjectId": "policies-as-code-gate-noop-lab-v1"
+  "labTargetProjectId": "policies-as-code-gate-noop-lab-v1",
+  "policyPackIds": [
+    "edu.cicd.secrets-and-permissions"
+  ]
 }

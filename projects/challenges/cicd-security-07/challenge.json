@@ -19,5 +19,8 @@
   "validator": {
     "entry": "validator.js"
   },
-  "labTargetProjectId": "branch-protection-weak-defaults-lab-v1"
+  "labTargetProjectId": "branch-protection-weak-defaults-lab-v1",
+  "policyPackIds": [
+    "edu.cicd.secrets-and-permissions"
+  ]
 }

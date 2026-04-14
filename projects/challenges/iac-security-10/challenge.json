@@ -19,5 +19,8 @@
   "validator": {
     "entry": "validator.js"
   },
-  "labTargetProjectId": "tls-min-version-ciphers-weak-lab-v1"
+  "labTargetProjectId": "tls-min-version-ciphers-weak-lab-v1",
+  "policyPackIds": [
+    "edu.iac.insecure-config"
+  ]
 }

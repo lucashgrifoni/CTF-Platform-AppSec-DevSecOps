@@ -19,5 +19,8 @@
   "validator": {
     "entry": "validator.js"
   },
-  "labTargetProjectId": "release-no-provenance-attest-lab-v1"
+  "labTargetProjectId": "release-no-provenance-attest-lab-v1",
+  "policyPackIds": [
+    "edu.cicd.secrets-and-permissions"
+  ]
 }

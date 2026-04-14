@@ -19,5 +19,8 @@
   "validator": {
     "entry": "validator.js"
   },
-  "labTargetProjectId": "dependency-scan-gate-always-pass-lab-v1"
+  "labTargetProjectId": "dependency-scan-gate-always-pass-lab-v1",
+  "policyPackIds": [
+    "edu.cicd.secrets-and-permissions"
+  ]
 }

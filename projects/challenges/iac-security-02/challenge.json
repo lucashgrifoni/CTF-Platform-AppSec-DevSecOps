@@ -6,7 +6,11 @@
   "difficulty": "easy",
   "severity": "medium",
   "status": "published",
-  "technicalTags": ["IaC", "DevSecOps", "Platform Security"],
+  "technicalTags": [
+    "IaC",
+    "DevSecOps",
+    "Platform Security"
+  ],
   "learningObjectives": [
     "Identificar ingress aberto (0.0.0.0/0) em Terraform",
     "Aplicar restrição de rede (least privilege) e justificar"
@@ -16,6 +20,8 @@
     "entry": "validator.js",
     "validatorId": "terraform-open-ingress"
   },
-  "labTargetProjectId": "terraform-open-ingress-weak-lab-v1"
+  "labTargetProjectId": "terraform-open-ingress-weak-lab-v1",
+  "policyPackIds": [
+    "edu.iac.insecure-config"
+  ]
 }
-

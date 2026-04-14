@@ -19,5 +19,8 @@
   "validator": {
     "entry": "validator.js"
   },
-  "labTargetProjectId": "private-networking-missing-baseline-weak-lab-v1"
+  "labTargetProjectId": "private-networking-missing-baseline-weak-lab-v1",
+  "policyPackIds": [
+    "edu.iac.insecure-config"
+  ]
 }

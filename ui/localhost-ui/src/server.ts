@@ -21,6 +21,8 @@ import {
   workshopStatus,
   workshopSessionFromProgress,
   workshopExport,
+  workshopProjectStatus,
+  workshopProjectList,
 } from "@appsec/platform-core";
 
 const severityValues = ["low", "medium", "high", "critical"] as const;
@@ -209,6 +211,33 @@ async function main() {
     if (!outPath) return res.status(400).json({ error: "body.outPath é obrigatório." });
     const ex = await workshopExport({ outPath });
     res.json({ ok: true, exportedAt: ex.exportedAt, outPath });
+  });
+
+  // Workshop por projecto — checkpoints sequenciais
+  app.get("/api/workshop/project/sessions", async (_req: Request, res: Response) => {
+    const profile = await requireProfile(res);
+    if (!profile) return;
+    const sessions = await workshopProjectList({ profileId: profile.profileId });
+    return res.json({ sessions });
+  });
+
+  app.get("/api/workshop/project/:projectId/status", async (req: Request, res: Response) => {
+    const profile = await requireProfile(res);
+    if (!profile) return;
+    const projectId = resolveSingleParam(req.params.projectId);
+    const { session, currentChallengeId, completed } = await workshopProjectStatus({
+      profileId: profile.profileId,
+      projectId,
+    });
+    if (!session) return res.status(404).json({ error: "Sessão de projecto não encontrada. Inicie com a CLI: ctf workshop start <projectId>" });
+    const total = session.checkpoints.length;
+    const position = completed ? total : session.currentIndex + 1;
+    return res.json({
+      session,
+      currentChallengeId,
+      completed,
+      progress: { position, total, checkpoints: session.checkpoints },
+    });
   });
 
   app.get("/api/workshop/:challengeId", async (req: Request, res: Response) => {

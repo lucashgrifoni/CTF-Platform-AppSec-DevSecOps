@@ -28,6 +28,52 @@ Pode retornar:
 - converte legacy → `LabTestRunResult`
 - output determinístico e estruturado
 
+### Modos de execução
+
+**Modo padrão (mesmo processo):**
+
+```typescript
+const result = await runChallengeLabTests({
+  manifest,
+  challengePackagePath,
+  workspacePath,
+});
+```
+
+**Modo isolado (processo filho — recomendado para testes não-confiáveis):**
+
+```typescript
+const result = await runChallengeLabTests({
+  manifest,
+  challengePackagePath,
+  workspacePath,
+  isolated: true,
+  timeoutMs: 30_000, // padrão: 30s
+});
+```
+
+## Sandbox (modo `isolated: true`)
+
+Quando `isolated: true`, o runner executa o `run.js` num **processo filho** com:
+
+- **Processo separado** — crash ou saída inesperada não afecta o processo pai
+- **Stdin fechado** — sem leitura de input interactivo
+- **Ambiente de variáveis limpo** — apenas `PATH`, `HOME` e `WORKSPACE_PATH` são herdados; credenciais e secrets do ambiente pai não são expostos
+- **Timeout forçado** (`SIGKILL` ao atingir `timeoutMs`) — padrão 30 segundos
+- **Stdout limitado** a 512 KB — previne uso excessivo de memória com output gigante
+- **Ficheiros temporários** limpos após execução (success ou falha)
+
+### Requisitos por SO
+
+| SO | Requisito |
+|----|-----------|
+| Linux / macOS | Node.js 18+ (sem dependências externas) |
+| Windows | Node.js 18+ (sem dependências externas) |
+
+O modo isolado usa apenas APIs nativas do Node (`child_process.spawn`, `fs`, `os.tmpdir`), sem depender de Docker, WSL, ou sandbox de SO específico.
+
+> **Limitação conhecida:** O sandbox protege contra crashes e timeouts, mas **não** isola acessos ao filesystem nem ao sistema de rede. O code de `run.js` pode ler ficheiros fora do `workspacePath`. Use apenas com código de confiança (pacotes do repositório).
+
 ## Execução
 
 - **CLI**: `npm run ctf -- lab-tests run [filtros...]`
@@ -47,4 +93,3 @@ Pode retornar:
 2. Implemente checks pequenos e focados (casos).
 3. Retorne `LabTestRunResult` com casos explícitos, severidade e mensagens educativas.
 4. Mantenha determinismo (sem random, sem tempo, sem rede).
-

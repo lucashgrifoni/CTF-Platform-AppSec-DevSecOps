@@ -6,6 +6,27 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/) e o versionament
 
 ## [Unreleased]
 
+## [3.0.1] — 2026-04-14
+
+### Added
+
+- **policyPackIds no manifest:** campo `policyPackIds?: string[]` adicionado ao `ChallengeManifestSchema` (Zod). 36 desafios das categorias `iac-security`, `cicd-security` e `k8s-container` passam a referenciar os packs executáveis associados (`edu.iac.insecure-config`, `edu.cicd.secrets-and-permissions`, `edu.k8s.security-context`). Integridade verificada por `npm run validate-catalog`.
+- **Lab-tests sandbox (`isolated: true`):** `runChallengeLabTests` aceita `isolated: true` para executar `run.js` num processo filho separado com timeout configurável (padrão 30s), ambiente limpo (sem credenciais do pai), stdin fechado e stdout limitado a 512 KB. Documentado em `docs/LAB_TESTS.md`.
+- **Workshop sequencial por projecto:** `WorkshopProjectSessionSchema`, funções `workshopProjectStart`, `workshopProjectNext`, `workshopProjectStatus`, `workshopProjectList` no core; comandos `ctf workshop start <projectId>`, `ctf workshop next <projectId>`, `ctf workshop project-status` na CLI; endpoints `/api/workshop/project/sessions` e `/api/workshop/project/:projectId/status` na UI. Documentado em `docs/WORKSHOP_GUIDE.md`.
+- **docs/OFFICIAL_CATALOG_DISTRIBUTION.md:** documento obrigatório criado com lista dos 10 projectos, tabela de policy packs e estado de cobertura de lab targets.
+- **docs/MAINTAINABILITY_NOTES.md:** notas de manutenção para contratos, policies, lab-tests, workshop e boundaries.
+- **docs/RELEASE_READINESS_CHECKLIST.md:** checklist pré-release com gates automáticos, conteúdo, documentação, segurança e Git.
+
+### Changed
+
+- **CI/CD:** substituídos `ci.yml` e `deploy-gitpage.yml` por três workflows especializados: `github-ci-cd.yml` (CI geral), `security-ci-cd.yml` (Semgrep + Trivy + Gitleaks + actionlint) e `deploy-github-pages.yml` (Pages deploy).
+- **Challenge metadata refresh:** `challenge.json` e `starter/README.md` actualizados para as categorias `api-security-05..12`, `business-logic-01..12`, `cicd-security-01..12`, `iac-security-01..09`, `identity-session-03..12`.
+- **master-challenge-matrix.json:** `generatedAt` actualizado para `2026-04-14`; 36 entradas de desafio actualizadas com `policyPackIds`.
+- **docs/ROADMAP.md:** itens "Expandir lab targets", "Políticas executáveis no manifest", "Testes executáveis isolados" e "Modo workshop avançado" marcados como `[x]`.
+- **docs/POLICIES.md:** documentado o campo `policyPackIds`, tabela de packs e instruções de adição.
+- **docs/VALIDATION_ARCHITECTURE.md:** documentados tipos de regra e resolução por `policyPackIds`.
+- **scripts/validate-catalog.ts:** verifica integridade referencial de `policyPackIds` — cada packId deve existir em `policies/packs/`.
+
 ## [3.0.0] — 2026-04-11
 
 ### Added

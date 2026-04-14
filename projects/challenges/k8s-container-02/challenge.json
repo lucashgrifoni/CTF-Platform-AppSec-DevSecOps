@@ -19,5 +19,8 @@
   "validator": {
     "entry": "validator.js"
   },
-  "labTargetProjectId": "image-pinning-tags-vs-digests-weak-lab-v1"
+  "labTargetProjectId": "image-pinning-tags-vs-digests-weak-lab-v1",
+  "policyPackIds": [
+    "edu.k8s.security-context"
+  ]
 }

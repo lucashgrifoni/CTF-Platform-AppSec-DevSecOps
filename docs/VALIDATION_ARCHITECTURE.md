@@ -95,11 +95,23 @@ Os testes devem:
 Packs executáveis ficam em `policies/packs/*` e são reutilizáveis entre desafios.
 `templates/policy/*` é apenas base de modelagem/scaffold, não caminho operacional de execução.
 
-Na fundação, a regra suportada é:
+Desafios declaram os packs a executar via `policyPackIds` em `challenge.json`:
 
-- `max_file_bytes` com `value` e `scope`
+```json
+{ "policyPackIds": ["edu.iac.insecure-config"] }
+```
 
-Evolução prevista: CI/CD, IaC e Kubernetes/config, adicionando novos tipos de regra mantendo o contrato de findings estável.
+Os packs activos para o desafio corrente são resolvidos a partir de `policies/packs/` pelo `packId` declarado.
+A integridade referencial dos `policyPackIds` é verificada por `npm run validate-catalog`.
+
+Tipos de regra suportados:
+
+- `forbidden_regex` — procura padrão regex em ficheiros filtrados
+- `terraform_open_ingress` — detecta `0.0.0.0/0` em ficheiros `.tf`
+- `k8s_security_context_baseline` — verifica flags de securityContext em YAML
+- `github_actions_permissions` — detecta `write-all` ou `contents: write` em workflows
+
+Consulte [`POLICIES.md`](./POLICIES.md) para detalhes e como adicionar novos packs.
 
 ## Testes automatizados
 

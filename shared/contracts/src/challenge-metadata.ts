@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { ChallengeIdSchema, ProjectIdSchema } from "./ids";
 import { LabTargetProjectIdSchema } from "./lab-target";
+import { PolicyPackIdSchema } from "./policy";
 import {
   ChallengeCategorySchema,
   ChallengeStatusSchema,
@@ -28,6 +29,8 @@ export const ChallengeManifestSchema = z
     }),
     /** Opcional: projecto alvo em `projects/lab-targets/<id>/` (laboratório local). */
     labTargetProjectId: LabTargetProjectIdSchema.optional(),
+    /** Opcional: policy packs executáveis associados ao desafio (packIds de `policies/packs/`). */
+    policyPackIds: z.array(PolicyPackIdSchema).default([]).optional(),
   })
   .superRefine((v, ctx) => {
     if (v.technicalTags.length > 32) {

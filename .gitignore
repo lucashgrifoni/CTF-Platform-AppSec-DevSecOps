@@ -61,10 +61,8 @@ docs/UI_SMOKE*.md
 docs/UI_REFINEMENT*.md
 docs/TECHNICAL_DEBT_RECONCIL*.md
 docs/MASTER_VULN*.md
-docs/OFFICIAL_CATALOG*.md
 docs/GENERAL_PROJECT*.md
 docs/ARCHITECTURE_VIOLATIONS.md
-docs/MAINTAINABILITY_NOTES.md
 docs/GITHUB_RELEASE*TEMPLATE*.md
 
 # Optional gitpage subsite — deps and build output are local-only

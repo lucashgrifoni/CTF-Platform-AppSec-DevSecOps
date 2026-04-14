@@ -19,5 +19,8 @@
   "validator": {
     "entry": "validator.js"
   },
-  "labTargetProjectId": "s3-bucket-public-access-weak-lab-v1"
+  "labTargetProjectId": "s3-bucket-public-access-weak-lab-v1",
+  "policyPackIds": [
+    "edu.iac.insecure-config"
+  ]
 }

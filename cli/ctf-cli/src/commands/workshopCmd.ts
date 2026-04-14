@@ -14,6 +14,10 @@ import {
   workshopTrackCreate,
   workshopTrackGetActive,
   workshopTrackList,
+  workshopProjectStart,
+  workshopProjectNext,
+  workshopProjectStatus,
+  workshopProjectList,
 } from "@appsec/platform-core";
 import type { CatalogListFilter } from "@appsec/platform-core";
 
@@ -165,5 +169,83 @@ export function registerWorkshop(parent: Command) {
       const ex = await workshopExport({ outPath: o.out });
       w.emitJson({ ok: true, out: o.out, exportedAt: ex.exportedAt });
       w.line(`Export escrito em: ${o.out}`);
+    });
+
+  // ---------------------------------------------------------------------------
+  // Workshop sequencial por projecto (checkpoints)
+  // ---------------------------------------------------------------------------
+
+  ws.command("start")
+    .description("Inicia workshop sequencial por projecto (checkpoint 1 de N)")
+    .argument("<projectId>", "ID do projecto lógico (ex.: api-security-fundamentals)")
+    .action(async function (this: Command, projectId: string) {
+      const w = createWriter(this);
+      const profile = await getActiveProfile();
+      if (!profile) return cliExitFail(this, "Nenhum perfil activo. Use: ctf profile set \"nome\"");
+      const { session, currentChallengeId } = await workshopProjectStart({
+        profileId: profile.profileId,
+        projectId,
+      });
+      w.emitJson({ ok: true, session, currentChallengeId });
+      w.line(`Workshop iniciado para projecto: ${projectId}`);
+      w.line(`Checkpoint 1/${session.checkpoints.length}: ${currentChallengeId}`);
+      w.line(`Use "ctf challenge start ${currentChallengeId}" para preparar o workspace.`);
+    });
+
+  ws.command("next")
+    .description("Avança para o próximo checkpoint do workshop de projecto activo")
+    .argument("<projectId>", "ID do projecto lógico")
+    .action(async function (this: Command, projectId: string) {
+      const w = createWriter(this);
+      const profile = await getActiveProfile();
+      if (!profile) return cliExitFail(this, "Nenhum perfil activo. Use: ctf profile set \"nome\"");
+      const { session, currentChallengeId, completed } = await workshopProjectNext({
+        profileId: profile.profileId,
+        projectId,
+      });
+      if (completed) {
+        w.emitJson({ ok: true, completed: true, session });
+        w.line(`Projecto concluído: todos os ${session.checkpoints.length} checkpoints completados!`);
+        return;
+      }
+      const position = session.currentIndex + 1;
+      w.emitJson({ ok: true, completed: false, session, currentChallengeId });
+      w.line(`Checkpoint ${position}/${session.checkpoints.length}: ${currentChallengeId}`);
+      w.line(`Use "ctf challenge start ${currentChallengeId}" para preparar o workspace.`);
+    });
+
+  ws.command("project-status")
+    .description("Estado do workshop sequencial por projecto")
+    .argument("[projectId]", "ID do projecto (opcional — lista todos se omitido)")
+    .action(async function (this: Command, projectId?: string) {
+      const w = createWriter(this);
+      const profile = await getActiveProfile();
+      if (!profile) return cliExitFail(this, "Nenhum perfil activo. Use: ctf profile set \"nome\"");
+      if (projectId) {
+        const { session, currentChallengeId, completed } = await workshopProjectStatus({
+          profileId: profile.profileId,
+          projectId,
+        });
+        if (!session) {
+          w.emitJson({ session: null });
+          w.line(`Sem sessão activa para ${projectId}. Use "ctf workshop start ${projectId}" para iniciar.`);
+          return;
+        }
+        const position = completed ? session.checkpoints.length : session.currentIndex + 1;
+        w.emitJson({ session, currentChallengeId, completed });
+        w.line(`Projecto: ${projectId} | ${position}/${session.checkpoints.length} | ${completed ? "concluído" : `actual: ${currentChallengeId}`}`);
+      } else {
+        const sessions = await workshopProjectList({ profileId: profile.profileId });
+        w.emitJson({ sessions });
+        if (!sessions.length) {
+          w.line("Sem sessões de projecto. Use: ctf workshop start <projectId>");
+          return;
+        }
+        for (const s of sessions) {
+          const done = s.currentIndex >= s.checkpoints.length;
+          const pos = done ? s.checkpoints.length : s.currentIndex + 1;
+          w.line(`${s.projectId}: ${pos}/${s.checkpoints.length} ${done ? "(concluído)" : `→ ${s.checkpoints[s.currentIndex]}`}`);
+        }
+      }
     });
 }

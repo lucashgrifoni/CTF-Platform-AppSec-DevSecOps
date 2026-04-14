@@ -19,5 +19,8 @@
   "validator": {
     "entry": "validator.js"
   },
-  "labTargetProjectId": "iam-wildcard-actions-weak-lab-v1"
+  "labTargetProjectId": "iam-wildcard-actions-weak-lab-v1",
+  "policyPackIds": [
+    "edu.iac.insecure-config"
+  ]
 }

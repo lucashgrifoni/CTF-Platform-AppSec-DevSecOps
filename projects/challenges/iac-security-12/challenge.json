@@ -19,5 +19,8 @@
   "validator": {
     "entry": "validator.js"
   },
-  "labTargetProjectId": "breakglass-no-expiry-weak-lab-v1"
+  "labTargetProjectId": "breakglass-no-expiry-weak-lab-v1",
+  "policyPackIds": [
+    "edu.iac.insecure-config"
+  ]
 }

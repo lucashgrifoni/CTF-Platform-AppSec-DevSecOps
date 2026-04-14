@@ -19,5 +19,8 @@
   "validator": {
     "entry": "validator.js"
   },
-  "labTargetProjectId": "secrets-manager-no-rotation-weak-lab-v1"
+  "labTargetProjectId": "secrets-manager-no-rotation-weak-lab-v1",
+  "policyPackIds": [
+    "edu.iac.insecure-config"
+  ]
 }

@@ -1,0 +1,144 @@
+# Semgrep uses WARNING for medium-severity findings and ERROR for high-severity findings.
+# If this repository belongs to a GitHub organization, add the free `GITLEAKS_LICENSE`
+# secret or replace the gitleaks step with your approved organization-wide secret scanner.
+
+name: Security CI/CD
+
+on:
+  pull_request:
+    branches:
+      - main
+      - master
+  push:
+    branches:
+      - main
+      - master
+      - develop
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1"
+  merge_group:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.13"
+  TRIVY_SEVERITY: "MEDIUM,HIGH,CRITICAL"
+  TRIVY_SKIP_DIRS: ".git,node_modules,dist,build,coverage"
+
+jobs:
+  sast-semgrep:
+    name: SAST - Semgrep
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install Semgrep
+        run: python -m pip install --upgrade "semgrep>=1.100.0,<2"
+
+      - name: Scan application and workflow code
+        run: >
+          semgrep scan
+          --config p/security-audit
+          --config p/github-actions
+          --severity WARNING
+          --error
+          --metrics=off
+          .
+
+  sca-trivy:
+    name: SCA - Trivy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Scan dependencies for vulnerabilities
+        uses: aquasecurity/trivy-action@0.35.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln
+          severity: ${{ env.TRIVY_SEVERITY }}
+          ignore-unfixed: true
+          exit-code: "1"
+          skip-dirs: ${{ env.TRIVY_SKIP_DIRS }}
+
+  iac-and-pipeline-trivy:
+    name: IaC and Pipeline - Trivy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Scan IaC and workflow misconfigurations
+        uses: aquasecurity/trivy-action@0.35.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: misconfig
+          severity: ${{ env.TRIVY_SEVERITY }}
+          exit-code: "1"
+          skip-dirs: ${{ env.TRIVY_SKIP_DIRS }}
+
+  secrets-trivy:
+    name: Secrets - Trivy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Scan repository files for secrets
+        uses: aquasecurity/trivy-action@0.35.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: secret
+          severity: ${{ env.TRIVY_SEVERITY }}
+          exit-code: "1"
+          skip-dirs: ${{ env.TRIVY_SKIP_DIRS }}
+
+  secrets-history-gitleaks:
+    name: Secrets History - Gitleaks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Scan git history for leaked secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
+          GITLEAKS_ENABLE_COMMENTS: "false"
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "false"
+          GITLEAKS_ENABLE_SUMMARY: "true"
+
+  workflow-lint:
+    name: Workflow Lint - actionlint
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Lint GitHub Actions workflows
+        uses: devops-actions/actionlint@e7ee33fbf5aa8c9f9ee1145137f3e52e25d6a35b

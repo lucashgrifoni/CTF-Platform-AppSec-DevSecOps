@@ -19,5 +19,8 @@
   "validator": {
     "entry": "validator.js"
   },
-  "labTargetProjectId": "iac-policy-pack-noop-weak-lab-v1"
+  "labTargetProjectId": "iac-policy-pack-noop-weak-lab-v1",
+  "policyPackIds": [
+    "edu.iac.insecure-config"
+  ]
 }

@@ -19,5 +19,8 @@
   "validator": {
     "entry": "validator.js"
   },
-  "labTargetProjectId": "encryption-at-rest-disabled-weak-lab-v1"
+  "labTargetProjectId": "encryption-at-rest-disabled-weak-lab-v1",
+  "policyPackIds": [
+    "edu.iac.insecure-config"
+  ]
 }

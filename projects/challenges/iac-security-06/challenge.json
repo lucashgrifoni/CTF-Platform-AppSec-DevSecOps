@@ -19,5 +19,8 @@
   "validator": {
     "entry": "validator.js"
   },
-  "labTargetProjectId": "cloud-audit-logging-disabled-weak-lab-v1"
+  "labTargetProjectId": "cloud-audit-logging-disabled-weak-lab-v1",
+  "policyPackIds": [
+    "edu.iac.insecure-config"
+  ]
 }

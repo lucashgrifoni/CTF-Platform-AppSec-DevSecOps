@@ -19,5 +19,8 @@
   "validator": {
     "entry": "validator.js"
   },
-  "labTargetProjectId": "build-repro-nonpinned-base-lab-v1"
+  "labTargetProjectId": "build-repro-nonpinned-base-lab-v1",
+  "policyPackIds": [
+    "edu.cicd.secrets-and-permissions"
+  ]
 }

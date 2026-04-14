@@ -6,7 +6,12 @@
   "difficulty": "easy",
   "severity": "critical",
   "status": "published",
-  "technicalTags": ["CI/CD", "DevSecOps", "Platform Security", "Supply Chain"],
+  "technicalTags": [
+    "CI/CD",
+    "DevSecOps",
+    "Platform Security",
+    "Supply Chain"
+  ],
   "learningObjectives": [
     "Reconhecer risco de vazamento de secrets em CI logs",
     "Aplicar permissões mínimas em GitHub Actions (principle of least privilege)"
@@ -16,6 +21,8 @@
     "entry": "validator.js",
     "validatorId": "cicd-secrets-and-permissions"
   },
-  "labTargetProjectId": "ci-workflow-secret-echo-lab-v1"
+  "labTargetProjectId": "ci-workflow-secret-echo-lab-v1",
+  "policyPackIds": [
+    "edu.cicd.secrets-and-permissions"
+  ]
 }
-
