@@ -6,6 +6,16 @@ Itens **não reclamados** como concluídos até estarem no código e testados.
 
 **Alvo de release (planeamento):** **v3.0.1** — higiene + policyPackIds + sandbox + workshop avançado.
 
+## Backlog de melhorias (pós v3.0.2)
+
+Itens identificados mas sem data de release comprometida. Retomar quando houver capacidade ou necessidade.
+
+- [ ] **Novas categorias de desafios** — expandir além dos 10 projetos actuais com temas emergentes: cloud-native security (AWS/GCP/Azure misconfigs), LLM/AI red-team (prompt injection, model abuse, data exfiltration via LLM), secure-by-default frameworks. Considerar um novo ciclo de lab targets (CY7+).
+- [ ] **Modo multi-player / leaderboard compartilhado** — suporte a sessões de equipa com leaderboard em tempo real (WebSocket ou SSE na UI localhost) e exportação de rankings. Requer design de identidade e sincronização de estado.
+- [ ] **Export de relatórios de progresso (PDF/HTML)** — gerar relatório personalizado por utilizador com desafios concluídos, pontuação, categorias dominadas e falhas frequentes. Útil para workshops e certificações internas.
+- [ ] **Melhorias na UI localhost** — evolução do dashboard visual: gráficos de progresso por categoria (radar/bar chart), timeline de actividade, filtros por dificuldade e severidade, dark mode consistente.
+- [ ] **Publicação OSS formal** — preparar repositório para release público: README orientado a contribuidores, CONTRIBUTING.md, CODE_OF_CONDUCT.md, issue templates, licença explícita, remoção de referências internas. Usar `/oss-publication-readiness` + `/repository-governance-enforcer`.
+
 ## Curto prazo
 
 - [x] Cobertura E2E dos `published` no loop `start -> validate -> validate-full -> score -> submit` com projeções (`leaderboard`/`dashboard`).

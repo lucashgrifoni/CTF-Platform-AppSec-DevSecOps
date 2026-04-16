@@ -6,6 +6,19 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/) e o versionament
 
 ## [Unreleased]
 
+## [3.0.2] — 2026-04-16
+
+### Changed
+
+- **gitpage — hero 3D redesign (AppSec Control Plane):** cena 3D do hero completamente redesenhada. A visualização "Lab node graph" foi substituída por um "AppSec Control Plane" semântico com 6 tipos de nós (attack, defense, pipeline, artifact, policy, runtime), fluxos animados via curvas Catmull-Rom, anéis orbitais em 3 camadas, e HUD labels mapeadas a domínios de segurança. Post-processing com Bloom + Vignette adicionado via `@react-three/postprocessing`.
+- **gitpage — refactor modular de `HeroScene3D`:** componente monolítico (117 linhas) dividido em 7 módulos focados em `hero-control-plane/`: `palette.ts`, `constants.ts`, `SecurityControlPlaneCore`, `OrbitalRings`, `SemanticNodes`, `PipelineFlows`, `HudLabels`, `SecurityPostProcessing`.
+- **gitpage — constantes extraídas para `constants.ts`:** todos os números mágicos (raios de nós, contagens, threshold de mobile, velocidades de rotação, amplitudes, opacidades) centralizados em `hero-control-plane/constants.ts`.
+
+### Added
+
+- **gitpage — testes unitários para lógica pura do hero:** `SemanticNodes.logic.test.ts` e `HudLabels.logic.test.ts` cobrem `colorForType`, `buildSemanticNodes` (contagens desktop/mobile, radii, tipos, posicionamento angular) e resolução de labels HUD (`LABEL_TO_TYPE`, mapeamento tipo→label, limite mobile). Vitest configurado em `gitpage/`.
+- **gitpage — dependências:** `@react-three/postprocessing@^2.16.3` e `postprocessing@^6.39.0` adicionadas.
+
 ## [3.0.1] — 2026-04-14
 
 ### Added

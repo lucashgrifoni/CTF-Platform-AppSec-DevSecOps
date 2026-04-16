@@ -96,7 +96,7 @@ export function HeroSection() {
             </div>
             <div className="flex items-center justify-between border-t border-white/10 px-4 py-3 font-mono text-[10px] uppercase tracking-wider text-steel">
               <span>Live preview · WebGL</span>
-              <span className="text-accent/90">Lab node graph</span>
+              <span className="text-accent/90">AppSec control plane</span>
             </div>
           </div>
         </motion.div>
