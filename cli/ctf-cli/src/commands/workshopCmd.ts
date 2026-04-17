@@ -23,6 +23,7 @@ import type { CatalogListFilter } from "@appsec/platform-core";
 
 import { catalogFilterFromOptions, collectOption } from "../commandUtils";
 import { cliExitFail, createWriter } from "../output";
+import { fmt } from "../format.js";
 
 type WorkshopTrackCreateOptions = {
   id: string;
@@ -50,7 +51,7 @@ export function registerWorkshop(parent: Command) {
       const active = await workshopTrackGetActive();
       w.emitJson({ active, tracks: list });
       w.line(`Tracks: ${list.length} | active=${active.activeTrackId ?? "(nenhum)"}`);
-      for (const t of list) w.line(`- ${t.trackId}: ${t.title}`);
+      for (const t of list) w.line(`- ${fmt.id(t.trackId)}: ${t.title}`);
     });
 
   tracks
@@ -90,14 +91,20 @@ export function registerWorkshop(parent: Command) {
         technicalTagsAny: filter.technicalTagsAny ?? [],
         challengeIds: o.challenge ?? [],
       };
-      const track = await workshopTrackCreate({
-        trackId: String(o.id),
-        title: String(o.title),
-        filter: trackFilter,
-        notes: o.notes,
-      });
+      let track: Awaited<ReturnType<typeof workshopTrackCreate>>;
+      try {
+        track = await workshopTrackCreate({
+          trackId: String(o.id),
+          title: String(o.title),
+          filter: trackFilter,
+          notes: o.notes,
+        });
+      } catch (err) {
+        if (err instanceof Error) return cliExitFail(this, err.message);
+        throw err;
+      }
       w.emitJson({ ok: true, track });
-      w.line(`Track criado: ${track.trackId}`);
+      w.line(`${fmt.success("Track criado:")} ${fmt.id(track.trackId)}`);
     });
 
   tracks
@@ -106,9 +113,15 @@ export function registerWorkshop(parent: Command) {
     .argument("<trackId>", "ID do track")
     .action(async function (this: Command, trackId: string) {
       const w = createWriter(this);
-      const t = await workshopTrackActivate({ trackId });
+      let t: Awaited<ReturnType<typeof workshopTrackActivate>>;
+      try {
+        t = await workshopTrackActivate({ trackId });
+      } catch (err) {
+        if (err instanceof Error) return cliExitFail(this, err.message);
+        throw err;
+      }
       w.emitJson({ ok: true, activeTrackId: t.trackId });
-      w.line(`Track ativo: ${t.trackId}`);
+      w.line(`${fmt.success("Track ativo:")} ${fmt.id(t.trackId)}`);
     });
 
   ws.command("init")
@@ -117,10 +130,16 @@ export function registerWorkshop(parent: Command) {
     .action(async function (this: Command, challengeId: string) {
       const w = createWriter(this);
       const profile = await getActiveProfile();
-      if (!profile) return cliExitFail(this, "Nenhum perfil activo. Use: ctf profile set \"nome\"");
-      const res = await startChallenge({ profileId: profile.profileId, challengeId });
+      if (!profile) return cliExitFail(this, 'Nenhum perfil activo. Use: ctf profile set "nome"');
+      let res: Awaited<ReturnType<typeof startChallenge>>;
+      try {
+        res = await startChallenge({ profileId: profile.profileId, challengeId });
+      } catch (err) {
+        if (err instanceof Error) return cliExitFail(this, err.message);
+        throw err;
+      }
       w.emitJson({ ok: true, workspacePath: res.workspacePath });
-      w.line(`Workshop iniciado. Workspace: ${res.workspacePath}`);
+      w.line(`${fmt.success("Workshop iniciado. Workspace:")} ${fmt.path(res.workspacePath)}`);
     });
 
   ws.command("status")
@@ -129,7 +148,7 @@ export function registerWorkshop(parent: Command) {
     .action(async function (this: Command, challengeId?: string) {
       const w = createWriter(this);
       const profile = await getActiveProfile();
-      if (!profile) return cliExitFail(this, "Nenhum perfil activo. Use: ctf profile set \"nome\"");
+      if (!profile) return cliExitFail(this, 'Nenhum perfil activo. Use: ctf profile set "nome"');
       const rows = await listProgressForProfile({ profileId: profile.profileId });
       const filtered = challengeId ? rows.filter((r) => r.challengeId === challengeId) : rows;
       const sessions = filtered.map(workshopSessionFromProgress);
@@ -139,7 +158,7 @@ export function registerWorkshop(parent: Command) {
         return;
       }
       for (const s of sessions) {
-        w.line(`${s.challengeId}: passo=${s.currentStep} tentativas=${s.attemptCount}`);
+        w.line(`${fmt.id(s.challengeId)}: passo=${s.currentStep} tentativas=${s.attemptCount}`);
       }
     });
 
@@ -149,26 +168,37 @@ export function registerWorkshop(parent: Command) {
       const w = createWriter(this);
       const st = await workshopStatus();
       w.emitJson(st);
-      w.line(`Track: ${st.activeTrack?.trackId ?? "(nenhum)"} | desafios: ${st.selectedChallenges.length}`);
+      w.line(`Track: ${fmt.id(st.activeTrack?.trackId ?? "(nenhum)")} | desafios: ${st.selectedChallenges.length}`);
       const participants = st.cohortDashboard.participants;
       if (participants.length) {
         for (const p of participants.slice(0, 20)) {
-          w.line(`- ${p.displayName}: ${p.totalScore} pts | completados ${p.completedChallengesCount} | sucesso ${(p.validationSuccessRate * 100).toFixed(1)}%`);
+          w.line(
+            `- ${fmt.id(p.displayName)}: ${fmt.points(p.totalScore)} pts | completados ${p.completedChallengesCount} | sucesso ${(p.validationSuccessRate * 100).toFixed(1)}%`,
+          );
         }
       }
     });
 
   ws.command("export")
     .description("Exporta resultados locais do workshop (coorte + leaderboard + track ativo)")
-    .requiredOption("--out <path>", "Ficheiro JSON de saída")
+    .requiredOption("--out <path>", "Ficheiro JSON de saída (deve estar dentro de ~/.appsec-ctf/exports/)")
+    .addHelpText(
+      "after",
+      `\nRESTRIÇÃO DE SEGURANÇA:\n  O caminho de saída deve estar dentro de ~/.appsec-ctf/exports/\n  (ou do directório definido em APPSEC_CTF_HOME/exports/)\n\nEXEMPLOS:\n  ctf workshop export --out ~/.appsec-ctf/exports/workshop.json\n  ctf workshop export --out ~/.appsec-ctf/exports/session-$(date +%Y%m%d).json\n`,
+    )
     .action(async function (this: Command) {
       const w = createWriter(this);
       const o = this.opts<{ out: string }>();
-      // garantir diretório existe
       await fs.mkdir(path.dirname(o.out), { recursive: true }).catch(() => undefined);
-      const ex = await workshopExport({ outPath: o.out });
+      let ex: Awaited<ReturnType<typeof workshopExport>>;
+      try {
+        ex = await workshopExport({ outPath: o.out });
+      } catch (err) {
+        if (err instanceof Error) return cliExitFail(this, err.message);
+        throw err;
+      }
       w.emitJson({ ok: true, out: o.out, exportedAt: ex.exportedAt });
-      w.line(`Export escrito em: ${o.out}`);
+      w.line(`${fmt.success("Export escrito em:")} ${fmt.path(o.out)}`);
     });
 
   // ---------------------------------------------------------------------------
@@ -181,15 +211,20 @@ export function registerWorkshop(parent: Command) {
     .action(async function (this: Command, projectId: string) {
       const w = createWriter(this);
       const profile = await getActiveProfile();
-      if (!profile) return cliExitFail(this, "Nenhum perfil activo. Use: ctf profile set \"nome\"");
-      const { session, currentChallengeId } = await workshopProjectStart({
-        profileId: profile.profileId,
-        projectId,
-      });
+      if (!profile) return cliExitFail(this, 'Nenhum perfil activo. Use: ctf profile set "nome"');
+      w.debug(`profileId=${profile.profileId} projectId=${projectId}`);
+      let result: Awaited<ReturnType<typeof workshopProjectStart>>;
+      try {
+        result = await workshopProjectStart({ profileId: profile.profileId, projectId });
+      } catch (err) {
+        if (err instanceof Error) return cliExitFail(this, err.message);
+        throw err;
+      }
+      const { session, currentChallengeId } = result;
       w.emitJson({ ok: true, session, currentChallengeId });
-      w.line(`Workshop iniciado para projecto: ${projectId}`);
-      w.line(`Checkpoint 1/${session.checkpoints.length}: ${currentChallengeId}`);
-      w.line(`Use "ctf challenge start ${currentChallengeId}" para preparar o workspace.`);
+      w.line(`${fmt.success("Workshop iniciado para projecto:")} ${fmt.id(projectId)}`);
+      w.line(`Checkpoint 1/${session.checkpoints.length}: ${fmt.id(currentChallengeId)}`);
+      w.line(fmt.muted(`  → Use "ctf challenge start ${currentChallengeId}" para preparar o workspace.`));
     });
 
   ws.command("next")
@@ -198,20 +233,26 @@ export function registerWorkshop(parent: Command) {
     .action(async function (this: Command, projectId: string) {
       const w = createWriter(this);
       const profile = await getActiveProfile();
-      if (!profile) return cliExitFail(this, "Nenhum perfil activo. Use: ctf profile set \"nome\"");
-      const { session, currentChallengeId, completed } = await workshopProjectNext({
-        profileId: profile.profileId,
-        projectId,
-      });
+      if (!profile) return cliExitFail(this, 'Nenhum perfil activo. Use: ctf profile set "nome"');
+      w.debug(`profileId=${profile.profileId} projectId=${projectId}`);
+      let result: Awaited<ReturnType<typeof workshopProjectNext>>;
+      try {
+        result = await workshopProjectNext({ profileId: profile.profileId, projectId });
+      } catch (err) {
+        if (err instanceof Error) return cliExitFail(this, err.message);
+        throw err;
+      }
+      const { session, currentChallengeId, completed } = result;
       if (completed) {
         w.emitJson({ ok: true, completed: true, session });
-        w.line(`Projecto concluído: todos os ${session.checkpoints.length} checkpoints completados!`);
+        w.line(`${fmt.success("Projecto concluído:")} todos os ${session.checkpoints.length} checkpoints completados!`);
         return;
       }
       const position = session.currentIndex + 1;
+      const nextChallengeId = currentChallengeId ?? "-";
       w.emitJson({ ok: true, completed: false, session, currentChallengeId });
-      w.line(`Checkpoint ${position}/${session.checkpoints.length}: ${currentChallengeId}`);
-      w.line(`Use "ctf challenge start ${currentChallengeId}" para preparar o workspace.`);
+      w.line(`Checkpoint ${position}/${session.checkpoints.length}: ${fmt.id(nextChallengeId)}`);
+      w.line(fmt.muted(`  → Use "ctf challenge start ${nextChallengeId}" para preparar o workspace.`));
     });
 
   ws.command("project-status")
@@ -220,12 +261,16 @@ export function registerWorkshop(parent: Command) {
     .action(async function (this: Command, projectId?: string) {
       const w = createWriter(this);
       const profile = await getActiveProfile();
-      if (!profile) return cliExitFail(this, "Nenhum perfil activo. Use: ctf profile set \"nome\"");
+      if (!profile) return cliExitFail(this, 'Nenhum perfil activo. Use: ctf profile set "nome"');
       if (projectId) {
-        const { session, currentChallengeId, completed } = await workshopProjectStatus({
-          profileId: profile.profileId,
-          projectId,
-        });
+        let result: Awaited<ReturnType<typeof workshopProjectStatus>>;
+        try {
+          result = await workshopProjectStatus({ profileId: profile.profileId, projectId });
+        } catch (err) {
+          if (err instanceof Error) return cliExitFail(this, err.message);
+          throw err;
+        }
+        const { session, currentChallengeId, completed } = result;
         if (!session) {
           w.emitJson({ session: null });
           w.line(`Sem sessão activa para ${projectId}. Use "ctf workshop start ${projectId}" para iniciar.`);
@@ -233,9 +278,17 @@ export function registerWorkshop(parent: Command) {
         }
         const position = completed ? session.checkpoints.length : session.currentIndex + 1;
         w.emitJson({ session, currentChallengeId, completed });
-        w.line(`Projecto: ${projectId} | ${position}/${session.checkpoints.length} | ${completed ? "concluído" : `actual: ${currentChallengeId}`}`);
+        w.line(
+          `Projecto: ${fmt.id(projectId)} | ${position}/${session.checkpoints.length} | ${completed ? fmt.success("concluído") : `actual: ${fmt.id(currentChallengeId ?? "-")}`}`,
+        );
       } else {
-        const sessions = await workshopProjectList({ profileId: profile.profileId });
+        let sessions: Awaited<ReturnType<typeof workshopProjectList>>;
+        try {
+          sessions = await workshopProjectList({ profileId: profile.profileId });
+        } catch (err) {
+          if (err instanceof Error) return cliExitFail(this, err.message);
+          throw err;
+        }
         w.emitJson({ sessions });
         if (!sessions.length) {
           w.line("Sem sessões de projecto. Use: ctf workshop start <projectId>");
@@ -244,7 +297,9 @@ export function registerWorkshop(parent: Command) {
         for (const s of sessions) {
           const done = s.currentIndex >= s.checkpoints.length;
           const pos = done ? s.checkpoints.length : s.currentIndex + 1;
-          w.line(`${s.projectId}: ${pos}/${s.checkpoints.length} ${done ? "(concluído)" : `→ ${s.checkpoints[s.currentIndex]}`}`);
+          w.line(
+            `${fmt.id(s.projectId)}: ${pos}/${s.checkpoints.length} ${done ? fmt.success("(concluído)") : `→ ${s.checkpoints[s.currentIndex]}`}`,
+          );
         }
       }
     });

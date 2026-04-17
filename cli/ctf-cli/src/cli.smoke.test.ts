@@ -30,4 +30,21 @@ describe("ctf cli (smoke)", () => {
     expect(j.ok).toBe(true);
     expect(j.version).toBeGreaterThanOrEqual(1);
   });
+
+  it("challenge start com id inexistente sai com código 1 e mensagem limpa sem stack trace", () => {
+    const r = runCli(["challenge", "start", "challenge-that-does-not-exist-xyz-smoke"]);
+    expect(r.status).toBe(1);
+    const output = r.stdout + r.stderr;
+    expect(output).toMatch(/não encontrado|not found|challenge-that-does-not-exist-xyz-smoke/i);
+    expect(output).not.toMatch(/at Object\./);
+    expect(output).not.toMatch(/at async /);
+  });
+
+  it("challenge validate com id inexistente sai com código 1 sem stack trace", () => {
+    const r = runCli(["challenge", "validate", "challenge-never-started-xyz-smoke"]);
+    expect(r.status).toBe(1);
+    const output = r.stdout + r.stderr;
+    expect(output).not.toMatch(/at Object\./);
+    expect(output).not.toMatch(/at async /);
+  });
 });

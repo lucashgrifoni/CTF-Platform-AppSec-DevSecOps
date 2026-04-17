@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import path from "node:path";
 
 import { Command } from "commander";
 
@@ -12,7 +13,10 @@ import {
 
 import { createWriter } from "../output";
 
-function printFeedbackSummary(w: ReturnType<typeof createWriter>, feedback: Array<{ code: string; phase: string; severity: string; message: string }>) {
+function printFeedbackSummary(
+  w: ReturnType<typeof createWriter>,
+  feedback: Array<{ code: string; phase: string; severity: string; message: string }>,
+) {
   if (!feedback.length) return;
   const byPhase = new Map<string, number>();
   const bySeverity = new Map<string, number>();
@@ -28,7 +32,8 @@ function printFeedbackSummary(w: ReturnType<typeof createWriter>, feedback: Arra
 export function registerSubmission(parent: Command) {
   const sub = parent.command("submission").description("Validar e pontuar bundles sem gravar leaderboard");
 
-  sub.command("init")
+  sub
+    .command("init")
     .description("Gera um evidence bundle template a partir da última validação do desafio (hash correto)")
     .requiredOption("--challenge <id>", "ChallengeId")
     .requiredOption("--out <path>", "Ficheiro JSON de saída")
@@ -40,7 +45,7 @@ export function registerSubmission(parent: Command) {
       const o = this.opts<{ challenge: string; out: string; submissionId?: string; createdAt?: string; localAlias?: string }>();
       const profile = await getActiveProfile();
       if (!profile) {
-        w.emitJson({ ok: false, error: "Nenhum perfil ativo. Use: ctf profile set \"Nome\"" });
+        w.emitJson({ ok: false, error: 'Nenhum perfil ativo. Use: ctf profile set "Nome"' });
         process.exit(2);
       }
       const bundle = await generateEvidenceBundleTemplate({
@@ -50,13 +55,15 @@ export function registerSubmission(parent: Command) {
         submissionId: o.submissionId,
         localAlias: o.localAlias,
       });
+      await fs.mkdir(path.dirname(path.resolve(o.out)), { recursive: true });
       await fs.writeFile(o.out, `${JSON.stringify(bundle, null, 2)}\n`, "utf8");
       w.emitJson({ ok: true, out: o.out, submissionId: bundle.submissionId, challengeId: bundle.challengeId });
       w.line(`Bundle template escrito em: ${o.out}`);
       w.line(`submissionId=${bundle.submissionId} challengeId=${bundle.challengeId}`);
     });
 
-  sub.command("validate")
+  sub
+    .command("validate")
     .description("Valida schema do evidence bundle + hash determinístico de validationResult")
     .requiredOption("--bundle <path>", "Ficheiro JSON do bundle")
     .action(async function (this: Command) {
@@ -72,7 +79,8 @@ export function registerSubmission(parent: Command) {
       w.line(`Bundle válido (${r.bundle.submissionId}) para desafio ${r.bundle.challengeId}.`);
     });
 
-  sub.command("validate-full")
+  sub
+    .command("validate-full")
     .description("Validação em camadas (structural + challenge-specific + policy + lab-tests)")
     .requiredOption("--bundle <path>", "Ficheiro JSON do bundle")
     .option("--workspace <path>", "Workspace do desafio (opcional; para policy/lab-tests)")
@@ -90,7 +98,8 @@ export function registerSubmission(parent: Command) {
       if (!out.ok) process.exit(1);
     });
 
-  sub.command("score")
+  sub
+    .command("score")
     .description("Calcula ScoreResult a partir do bundle (sem persistência)")
     .requiredOption("--bundle <path>", "Ficheiro JSON do bundle")
     .action(async function (this: Command) {

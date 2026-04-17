@@ -27,6 +27,7 @@ import {
   getProgress,
   listAllProgress as listAllProgressFromService,
   listProgressForProfile as listProgressForProfileFromService,
+  upsertProgress,
 } from "./internal/progressService";
 import { submitEvidence as submitEvidenceOrchestration } from "./internal/submissionOrchestrationService";
 import { validateChallenge as validateChallengeOrchestration } from "./internal/validationOrchestrationService";
@@ -93,7 +94,9 @@ export async function listProgressForProfile(params: { profileId: string; stateD
   return listProgressForProfileFromService({ stateDir, profileId: params.profileId });
 }
 
-export async function listChallenges(params?: { stateDir?: string }): Promise<{ projects: MasterChallengeMatrix["projects"]; challenges: ChallengeManifest[] }> {
+export async function listChallenges(params?: {
+  stateDir?: string;
+}): Promise<{ projects: MasterChallengeMatrix["projects"]; challenges: ChallengeManifest[] }> {
   const stateDir = params?.stateDir ?? getStateDir();
   return getCatalogMatrixView({ stateDir });
 }
@@ -144,7 +147,7 @@ export async function startChallenge(params: { profileId: string; challengeId: s
 export async function validateChallenge(params: {
   profileId: string;
   challengeId: string;
-}): Promise<{ report: ValidationResult; points: number }> {
+}): Promise<{ report: ValidationResult; points: number; attempts: number }> {
   const stateDir = getStateDir();
   return validateChallengeOrchestration({
     stateDir,
@@ -179,3 +182,18 @@ export async function getLeaderboardSnapshot(): Promise<Leaderboard> {
   return loadLeaderboard(stateDir);
 }
 
+export async function resetChallengeProgress(params: { profileId: string; challengeId: string }): Promise<void> {
+  const stateDir = getStateDir();
+  const existing = await getProgress({ stateDir, profileId: params.profileId, challengeId: params.challengeId });
+  if (!existing) return;
+  await upsertProgress(stateDir, {
+    profileId: params.profileId,
+    challengeId: params.challengeId,
+    workspacePath: existing.workspacePath,
+    workshopStep: "plan",
+    attempts: 0,
+    startedAt: existing.startedAt,
+    lastValidation: undefined,
+    updatedAt: nowIso(),
+  });
+}

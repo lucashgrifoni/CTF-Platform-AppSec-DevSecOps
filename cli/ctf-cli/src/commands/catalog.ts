@@ -4,6 +4,7 @@ import { queryCatalogList, queryCatalogShow } from "@appsec/platform-core";
 
 import { catalogFilterFromOptions, collectOption } from "../commandUtils";
 import { cliExitFail, createWriter } from "../output";
+import { fmt } from "../format.js";
 
 export function registerCatalog(parent: Command) {
   const catalog = parent.command("catalog").description("Catálogo (master matrix em cache local)");
@@ -16,7 +17,7 @@ export function registerCatalog(parent: Command) {
     .option("--severity <s>", "Filtrar por severidade")
     .option("--difficulty <d>", "Filtrar por dificuldade")
     .option("--status <st>", "Filtrar por estado (draft|published|deprecated)")
-    .option("--tag <t>", "Filtrar por tag técnica (repetir para OR)", collectOption, [] as string[])
+    .option("--tag <t>", "Filtrar por tag técnica; case-insensitive (repetir para OR)", collectOption, [] as string[])
     .action(async function (this: Command) {
       const w = createWriter(this);
       const opts = this.opts<{
@@ -31,12 +32,14 @@ export function registerCatalog(parent: Command) {
       const res = await queryCatalogList(filter);
       const payload = { projects: res.projects, challenges: res.challenges };
       w.emitJson(payload);
-      w.line(`Projetos: ${res.projects.length} | Desafios: ${res.challenges.length}`);
+      w.line(fmt.bold(`Projetos: ${res.projects.length} | Desafios: ${res.challenges.length}`));
+      w.line(fmt.separator());
       for (const p of res.projects) {
-        w.line(`- ${p.id}: ${p.title} (${p.challengeIds.length} desafios)`);
-      }
-      for (const c of res.challenges) {
-        w.line(`  * ${c.id} [${c.difficulty}/${c.severity}] ${c.title}`);
+        const projectChallenges = res.challenges.filter((c) => c.projectId === p.id);
+        w.line(`${fmt.id(p.id)}  ${p.title}`);
+        for (const c of projectChallenges) {
+          w.line(`  ${fmt.muted("*")} ${fmt.id(c.id)}  [${fmt.difficulty(c.difficulty)}/${fmt.severity(c.severity)}]  ${c.title}`);
+        }
       }
     });
 
@@ -50,12 +53,12 @@ export function registerCatalog(parent: Command) {
       if (!res) return cliExitFail(this, `ID não encontrado no catálogo: ${id}`);
       w.emitJson(res);
       if (res.kind === "project") {
-        w.line(`Projecto ${res.project.id}: ${res.project.title}`);
+        w.line(`${fmt.bold("Projecto")} ${fmt.id(res.project.id)}: ${res.project.title}`);
         for (const c of res.challenges) {
-          w.line(`  - ${c.id} [${c.severity}/${c.difficulty}] ${c.title}`);
+          w.line(`  - ${fmt.id(c.id)}  [${fmt.severity(c.severity)}/${fmt.difficulty(c.difficulty)}]  ${c.title}`);
         }
       } else {
-        w.line(`Desafio ${res.challenge.id}: ${res.challenge.title}`);
+        w.line(`${fmt.bold("Desafio")} ${fmt.id(res.challenge.id)}: ${res.challenge.title}`);
         w.line(`  project: ${res.challenge.projectId}`);
         w.line(`  category: ${res.challenge.category} | validation: ${res.challenge.validationType}`);
         w.line(`  tags: ${res.challenge.technicalTags.join(", ") || "(nenhuma)"}`);

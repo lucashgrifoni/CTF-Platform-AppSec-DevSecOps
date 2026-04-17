@@ -38,10 +38,10 @@ Verificado em `npm run quality:check`:
 
 ## Scripts de manutenção
 
-| Script | Uso |
-|--------|-----|
-| `npm run validate-catalog` | Integridade do catálogo + policyPackIds |
-| `npm run quality:check` | Estrutura, arquitetura, docs, lab-targets |
-| `npm run typecheck` | TypeScript sem emissão |
-| `npm run test` | Vitest (52 testes) |
-| `npm run ci:check` | Gate completo (todos os acima) |
+| Script                     | Uso                                       |
+| -------------------------- | ----------------------------------------- |
+| `npm run validate-catalog` | Integridade do catálogo + policyPackIds   |
+| `npm run quality:check`    | Estrutura, arquitetura, docs, lab-targets |
+| `npm run typecheck`        | TypeScript sem emissão                    |
+| `npm run test`             | Vitest (52 testes)                        |
+| `npm run ci:check`         | Gate completo (todos os acima)            |

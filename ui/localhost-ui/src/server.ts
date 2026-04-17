@@ -1,7 +1,11 @@
 import cors from "cors";
 import express from "express";
+import fs from "node:fs";
 import path from "node:path";
 import type { Request, Response } from "express";
+
+const _pkgPath = path.resolve(__dirname, "../../package.json");
+const _pkg = JSON.parse(fs.readFileSync(_pkgPath, "utf-8")) as { version: string };
 
 import {
   bootstrapLab,
@@ -114,6 +118,7 @@ async function main() {
     const activeProfile = await getActiveProfile();
     res.json({
       ok: doctor.allOk,
+      version: _pkg.version,
       mode: "lab-only-localhost",
       localhostOnly: true,
       checks: doctor.checks,

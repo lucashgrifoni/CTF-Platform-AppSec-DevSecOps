@@ -11,7 +11,7 @@ export async function validateChallenge(params: {
   profileId: string;
   challengeId: string;
   nowIso: () => string;
-}): Promise<{ report: ValidationResult; points: number }> {
+}): Promise<{ report: ValidationResult; points: number; attempts: number }> {
   const progress = await getProgress({
     stateDir: params.stateDir,
     profileId: params.profileId,
@@ -30,13 +30,14 @@ export async function validateChallenge(params: {
 
   const score = calculateScore({ manifest, result: report });
 
+  const newAttempts = progress.attempts + 1;
   await upsertProgress(params.stateDir, {
     ...progress,
     workshopStep: "validate",
-    attempts: progress.attempts + 1,
+    attempts: newAttempts,
     lastValidation: report,
     updatedAt: params.nowIso(),
   });
 
-  return { report, points: score.totalPoints };
+  return { report, points: score.totalPoints, attempts: newAttempts };
 }

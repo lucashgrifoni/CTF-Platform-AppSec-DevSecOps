@@ -4,6 +4,7 @@ import { runLabTestsForSelection, type CatalogListFilter } from "@appsec/platfor
 
 import { collectOption, catalogFilterFromOptions } from "../commandUtils";
 import { createWriter } from "../output";
+import { fmt } from "../format.js";
 
 export function registerLabTests(parent: Command) {
   const lt = parent.command("lab-tests").description("Testes executáveis lab-only (por challenge package)");
@@ -30,10 +31,19 @@ export function registerLabTests(parent: Command) {
       const res = await runLabTestsForSelection({ filter });
       w.emitJson(res);
       for (const row of res.challenges) {
+        const id = row.manifest.id;
         const o = row.outcome;
-        if (o.ok) w.line(`[OK] ${row.manifest.id}: ${o.result.summary.failed}/${o.result.summary.total} falhas`);
-        else w.line(`[SKIP] ${row.manifest.id}: ${o.reason}`);
+        if (!o.ok) {
+          w.line(`${fmt.prefix.skip()} ${id}: ${o.reason}`);
+        } else {
+          const { failed, total } = o.result.summary;
+          const passed = total - failed;
+          if (failed === 0) {
+            w.line(`${fmt.prefix.ok()} ${id}: ${passed}/${total} passaram`);
+          } else {
+            w.line(`${fmt.prefix.fail()} ${id}: ${failed}/${total} falharam`);
+          }
+        }
       }
     });
 }
-
