@@ -7,9 +7,9 @@
   "severity": "critical",
   "status": "published",
   "technicalTags": [
-    "AI Governance",
-    "AppSec",
-    "Secure Coding"
+    "ai-governance",
+    "appsec",
+    "secure-coding"
   ],
   "learningObjectives": [
     "Modelar prompt injection",

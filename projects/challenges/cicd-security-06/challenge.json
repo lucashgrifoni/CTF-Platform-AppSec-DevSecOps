@@ -7,9 +7,9 @@
   "severity": "low",
   "status": "published",
   "technicalTags": [
-    "CI/CD",
-    "Security Champion",
-    "DevSecOps"
+    "ci-cd",
+    "security-champion",
+    "devsecops"
   ],
   "learningObjectives": [
     "Configurar baseline",

@@ -7,9 +7,9 @@
   "severity": "low",
   "status": "published",
   "technicalTags": [
-    "Product Security",
-    "Platform Security",
-    "Observability"
+    "product-security",
+    "platform-security",
+    "observability"
   ],
   "learningObjectives": [
     "Definir quotas",

@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "AI Governance",
-    "DevSecOps",
-    "Product Security"
+    "ai-governance",
+    "devsecops",
+    "product-security"
   ],
   "learningObjectives": [
     "Definir policy",

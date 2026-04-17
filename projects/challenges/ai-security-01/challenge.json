@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "AI Governance",
-    "Product Security",
-    "Security Champion"
+    "ai-governance",
+    "product-security",
+    "security-champion"
   ],
   "learningObjectives": [
     "Definir regras de prompt",

@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "AppSec",
-    "Secure Coding",
-    "Platform Security"
+    "appsec",
+    "secure-coding",
+    "platform-security"
   ],
   "learningObjectives": [
     "Reconhecer padrões inseguros",

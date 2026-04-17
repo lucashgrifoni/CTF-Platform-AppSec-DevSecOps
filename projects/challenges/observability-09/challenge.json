@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "Observability",
-    "Platform Security",
-    "AppSec"
+    "observability",
+    "platform-security",
+    "appsec"
   ],
   "learningObjectives": [
     "Definir métricas de egress",

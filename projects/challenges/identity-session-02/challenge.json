@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "Identity",
-    "Product Security",
-    "AppSec"
+    "identity",
+    "product-security",
+    "appsec"
   ],
   "learningObjectives": [
     "Identificar fixation",

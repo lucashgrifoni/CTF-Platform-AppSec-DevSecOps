@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "AI Governance",
-    "Observability",
-    "Product Security"
+    "ai-governance",
+    "observability",
+    "product-security"
   ],
   "learningObjectives": [
     "Definir approvals",

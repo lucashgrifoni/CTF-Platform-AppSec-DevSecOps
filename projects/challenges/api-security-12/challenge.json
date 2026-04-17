@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "API Security",
-    "DevSecOps",
-    "Platform Security"
+    "api-security",
+    "devsecops",
+    "platform-security"
   ],
   "learningObjectives": [
     "Modelar policies",

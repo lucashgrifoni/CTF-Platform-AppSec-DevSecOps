@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "CI/CD",
-    "Supply Chain",
-    "DevSecOps"
+    "ci-cd",
+    "supply-chain",
+    "devsecops"
   ],
   "learningObjectives": [
     "Introduzir reprodutibilidade",

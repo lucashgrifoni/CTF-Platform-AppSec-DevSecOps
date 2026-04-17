@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "Identity",
-    "AppSec",
-    "Secure Coding"
+    "identity",
+    "appsec",
+    "secure-coding"
   ],
   "learningObjectives": [
     "Escolher estratégia",

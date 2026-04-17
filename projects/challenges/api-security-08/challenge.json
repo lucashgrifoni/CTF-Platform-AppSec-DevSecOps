@@ -7,9 +7,9 @@
   "severity": "low",
   "status": "published",
   "technicalTags": [
-    "API Security",
-    "Platform Security",
-    "Security Champion"
+    "api-security",
+    "platform-security",
+    "security-champion"
   ],
   "learningObjectives": [
     "Evitar CORS wildcard",

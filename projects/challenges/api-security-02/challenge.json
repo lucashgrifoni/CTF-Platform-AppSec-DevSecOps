@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "API Security",
-    "Secure Coding",
-    "AppSec"
+    "api-security",
+    "secure-coding",
+    "appsec"
   ],
   "learningObjectives": [
     "Evitar fields inesperados",

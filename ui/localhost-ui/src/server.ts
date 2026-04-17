@@ -11,6 +11,7 @@ import {
   bootstrapLab,
   buildDashboardAggregateForProfile,
   buildDashboardCohortView,
+  createOrActivateProfile,
   getActiveProfile,
   getLeaderboardSnapshot,
   getWorkshopState,
@@ -20,11 +21,14 @@ import {
   runLabDoctor,
   scoreSubmissionBundle,
   startChallenge,
+  submitEvidence,
   validateChallenge,
   validateSubmissionBundle,
   workshopStatus,
   workshopSessionFromProgress,
   workshopExport,
+  workshopProjectStart,
+  workshopProjectNext,
   workshopProjectStatus,
   workshopProjectList,
 } from "@appsec/platform-core";
@@ -59,7 +63,7 @@ function parseTagFilter(query: Request["query"]): string[] | undefined {
 async function requireProfile(res: Response) {
   const profile = await getActiveProfile();
   if (!profile) {
-    res.status(401).json({ error: "Nenhum perfil ativo. Use a CLI: ctf profile set \"Nome\"" });
+    res.status(401).json({ error: 'Nenhum perfil ativo. Use a CLI: ctf profile set "Nome"' });
     return null;
   }
   return profile;
@@ -71,8 +75,7 @@ function requireUiMutationToken(req: Request, res: Response): boolean {
   const provided = req.header("x-appsec-ui-token");
   if (provided && provided === expected) return true;
   res.status(403).json({
-    error:
-      "Token inválido para ação mutável local. Defina header x-appsec-ui-token ou desative APPSEC_CTF_UI_TOKEN.",
+    error: "Token inválido para ação mutável local. Defina header x-appsec-ui-token ou desative APPSEC_CTF_UI_TOKEN.",
   });
   return false;
 }
@@ -82,10 +85,7 @@ async function ensureBootstrapped() {
     await bootstrapLab();
   } catch (e: unknown) {
     // eslint-disable-next-line no-console
-    console.warn(
-      "bootstrapLab falhou/foi parcialmente executado:",
-      e instanceof Error ? e.message : String(e),
-    );
+    console.warn("bootstrapLab falhou/foi parcialmente executado:", e instanceof Error ? e.message : String(e));
   }
 }
 
@@ -95,10 +95,7 @@ async function main() {
   const port = Number(process.env.PORT ?? "3000");
   const app = express();
   // Origem do browser deve coincidir com a porta efectiva (default 3000 ou E2E/PORT alternativo).
-  const allowedOrigins = new Set([
-    `http://127.0.0.1:${port}`,
-    `http://localhost:${port}`,
-  ]);
+  const allowedOrigins = new Set([`http://127.0.0.1:${port}`, `http://localhost:${port}`]);
   app.use(
     cors({
       origin(origin, cb) {
@@ -157,8 +154,12 @@ async function main() {
     const filter = {
       projectId: asString(req.query.project),
       challengeId: asString(req.query.challenge),
-      severity: severityValues.includes(severity as (typeof severityValues)[number]) ? (severity as (typeof severityValues)[number]) : undefined,
-      difficulty: difficultyValues.includes(difficulty as (typeof difficultyValues)[number]) ? (difficulty as (typeof difficultyValues)[number]) : undefined,
+      severity: severityValues.includes(severity as (typeof severityValues)[number])
+        ? (severity as (typeof severityValues)[number])
+        : undefined,
+      difficulty: difficultyValues.includes(difficulty as (typeof difficultyValues)[number])
+        ? (difficulty as (typeof difficultyValues)[number])
+        : undefined,
       status: statusValues.includes(status as (typeof statusValues)[number]) ? (status as (typeof statusValues)[number]) : undefined,
       technicalTagsAny: parseTagFilter(req.query),
     };
@@ -234,7 +235,8 @@ async function main() {
       profileId: profile.profileId,
       projectId,
     });
-    if (!session) return res.status(404).json({ error: "Sessão de projecto não encontrada. Inicie com a CLI: ctf workshop start <projectId>" });
+    if (!session)
+      return res.status(404).json({ error: "Sessão de projecto não encontrada. Inicie com a CLI: ctf workshop start <projectId>" });
     const total = session.checkpoints.length;
     const position = completed ? total : session.currentIndex + 1;
     return res.json({
@@ -286,6 +288,88 @@ async function main() {
     if (!bundlePath) return res.status(400).json({ error: "body.bundlePath é obrigatório." });
     const out = await scoreSubmissionBundle({ bundlePath });
     return res.json(out);
+  });
+
+  // Challenge actions (REST-style under /api/challenges/:id)
+  app.post("/api/challenges/:challengeId/start", async (req: Request, res: Response) => {
+    if (!requireUiMutationToken(req, res)) return;
+    const profile = await requireProfile(res);
+    if (!profile) return;
+    const challengeId = resolveSingleParam(req.params.challengeId);
+    try {
+      const { workspacePath } = await startChallenge({ profileId: profile.profileId, challengeId });
+      return res.json({ ok: true, workspacePath });
+    } catch (err) {
+      return res.status(422).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  app.post("/api/challenges/:challengeId/validate", async (req: Request, res: Response) => {
+    if (!requireUiMutationToken(req, res)) return;
+    const profile = await requireProfile(res);
+    if (!profile) return;
+    const challengeId = resolveSingleParam(req.params.challengeId);
+    try {
+      const { report, points, attempts } = await validateChallenge({ profileId: profile.profileId, challengeId });
+      return res.json({ ok: true, report, points, attempts });
+    } catch (err) {
+      return res.status(422).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  app.post("/api/challenges/:challengeId/submit", async (req: Request, res: Response) => {
+    if (!requireUiMutationToken(req, res)) return;
+    const profile = await requireProfile(res);
+    if (!profile) return;
+    const challengeId = resolveSingleParam(req.params.challengeId);
+    const evidenceBundlePath = asString(req.body?.evidenceBundlePath);
+    if (!evidenceBundlePath) return res.status(400).json({ error: "body.evidenceBundlePath é obrigatório." });
+    try {
+      const result = await submitEvidence({ profileId: profile.profileId, challengeId, evidenceBundlePath });
+      return res.json({ ok: true, points: result.points, leaderboardVersion: result.leaderboard.version });
+    } catch (err) {
+      return res.status(422).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  // Workshop project sequential flow
+  app.post("/api/workshop/project/:projectId/start", async (req: Request, res: Response) => {
+    if (!requireUiMutationToken(req, res)) return;
+    const profile = await requireProfile(res);
+    if (!profile) return;
+    const projectId = resolveSingleParam(req.params.projectId);
+    try {
+      const result = await workshopProjectStart({ profileId: profile.profileId, projectId });
+      return res.json({ ok: true, session: result.session, currentChallengeId: result.currentChallengeId });
+    } catch (err) {
+      return res.status(422).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  app.post("/api/workshop/project/:projectId/next", async (req: Request, res: Response) => {
+    if (!requireUiMutationToken(req, res)) return;
+    const profile = await requireProfile(res);
+    if (!profile) return;
+    const projectId = resolveSingleParam(req.params.projectId);
+    try {
+      const result = await workshopProjectNext({ profileId: profile.profileId, projectId });
+      return res.json({ ok: true, session: result.session, currentChallengeId: result.currentChallengeId, completed: result.completed });
+    } catch (err) {
+      return res.status(422).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  // Profile creation
+  app.post("/api/profiles", async (req: Request, res: Response) => {
+    if (!requireUiMutationToken(req, res)) return;
+    const displayName = asString(req.body?.displayName);
+    if (!displayName) return res.status(400).json({ error: "body.displayName é obrigatório." });
+    try {
+      const profile = await createOrActivateProfile({ displayName });
+      return res.status(201).json({ ok: true, profile });
+    } catch (err) {
+      return res.status(422).json({ error: err instanceof Error ? err.message : String(err) });
+    }
   });
 
   app.get("*", (_req: Request, res: Response) => {

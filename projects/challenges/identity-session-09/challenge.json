@@ -7,9 +7,9 @@
   "severity": "low",
   "status": "published",
   "technicalTags": [
-    "Identity",
-    "Secure Coding",
-    "Security Champion"
+    "identity",
+    "secure-coding",
+    "security-champion"
   ],
   "learningObjectives": [
     "Escolher storage seguro",

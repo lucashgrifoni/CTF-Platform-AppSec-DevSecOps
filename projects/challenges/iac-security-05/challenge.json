@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "IaC",
-    "DevSecOps",
-    "Observability"
+    "iac",
+    "devsecops",
+    "observability"
   ],
   "learningObjectives": [
     "Detectar drift",

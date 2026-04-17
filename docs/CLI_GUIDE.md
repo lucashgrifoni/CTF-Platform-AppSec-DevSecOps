@@ -16,6 +16,7 @@ npm run ctf -- <comando> [subcomando] [opções]
 - **`--verbose`** (flag global): activa output detalhado para debugging. Equivalente a `CTF_DEBUG=1`.
 - **`APPSEC_CTF_HOME`**: directório de estado local (por omissão `~/.appsec-ctf`).
 - **`CTF_DEBUG=1`**: activa output de debugging (equivalente a `--verbose`).
+- **`CTF_LANG`**: língua da interface; `en` (padrão) ou `pt`. Detecta automaticamente via `LANG` do sistema se não definida.
 - **`NO_COLOR=1`**: desactiva cor na saída do CLI.
 
 ## Comandos
@@ -81,6 +82,22 @@ Fluxo mínimo (bundle assistido → submeter): `challenge start` → `challenge 
 | `tests run [args...]`                           | `vitest run` via `node` (sem shell); repasse: `npm run ctf -- tests run -- shared/contracts`.                                           |
 | `templates generate`                            | Gera pacote a partir de `templates/challenge-fix-it` (`--out`, `--challenge-id`, `--project-id`, `--title`, `--kind challenge-fix-it`). |
 
+### Shell Completions
+
+| Comando              | Descrição                                                    |
+| -------------------- | ------------------------------------------------------------ |
+| `completions [shell]` | Gera script de autocompletion; `shell`: `bash`, `zsh`, `fish`. |
+
+Instalação:
+```bash
+# bash: adicionar ao ~/.bashrc
+eval "$(ctf completions bash)"
+# zsh: adicionar ao ~/.zshrc
+eval "$(ctf completions zsh)"
+# fish
+ctf completions fish > ~/.config/fish/completions/ctf.fish
+```
+
 ### Perfil
 
 | Comando                     | Descrição                    |
@@ -101,14 +118,22 @@ Fluxo mínimo (bundle assistido → submeter): `challenge start` → `challenge 
 cli/ctf-cli/
   README.md
   src/
-    main.ts           # entrada Commander
-    registerCli.ts    # registo de comandos
-    output.ts         # --json vs texto, --verbose/debug
-    format.ts         # chalk — cores, separadores, decisões
-    errors.ts         # DomainError (mensagens limpas sem stack trace)
-    commandUtils.ts   # filtros, argv helper
-    commands/         # um módulo por área funcional
+    main.ts              # entrada Commander
+    registerCli.ts       # registo de comandos
+    output.ts            # --json vs texto, --verbose/debug
+    format.ts            # chalk — cores, separadores, decisões
+    errors.ts            # DomainError (mensagens limpas sem stack trace)
+    commandUtils.ts      # filtros, argv helper
+    messages/
+      index.ts           # resolução de língua via CTF_LANG
+      en.ts              # mensagens em inglês (padrão)
+      pt.ts              # mensagens em português
+    commands/            # um módulo por área funcional
 ```
+
+### Tags do Catálogo
+
+Todas as `technicalTags` nos challenge.json e no master-challenge-matrix.json usam **kebab-case** (e.g. `api-security`, `secure-coding`). A filtragem é case-insensitive. O gate `scripts/validate-catalog.ts` rejeita tags fora da convenção.
 
 ## Documentação relacionada
 

@@ -7,9 +7,9 @@
   "severity": "critical",
   "status": "published",
   "technicalTags": [
-    "AppSec",
-    "Platform Security",
-    "Secure Coding"
+    "appsec",
+    "platform-security",
+    "secure-coding"
   ],
   "learningObjectives": [
     "Modelar SSRF em cenário local",

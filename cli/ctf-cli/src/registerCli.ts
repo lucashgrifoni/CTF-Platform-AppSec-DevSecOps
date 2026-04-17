@@ -1,6 +1,7 @@
 import type { Command } from "commander";
 
 import { registerBootstrap } from "./commands/bootstrapCmd";
+import { registerCompletions } from "./commands/completionsCmd";
 import { registerCatalog } from "./commands/catalog";
 import { registerChallenge } from "./commands/challengeCmd";
 import { registerDashboard } from "./commands/dashboardCmd";
@@ -19,6 +20,7 @@ import { registerWorkshop } from "./commands/workshopCmd";
 
 export function attachCli(program: Command): void {
   registerBootstrap(program);
+  registerCompletions(program);
   registerDoctor(program);
   registerCatalog(program);
   registerMatrix(program);

@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "Product Security",
-    "Security Champion",
-    "AppSec"
+    "product-security",
+    "security-champion",
+    "appsec"
   ],
   "learningObjectives": [
     "Identificar abuso",

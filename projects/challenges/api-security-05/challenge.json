@@ -7,9 +7,9 @@
   "severity": "critical",
   "status": "published",
   "technicalTags": [
-    "API Security",
-    "Secure Coding",
-    "AppSec"
+    "api-security",
+    "secure-coding",
+    "appsec"
   ],
   "learningObjectives": [
     "Identificar patterns de injection",

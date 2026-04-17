@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "IaC",
-    "Platform Security",
-    "DevSecOps"
+    "iac",
+    "platform-security",
+    "devsecops"
   ],
   "learningObjectives": [
     "Reduzir exposição",

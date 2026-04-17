@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "Product Security",
-    "AppSec",
-    "Secure Coding"
+    "product-security",
+    "appsec",
+    "secure-coding"
   ],
   "learningObjectives": [
     "Evitar confiança no cliente",

@@ -7,9 +7,9 @@
   "severity": "critical",
   "status": "published",
   "technicalTags": [
-    "Kubernetes",
-    "Platform Security",
-    "DevSecOps"
+    "kubernetes",
+    "platform-security",
+    "devsecops"
   ],
   "learningObjectives": [
     "Aplicar baseline",

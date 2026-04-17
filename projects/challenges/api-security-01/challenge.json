@@ -6,7 +6,12 @@
   "difficulty": "easy",
   "severity": "high",
   "status": "published",
-  "technicalTags": ["API Security", "AppSec", "Secure Coding", "Product Security"],
+  "technicalTags": [
+    "api-security",
+    "appsec",
+    "secure-coding",
+    "product-security"
+  ],
   "learningObjectives": [
     "Explicar BOLA (Broken Object Level Authorization) em uma API",
     "Aplicar verificação de ownership antes de retornar objetos"
@@ -18,4 +23,3 @@
   },
   "labTargetProjectId": "api-bola-lab-v1"
 }
-

@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "AI Governance",
-    "Secure Coding",
-    "AppSec"
+    "ai-governance",
+    "secure-coding",
+    "appsec"
   ],
   "learningObjectives": [
     "Evitar padrões inseguros",

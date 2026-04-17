@@ -7,9 +7,9 @@
   "severity": "critical",
   "status": "published",
   "technicalTags": [
-    "API Security",
-    "Identity",
-    "AppSec"
+    "api-security",
+    "identity",
+    "appsec"
   ],
   "learningObjectives": [
     "Evitar tokens fracos",

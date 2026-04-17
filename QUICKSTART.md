@@ -150,12 +150,37 @@ npm run ui
 A UI mostra dashboard de progresso, catálogo, leaderboard e estado do workshop.
 As acções (iniciar, validar, submeter) são feitas via CLI.
 
+## Tab Completion (autocompletion)
+
+```bash
+# bash — adicionar ao ~/.bashrc
+eval "$(npm run ctf -- completions bash)"
+
+# zsh — adicionar ao ~/.zshrc
+eval "$(npm run ctf -- completions zsh)"
+
+# fish
+npm run ctf -- completions fish > ~/.config/fish/completions/ctf.fish
+```
+
+## Língua da Interface
+
+Por defeito o CLI usa inglês. Para mudar para Português:
+
+```bash
+export CTF_LANG=pt
+npm run ctf -- catalog list
+```
+
+Ou por sessão: `CTF_LANG=pt npm run ctf -- catalog list`.
+
 ## Variáveis de Ambiente
 
 | Variável          | Descrição                                                           |
 | ----------------- | ------------------------------------------------------------------- |
 | `APPSEC_CTF_HOME` | Directório de estado alternativo (padrão: `~/.appsec-ctf`)          |
 | `CTF_DEBUG=1`     | Activar output detalhado para debugging (equivalente a `--verbose`) |
+| `CTF_LANG`        | Língua da interface: `en` (padrão) ou `pt`                          |
 | `NO_COLOR=1`      | Desactivar cor na saída do CLI                                      |
 | `PORT`            | Porta da UI (padrão: 3000)                                          |
 

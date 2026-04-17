@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "Supply Chain",
-    "Platform Security",
-    "CI/CD"
+    "supply-chain",
+    "platform-security",
+    "ci-cd"
   ],
   "learningObjectives": [
     "Verificar assinaturas",

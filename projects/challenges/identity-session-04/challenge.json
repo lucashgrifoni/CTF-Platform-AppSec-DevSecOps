@@ -7,9 +7,9 @@
   "severity": "low",
   "status": "published",
   "technicalTags": [
-    "Identity",
-    "Security Champion",
-    "Product Security"
+    "identity",
+    "security-champion",
+    "product-security"
   ],
   "learningObjectives": [
     "Definir revogação",

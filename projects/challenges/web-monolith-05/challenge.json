@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "AppSec",
-    "Identity",
-    "Secure Coding"
+    "appsec",
+    "identity",
+    "secure-coding"
   ],
   "learningObjectives": [
     "Explicar CSRF",

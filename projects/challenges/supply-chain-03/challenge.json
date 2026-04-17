@@ -7,9 +7,9 @@
   "severity": "low",
   "status": "published",
   "technicalTags": [
-    "Supply Chain",
-    "CI/CD",
-    "DevSecOps"
+    "supply-chain",
+    "ci-cd",
+    "devsecops"
   ],
   "learningObjectives": [
     "Gerar SBOM",

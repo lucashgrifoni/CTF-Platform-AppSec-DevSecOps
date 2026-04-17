@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "IaC",
-    "Platform Security",
-    "Identity"
+    "iac",
+    "platform-security",
+    "identity"
   ],
   "learningObjectives": [
     "Reduzir permissões",

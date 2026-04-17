@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "CI/CD",
-    "DevSecOps",
-    "Platform Security"
+    "ci-cd",
+    "devsecops",
+    "platform-security"
   ],
   "learningObjectives": [
     "Reduzir permissões",

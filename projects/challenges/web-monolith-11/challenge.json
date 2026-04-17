@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "AppSec",
-    "Product Security",
-    "Observability"
+    "appsec",
+    "product-security",
+    "observability"
   ],
   "learningObjectives": [
     "Evitar leakage em SSR",

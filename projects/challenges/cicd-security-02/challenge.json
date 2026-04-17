@@ -7,10 +7,10 @@
   "severity": "critical",
   "status": "published",
   "technicalTags": [
-    "CI/CD",
-    "DevSecOps",
-    "Platform Security",
-    "Supply Chain"
+    "ci-cd",
+    "devsecops",
+    "platform-security",
+    "supply-chain"
   ],
   "learningObjectives": [
     "Reconhecer risco de vazamento de secrets em CI logs",

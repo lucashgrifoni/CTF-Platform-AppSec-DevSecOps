@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "AppSec",
-    "Secure Coding",
-    "Product Security"
+    "appsec",
+    "secure-coding",
+    "product-security"
   ],
   "learningObjectives": [
     "Aplicar validação de tipo/tamanho",

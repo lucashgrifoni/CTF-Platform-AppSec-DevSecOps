@@ -7,9 +7,9 @@
   "severity": "critical",
   "status": "published",
   "technicalTags": [
-    "Identity",
-    "Platform Security",
-    "Product Security"
+    "identity",
+    "platform-security",
+    "product-security"
   ],
   "learningObjectives": [
     "Evitar privilege escalation",

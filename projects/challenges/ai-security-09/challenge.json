@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "AI Governance",
-    "CI/CD",
-    "DevSecOps"
+    "ai-governance",
+    "ci-cd",
+    "devsecops"
   ],
   "learningObjectives": [
     "Definir gates",

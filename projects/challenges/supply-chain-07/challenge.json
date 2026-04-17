@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "Supply Chain",
-    "Platform Security",
-    "DevSecOps"
+    "supply-chain",
+    "platform-security",
+    "devsecops"
   ],
   "learningObjectives": [
     "Configurar registry",

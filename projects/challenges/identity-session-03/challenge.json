@@ -7,9 +7,9 @@
   "severity": "critical",
   "status": "published",
   "technicalTags": [
-    "Identity",
-    "AppSec",
-    "Secure Coding"
+    "identity",
+    "appsec",
+    "secure-coding"
   ],
   "learningObjectives": [
     "Validar alg/iss/aud/exp",

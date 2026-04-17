@@ -7,9 +7,9 @@
   "severity": "low",
   "status": "published",
   "technicalTags": [
-    "Observability",
-    "Security Champion",
-    "Product Security"
+    "observability",
+    "security-champion",
+    "product-security"
   ],
   "learningObjectives": [
     "Definir requisitos",

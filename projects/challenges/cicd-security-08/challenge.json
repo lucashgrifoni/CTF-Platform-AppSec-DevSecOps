@@ -7,9 +7,9 @@
   "severity": "low",
   "status": "published",
   "technicalTags": [
-    "CI/CD",
-    "Identity",
-    "Platform Security"
+    "ci-cd",
+    "identity",
+    "platform-security"
   ],
   "learningObjectives": [
     "Evitar tokens long-lived",

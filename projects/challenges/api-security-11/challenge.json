@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "API Security",
-    "Security Champion",
-    "Secure Coding"
+    "api-security",
+    "security-champion",
+    "secure-coding"
   ],
   "learningObjectives": [
     "Aplicar no-store quando apropriado",

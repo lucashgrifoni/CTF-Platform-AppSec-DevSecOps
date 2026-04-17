@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "API Security",
-    "Platform Security",
-    "Observability"
+    "api-security",
+    "platform-security",
+    "observability"
   ],
   "learningObjectives": [
     "Definir limites seguros",

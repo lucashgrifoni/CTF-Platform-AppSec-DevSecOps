@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "Kubernetes",
-    "Supply Chain",
-    "DevSecOps"
+    "kubernetes",
+    "supply-chain",
+    "devsecops"
   ],
   "learningObjectives": [
     "Fixar por digest",

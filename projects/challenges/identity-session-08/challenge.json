@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "Identity",
-    "AppSec",
-    "Platform Security"
+    "identity",
+    "appsec",
+    "platform-security"
   ],
   "learningObjectives": [
     "Evitar open redirect em OAuth",

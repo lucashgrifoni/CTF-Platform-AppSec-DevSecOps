@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "AI Governance",
-    "Product Security",
-    "Observability"
+    "ai-governance",
+    "product-security",
+    "observability"
   ],
   "learningObjectives": [
     "Classificar dados",

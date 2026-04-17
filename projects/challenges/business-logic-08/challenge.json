@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "Product Security",
-    "Secure Coding",
-    "Platform Security"
+    "product-security",
+    "secure-coding",
+    "platform-security"
   ],
   "learningObjectives": [
     "Evitar oversell",

@@ -7,9 +7,9 @@
   "severity": "low",
   "status": "published",
   "technicalTags": [
-    "Kubernetes",
-    "Platform Security",
-    "DevSecOps"
+    "kubernetes",
+    "platform-security",
+    "devsecops"
   ],
   "learningObjectives": [
     "Evitar privileged",

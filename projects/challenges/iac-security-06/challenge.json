@@ -7,9 +7,9 @@
   "severity": "low",
   "status": "published",
   "technicalTags": [
-    "IaC",
-    "Observability",
-    "Security Champion"
+    "iac",
+    "observability",
+    "security-champion"
   ],
   "learningObjectives": [
     "Habilitar logs essenciais",

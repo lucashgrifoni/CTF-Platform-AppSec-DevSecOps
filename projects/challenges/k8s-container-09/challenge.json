@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "Kubernetes",
-    "Supply Chain",
-    "CI/CD"
+    "kubernetes",
+    "supply-chain",
+    "ci-cd"
   ],
   "learningObjectives": [
     "Interpretar CVEs",

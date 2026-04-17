@@ -7,9 +7,9 @@
   "severity": "low",
   "status": "published",
   "technicalTags": [
-    "Security Champion",
-    "DevSecOps",
-    "Product Security"
+    "security-champion",
+    "devsecops",
+    "product-security"
   ],
   "learningObjectives": [
     "Criar testes de abuso",

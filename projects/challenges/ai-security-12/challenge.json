@@ -7,9 +7,9 @@
   "severity": "critical",
   "status": "published",
   "technicalTags": [
-    "AI Governance",
-    "Product Security",
-    "Platform Security"
+    "ai-governance",
+    "product-security",
+    "platform-security"
   ],
   "learningObjectives": [
     "Rastrear uso de IA",

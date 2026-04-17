@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "CI/CD",
-    "AppSec",
-    "DevSecOps"
+    "ci-cd",
+    "appsec",
+    "devsecops"
   ],
   "learningObjectives": [
     "Rodar DAST local",

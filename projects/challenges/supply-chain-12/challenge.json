@@ -7,9 +7,9 @@
   "severity": "critical",
   "status": "published",
   "technicalTags": [
-    "Supply Chain",
-    "Observability",
-    "Product Security"
+    "supply-chain",
+    "observability",
+    "product-security"
   ],
   "learningObjectives": [
     "Definir resposta",

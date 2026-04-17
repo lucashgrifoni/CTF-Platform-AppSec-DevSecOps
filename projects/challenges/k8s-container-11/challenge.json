@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "Kubernetes",
-    "AppSec",
-    "Platform Security"
+    "kubernetes",
+    "appsec",
+    "platform-security"
   ],
   "learningObjectives": [
     "Controlar egress",

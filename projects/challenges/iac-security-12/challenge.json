@@ -7,9 +7,9 @@
   "severity": "critical",
   "status": "published",
   "technicalTags": [
-    "IaC",
-    "Platform Security",
-    "Security Champion"
+    "iac",
+    "platform-security",
+    "security-champion"
   ],
   "learningObjectives": [
     "Definir breakglass",

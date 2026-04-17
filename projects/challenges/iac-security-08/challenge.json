@@ -7,9 +7,9 @@
   "severity": "critical",
   "status": "published",
   "technicalTags": [
-    "IaC",
-    "DevSecOps",
-    "Supply Chain"
+    "iac",
+    "devsecops",
+    "supply-chain"
   ],
   "learningObjectives": [
     "Evitar secrets em state",

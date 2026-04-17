@@ -6,7 +6,13 @@
   "difficulty": "easy",
   "severity": "high",
   "status": "published",
-  "technicalTags": ["AppSec", "Secure Coding", "Product Security", "Security Champion", "web"],
+  "technicalTags": [
+    "appsec",
+    "secure-coding",
+    "product-security",
+    "security-champion",
+    "web"
+  ],
   "learningObjectives": [
     "Explicar path traversal em cenário local fictício",
     "Aplicar boundary check após path.resolve no código de laboratório"

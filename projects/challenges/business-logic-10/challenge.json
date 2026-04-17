@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "Product Security",
-    "Secure Coding",
-    "AppSec"
+    "product-security",
+    "secure-coding",
+    "appsec"
   ],
   "learningObjectives": [
     "Definir invariants",

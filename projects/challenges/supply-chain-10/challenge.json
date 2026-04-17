@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "Supply Chain",
-    "Secure Coding",
-    "DevSecOps"
+    "supply-chain",
+    "secure-coding",
+    "devsecops"
   ],
   "learningObjectives": [
     "Identificar scripts perigosos",

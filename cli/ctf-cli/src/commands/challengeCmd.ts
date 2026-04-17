@@ -4,14 +4,16 @@ import { Command } from "commander";
 import {
   getActiveProfile,
   queryChallengeShow,
+  resetChallengeProgress,
+  scoreSubmissionBundle,
   startChallenge,
   submitEvidence,
   validateChallenge,
-  resetChallengeProgress,
 } from "@appsec/platform-core";
 
 import { cliExitFail, createWriter } from "../output";
 import { fmt } from "../format.js";
+import { msg } from "../messages/index.js";
 
 function printFeedbackItems(
   w: ReturnType<typeof createWriter>,
@@ -31,7 +33,7 @@ export function registerChallenge(parent: Command) {
     .action(async function (this: Command, challengeId: string) {
       const w = createWriter(this);
       const res = await queryChallengeShow(challengeId);
-      if (!res) return cliExitFail(this, `Desafio não encontrado: ${challengeId}`);
+      if (!res) return cliExitFail(this, msg.CHALLENGE_NOT_FOUND(challengeId));
       w.emitJson(res);
       w.line(`${fmt.id(res.challenge.id)}  ${res.challenge.title}`);
       w.line(`  project: ${res.challenge.projectId}`);
@@ -46,7 +48,7 @@ export function registerChallenge(parent: Command) {
     .action(async function (this: Command, challengeId: string) {
       const w = createWriter(this);
       const profile = await getActiveProfile();
-      if (!profile) return cliExitFail(this, 'Nenhum perfil activo. Use: ctf profile set "nome"');
+      if (!profile) return cliExitFail(this, msg.NO_ACTIVE_PROFILE);
       w.debug(`profileId=${profile.profileId} challengeId=${challengeId}`);
       let res: Awaited<ReturnType<typeof startChallenge>>;
       try {
@@ -56,9 +58,9 @@ export function registerChallenge(parent: Command) {
         throw err;
       }
       w.emitJson({ ok: true, workspacePath: res.workspacePath });
-      w.line(`${fmt.success("Workspace preparado:")} ${fmt.path(res.workspacePath)}`);
-      w.line(fmt.muted(`  → Edita os ficheiros no workspace`));
-      w.line(fmt.muted(`  → Depois valida: ctf challenge validate ${challengeId}`));
+      w.line(`${fmt.success(msg.WORKSPACE_READY(res.workspacePath))}`);
+      w.line(fmt.muted(msg.NEXT_EDIT(res.workspacePath)));
+      w.line(fmt.muted(msg.NEXT_VALIDATE(challengeId)));
       w.debug(`workspacePath=${res.workspacePath}`);
     });
 
@@ -68,7 +70,7 @@ export function registerChallenge(parent: Command) {
     .action(async function (this: Command, challengeId: string) {
       const w = createWriter(this);
       const profile = await getActiveProfile();
-      if (!profile) return cliExitFail(this, 'Nenhum perfil activo. Use: ctf profile set "nome"');
+      if (!profile) return cliExitFail(this, msg.NO_ACTIVE_PROFILE);
       w.debug(`profileId=${profile.profileId} challengeId=${challengeId}`);
       let res: Awaited<ReturnType<typeof validateChallenge>>;
       try {
@@ -77,17 +79,15 @@ export function registerChallenge(parent: Command) {
         if (err instanceof Error) return cliExitFail(this, err.message, 1);
         throw err;
       }
-      const attemptStr = res.attempts ? fmt.muted(` | tentativa #${res.attempts}`) : "";
+      const attemptStr = res.attempts ? fmt.muted(` | ${msg.ATTEMPTS(res.attempts)}`) : "";
       w.emitJson({ ok: true, finalDecision: res.report.finalDecision, points: res.points, report: res.report });
       w.line(`${fmt.decision(res.report.finalDecision)} | points=${fmt.points(res.points)}${attemptStr}`);
       w.debug(`decision=${res.report.finalDecision} points=${res.points}`);
       if (res.report.finalDecision === "pass") {
-        w.line(
-          fmt.muted(`  → Cria o bundle: ctf submission init --challenge ${challengeId} --out ~/.appsec-ctf/bundles/${challengeId}.json`),
-        );
-        w.line(fmt.muted(`  → Submete:       ctf challenge submit ${challengeId} --evidence ~/.appsec-ctf/bundles/${challengeId}.json`));
+        w.line(fmt.muted(msg.NEXT_CREATE_BUNDLE(challengeId)));
+        w.line(fmt.muted(msg.NEXT_SUBMIT(challengeId)));
       } else {
-        w.line(fmt.muted(`  → Corrige os problemas abaixo e volta a validar`));
+        w.line(fmt.muted(msg.NEXT_FIX));
         printFeedbackItems(w, res.report.feedback);
       }
     });
@@ -96,16 +96,36 @@ export function registerChallenge(parent: Command) {
     .description("Regista evidence bundle JSON ( scoring + leaderboard quando aplicável )")
     .argument("<challengeId>", "ID do desafio")
     .requiredOption("--evidence <path>", "Caminho do evidence bundle JSON")
+    .option("--dry-run", "Simular submissão: calcular score sem gravar no leaderboard", false)
     .action(async function (this: Command, challengeId: string) {
       const w = createWriter(this);
       const profile = await getActiveProfile();
-      if (!profile) return cliExitFail(this, 'Nenhum perfil activo. Use: ctf profile set "nome"');
-      const evidencePath = this.opts<{ evidence: string }>().evidence;
-      w.debug(`profileId=${profile.profileId} challengeId=${challengeId} evidence=${evidencePath}`);
+      if (!profile) return cliExitFail(this, msg.NO_ACTIVE_PROFILE);
+      const opts = this.opts<{ evidence: string; dryRun: boolean }>();
+      const evidencePath = opts.evidence;
+      w.debug(`profileId=${profile.profileId} challengeId=${challengeId} evidence=${evidencePath} dryRun=${opts.dryRun}`);
       try {
         await fs.stat(evidencePath);
       } catch {
-        return cliExitFail(this, `Evidence bundle não encontrado: ${evidencePath}`);
+        return cliExitFail(this, msg.EVIDENCE_NOT_FOUND(evidencePath));
+      }
+      if (opts.dryRun) {
+        let preview: Awaited<ReturnType<typeof scoreSubmissionBundle>>;
+        try {
+          preview = await scoreSubmissionBundle({ bundlePath: evidencePath });
+        } catch (err) {
+          if (err instanceof Error) return cliExitFail(this, err.message, 1);
+          throw err;
+        }
+        if (!preview.ok) {
+          w.emitJson({ ok: false, errors: preview.errors });
+          for (const e of preview.errors) w.line(fmt.fail(`erro: ${e}`));
+          return cliExitFail(this, msg.BUNDLE_INVALID, 1);
+        }
+        w.emitJson({ ok: true, dryRun: true, points: preview.score.totalPoints });
+        w.line(`${fmt.warn(msg.DRY_RUN_SCORE(preview.score.totalPoints))}`);
+        w.line(fmt.muted(msg.DRY_RUN_HINT));
+        return;
       }
       let res: Awaited<ReturnType<typeof submitEvidence>>;
       try {
@@ -119,8 +139,8 @@ export function registerChallenge(parent: Command) {
         throw err;
       }
       w.emitJson({ ok: true, points: res.points, leaderboardVersion: res.leaderboard.version });
-      w.line(`${fmt.success("Submissão registada.")} points=${fmt.points(res.points)}`);
-      w.line(fmt.muted(`  → Ver ranking: ctf leaderboard show`));
+      w.line(`${fmt.success(msg.SUBMISSION_RECORDED)} points=${fmt.points(res.points)}`);
+      w.line(fmt.muted(msg.NEXT_LEADERBOARD));
     });
 
   ch.command("reset")
@@ -130,7 +150,7 @@ export function registerChallenge(parent: Command) {
     .action(async function (this: Command, challengeId: string) {
       const w = createWriter(this);
       const profile = await getActiveProfile();
-      if (!profile) return cliExitFail(this, 'Nenhum perfil activo. Use: ctf profile set "nome"');
+      if (!profile) return cliExitFail(this, msg.NO_ACTIVE_PROFILE);
       const keepProgress = this.opts<{ keepProgress?: boolean }>().keepProgress ?? false;
       w.debug(`profileId=${profile.profileId} challengeId=${challengeId} keepProgress=${keepProgress}`);
       let res: Awaited<ReturnType<typeof startChallenge>>;
@@ -144,12 +164,12 @@ export function registerChallenge(parent: Command) {
         throw err;
       }
       w.emitJson({ ok: true, workspacePath: res.workspacePath, progressReset: !keepProgress });
-      w.line(`${fmt.success("Workspace reiniciado:")} ${fmt.path(res.workspacePath)}`);
+      w.line(`${fmt.success(msg.WORKSPACE_RESET(res.workspacePath))}`);
       if (keepProgress) {
-        w.line(fmt.muted("  → Progresso mantido (--keep-progress activo)"));
+        w.line(fmt.muted(msg.PROGRESS_KEPT));
       } else {
-        w.line(fmt.muted("  → Progresso reiniciado"));
+        w.line(fmt.muted(msg.PROGRESS_RESET));
       }
-      w.line(fmt.muted(`  → Valida com: ctf challenge validate ${challengeId}`));
+      w.line(fmt.muted(msg.NEXT_VALIDATE_AFTER_RESET(challengeId)));
     });
 }

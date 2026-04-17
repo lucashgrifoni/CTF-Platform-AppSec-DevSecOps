@@ -7,9 +7,9 @@
   "severity": "critical",
   "status": "published",
   "technicalTags": [
-    "AppSec",
-    "Product Security",
-    "Secure Coding"
+    "appsec",
+    "product-security",
+    "secure-coding"
   ],
   "learningObjectives": [
     "Modelar condição de corrida",

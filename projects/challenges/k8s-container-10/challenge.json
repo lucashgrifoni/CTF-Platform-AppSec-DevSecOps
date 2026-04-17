@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "Kubernetes",
-    "Identity",
-    "Platform Security"
+    "kubernetes",
+    "identity",
+    "platform-security"
   ],
   "learningObjectives": [
     "Desabilitar automount",

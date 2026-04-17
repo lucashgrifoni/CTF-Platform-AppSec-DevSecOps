@@ -204,10 +204,10 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "AppSec",
-        "Secure Coding",
-        "Product Security",
-        "Security Champion",
+        "appsec",
+        "secure-coding",
+        "product-security",
+        "security-champion",
         "web"
       ],
       "learningObjectives": [
@@ -230,9 +230,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "AppSec",
-        "Secure Coding",
-        "Product Security"
+        "appsec",
+        "secure-coding",
+        "product-security"
       ],
       "learningObjectives": [
         "Entender o vetor e a mitigação",
@@ -253,9 +253,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "AppSec",
-        "Secure Coding",
-        "Security Champion"
+        "appsec",
+        "secure-coding",
+        "security-champion"
       ],
       "learningObjectives": [
         "Identificar superfícies de XSS",
@@ -276,9 +276,9 @@
       "severity": "critical",
       "status": "published",
       "technicalTags": [
-        "AppSec",
-        "Platform Security",
-        "Secure Coding"
+        "appsec",
+        "platform-security",
+        "secure-coding"
       ],
       "learningObjectives": [
         "Modelar SSRF em cenário local",
@@ -299,9 +299,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "AppSec",
-        "Identity",
-        "Secure Coding"
+        "appsec",
+        "identity",
+        "secure-coding"
       ],
       "learningObjectives": [
         "Explicar CSRF",
@@ -322,9 +322,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "AppSec",
-        "Secure Coding",
-        "Product Security"
+        "appsec",
+        "secure-coding",
+        "product-security"
       ],
       "learningObjectives": [
         "Aplicar validação de tipo/tamanho",
@@ -345,9 +345,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "AppSec",
-        "Secure Coding",
-        "Product Security"
+        "appsec",
+        "secure-coding",
+        "product-security"
       ],
       "learningObjectives": [
         "Identificar concatenação perigosa",
@@ -368,9 +368,9 @@
       "severity": "low",
       "status": "published",
       "technicalTags": [
-        "AppSec",
-        "Secure Coding",
-        "Security Champion"
+        "appsec",
+        "secure-coding",
+        "security-champion"
       ],
       "learningObjectives": [
         "Explicar impacto",
@@ -391,9 +391,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "AppSec",
-        "Secure Coding",
-        "Platform Security"
+        "appsec",
+        "secure-coding",
+        "platform-security"
       ],
       "learningObjectives": [
         "Reconhecer padrões inseguros",
@@ -414,9 +414,9 @@
       "severity": "low",
       "status": "published",
       "technicalTags": [
-        "AppSec",
-        "Security Champion",
-        "Secure Coding"
+        "appsec",
+        "security-champion",
+        "secure-coding"
       ],
       "learningObjectives": [
         "Aplicar headers relevantes",
@@ -437,9 +437,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "AppSec",
-        "Product Security",
-        "Observability"
+        "appsec",
+        "product-security",
+        "observability"
       ],
       "learningObjectives": [
         "Evitar leakage em SSR",
@@ -460,9 +460,9 @@
       "severity": "critical",
       "status": "published",
       "technicalTags": [
-        "Supply Chain",
-        "DevSecOps",
-        "Secure Coding"
+        "supply-chain",
+        "devsecops",
+        "secure-coding"
       ],
       "learningObjectives": [
         "Identificar dependência vulnerável",
@@ -483,10 +483,10 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "API Security",
-        "AppSec",
-        "Secure Coding",
-        "Product Security"
+        "api-security",
+        "appsec",
+        "secure-coding",
+        "product-security"
       ],
       "learningObjectives": [
         "Explicar BOLA (Broken Object Level Authorization) em uma API",
@@ -508,9 +508,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "API Security",
-        "Secure Coding",
-        "AppSec"
+        "api-security",
+        "secure-coding",
+        "appsec"
       ],
       "learningObjectives": [
         "Evitar fields inesperados",
@@ -531,9 +531,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "API Security",
-        "Platform Security",
-        "Observability"
+        "api-security",
+        "platform-security",
+        "observability"
       ],
       "learningObjectives": [
         "Definir limites seguros",
@@ -554,9 +554,9 @@
       "severity": "critical",
       "status": "published",
       "technicalTags": [
-        "API Security",
-        "Identity",
-        "AppSec"
+        "api-security",
+        "identity",
+        "appsec"
       ],
       "learningObjectives": [
         "Evitar tokens fracos",
@@ -577,9 +577,9 @@
       "severity": "critical",
       "status": "published",
       "technicalTags": [
-        "API Security",
-        "Secure Coding",
-        "AppSec"
+        "api-security",
+        "secure-coding",
+        "appsec"
       ],
       "learningObjectives": [
         "Identificar patterns de injection",
@@ -600,9 +600,9 @@
       "severity": "low",
       "status": "published",
       "technicalTags": [
-        "API Security",
-        "Product Security",
-        "Security Champion"
+        "api-security",
+        "product-security",
+        "security-champion"
       ],
       "learningObjectives": [
         "Reduzir campos expostos",
@@ -623,9 +623,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "API Security",
-        "Secure Coding",
-        "Platform Security"
+        "api-security",
+        "secure-coding",
+        "platform-security"
       ],
       "learningObjectives": [
         "Definir idempotency keys",
@@ -646,9 +646,9 @@
       "severity": "low",
       "status": "published",
       "technicalTags": [
-        "API Security",
-        "Platform Security",
-        "Security Champion"
+        "api-security",
+        "platform-security",
+        "security-champion"
       ],
       "learningObjectives": [
         "Evitar CORS wildcard",
@@ -669,9 +669,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "API Security",
-        "DevSecOps",
-        "Secure Coding"
+        "api-security",
+        "devsecops",
+        "secure-coding"
       ],
       "learningObjectives": [
         "Detectar drift",
@@ -692,9 +692,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "API Security",
-        "Observability",
-        "DevSecOps"
+        "api-security",
+        "observability",
+        "devsecops"
       ],
       "learningObjectives": [
         "Evitar log de PII/secrets",
@@ -715,9 +715,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "API Security",
-        "Security Champion",
-        "Secure Coding"
+        "api-security",
+        "security-champion",
+        "secure-coding"
       ],
       "learningObjectives": [
         "Aplicar no-store quando apropriado",
@@ -738,9 +738,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "API Security",
-        "DevSecOps",
-        "Platform Security"
+        "api-security",
+        "devsecops",
+        "platform-security"
       ],
       "learningObjectives": [
         "Modelar policies",
@@ -761,9 +761,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "Identity",
-        "AppSec",
-        "Secure Coding"
+        "identity",
+        "appsec",
+        "secure-coding"
       ],
       "learningObjectives": [
         "Aplicar HttpOnly/SameSite/Secure",
@@ -784,9 +784,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "Identity",
-        "Product Security",
-        "AppSec"
+        "identity",
+        "product-security",
+        "appsec"
       ],
       "learningObjectives": [
         "Identificar fixation",
@@ -807,9 +807,9 @@
       "severity": "critical",
       "status": "published",
       "technicalTags": [
-        "Identity",
-        "AppSec",
-        "Secure Coding"
+        "identity",
+        "appsec",
+        "secure-coding"
       ],
       "learningObjectives": [
         "Validar alg/iss/aud/exp",
@@ -830,9 +830,9 @@
       "severity": "low",
       "status": "published",
       "technicalTags": [
-        "Identity",
-        "Security Champion",
-        "Product Security"
+        "identity",
+        "security-champion",
+        "product-security"
       ],
       "learningObjectives": [
         "Definir revogação",
@@ -853,9 +853,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "Identity",
-        "AppSec",
-        "Secure Coding"
+        "identity",
+        "appsec",
+        "secure-coding"
       ],
       "learningObjectives": [
         "Escolher estratégia",
@@ -876,9 +876,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "Identity",
-        "Product Security",
-        "Security Champion"
+        "identity",
+        "product-security",
+        "security-champion"
       ],
       "learningObjectives": [
         "Definir enforcement",
@@ -899,9 +899,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "Identity",
-        "Product Security",
-        "DevSecOps"
+        "identity",
+        "product-security",
+        "devsecops"
       ],
       "learningObjectives": [
         "Aplicar rate limiting",
@@ -922,9 +922,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "Identity",
-        "AppSec",
-        "Platform Security"
+        "identity",
+        "appsec",
+        "platform-security"
       ],
       "learningObjectives": [
         "Evitar open redirect em OAuth",
@@ -945,9 +945,9 @@
       "severity": "low",
       "status": "published",
       "technicalTags": [
-        "Identity",
-        "Secure Coding",
-        "Security Champion"
+        "identity",
+        "secure-coding",
+        "security-champion"
       ],
       "learningObjectives": [
         "Escolher storage seguro",
@@ -968,9 +968,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "Identity",
-        "Observability",
-        "DevSecOps"
+        "identity",
+        "observability",
+        "devsecops"
       ],
       "learningObjectives": [
         "Registrar eventos chave",
@@ -991,9 +991,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "Identity",
-        "Product Security",
-        "Platform Security"
+        "identity",
+        "product-security",
+        "platform-security"
       ],
       "learningObjectives": [
         "Listar e revogar sessões",
@@ -1014,9 +1014,9 @@
       "severity": "critical",
       "status": "published",
       "technicalTags": [
-        "Identity",
-        "Platform Security",
-        "Product Security"
+        "identity",
+        "platform-security",
+        "product-security"
       ],
       "learningObjectives": [
         "Evitar privilege escalation",
@@ -1037,9 +1037,9 @@
       "severity": "critical",
       "status": "published",
       "technicalTags": [
-        "AppSec",
-        "Product Security",
-        "Secure Coding"
+        "appsec",
+        "product-security",
+        "secure-coding"
       ],
       "learningObjectives": [
         "Modelar condição de corrida",
@@ -1060,9 +1060,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "Product Security",
-        "Security Champion",
-        "AppSec"
+        "product-security",
+        "security-champion",
+        "appsec"
       ],
       "learningObjectives": [
         "Identificar abuso",
@@ -1083,9 +1083,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "Product Security",
-        "Secure Coding",
-        "AppSec"
+        "product-security",
+        "secure-coding",
+        "appsec"
       ],
       "learningObjectives": [
         "Identificar bypass",
@@ -1106,9 +1106,9 @@
       "severity": "low",
       "status": "published",
       "technicalTags": [
-        "Product Security",
-        "Platform Security",
-        "Observability"
+        "product-security",
+        "platform-security",
+        "observability"
       ],
       "learningObjectives": [
         "Definir quotas",
@@ -1129,9 +1129,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "Product Security",
-        "AppSec",
-        "Secure Coding"
+        "product-security",
+        "appsec",
+        "secure-coding"
       ],
       "learningObjectives": [
         "Evitar confiança no cliente",
@@ -1152,9 +1152,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "Observability",
-        "DevSecOps",
-        "Product Security"
+        "observability",
+        "devsecops",
+        "product-security"
       ],
       "learningObjectives": [
         "Definir sinais",
@@ -1175,9 +1175,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "Product Security",
-        "Observability",
-        "Security Champion"
+        "product-security",
+        "observability",
+        "security-champion"
       ],
       "learningObjectives": [
         "Modelar abuso",
@@ -1198,9 +1198,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "Product Security",
-        "Secure Coding",
-        "Platform Security"
+        "product-security",
+        "secure-coding",
+        "platform-security"
       ],
       "learningObjectives": [
         "Evitar oversell",
@@ -1221,9 +1221,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "Product Security",
-        "Identity",
-        "AppSec"
+        "product-security",
+        "identity",
+        "appsec"
       ],
       "learningObjectives": [
         "Implementar entitlements",
@@ -1244,9 +1244,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "Product Security",
-        "Secure Coding",
-        "AppSec"
+        "product-security",
+        "secure-coding",
+        "appsec"
       ],
       "learningObjectives": [
         "Definir invariants",
@@ -1267,9 +1267,9 @@
       "severity": "critical",
       "status": "published",
       "technicalTags": [
-        "Product Security",
-        "Observability",
-        "Platform Security"
+        "product-security",
+        "observability",
+        "platform-security"
       ],
       "learningObjectives": [
         "Reduzir risco de admin",
@@ -1290,9 +1290,9 @@
       "severity": "low",
       "status": "published",
       "technicalTags": [
-        "Security Champion",
-        "DevSecOps",
-        "Product Security"
+        "security-champion",
+        "devsecops",
+        "product-security"
       ],
       "learningObjectives": [
         "Criar testes de abuso",
@@ -1313,9 +1313,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "CI/CD",
-        "DevSecOps",
-        "Platform Security"
+        "ci-cd",
+        "devsecops",
+        "platform-security"
       ],
       "learningObjectives": [
         "Reduzir permissões",
@@ -1339,10 +1339,10 @@
       "severity": "critical",
       "status": "published",
       "technicalTags": [
-        "CI/CD",
-        "DevSecOps",
-        "Platform Security",
-        "Supply Chain"
+        "ci-cd",
+        "devsecops",
+        "platform-security",
+        "supply-chain"
       ],
       "learningObjectives": [
         "Reconhecer risco de vazamento de secrets em CI logs",
@@ -1367,9 +1367,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "CI/CD",
-        "Supply Chain",
-        "DevSecOps"
+        "ci-cd",
+        "supply-chain",
+        "devsecops"
       ],
       "learningObjectives": [
         "Interpretar findings",
@@ -1393,9 +1393,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "CI/CD",
-        "Supply Chain",
-        "Platform Security"
+        "ci-cd",
+        "supply-chain",
+        "platform-security"
       ],
       "learningObjectives": [
         "Gerar/validar checksum",
@@ -1419,9 +1419,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "CI/CD",
-        "Platform Security",
-        "DevSecOps"
+        "ci-cd",
+        "platform-security",
+        "devsecops"
       ],
       "learningObjectives": [
         "Isolar runners",
@@ -1445,9 +1445,9 @@
       "severity": "low",
       "status": "published",
       "technicalTags": [
-        "CI/CD",
-        "Security Champion",
-        "DevSecOps"
+        "ci-cd",
+        "security-champion",
+        "devsecops"
       ],
       "learningObjectives": [
         "Configurar baseline",
@@ -1471,9 +1471,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "CI/CD",
-        "Platform Security",
-        "Security Champion"
+        "ci-cd",
+        "platform-security",
+        "security-champion"
       ],
       "learningObjectives": [
         "Definir proteções mínimas",
@@ -1497,9 +1497,9 @@
       "severity": "low",
       "status": "published",
       "technicalTags": [
-        "CI/CD",
-        "Identity",
-        "Platform Security"
+        "ci-cd",
+        "identity",
+        "platform-security"
       ],
       "learningObjectives": [
         "Evitar tokens long-lived",
@@ -1523,9 +1523,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "CI/CD",
-        "Supply Chain",
-        "DevSecOps"
+        "ci-cd",
+        "supply-chain",
+        "devsecops"
       ],
       "learningObjectives": [
         "Introduzir reprodutibilidade",
@@ -1549,9 +1549,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "CI/CD",
-        "AppSec",
-        "DevSecOps"
+        "ci-cd",
+        "appsec",
+        "devsecops"
       ],
       "learningObjectives": [
         "Rodar DAST local",
@@ -1575,9 +1575,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "CI/CD",
-        "DevSecOps",
-        "Platform Security"
+        "ci-cd",
+        "devsecops",
+        "platform-security"
       ],
       "learningObjectives": [
         "Criar policies mínimas",
@@ -1601,9 +1601,9 @@
       "severity": "critical",
       "status": "published",
       "technicalTags": [
-        "Supply Chain",
-        "CI/CD",
-        "DevSecOps"
+        "supply-chain",
+        "ci-cd",
+        "devsecops"
       ],
       "learningObjectives": [
         "Assinar releases",
@@ -1627,9 +1627,9 @@
       "severity": "low",
       "status": "published",
       "technicalTags": [
-        "IaC",
-        "Platform Security",
-        "DevSecOps"
+        "iac",
+        "platform-security",
+        "devsecops"
       ],
       "learningObjectives": [
         "Identificar exposição",
@@ -1653,9 +1653,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "IaC",
-        "DevSecOps",
-        "Platform Security"
+        "iac",
+        "devsecops",
+        "platform-security"
       ],
       "learningObjectives": [
         "Identificar ingress aberto (0.0.0.0/0) em Terraform",
@@ -1680,9 +1680,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "IaC",
-        "Platform Security",
-        "DevSecOps"
+        "iac",
+        "platform-security",
+        "devsecops"
       ],
       "learningObjectives": [
         "Configurar encryption",
@@ -1706,9 +1706,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "IaC",
-        "Platform Security",
-        "Identity"
+        "iac",
+        "platform-security",
+        "identity"
       ],
       "learningObjectives": [
         "Reduzir permissões",
@@ -1732,9 +1732,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "IaC",
-        "DevSecOps",
-        "Observability"
+        "iac",
+        "devsecops",
+        "observability"
       ],
       "learningObjectives": [
         "Detectar drift",
@@ -1758,9 +1758,9 @@
       "severity": "low",
       "status": "published",
       "technicalTags": [
-        "IaC",
-        "Observability",
-        "Security Champion"
+        "iac",
+        "observability",
+        "security-champion"
       ],
       "learningObjectives": [
         "Habilitar logs essenciais",
@@ -1784,9 +1784,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "IaC",
-        "Platform Security",
-        "DevSecOps"
+        "iac",
+        "platform-security",
+        "devsecops"
       ],
       "learningObjectives": [
         "Reduzir exposição",
@@ -1810,9 +1810,9 @@
       "severity": "critical",
       "status": "published",
       "technicalTags": [
-        "IaC",
-        "DevSecOps",
-        "Supply Chain"
+        "iac",
+        "devsecops",
+        "supply-chain"
       ],
       "learningObjectives": [
         "Evitar secrets em state",
@@ -1836,9 +1836,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "IaC",
-        "DevSecOps",
-        "Platform Security"
+        "iac",
+        "devsecops",
+        "platform-security"
       ],
       "learningObjectives": [
         "Criar policies",
@@ -1862,9 +1862,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "IaC",
-        "Security Champion",
-        "Platform Security"
+        "iac",
+        "security-champion",
+        "platform-security"
       ],
       "learningObjectives": [
         "Configurar TLS mínimo",
@@ -1888,9 +1888,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "IaC",
-        "DevSecOps",
-        "Identity"
+        "iac",
+        "devsecops",
+        "identity"
       ],
       "learningObjectives": [
         "Definir rotação",
@@ -1914,9 +1914,9 @@
       "severity": "critical",
       "status": "published",
       "technicalTags": [
-        "IaC",
-        "Platform Security",
-        "Security Champion"
+        "iac",
+        "platform-security",
+        "security-champion"
       ],
       "learningObjectives": [
         "Definir breakglass",
@@ -1940,9 +1940,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "Observability",
-        "DevSecOps",
-        "Product Security"
+        "observability",
+        "devsecops",
+        "product-security"
       ],
       "learningObjectives": [
         "Aplicar redaction",
@@ -1963,9 +1963,9 @@
       "severity": "critical",
       "status": "published",
       "technicalTags": [
-        "Observability",
-        "Security Champion",
-        "Platform Security"
+        "observability",
+        "security-champion",
+        "platform-security"
       ],
       "learningObjectives": [
         "Escolher eventos",
@@ -1986,9 +1986,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "Observability",
-        "Identity",
-        "Platform Security"
+        "observability",
+        "identity",
+        "platform-security"
       ],
       "learningObjectives": [
         "Definir sinal",
@@ -2009,9 +2009,9 @@
       "severity": "low",
       "status": "published",
       "technicalTags": [
-        "Observability",
-        "Security Champion",
-        "DevSecOps"
+        "observability",
+        "security-champion",
+        "devsecops"
       ],
       "learningObjectives": [
         "Reduzir ruído",
@@ -2032,9 +2032,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "Observability",
-        "Secure Coding",
-        "DevSecOps"
+        "observability",
+        "secure-coding",
+        "devsecops"
       ],
       "learningObjectives": [
         "Adicionar correlation ids",
@@ -2055,9 +2055,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "Observability",
-        "Platform Security",
-        "DevSecOps"
+        "observability",
+        "platform-security",
+        "devsecops"
       ],
       "learningObjectives": [
         "Evitar alterações silenciosas",
@@ -2078,9 +2078,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "Observability",
-        "Product Security",
-        "Platform Security"
+        "observability",
+        "product-security",
+        "platform-security"
       ],
       "learningObjectives": [
         "Alertar ações sensíveis",
@@ -2101,9 +2101,9 @@
       "severity": "low",
       "status": "published",
       "technicalTags": [
-        "Observability",
-        "Security Champion",
-        "Product Security"
+        "observability",
+        "security-champion",
+        "product-security"
       ],
       "learningObjectives": [
         "Definir requisitos",
@@ -2124,9 +2124,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "Observability",
-        "Platform Security",
-        "AppSec"
+        "observability",
+        "platform-security",
+        "appsec"
       ],
       "learningObjectives": [
         "Definir métricas de egress",
@@ -2147,9 +2147,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "Observability",
-        "DevSecOps",
-        "Platform Security"
+        "observability",
+        "devsecops",
+        "platform-security"
       ],
       "learningObjectives": [
         "Correlacionar eventos",
@@ -2170,9 +2170,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "Observability",
-        "Identity",
-        "DevSecOps"
+        "observability",
+        "identity",
+        "devsecops"
       ],
       "learningObjectives": [
         "Logar failures úteis",
@@ -2193,9 +2193,9 @@
       "severity": "critical",
       "status": "published",
       "technicalTags": [
-        "Observability",
-        "CI/CD",
-        "DevSecOps"
+        "observability",
+        "ci-cd",
+        "devsecops"
       ],
       "learningObjectives": [
         "Versionar regras",
@@ -2216,9 +2216,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "Kubernetes",
-        "Platform Security",
-        "DevSecOps"
+        "kubernetes",
+        "platform-security",
+        "devsecops"
       ],
       "learningObjectives": [
         "Aplicar securityContext básico (runAsNonRoot, no privilege escalation, not privileged)",
@@ -2243,9 +2243,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "Kubernetes",
-        "Supply Chain",
-        "DevSecOps"
+        "kubernetes",
+        "supply-chain",
+        "devsecops"
       ],
       "learningObjectives": [
         "Fixar por digest",
@@ -2269,9 +2269,9 @@
       "severity": "critical",
       "status": "published",
       "technicalTags": [
-        "Kubernetes",
-        "Platform Security",
-        "Identity"
+        "kubernetes",
+        "platform-security",
+        "identity"
       ],
       "learningObjectives": [
         "Reduzir verbs/resources",
@@ -2295,9 +2295,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "Kubernetes",
-        "Platform Security",
-        "DevSecOps"
+        "kubernetes",
+        "platform-security",
+        "devsecops"
       ],
       "learningObjectives": [
         "Definir deny-by-default",
@@ -2321,9 +2321,9 @@
       "severity": "low",
       "status": "published",
       "technicalTags": [
-        "Kubernetes",
-        "Platform Security",
-        "DevSecOps"
+        "kubernetes",
+        "platform-security",
+        "devsecops"
       ],
       "learningObjectives": [
         "Evitar privileged",
@@ -2347,9 +2347,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "Kubernetes",
-        "DevSecOps",
-        "Platform Security"
+        "kubernetes",
+        "devsecops",
+        "platform-security"
       ],
       "learningObjectives": [
         "Definir regras",
@@ -2373,9 +2373,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "Kubernetes",
-        "DevSecOps",
-        "Security Champion"
+        "kubernetes",
+        "devsecops",
+        "security-champion"
       ],
       "learningObjectives": [
         "Evitar exposição",
@@ -2399,9 +2399,9 @@
       "severity": "low",
       "status": "published",
       "technicalTags": [
-        "Kubernetes",
-        "Platform Security",
-        "Security Champion"
+        "kubernetes",
+        "platform-security",
+        "security-champion"
       ],
       "learningObjectives": [
         "Aplicar readonly FS",
@@ -2425,9 +2425,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "Kubernetes",
-        "Supply Chain",
-        "CI/CD"
+        "kubernetes",
+        "supply-chain",
+        "ci-cd"
       ],
       "learningObjectives": [
         "Interpretar CVEs",
@@ -2451,9 +2451,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "Kubernetes",
-        "Identity",
-        "Platform Security"
+        "kubernetes",
+        "identity",
+        "platform-security"
       ],
       "learningObjectives": [
         "Desabilitar automount",
@@ -2477,9 +2477,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "Kubernetes",
-        "AppSec",
-        "Platform Security"
+        "kubernetes",
+        "appsec",
+        "platform-security"
       ],
       "learningObjectives": [
         "Controlar egress",
@@ -2503,9 +2503,9 @@
       "severity": "critical",
       "status": "published",
       "technicalTags": [
-        "Kubernetes",
-        "Platform Security",
-        "DevSecOps"
+        "kubernetes",
+        "platform-security",
+        "devsecops"
       ],
       "learningObjectives": [
         "Aplicar baseline",
@@ -2529,9 +2529,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "Supply Chain",
-        "DevSecOps",
-        "Secure Coding"
+        "supply-chain",
+        "devsecops",
+        "secure-coding"
       ],
       "learningObjectives": [
         "Entender lockfiles",
@@ -2552,9 +2552,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "Supply Chain",
-        "Security Champion",
-        "DevSecOps"
+        "supply-chain",
+        "security-champion",
+        "devsecops"
       ],
       "learningObjectives": [
         "Reconhecer risco",
@@ -2575,9 +2575,9 @@
       "severity": "low",
       "status": "published",
       "technicalTags": [
-        "Supply Chain",
-        "CI/CD",
-        "DevSecOps"
+        "supply-chain",
+        "ci-cd",
+        "devsecops"
       ],
       "learningObjectives": [
         "Gerar SBOM",
@@ -2598,9 +2598,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "Supply Chain",
-        "CI/CD",
-        "Platform Security"
+        "supply-chain",
+        "ci-cd",
+        "platform-security"
       ],
       "learningObjectives": [
         "Criar attestation",
@@ -2621,9 +2621,9 @@
       "severity": "critical",
       "status": "published",
       "technicalTags": [
-        "Supply Chain",
-        "Platform Security",
-        "DevSecOps"
+        "supply-chain",
+        "platform-security",
+        "devsecops"
       ],
       "learningObjectives": [
         "Modelar ataque",
@@ -2644,9 +2644,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "Supply Chain",
-        "Security Champion",
-        "DevSecOps"
+        "supply-chain",
+        "security-champion",
+        "devsecops"
       ],
       "learningObjectives": [
         "Definir políticas",
@@ -2667,9 +2667,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "Supply Chain",
-        "Platform Security",
-        "DevSecOps"
+        "supply-chain",
+        "platform-security",
+        "devsecops"
       ],
       "learningObjectives": [
         "Configurar registry",
@@ -2690,9 +2690,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "Supply Chain",
-        "Platform Security",
-        "CI/CD"
+        "supply-chain",
+        "platform-security",
+        "ci-cd"
       ],
       "learningObjectives": [
         "Verificar assinaturas",
@@ -2713,9 +2713,9 @@
       "severity": "low",
       "status": "published",
       "technicalTags": [
-        "Supply Chain",
-        "Product Security",
-        "Security Champion"
+        "supply-chain",
+        "product-security",
+        "security-champion"
       ],
       "learningObjectives": [
         "Aplicar política de licenças",
@@ -2736,9 +2736,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "Supply Chain",
-        "Secure Coding",
-        "DevSecOps"
+        "supply-chain",
+        "secure-coding",
+        "devsecops"
       ],
       "learningObjectives": [
         "Identificar scripts perigosos",
@@ -2759,9 +2759,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "Supply Chain",
-        "Product Security",
-        "Security Champion"
+        "supply-chain",
+        "product-security",
+        "security-champion"
       ],
       "learningObjectives": [
         "Definir checklist",
@@ -2782,9 +2782,9 @@
       "severity": "critical",
       "status": "published",
       "technicalTags": [
-        "Supply Chain",
-        "Observability",
-        "Product Security"
+        "supply-chain",
+        "observability",
+        "product-security"
       ],
       "learningObjectives": [
         "Definir resposta",
@@ -2805,9 +2805,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "AI Governance",
-        "Product Security",
-        "Security Champion"
+        "ai-governance",
+        "product-security",
+        "security-champion"
       ],
       "learningObjectives": [
         "Definir regras de prompt",
@@ -2828,9 +2828,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "AI Governance",
-        "Secure Coding",
-        "Security Champion"
+        "ai-governance",
+        "secure-coding",
+        "security-champion"
       ],
       "learningObjectives": [
         "Avaliar sugestões",
@@ -2851,9 +2851,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "AI Governance",
-        "DevSecOps",
-        "Product Security"
+        "ai-governance",
+        "devsecops",
+        "product-security"
       ],
       "learningObjectives": [
         "Definir policy",
@@ -2874,9 +2874,9 @@
       "severity": "low",
       "status": "published",
       "technicalTags": [
-        "AI Governance",
-        "Product Security",
-        "Security Champion"
+        "ai-governance",
+        "product-security",
+        "security-champion"
       ],
       "learningObjectives": [
         "Modelar ameaças",
@@ -2897,9 +2897,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "AI Governance",
-        "Secure Coding",
-        "AppSec"
+        "ai-governance",
+        "secure-coding",
+        "appsec"
       ],
       "learningObjectives": [
         "Evitar padrões inseguros",
@@ -2920,9 +2920,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "AI Governance",
-        "Product Security",
-        "Observability"
+        "ai-governance",
+        "product-security",
+        "observability"
       ],
       "learningObjectives": [
         "Classificar dados",
@@ -2943,9 +2943,9 @@
       "severity": "critical",
       "status": "published",
       "technicalTags": [
-        "AI Governance",
-        "AppSec",
-        "Secure Coding"
+        "ai-governance",
+        "appsec",
+        "secure-coding"
       ],
       "learningObjectives": [
         "Modelar prompt injection",
@@ -2966,9 +2966,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "AI Governance",
-        "Observability",
-        "Product Security"
+        "ai-governance",
+        "observability",
+        "product-security"
       ],
       "learningObjectives": [
         "Definir approvals",
@@ -2989,9 +2989,9 @@
       "severity": "high",
       "status": "published",
       "technicalTags": [
-        "AI Governance",
-        "CI/CD",
-        "DevSecOps"
+        "ai-governance",
+        "ci-cd",
+        "devsecops"
       ],
       "learningObjectives": [
         "Definir gates",
@@ -3012,9 +3012,9 @@
       "severity": "low",
       "status": "published",
       "technicalTags": [
-        "AI Governance",
-        "Security Champion",
-        "Product Security"
+        "ai-governance",
+        "security-champion",
+        "product-security"
       ],
       "learningObjectives": [
         "Criar templates",
@@ -3035,9 +3035,9 @@
       "severity": "medium",
       "status": "published",
       "technicalTags": [
-        "AI Governance",
-        "Secure Coding",
-        "AppSec"
+        "ai-governance",
+        "secure-coding",
+        "appsec"
       ],
       "learningObjectives": [
         "Verificar mudanças",
@@ -3058,9 +3058,9 @@
       "severity": "critical",
       "status": "published",
       "technicalTags": [
-        "AI Governance",
-        "Product Security",
-        "Platform Security"
+        "ai-governance",
+        "product-security",
+        "platform-security"
       ],
       "learningObjectives": [
         "Rastrear uso de IA",

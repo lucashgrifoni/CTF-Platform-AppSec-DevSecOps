@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "Observability",
-    "Identity",
-    "DevSecOps"
+    "observability",
+    "identity",
+    "devsecops"
   ],
   "learningObjectives": [
     "Logar failures úteis",

@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "Identity",
-    "Product Security",
-    "DevSecOps"
+    "identity",
+    "product-security",
+    "devsecops"
   ],
   "learningObjectives": [
     "Aplicar rate limiting",

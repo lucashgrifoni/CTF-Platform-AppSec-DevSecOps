@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "Supply Chain",
-    "Security Champion",
-    "DevSecOps"
+    "supply-chain",
+    "security-champion",
+    "devsecops"
   ],
   "learningObjectives": [
     "Definir políticas",

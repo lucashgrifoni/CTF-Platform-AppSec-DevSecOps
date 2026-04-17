@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "API Security",
-    "DevSecOps",
-    "Secure Coding"
+    "api-security",
+    "devsecops",
+    "secure-coding"
   ],
   "learningObjectives": [
     "Detectar drift",

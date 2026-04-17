@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "AI Governance",
-    "Secure Coding",
-    "AppSec"
+    "ai-governance",
+    "secure-coding",
+    "appsec"
   ],
   "learningObjectives": [
     "Verificar mudanças",

@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "IaC",
-    "Security Champion",
-    "Platform Security"
+    "iac",
+    "security-champion",
+    "platform-security"
   ],
   "learningObjectives": [
     "Configurar TLS mínimo",

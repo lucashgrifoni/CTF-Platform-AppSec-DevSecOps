@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "CI/CD",
-    "Supply Chain",
-    "Platform Security"
+    "ci-cd",
+    "supply-chain",
+    "platform-security"
   ],
   "learningObjectives": [
     "Gerar/validar checksum",

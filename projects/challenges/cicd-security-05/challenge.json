@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "CI/CD",
-    "Platform Security",
-    "DevSecOps"
+    "ci-cd",
+    "platform-security",
+    "devsecops"
   ],
   "learningObjectives": [
     "Isolar runners",

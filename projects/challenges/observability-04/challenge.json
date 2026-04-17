@@ -7,9 +7,9 @@
   "severity": "low",
   "status": "published",
   "technicalTags": [
-    "Observability",
-    "Security Champion",
-    "DevSecOps"
+    "observability",
+    "security-champion",
+    "devsecops"
   ],
   "learningObjectives": [
     "Reduzir ruído",

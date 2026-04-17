@@ -7,9 +7,9 @@
   "severity": "critical",
   "status": "published",
   "technicalTags": [
-    "Kubernetes",
-    "Platform Security",
-    "Identity"
+    "kubernetes",
+    "platform-security",
+    "identity"
   ],
   "learningObjectives": [
     "Reduzir verbs/resources",

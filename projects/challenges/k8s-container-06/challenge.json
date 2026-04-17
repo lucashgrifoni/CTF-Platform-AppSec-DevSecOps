@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "Kubernetes",
-    "DevSecOps",
-    "Platform Security"
+    "kubernetes",
+    "devsecops",
+    "platform-security"
   ],
   "learningObjectives": [
     "Definir regras",

@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "Identity",
-    "Product Security",
-    "Platform Security"
+    "identity",
+    "product-security",
+    "platform-security"
   ],
   "learningObjectives": [
     "Listar e revogar sessões",

@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "Identity",
-    "Product Security",
-    "Security Champion"
+    "identity",
+    "product-security",
+    "security-champion"
   ],
   "learningObjectives": [
     "Definir enforcement",

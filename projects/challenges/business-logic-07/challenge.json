@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "Product Security",
-    "Observability",
-    "Security Champion"
+    "product-security",
+    "observability",
+    "security-champion"
   ],
   "learningObjectives": [
     "Modelar abuso",

@@ -7,9 +7,9 @@
   "severity": "low",
   "status": "published",
   "technicalTags": [
-    "AppSec",
-    "Secure Coding",
-    "Security Champion"
+    "appsec",
+    "secure-coding",
+    "security-champion"
   ],
   "learningObjectives": [
     "Explicar impacto",

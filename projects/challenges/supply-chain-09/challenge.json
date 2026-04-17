@@ -7,9 +7,9 @@
   "severity": "low",
   "status": "published",
   "technicalTags": [
-    "Supply Chain",
-    "Product Security",
-    "Security Champion"
+    "supply-chain",
+    "product-security",
+    "security-champion"
   ],
   "learningObjectives": [
     "Aplicar política de licenças",

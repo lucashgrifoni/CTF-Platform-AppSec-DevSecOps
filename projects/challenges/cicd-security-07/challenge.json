@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "CI/CD",
-    "Platform Security",
-    "Security Champion"
+    "ci-cd",
+    "platform-security",
+    "security-champion"
   ],
   "learningObjectives": [
     "Definir proteções mínimas",

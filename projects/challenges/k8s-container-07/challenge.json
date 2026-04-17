@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "Kubernetes",
-    "DevSecOps",
-    "Security Champion"
+    "kubernetes",
+    "devsecops",
+    "security-champion"
   ],
   "learningObjectives": [
     "Evitar exposição",

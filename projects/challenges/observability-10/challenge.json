@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "Observability",
-    "DevSecOps",
-    "Platform Security"
+    "observability",
+    "devsecops",
+    "platform-security"
   ],
   "learningObjectives": [
     "Correlacionar eventos",

@@ -7,9 +7,9 @@
   "severity": "critical",
   "status": "published",
   "technicalTags": [
-    "Product Security",
-    "Observability",
-    "Platform Security"
+    "product-security",
+    "observability",
+    "platform-security"
   ],
   "learningObjectives": [
     "Reduzir risco de admin",

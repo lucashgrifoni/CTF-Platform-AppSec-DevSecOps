@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "Supply Chain",
-    "CI/CD",
-    "Platform Security"
+    "supply-chain",
+    "ci-cd",
+    "platform-security"
   ],
   "learningObjectives": [
     "Criar attestation",

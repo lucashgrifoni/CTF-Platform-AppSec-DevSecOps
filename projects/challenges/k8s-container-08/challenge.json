@@ -7,9 +7,9 @@
   "severity": "low",
   "status": "published",
   "technicalTags": [
-    "Kubernetes",
-    "Platform Security",
-    "Security Champion"
+    "kubernetes",
+    "platform-security",
+    "security-champion"
   ],
   "learningObjectives": [
     "Aplicar readonly FS",

@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "Product Security",
-    "Identity",
-    "AppSec"
+    "product-security",
+    "identity",
+    "appsec"
   ],
   "learningObjectives": [
     "Implementar entitlements",

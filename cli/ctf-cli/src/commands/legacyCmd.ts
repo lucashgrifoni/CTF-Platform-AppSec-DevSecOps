@@ -12,6 +12,13 @@ import {
 
 import { catalogFilterFromOptions } from "../commandUtils";
 import { cliExitFail, createWriter } from "../output";
+import { msg } from "../messages/index.js";
+
+const REMOVAL_VERSION = "v4.0";
+
+function deprecated(canonical: string): string {
+  return msg.DEPRECATED(canonical, REMOVAL_VERSION);
+}
 
 /** Comandos legados (retrocompatibilidade); todos delegam aos mesmos serviços que os comandos novos. */
 export function registerLegacyAliases(program: Command) {
@@ -20,7 +27,7 @@ export function registerLegacyAliases(program: Command) {
     .description("Alias: ctf catalog list")
     .action(async function (this: Command) {
       const w = createWriter(this);
-      w.line('(Use "ctf catalog list" — este comando é legado.)');
+      w.line(deprecated("ctf catalog list"));
       const res = await queryCatalogList(catalogFilterFromOptions({}));
       w.emitJson({ projects: res.projects, challenges: res.challenges });
       w.line(`Projetos: ${res.projects.length} | Desafios: ${res.challenges.length}`);
@@ -34,7 +41,7 @@ export function registerLegacyAliases(program: Command) {
     .argument("<displayName>", "Nome exibido")
     .action(async function (this: Command, displayName: string) {
       const w = createWriter(this);
-      w.line('(Use "ctf profile set" — este comando é legado.)');
+      w.line(deprecated("ctf profile set"));
       const profile = await createOrActivateProfile({ displayName });
       w.emitJson({ profile });
       w.line(`Perfil ativo: ${profile.displayName} (${profile.profileId})`);
@@ -46,7 +53,7 @@ export function registerLegacyAliases(program: Command) {
     .argument("<challengeId>", "ID do challenge")
     .action(async function (this: Command, challengeId: string) {
       const w = createWriter(this);
-      w.line('(Use "ctf challenge start" — este comando é legado.)');
+      w.line(deprecated("ctf challenge start"));
       const profile = await getActiveProfile();
       if (!profile) return cliExitFail(this, "Nenhum perfil ativo. Rode: ctf profile set <nome>");
       const res = await startChallenge({ profileId: profile.profileId, challengeId });
@@ -60,7 +67,7 @@ export function registerLegacyAliases(program: Command) {
     .argument("<challengeId>", "ID do challenge")
     .action(async function (this: Command, challengeId: string) {
       const w = createWriter(this);
-      w.line('(Use "ctf challenge validate" — este comando é legado.)');
+      w.line(deprecated("ctf challenge validate"));
       const profile = await getActiveProfile();
       if (!profile) return cliExitFail(this, "Nenhum perfil ativo.");
       const res = await validateChallenge({ profileId: profile.profileId, challengeId });
@@ -80,7 +87,7 @@ export function registerLegacyAliases(program: Command) {
     .requiredOption("--evidence <path>", "Caminho do evidence bundle JSON")
     .action(async function (this: Command, challengeId: string) {
       const w = createWriter(this);
-      w.line('(Use "ctf challenge submit" — este comando é legado.)');
+      w.line(deprecated("ctf challenge submit"));
       const profile = await getActiveProfile();
       if (!profile) return cliExitFail(this, "Nenhum perfil ativo.");
       const evidencePath = (this.opts() as { evidence: string }).evidence;

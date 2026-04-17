@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "Supply Chain",
-    "DevSecOps",
-    "Secure Coding"
+    "supply-chain",
+    "devsecops",
+    "secure-coding"
   ],
   "learningObjectives": [
     "Entender lockfiles",

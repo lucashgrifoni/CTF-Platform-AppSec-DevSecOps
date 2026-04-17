@@ -7,9 +7,9 @@
   "severity": "high",
   "status": "published",
   "technicalTags": [
-    "Observability",
-    "DevSecOps",
-    "Product Security"
+    "observability",
+    "devsecops",
+    "product-security"
   ],
   "learningObjectives": [
     "Aplicar redaction",

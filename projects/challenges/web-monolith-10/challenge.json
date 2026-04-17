@@ -7,9 +7,9 @@
   "severity": "low",
   "status": "published",
   "technicalTags": [
-    "AppSec",
-    "Security Champion",
-    "Secure Coding"
+    "appsec",
+    "security-champion",
+    "secure-coding"
   ],
   "learningObjectives": [
     "Aplicar headers relevantes",

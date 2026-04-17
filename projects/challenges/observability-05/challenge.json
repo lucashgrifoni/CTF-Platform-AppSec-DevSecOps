@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "Observability",
-    "Secure Coding",
-    "DevSecOps"
+    "observability",
+    "secure-coding",
+    "devsecops"
   ],
   "learningObjectives": [
     "Adicionar correlation ids",

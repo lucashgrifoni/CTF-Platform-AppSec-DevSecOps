@@ -7,9 +7,9 @@
   "severity": "medium",
   "status": "published",
   "technicalTags": [
-    "Identity",
-    "Observability",
-    "DevSecOps"
+    "identity",
+    "observability",
+    "devsecops"
   ],
   "learningObjectives": [
     "Registrar eventos chave",
