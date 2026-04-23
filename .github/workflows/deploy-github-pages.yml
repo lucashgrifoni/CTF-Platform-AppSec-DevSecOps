@@ -1,3 +1,16 @@
+# Deploy GitHub Pages
+#
+# Standard template for publishing a static-site artifact to GitHub Pages.
+#
+# Repository prerequisites:
+#   - Settings > Pages > Build and deployment > Source: "GitHub Actions".
+#
+# Project contract:
+#   - package.json exposes the command defined in BUILD_COMMAND.
+#   - Build output is written to the directory defined in OUTPUT_DIR.
+#
+# Secrets: none (uses the short-lived GITHUB_TOKEN via id-token: write).
+
 name: Deploy GitHub Pages
 
 on:
@@ -28,8 +41,16 @@ jobs:
     permissions:
       contents: read
     steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
@@ -63,6 +84,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
       - name: Deploy GitHub Pages artifact
         id: deployment
         uses: actions/deploy-pages@v4

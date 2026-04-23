@@ -1,3 +1,19 @@
+# GitHub CI/CD
+#
+# Standard quality pipeline: lint, test, build.
+# All project scripts are invoked with --if-present so the same template can
+# be dropped into any JavaScript/TypeScript project, regardless of which
+# scripts are actually defined in package.json.
+#
+# Project contract (all optional; missing scripts are silently skipped):
+#   - npm run lint
+#   - npm run format:check
+#   - npm run typecheck
+#   - npm run test
+#   - npm run build
+#
+# Secrets: none.
+
 name: GitHub CI/CD
 
 on:
@@ -24,6 +40,8 @@ env:
   NODE_VERSION: "22"
   INSTALL_COMMAND: "npm ci"
   LINT_COMMAND: "npm run lint --if-present"
+  FORMAT_COMMAND: "npm run format:check --if-present"
+  TYPECHECK_COMMAND: "npm run typecheck --if-present"
   TEST_COMMAND: "npm run test --if-present"
   BUILD_COMMAND: "npm run build --if-present"
 
@@ -32,9 +50,19 @@ jobs:
     name: Lint
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
     steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
@@ -48,13 +76,29 @@ jobs:
       - name: Run lint
         run: ${{ env.LINT_COMMAND }}
 
+      - name: Run format check
+        run: ${{ env.FORMAT_COMMAND }}
+
+      - name: Run type check
+        run: ${{ env.TYPECHECK_COMMAND }}
+
   test:
     name: Test
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
     steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
@@ -75,9 +119,19 @@ jobs:
       - lint
       - test
     timeout-minutes: 30
+    permissions:
+      contents: read
     steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
