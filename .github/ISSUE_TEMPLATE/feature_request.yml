@@ -1,0 +1,63 @@
+name: Feature request
+description: Proponha uma nova funcionalidade, melhoria de UX, ou ampliação de conteúdo educacional.
+title: "[feature]: "
+labels:
+  - enhancement
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de continuar, confirme:
+        - A proposta se alinha com o foco **defensivo, local-first, lab-only** da plataforma.
+        - Você leu `docs/ROADMAP.md` e `docs/DECISIONS.md`.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Tipo de proposta
+      options:
+        - Nova funcionalidade (CLI ou UI)
+        - Novo desafio ou projecto no catálogo
+        - Novo policy pack
+        - Melhoria de UX / documentação
+        - Integração com ferramenta externa (ex.: IDE, shell)
+        - Outro
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Problema ou motivação
+      description: Que necessidade concreta esta proposta resolve? Para quem?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta
+      description: Descrição da funcionalidade. Se aplicável, exemplos de uso ou mocks.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas
+      description: Outras abordagens que você descartou e por quê.
+    validations:
+      required: false
+  - type: textarea
+    id: security
+    attributes:
+      label: Implicações de segurança
+      description: Esta proposta abre novas superfícies de ataque, requer novos secrets, ou altera guard-rails existentes?
+    validations:
+      required: false
+  - type: checkboxes
+    id: alignment
+    attributes:
+      label: Alinhamento com o projecto
+      options:
+        - label: A proposta é **defensiva** (sem técnicas ofensivas contra sistemas reais)
+          required: true
+        - label: A proposta é **local-first / lab-only** (sem depender de serviço externo em produção)
+          required: true

@@ -1,5 +1,13 @@
 # AppSec & DevSecOps CTF Platform (lab-only)
 
+[![CI/CD](https://github.com/lucashgrifoni/ctf-platform-appsec-devsecops/actions/workflows/github-ci-cd.yml/badge.svg?branch=main)](https://github.com/lucashgrifoni/ctf-platform-appsec-devsecops/actions/workflows/github-ci-cd.yml)
+[![Security](https://github.com/lucashgrifoni/ctf-platform-appsec-devsecops/actions/workflows/security-ci-cd.yml/badge.svg?branch=main)](https://github.com/lucashgrifoni/ctf-platform-appsec-devsecops/actions/workflows/security-ci-cd.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![Node](https://img.shields.io/badge/Node-%E2%89%A522-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Challenges](https://img.shields.io/badge/challenges-120-blue)](./projects/catalog/master-challenge-matrix.json)
+[![Lab-only](https://img.shields.io/badge/scope-lab--only-orange)](./SECURITY.md)
+
 Plataforma educacional **defensiva**, **local-first**, com **CLI obrigatória** e **UI em localhost**. Não é ferramenta de exploração ofensiva contra sistemas reais.
 
 ## Início rápido
@@ -43,13 +51,16 @@ local-data/     Estado local opcional; padrão em ~/.appsec-ctf
 ```bash
 npm install
 npm run ctf -- bootstrap
-npm run ctf -- profile-set-name "Seu Nome"
-npm run ctf -- list
+npm run ctf -- profile set "Seu Nome"
+npm run ctf -- catalog list
 npm run ui
 npm run typecheck
 npm run test
 npm run validate-catalog
 ```
+
+Idioma da CLI: por omissão **inglês**. Para Português Europeu use `CTF_LANG=pt npm run ctf -- catalog list`.
+Cores desligadas automaticamente em pipes/CI ou com `NO_COLOR=1`.
 
 ## Estado implementado hoje
 

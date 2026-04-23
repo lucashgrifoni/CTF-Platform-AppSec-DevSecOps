@@ -1,0 +1,93 @@
+name: Bug report
+description: Reporte um defeito reprodutível na plataforma (CLI, UI, core, desafios ou CI).
+title: "[bug]: "
+labels:
+  - bug
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por reportar. Antes de continuar, confirme:
+        - **NÃO** use este formulário para vulnerabilidades de segurança — siga `SECURITY.md`.
+        - Pesquise issues existentes para evitar duplicados.
+  - type: input
+    id: version
+    attributes:
+      label: Versão
+      description: Saída de `npm run ctf -- --version` ou tag do Git usada.
+      placeholder: "3.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área afetada
+      multiple: true
+      options:
+        - CLI
+        - UI localhost
+        - Core / validação
+        - Catálogo / desafio específico
+        - Policy packs
+        - CI/CD
+        - Documentação
+        - Outro
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Sistema operativo
+      placeholder: "Windows 11 Pro 23H2 / macOS 15.2 / Ubuntu 24.04"
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Versão do Node.js
+      description: Saída de `node --version`.
+      placeholder: "v22.11.0"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Passos para reproduzir
+      description: Sequência mínima que expõe o problema.
+      placeholder: |
+        1. `npm install`
+        2. `npm run ctf -- challenge start fix-path-traversal-01`
+        3. `npm run ctf -- challenge validate fix-path-traversal-01`
+        4. Observar erro ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamento esperado
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Comportamento observado
+      description: Inclua mensagem de erro, stack trace relevante, ou screenshot se for UI.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto adicional
+      description: Configuração atípica, variáveis de ambiente relevantes (sem secrets), logs.
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmações
+      options:
+        - label: Pesquisei issues existentes antes de abrir
+          required: true
+        - label: Este não é um reporte de vulnerabilidade (usaria SECURITY.md se fosse)
+          required: true

@@ -6,6 +6,47 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/) e o versionament
 
 ## [Unreleased]
 
+## [3.1.0] — 2026-04-23
+
+### Added
+
+- **CLI — error boundaries com `DomainError`:** erros esperados de domínio (perfil ausente, desafio não iniciado, ficheiro de evidência em falta) passam a ser capturados pelos handlers e convertidos em mensagens limpas via `cliExitFail`, substituindo stack traces expostos ao utilizador.
+- **CLI — cor e formatação via `chalk`:** módulo `cli/ctf-cli/src/format.ts` expõe helpers `fmt.success/fail/warn/info/muted/id/path/points`, `fmt.severity`, `fmt.difficulty`, `fmt.decision` (`✓ pass` / `✗ fail`) e prefixos `[OK]/[FAIL]/[SKIP]/[ERR]/[RUN]`. Respeita `NO_COLOR` e desativa automaticamente em pipes/CI.
+- **CLI — `challenge reset`:** comando para reiniciar workspace a partir do starter, com `--keep-progress` para preservar histórico de tentativas.
+- **CLI — flag global `--verbose` / `CTF_DEBUG=1`:** expõe `w.debug()` para diagnósticos não-JSON (perfil ativo, paths resolvidos, decisões internas).
+- **CLI — shell completions (`ctf completions <bash|zsh|fish>`):** script gerado dinamicamente inclui IDs de desafios e projectos do catálogo actual, instalável com `eval "$(ctf completions bash)"`.
+- **CLI — i18n EN/PT:** módulo `cli/ctf-cli/src/messages/{en,pt}.ts` com inglês como língua base. Seleção via `CTF_LANG=pt|en` ou `LANG`; por omissão inglês.
+- **CLI — `submit --dry-run`:** simula submissão calculando score sem gravar no leaderboard.
+- **CLI — contagem de tentativas visível:** `challenge validate` inclui `attempt #N` no output por omissão.
+- **CLI — mensagens "próximo passo":** após `challenge start`, `validate` (pass/fail), `submit`, `reset` e `workshop start/next`, a CLI indica explicitamente a acção seguinte.
+- **CLI — `submission validate/validate-full` documentação inline:** `--help` de ambos os comandos agora descreve as 4 camadas de validação e clarifica quando usar cada um.
+- **UI — endpoints POST de ação:** `/api/challenges/:id/{start,validate,submit}`, `/api/workshop/project/:projectId/{start,next}`, `/api/profiles` permitem mutações a partir de interfaces externas. Protegidos pelo guard `requireUiMutationToken` (`APPSEC_CTF_UI_TOKEN`).
+- **UI — versão no `/api/system/health`:** resposta inclui `version` lida do `package.json` para identificação de instâncias em workshops multi-instrutor.
+- **Catálogo — normalização de tags:** gate em `scripts/validate-catalog.ts` exige `kebab-case` para todas as `technicalTags`; 120 manifestos migrados.
+- **Leaderboard — filtro de perfil demo:** `PlayableCore` passa a ser tratado como perfil de demonstração e é ocultado do leaderboard por omissão.
+- **Depreciação com versão de remoção:** aliases legados (`list`, `start`, `validate`, `submit`, `profile-set-name`) agora declaram remoção na `v4.0.0`.
+
+### Changed
+
+- **Filtragem do catálogo — case-insensitive:** `--tag` em `catalog list`, `lab-tests run` e `workshop tracks create` normaliza ambos os lados para lowercase. Tags mixed-case (`API Security`, `AppSec`) deixam de causar resultados vazios silenciosos.
+- **`catalog list` — projectos filtrados coerentes:** a listagem de projectos passa a refletir apenas os que têm desafios no resultado, eliminando a discrepância "10 projectos / 50 desafios" quando filtros são aplicados.
+- **`workshop export` — erro contextualizado:** quando o caminho de saída viola a restrição de segurança (deve estar dentro de `~/.appsec-ctf/exports/`), a mensagem indica a área permitida e um exemplo válido. `addHelpText` do comando documenta a restrição.
+- **`lab-tests run` — output sem ambiguidade:** estados distintos `[OK]`, `[FAIL]`, `[SKIP]` substituem o `[OK] N/N falhas` contraditório.
+- **CI/CD — hardening dos 3 workflows:** adicionados `step-security/harden-runner` (egress audit), `persist-credentials: false`, `fetch-depth: 1` e permissões mínimas por job. `github-ci-cd.yml` passa a executar `format:check` e `typecheck` no job `lint`.
+- **Security pipeline — expansão SAST/SCA:** adicionados CodeQL (matriz `javascript-typescript` + `python`), Snyk Code e Snyk Open Source com upload de SARIF. Jobs Snyk fazem skip limpo quando `SNYK_TOKEN` não está configurado — não falham em forks.
+
+### Security
+
+- Execução isolada de lab-tests continua via child process com timeout, stdin fechado e stdout limitado a 512 KB.
+- Sem introdução de novos endpoints não autenticados. Endpoints POST mutáveis permanecem cobertos por `requireUiMutationToken` quando `APPSEC_CTF_UI_TOKEN` está definido.
+- `workshop export` preserva a restrição de path (`~/.appsec-ctf/exports/`) contra path traversal acidental; a mudança cobre apenas a comunicação do limite ao utilizador.
+
+### Repository
+
+- **OSS scaffolding:** adicionados `.github/dependabot.yml` (npm raiz + `/gitpage` + github-actions, scheduling semanal), `.github/CODEOWNERS`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/{config,bug_report,feature_request}.yml` com deflection para GitHub Security Advisories.
+- **README:** badges de CI, security, license, Node, TypeScript, challenges e scope lab-only. Nota sobre `CTF_LANG` e `NO_COLOR`.
+- **`.gitignore`:** exclui `/melhorias/` (rascunhos internos de planeamento de melhorias).
+
 ## [3.0.2] — 2026-04-16
 
 ### Changed

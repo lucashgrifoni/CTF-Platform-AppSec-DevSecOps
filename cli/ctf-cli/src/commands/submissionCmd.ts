@@ -66,6 +66,17 @@ export function registerSubmission(parent: Command) {
     .command("validate")
     .description("Valida schema do evidence bundle + hash determinístico de validationResult")
     .requiredOption("--bundle <path>", "Ficheiro JSON do bundle")
+    .addHelpText(
+      "after",
+      `
+Validação rápida, APENAS estrutural:
+  - Schema JSON do bundle (campos obrigatórios, tipos)
+  - Hash determinístico de validationResult
+
+Para validação completa em 4 camadas (estrutural + challenge + policy + lab-tests),
+use: ctf submission validate-full --bundle <path>
+`,
+    )
     .action(async function (this: Command) {
       const w = createWriter(this);
       const { bundle } = this.opts<{ bundle: string }>();
@@ -84,6 +95,18 @@ export function registerSubmission(parent: Command) {
     .description("Validação em camadas (structural + challenge-specific + policy + lab-tests)")
     .requiredOption("--bundle <path>", "Ficheiro JSON do bundle")
     .option("--workspace <path>", "Workspace do desafio (opcional; para policy/lab-tests)")
+    .addHelpText(
+      "after",
+      `
+Validação completa em 4 camadas sequenciais (fail-fast):
+  1. structural — schema JSON do bundle (igual a "submission validate")
+  2. challenge  — qualidade da evidência (root cause, remediation, referências)
+  3. policy     — conformidade com policy packs associados ao desafio, se aplicável
+  4. lab-tests  — execução dos testes automáticos do desafio, se aplicável
+
+Use "submission validate" para verificação rápida apenas do schema.
+`,
+    )
     .action(async function (this: Command) {
       const w = createWriter(this);
       const o = this.opts<{ bundle: string; workspace?: string }>();

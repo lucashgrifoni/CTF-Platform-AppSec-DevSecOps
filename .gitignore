@@ -28,6 +28,9 @@ Thumbs.db
 Paleta_Cores_CTF_Plataform.png
 Logo_CTF_APPSEC_DEVSECOPS.png
 
+# Internal planning / improvement-plan drafts — never version these
+/melhorias/
+
 # Internal AI session logs and planning docs — never version these
 docs/CY6_*.md
 docs/H1_*.md

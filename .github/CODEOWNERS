@@ -1,0 +1,16 @@
+# CODEOWNERS for AppSec & DevSecOps CTF Platform
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+* @lucashgrifoni
+
+/.github/                @lucashgrifoni
+/docs/                   @lucashgrifoni
+/platform/               @lucashgrifoni
+/projects/               @lucashgrifoni
+/policies/               @lucashgrifoni
+/cli/                    @lucashgrifoni
+/ui/                     @lucashgrifoni
+/scoring/                @lucashgrifoni
+/shared/                 @lucashgrifoni
+/scripts/                @lucashgrifoni
+SECURITY.md              @lucashgrifoni
