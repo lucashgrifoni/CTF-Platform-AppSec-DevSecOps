@@ -6,6 +6,33 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/) e o versionament
 
 ## [Unreleased]
 
+## [3.1.1] — 2026-04-28
+
+Patch de estabilização da linha **v3.1.x**. Não introduz novas funcionalidades — repõe gates de segurança, fecha um aviso de `npm audit`, fortalece o CI remoto e arruma documentação. A tag `v3.1.0` permanece imutável no commit original; `v3.1.1` representa o estado realmente estabilizado.
+
+### Added
+
+- **CTF-aware security CI restaurado** ([`.github/workflows/security-ci-cd.yml`](.github/workflows/security-ci-cd.yml)): Semgrep, Snyk Code, CodeQL, Snyk Open Source, Trivy (vuln/misconfig/secret), Gitleaks, Dependency Review (PR), actionlint e novo job `npm audit` cobrindo raiz e `gitpage/`. Os scanners excluem por desenho fixtures intencionalmente vulneráveis (`projects/challenges/**`, `projects/lab-targets/**`, `templates/**`, `docs/05-challenges/**`) via [`.semgrepignore`](.semgrepignore), [`.github/codeql/config.yml`](.github/codeql/config.yml), [`.gitleaks.toml`](.gitleaks.toml), [`.snyk`](.snyk) e `TRIVY_SKIP_DIRS`. Código real da plataforma (`cli/`, `platform/`, `shared/`, `scoring/`, `ui/localhost-ui/`, `scripts/`, `.github/`, `gitpage/`) continua sob análise estrita.
+- **`gitpage/` validado explicitamente em CI:** novo job `gitpage` em `github-ci-cd.yml` corre `npm ci`, `npm run test` (43 testes) e `npm run build:gh` no workspace.
+- **Code-splitting da hero scene 3D:** `gitpage/vite.config.ts` agora separa `three`, `@react-three/*` e `postprocessing` em chunks vendor (`three-core`, `three-helpers`) via `manualChunks`. O chunk `HeroScene3D` cai para ~8 kB; orçamento de bundle documentado com `chunkSizeWarningLimit: 700`.
+
+### Changed
+
+- **`github-ci-cd.yml` — gate forte com `ci:full`:** removidos `npm run … --if-present` silenciosos. O job `quality-and-tests` corre `npm ci` + `npm run test:e2e:install` (chromium) + `npm run ci:full` (catalog → quality:check → typecheck → vitest → format:check → Playwright e2e). Falhas Playwright publicam `playwright-report/` como artefacto.
+- **`SECURITY.md`:** aponta para o workflow de segurança restaurado e documenta o âmbito CTF-aware (paths excluídos por desenho).
+- **`docs/RELEASE_SMOKE_POLICY.md`:** removidas referências a documentos de planeamento já apagados (`DEPENDABOT_TRIAGE_*`, `STRICT_GO_*`, `FINAL_RELEASE_DECISION`); cross-references actualizados para [`RELEASE_READINESS_CHECKLIST.md`](docs/RELEASE_READINESS_CHECKLIST.md), [`RELEASE_VERSIONING.md`](docs/RELEASE_VERSIONING.md), [`SECURITY.md`](SECURITY.md) e o workflow de segurança.
+- **`docs/RELEASE_VERSIONING.md`:** adicionado marco **3.1.1** e referência de "próximos marcos" sincronizada.
+
+### Fixed
+
+- **`postcss` < 8.5.10 (GHSA-qx2v-qp2m-jg93, moderate):** bump para `postcss@8.5.12` na raiz e em `gitpage/`. `npm audit --audit-level=low` agora reporta **0 vulnerabilidades** em ambos os workspaces.
+- **Links Markdown relativos:** varredura sobre 423 ficheiros, 215 links relativos validados — 0 quebrados após a remoção de docs internos das séries V3/H1/H2/STRICT_GO/DEPENDABOT_TRIAGE.
+
+### Security
+
+- O gate de `npm audit` passa a ser executado em CI (job `npm-audit` no `security-ci-cd.yml`) com `--audit-level=low`, falhando em qualquer aviso `low+` para a plataforma real e para o GitPage.
+- A política de exclusão CTF está documentada inline no YAML do workflow ("CTF intentional vulnerable fixtures") e em [`SECURITY.md`](SECURITY.md), reforçando que findings dentro de challenge starters / lab-targets são por desenho — e não devem ser interpretados como falhas de produto.
+
 ## [3.1.0] — 2026-04-23
 
 ### Added

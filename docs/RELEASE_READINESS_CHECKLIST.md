@@ -41,7 +41,7 @@ Checklist a verificar antes de cada release (tag + GitHub Release).
 ## Git
 
 - [ ] Branch `main` actualizado e limpo
-- [ ] Tag semântica criada (ex.: `v3.1.0`)
+- [ ] Tag semântica criada (ex.: `v3.1.1`)
 - [ ] GitHub Release criado com notas de versão
 - [ ] `CHANGELOG.md` tem entrada para a versão tagada
 

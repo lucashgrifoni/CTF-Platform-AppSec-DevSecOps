@@ -2,7 +2,7 @@
 
 **Status:** authoritative for **manual UI smoke** vs **automated checks** when cutting **semver tags** for this monorepo.  
 **Scope:** **lab-only**, **localhost UI**, **private** repository — not a production rollout standard.  
-**Current tag:** **v3.1.0** — MINOR bump; §2 MINOR row applies (manual UI smoke required unless explicit waiver documented with `ci:check` + Playwright green).
+**Current tag:** **v3.1.1** — PATCH bump (CTF-aware security CI restored, postcss audit fix, gitpage/CI hardening); §2 PATCH row applies — `ci:full` green is sufficient, manual smoke recommended but not blocking.
 
 ## 1. Purpose
 
