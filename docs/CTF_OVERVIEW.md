@@ -35,4 +35,4 @@ O ficheiro [master-challenge-matrix.json](../projects/catalog/master-challenge-m
 
 ## Visão de longo prazo (planeamento)
 
-A [MASTER_VULNERABILITY_MATRIX.md](./MASTER_VULNERABILITY_MATRIX.md) descreve matrizes e evolução editorial; o roadmap está em [ROADMAP.md](./ROADMAP.md). Conteúdo **não** reclamado no roadmap permanece fora do compromisso de produto até estar no catálogo e testado.
+A matriz canónica em [`projects/catalog/master-challenge-matrix.json`](../projects/catalog/master-challenge-matrix.json) descreve cobertura por severidade/dificuldade; o roadmap está em [ROADMAP.md](./ROADMAP.md). Conteúdo **não** reclamado no roadmap permanece fora do compromisso de produto até estar no catálogo e testado.

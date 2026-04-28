@@ -1,6 +1,6 @@
 # Roadmap Prioritization Rationale
 
-**Estado (2026-03-30):** racional abaixo mantém-se válido como registo; o backlog PA aplicado foi concluído — ver [`PA021_FOCUSED_REAUDIT_POST_WAVE2.md`](./PA021_FOCUSED_REAUDIT_POST_WAVE2.md).
+**Estado (2026-03-30):** racional abaixo mantém-se válido como registo; o backlog PA aplicado foi concluído.
 
 ## 1. How priority was assigned
 - **P0**: ambiguidade estrutural/documental com alto impacto em decisões de engenharia imediatas.

@@ -7,9 +7,11 @@ Checklist a verificar antes de cada release (tag + GitHub Release).
 - [ ] `npm run validate-catalog` passa sem erros
 - [ ] `npm run quality:check` passa sem erros
 - [ ] `npm run typecheck` passa sem erros
-- [ ] `npm run test` — 52 testes passam (0 falhas)
+- [ ] `npm run test` — 97 testes em 27 ficheiros passam (0 falhas)
 - [ ] `npm run format:check` passa sem erros
 - [ ] `npm run ci:check` completo passa (equivale a todos os itens acima em sequência)
+- [ ] `npm run test:e2e` — 9 testes Playwright passam (ou `npm run ci:full` para ci:check + e2e)
+- [ ] `gitpage/`: `npm run test` (43 testes) + `npm run build:gh` passam sem erros
 
 ## Conteúdo e catálogo
 
@@ -30,13 +32,16 @@ Checklist a verificar antes de cada release (tag + GitHub Release).
 
 - [ ] Sem secrets ou credenciais no código ou histórico
 - [ ] Sem ficheiros `.cursor`, `.env`, logs ou artefactos locais commitados
-- [ ] Dependências vulneráveis críticas resolvidas (verificar `npm audit`)
-- [ ] Workflows CI/CD corretos (github-ci-cd, security-ci-cd, deploy-github-pages)
+- [ ] Dependências vulneráveis críticas resolvidas (verificar `npm audit` raiz e `gitpage/`)
+- [ ] Workflows CI/CD corretos (github-ci-cd, security-ci-cd, deploy-github-pages — este último
+      constrói `gitpage/` com `build:gh` e publica `gitpage/dist`)
+- [ ] Contrato de Node coerente: `engines.node >= 22` em `package.json` raiz e `gitpage/`,
+      badge README, `NODE_VERSION: "22"` nos workflows e `doctor` com mínimo 22
 
 ## Git
 
 - [ ] Branch `main` actualizado e limpo
-- [ ] Tag semântica criada (ex.: `v3.0.1`)
+- [ ] Tag semântica criada (ex.: `v3.1.0`)
 - [ ] GitHub Release criado com notas de versão
 - [ ] `CHANGELOG.md` tem entrada para a versão tagada
 

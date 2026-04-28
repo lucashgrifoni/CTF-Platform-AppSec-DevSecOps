@@ -14,7 +14,7 @@ export async function runLabDoctor(): Promise<{ checks: DoctorCheck[]; allOk: bo
   const push = (id: string, ok: boolean, detail: string) => checks.push({ id, ok, detail });
 
   const nodeMajor = Number(process.versions.node.split(".")[0]);
-  push("node-version", nodeMajor >= 18, `Node ${process.versions.node} (mínimo 18)`);
+  push("node-version", nodeMajor >= 22, `Node ${process.versions.node} (mínimo 22)`);
 
   const stateDir = getStateDir();
   try {

@@ -21,6 +21,7 @@
     "format": "node \"node_modules/prettier/bin/prettier.cjs\" --write package.json CONTRIBUTING.md scripts/quality-check.ts docs/MAINTAINABILITY_NOTES.md docs/RELEASE_READINESS_CHECKLIST.md",
     "format:check": "node \"node_modules/prettier/bin/prettier.cjs\" --check package.json CONTRIBUTING.md scripts/quality-check.ts docs/MAINTAINABILITY_NOTES.md docs/RELEASE_READINESS_CHECKLIST.md",
     "ci:check": "npm run validate-catalog && npm run quality:check && npm run typecheck && npm run test && npm run format:check",
+    "ci:full": "npm run ci:check && npm run test:e2e",
     "test": "node \"node_modules/vitest/vitest.mjs\" run",
     "test:e2e": "node ./node_modules/@playwright/test/cli.js test",
     "test:e2e:ui": "node ./node_modules/@playwright/test/cli.js test --ui",
@@ -45,5 +46,8 @@
   },
   "overrides": {
     "path-to-regexp": "0.1.13"
+  },
+  "engines": {
+    "node": ">=22.0.0"
   }
 }

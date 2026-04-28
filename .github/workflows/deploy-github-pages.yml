@@ -1,13 +1,13 @@
 # Deploy GitHub Pages
 #
-# Standard template for publishing a static-site artifact to GitHub Pages.
+# Builds the marketing/landing site in `gitpage/` and publishes it to GitHub Pages.
 #
 # Repository prerequisites:
 #   - Settings > Pages > Build and deployment > Source: "GitHub Actions".
 #
 # Project contract:
-#   - package.json exposes the command defined in BUILD_COMMAND.
-#   - Build output is written to the directory defined in OUTPUT_DIR.
+#   - `gitpage/package.json` exposes `build:gh` which writes to `gitpage/dist`
+#     using the repo-aware base path (`/CTF-Platform-AppSec-DevSecOps/`).
 #
 # Secrets: none (uses the short-lived GITHUB_TOKEN via id-token: write).
 
@@ -29,9 +29,10 @@ concurrency:
 
 env:
   NODE_VERSION: "22"
+  WORKING_DIR: "gitpage"
   INSTALL_COMMAND: "npm ci"
-  BUILD_COMMAND: "npm run build"
-  OUTPUT_DIR: "dist"
+  BUILD_COMMAND: "npm run build:gh"
+  OUTPUT_DIR: "gitpage/dist"
 
 jobs:
   build:
@@ -62,9 +63,11 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Install dependencies
+        working-directory: ${{ env.WORKING_DIR }}
         run: ${{ env.INSTALL_COMMAND }}
 
       - name: Build static site
+        working-directory: ${{ env.WORKING_DIR }}
         run: ${{ env.BUILD_COMMAND }}
 
       - name: Upload GitHub Pages artifact

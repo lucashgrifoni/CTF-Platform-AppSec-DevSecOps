@@ -14,4 +14,4 @@ A configuração **TLS** do serviço não força uma versão mínima (`minProtoc
 
 ## Referência
 
-Lab target: [`tls-min-version-ciphers-weak-lab-v1`](../../../../lab-targets/tls-min-version-ciphers-weak-lab-v1/).
+Lab target: [`tls-min-version-ciphers-weak-lab-v1`](../../../lab-targets/tls-min-version-ciphers-weak-lab-v1/).

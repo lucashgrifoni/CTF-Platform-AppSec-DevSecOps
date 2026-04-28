@@ -4,4 +4,4 @@ Políticas **transversais** — dados declarativos consumidos pelo pipeline de v
 
 - `policy.example.json` — metadados e regras genéricas (nomes/ids são exemplos).
 
-Não inclua segredos. Integração: ver [../docs/ROADMAP.md](../docs/ROADMAP.md).
+Não inclua segredos. Integração: ver [../../docs/ROADMAP.md](../../docs/ROADMAP.md).

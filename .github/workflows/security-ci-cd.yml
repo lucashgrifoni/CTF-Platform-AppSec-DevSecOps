@@ -1,4 +1,4 @@
-# Security CI/CD
+# Security CI/CD — CTF-aware.
 #
 # Standard security pipeline covering:
 #   - SAST          : Semgrep, Snyk Code, CodeQL
@@ -6,6 +6,24 @@
 #   - IaC / Pipeline: Trivy (misconfig)
 #   - Secrets       : Trivy (secret), Gitleaks (git history)
 #   - Workflow lint : actionlint
+#   - npm audit     : root + gitpage (informational gate, low+)
+#
+# CTF intentional vulnerable fixtures
+# -----------------------------------
+# This repository is a defensive-education CTF platform. The following paths
+# ship *deliberately* vulnerable code, IaC, prompts, and policies as part of
+# the educational catalog. Findings inside them are by design and MUST NOT
+# fail the security CI:
+#
+#   - projects/challenges/**   — 120 challenge starters with intentional flaws
+#   - projects/lab-targets/**  — runnable vulnerable services / fixtures
+#   - templates/**             — placeholder vulnerable patterns for new content
+#   - docs/05-challenges/**    — challenge documentation with vulnerable samples
+#
+# Each scanner is configured to skip these paths (see .semgrepignore,
+# .github/codeql/config.yml, .gitleaks.toml, .snyk, and TRIVY_SKIP_DIRS below).
+# Real platform code (cli/, platform/, shared/, scoring/, ui/localhost-ui/,
+# scripts/, .github/, gitpage/, root configs) remains fully in scope.
 #
 # Semgrep severity mapping:
 #   - WARNING = medium-severity findings
@@ -51,9 +69,11 @@ concurrency:
 
 env:
   PYTHON_VERSION: "3.13"
-  NODE_VERSION: "20"
+  NODE_VERSION: "22"
   TRIVY_SEVERITY: "MEDIUM,HIGH,CRITICAL"
-  TRIVY_SKIP_DIRS: ".git,node_modules,dist,build,coverage"
+  # CTF intentional vulnerable fixtures are added to TRIVY_SKIP_DIRS so Trivy
+  # (vuln, misconfig, secret) does not gate on findings that are by design.
+  TRIVY_SKIP_DIRS: ".git,node_modules,dist,build,coverage,projects/challenges,projects/lab-targets,templates,docs/05-challenges"
   SNYK_SEVERITY_THRESHOLD: "medium"
 
 jobs:
@@ -83,6 +103,8 @@ jobs:
       - name: Install Semgrep
         run: python -m pip install --upgrade "semgrep>=1.100.0,<2"
 
+      # Semgrep honors `.semgrepignore` at repo root, which excludes CTF
+      # intentional vulnerable fixtures. Real platform code is still scanned.
       - name: Scan application and workflow code
         run: |
           semgrep scan \
@@ -152,6 +174,7 @@ jobs:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         run: snyk auth "$SNYK_TOKEN"
 
+      # Snyk reads exclusions from `.snyk` at repo root (CTF fixtures excluded).
       - name: Run Snyk Code
         if: steps.snyk_token_check.outputs.has_token == 'true'
         env:
@@ -192,10 +215,13 @@ jobs:
         with:
           persist-credentials: false
 
+      # CodeQL config-file lives at .github/codeql/config.yml and excludes
+      # CTF intentional vulnerable fixtures via `paths-ignore`.
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v3
         with:
           languages: ${{ matrix.language }}
+          config-file: ./.github/codeql/config.yml
 
       - name: Autobuild
         uses: github/codeql-action/autobuild@v3
@@ -328,6 +354,8 @@ jobs:
         with:
           persist-credentials: false
 
+      # CTF intentional vulnerable IaC (in projects/challenges/iac-security-*,
+      # templates/, projects/lab-targets/) is excluded via TRIVY_SKIP_DIRS.
       - name: Scan IaC and workflow misconfigurations
         uses: aquasecurity/trivy-action@0.35.0
         with:
@@ -365,6 +393,8 @@ jobs:
         with:
           persist-credentials: false
 
+      # CTF lab-targets contain placeholder credentials by design — excluded
+      # via TRIVY_SKIP_DIRS so they do not gate the secrets scan.
       - name: Scan repository files for secrets
         uses: aquasecurity/trivy-action@0.35.0
         with:
@@ -402,6 +432,8 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
+      # Gitleaks reads `.gitleaks.toml` at repo root, which allowlists the
+      # CTF intentional fixture paths.
       - name: Scan git history for leaked secrets
         uses: gitleaks/gitleaks-action@v2
         env:
@@ -410,6 +442,7 @@ jobs:
           GITLEAKS_ENABLE_COMMENTS: "false"
           GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "false"
           GITLEAKS_ENABLE_SUMMARY: "true"
+          GITLEAKS_CONFIG: ".gitleaks.toml"
 
   dependency-review:
     name: SCA - Dependency Review (PR)
@@ -455,3 +488,33 @@ jobs:
 
       - name: Lint GitHub Actions workflows
         uses: devops-actions/actionlint@e7ee33fbf5aa8c9f9ee1145137f3e52e25d6a35b
+
+  npm-audit:
+    name: SCA - npm audit (root + gitpage)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      # `npm audit` for both workspaces — root (platform/cli/ui/scoring) and
+      # gitpage/. Fails on low+ so any moderate/high/critical advisory blocks.
+      - name: npm audit (root)
+        run: npm audit --audit-level=low
+      - name: npm audit (gitpage)
+        working-directory: gitpage
+        run: npm audit --audit-level=low

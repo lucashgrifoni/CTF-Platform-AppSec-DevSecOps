@@ -14,4 +14,4 @@ O **secrets** **manager** não tem rotação automática habilitada. Chaves long
 
 ## Referência
 
-Lab target: [`secrets-manager-no-rotation-weak-lab-v1`](../../../../lab-targets/secrets-manager-no-rotation-weak-lab-v1/).
+Lab target: [`secrets-manager-no-rotation-weak-lab-v1`](../../../lab-targets/secrets-manager-no-rotation-weak-lab-v1/).

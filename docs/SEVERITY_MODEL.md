@@ -15,6 +15,6 @@
 
 O motor de pontos usa `severity` (e `difficulty`) **após** o `ValidationReport` indicar sucesso. Não confundir severidade declarada com o resultado da validação.
 
-## Distribuição global planeada
+## Distribuição global do catálogo
 
-A visão de produto fixa metas por severidade no conjunto completo de desafios (ex.: contagem por nível). Isso é **planeamento** — ver [MASTER_VULNERABILITY_MATRIX.md](./MASTER_VULNERABILITY_MATRIX.md). O catálogo actual tem apenas um subconjunto.
+A matriz canónica em [`projects/catalog/master-challenge-matrix.json`](../projects/catalog/master-challenge-matrix.json) fixa a distribuição por severidade e dificuldade. Distribuição efectiva actual: 20 critical, 40 high, 40 medium, 20 low (120/120 desafios publicados).

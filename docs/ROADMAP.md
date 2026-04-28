@@ -4,9 +4,11 @@ Itens **não reclamados** como concluídos até estarem no código e testados.
 
 **Limites V6 vs temas médio/longo prazo:** [`ROADMAP_THEME_BOUNDARIES.md`](./ROADMAP_THEME_BOUNDARIES.md) — lab-target slices **não** substituem políticas no manifest, sandbox OS, workshop avançado nem CY3-003 sem critérios.
 
-**Alvo de release (planeamento):** **v3.0.1** — higiene + policyPackIds + sandbox + workshop avançado.
+**Release actual:** **v3.1.0** — OSS scaffolding, CLI help, README badges, CI hardening (Snyk opcional), 97 testes root + 43 testes gitpage, E2E Playwright (9 testes) verde.
 
-## Backlog de melhorias (pós v3.0.2)
+**Próximo planeamento:** backlog abaixo (pós v3.1.0) + estabilização contínua.
+
+## Backlog de melhorias (pós v3.1.0)
 
 Itens identificados mas sem data de release comprometida. Retomar quando houver capacidade ou necessidade.
 
@@ -27,14 +29,14 @@ Itens identificados mas sem data de release comprometida. Retomar quando houver 
 
 ## Médio prazo
 
-- [x] Primeira onda: **lab targets** em `projects/lab-targets/` com ligação explícita (`labTargetProjectId`) — ver [`V5_CLOSURE_REPORT.md`](./V5_CLOSURE_REPORT.md) e [`V5_LINKING_STRATEGY.md`](./V5_LINKING_STRATEGY.md).
+- [x] Primeira onda: **lab targets** em `projects/lab-targets/` com ligação explícita (`labTargetProjectId`) — cobertura 100% ligada em v3.0.0 (listagem em [`../projects/lab-targets/README.md`](../projects/lab-targets/README.md)).
 - [x] Expandir lab targets a mais desafios / categorias (incremental) — 120/120 concluídos em v3.0.0 (CY6-004 → CY6-118).
 - [x] Políticas executáveis referenciadas no manifest — campo `policyPackIds[]` em `challenge.json` + verificação em `validate-catalog`; 36 desafios (iac-security, cicd-security, k8s-container) referenciados (v3.0.1).
 - [x] Suporte a testes executáveis isolados (sandbox documentado por SO) — `isolated: true` em `runChallengeLabTests`; processo filho com timeout, env limpo e stdin fechado; documentado em `docs/LAB_TESTS.md` (v3.0.1).
 
 ## Longo prazo (visão de produto)
 
-- [x] Escala completa: 10 projetos, 120 desafios, distribuições de dificuldade e severidade conforme [MASTER_VULNERABILITY_MATRIX.md](./MASTER_VULNERABILITY_MATRIX.md).
+- [x] Escala completa: 10 projetos, 120 desafios, distribuições de dificuldade e severidade conforme [`projects/catalog/master-challenge-matrix.json`](../projects/catalog/master-challenge-matrix.json).
 - [x] Modo workshop avançado (checkpoints) sem fork da lógica do core — `WorkshopProjectSession`, comandos `ctf workshop start/next/project-status`, API `/api/workshop/project/*`; documentado em `docs/WORKSHOP_GUIDE.md` (v3.0.1).
 
 ## Execução incremental de conteúdo

@@ -1,0 +1,35 @@
+# Semgrep ignore — CTF intentional vulnerable fixtures.
+#
+# This repository is a defensive-education CTF platform. The directories below
+# contain *deliberately* vulnerable code, IaC, prompts, and policies used as
+# challenge starters or lab targets. Findings inside them are by design — not
+# real product defects — so we exclude them from the strict SAST gate.
+#
+# Real platform code (cli/, platform/, shared/, scoring/, ui/localhost-ui/,
+# scripts/, .github/, gitpage/, root configs) remains in scope and must pass.
+
+# CTF challenges (12 areas × 12 challenges = 120 starters with intentional flaws)
+projects/challenges/
+
+# Lab targets (intentionally vulnerable runnable services, fixtures, payloads)
+projects/lab-targets/
+
+# Templates for new challenges/policies (placeholder vulnerable patterns)
+templates/
+
+# Catalog data (JSON metadata, not code)
+projects/catalog/
+
+# Build/output / vendor
+node_modules/
+dist/
+build/
+coverage/
+gitpage/dist/
+gitpage/node_modules/
+.appsec-ctf/
+.ctf/
+state/
+
+# Tests for the CTF challenge content (not the platform itself)
+docs/05-challenges/

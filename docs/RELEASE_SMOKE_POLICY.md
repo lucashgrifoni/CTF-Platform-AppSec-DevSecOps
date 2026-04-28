@@ -2,7 +2,7 @@
 
 **Status:** authoritative for **manual UI smoke** vs **automated checks** when cutting **semver tags** for this monorepo.  
 **Scope:** **lab-only**, **localhost UI**, **private** repository — not a production rollout standard.  
-**Next major tag (planned):** **v3.0.0** — apply **MAJOR** row in §2 unless maintainer documents an exception ([`V3_SUCCESS_CRITERIA.md`](./V3_SUCCESS_CRITERIA.md)).
+**Current tag:** **v3.1.0** — MINOR bump; §2 MINOR row applies (manual UI smoke required unless explicit waiver documented with `ci:check` + Playwright green).
 
 ## 1. Purpose
 
@@ -46,8 +46,8 @@ Use **`docs/UI_SMOKE_CHECKLIST_V0_2_0.md`** as the **baseline route list** (upda
 
 ## 7. Release decision rule
 
-- **Ship tag** only if: **`ci:check` green** on the **tagged commit** **and** **manual smoke policy** (§2) satisfied **or** **documented waiver** for allowed tiers.  
-- **Dependency red flag:** if **`DEPENDABOT_TRIAGE_*`** marks **BLOCKING NOW**, resolve **before** claiming **security-conscious** patch release (see triage; **v2.0.0** triage: **no retroactive block**).
+- **Ship tag** only if: **`ci:full` green** on the **tagged commit** **and** **manual smoke policy** (§2) satisfied **or** **documented waiver** for allowed tiers.  
+- **Dependency red flag:** if `npm audit --audit-level=low` (root and `gitpage/`) reports unresolved findings, resolve them or attach an explicit waiver in the release notes before claiming a **security-conscious** release. The `security-ci-cd.yml` workflow enforces the same gate in CI.
 
 ## 8. Maintainer responsibility
 
@@ -55,6 +55,6 @@ The **maintainer** (or delegated human) **owns** manual smoke evidence and **npm
 
 ## 9. Cross-references
 
-- Historical context: `docs/STRICT_GO_FINAL_REPORT.md`, `docs/FINAL_RELEASE_DECISION.md`.  
-- Publication: `docs/RELEASE_PUBLICATION_CHECKLIST_v2_0_0.md`.  
-- Version policy: `docs/RELEASE_VERSIONING.md`.
+- Release readiness checklist: [`RELEASE_READINESS_CHECKLIST.md`](./RELEASE_READINESS_CHECKLIST.md).
+- Version policy: [`RELEASE_VERSIONING.md`](./RELEASE_VERSIONING.md).
+- Security policy: [`../SECURITY.md`](../SECURITY.md) and security CI workflow [`.github/workflows/security-ci-cd.yml`](../.github/workflows/security-ci-cd.yml).

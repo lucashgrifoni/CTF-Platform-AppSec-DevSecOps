@@ -1,0 +1,27 @@
+# CodeQL configuration — CTF-aware.
+#
+# `paths-ignore` removes intentional CTF vulnerable fixtures from the analysis
+# scope so CodeQL findings reflect real platform code (cli/, platform/, shared/,
+# scoring/, ui/localhost-ui/, scripts/, gitpage/, .github/) — not deliberate
+# vulnerabilities baked into challenge starters and lab targets.
+name: "CTF Platform CodeQL config"
+
+paths-ignore:
+  # CTF intentional vulnerable fixtures (do not gate the build on these)
+  - projects/challenges/**
+  - projects/lab-targets/**
+  - templates/**
+  - docs/05-challenges/**
+  # Build artefacts and vendor
+  - "**/node_modules/**"
+  - "**/dist/**"
+  - "**/build/**"
+  - "**/coverage/**"
+  - .appsec-ctf/**
+  - .ctf/**
+  - state/**
+
+# Use the default standard query suite (security-and-quality). Custom packs
+# can be added here later if the platform needs project-specific rules.
+queries:
+  - uses: security-and-quality

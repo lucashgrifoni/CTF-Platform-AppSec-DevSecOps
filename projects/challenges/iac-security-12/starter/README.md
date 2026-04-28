@@ -14,4 +14,4 @@ A conta de **breakglass** não tem TTL configurado. O **acesso** **emergencial**
 
 ## Referência
 
-Lab target: [`breakglass-no-expiry-weak-lab-v1`](../../../../lab-targets/breakglass-no-expiry-weak-lab-v1/).
+Lab target: [`breakglass-no-expiry-weak-lab-v1`](../../../lab-targets/breakglass-no-expiry-weak-lab-v1/).

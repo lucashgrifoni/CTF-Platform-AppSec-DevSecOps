@@ -27,7 +27,7 @@ Cada projeto cobre uma área de segurança autónoma e inclui exactamente 12 des
 
 - [`DIFFICULTY_MODEL.md`](./DIFFICULTY_MODEL.md) — easy / medium / advanced
 - [`SEVERITY_MODEL.md`](./SEVERITY_MODEL.md) — low / medium / high / critical
-- [`MASTER_VULNERABILITY_MATRIX.md`](./MASTER_VULNERABILITY_MATRIX.md) — cobertura de vulnerabilidades
+- [`projects/catalog/master-challenge-matrix.json`](../projects/catalog/master-challenge-matrix.json) — matriz canónica (cobertura de vulnerabilidades)
 
 ## Desafios por categoria e dificuldade
 

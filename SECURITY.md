@@ -24,7 +24,9 @@ Inclua:
 
 ## Dependências e alertas (Dependabot / npm audit)
 
-O repositório pode apresentar **avisos** no GitHub (**Dependabot**) ou em `npm audit`. **Não** assuma “zero vulnerabilidades” só porque o produto é lab-only — ver triagem em [**docs/DEPENDABOT_TRIAGE_v2_0_0.md**](docs/DEPENDABOT_TRIAGE_v2_0_0.md). A **sequência de remediação** planeada para o próximo marco (**v3.0.0**) está em [**docs/V3_EXECUTION_ORDER.md**](docs/V3_EXECUTION_ORDER.md) e [**docs/H1_PREPARATION_PLAN.md**](docs/H1_PREPARATION_PLAN.md).
+O repositório pode apresentar **avisos** no GitHub (**Dependabot**) ou em `npm audit`. **Não** assuma “zero vulnerabilidades” só porque o produto é lab-only. A política de avaliação e remediação está documentada em [**docs/RELEASE_VERSIONING.md**](docs/RELEASE_VERSIONING.md) (secção *Gates e políticas activas*) e é reforçada pelo workflow [`.github/workflows/security-ci-cd.yml`](.github/workflows/security-ci-cd.yml) (SAST + SCA + secrets + IaC + `npm audit` como gate).
+
+> **Note — CTF intentional fixtures.** Os scanners (Semgrep, CodeQL, Trivy, Snyk, Gitleaks) excluem por desenho os caminhos `projects/challenges/**`, `projects/lab-targets/**`, `templates/**` e `docs/05-challenges/**`, que contêm vulnerabilidades **intencionais** para fins didácticos (ver [`.semgrepignore`](.semgrepignore), [`.github/codeql/config.yml`](.github/codeql/config.yml), [`.gitleaks.toml`](.gitleaks.toml), [`.snyk`](.snyk)). O código real da plataforma (`cli/`, `platform/`, `shared/`, `scoring/`, `ui/localhost-ui/`, `scripts/`, `.github/`, `gitpage/`, configs raiz) **continua** sob análise estrita.
 
 ## Relação com [docs/SECURITY_GUARDRAILS.md](docs/SECURITY_GUARDRAILS.md)
 

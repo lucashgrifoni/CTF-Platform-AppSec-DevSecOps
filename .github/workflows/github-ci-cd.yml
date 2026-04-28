@@ -1,16 +1,17 @@
-# GitHub CI/CD
+# GitHub CI/CD — strict gate for the AppSec & DevSecOps CTF Platform.
 #
-# Standard quality pipeline: lint, test, build.
-# All project scripts are invoked with --if-present so the same template can
-# be dropped into any JavaScript/TypeScript project, regardless of which
-# scripts are actually defined in package.json.
+# This workflow exercises the same `ci:full` gate the maintainer runs locally
+# before tagging a release plus the gitpage workspace (test + build:gh).
 #
-# Project contract (all optional; missing scripts are silently skipped):
-#   - npm run lint
-#   - npm run format:check
-#   - npm run typecheck
-#   - npm run test
-#   - npm run build
+# Job graph:
+#   - quality-and-tests  : npm ci + npm run ci:full (validate-catalog,
+#                          quality:check, typecheck, vitest, format:check,
+#                          Playwright e2e)
+#   - gitpage            : npm ci + npm run test + npm run build:gh
+#                          inside gitpage/ (no silent --if-present)
+#
+# Both jobs must pass for the workflow to succeed. Scripts are invoked
+# explicitly (no --if-present) so a missing script is a hard failure.
 #
 # Secrets: none.
 
@@ -38,16 +39,56 @@ concurrency:
 
 env:
   NODE_VERSION: "22"
-  INSTALL_COMMAND: "npm ci"
-  LINT_COMMAND: "npm run lint --if-present"
-  FORMAT_COMMAND: "npm run format:check --if-present"
-  TYPECHECK_COMMAND: "npm run typecheck --if-present"
-  TEST_COMMAND: "npm run test --if-present"
-  BUILD_COMMAND: "npm run build --if-present"
 
 jobs:
-  lint:
-    name: Lint
+  quality-and-tests:
+    name: Quality + Tests (ci:full)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers (chromium only)
+        run: npm run test:e2e:install
+
+      # `ci:full` = validate-catalog → quality:check → typecheck → vitest →
+      # format:check → Playwright e2e. Mirrors the local gate exactly.
+      - name: Run ci:full (catalog + quality + typecheck + tests + e2e)
+        run: npm run ci:full
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  gitpage:
+    name: GitPage (test + build:gh)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -68,79 +109,17 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: ${{ env.NODE_VERSION }}
-          package-manager-cache: false
+          cache: npm
+          cache-dependency-path: gitpage/package-lock.json
 
-      - name: Install dependencies
-        run: ${{ env.INSTALL_COMMAND }}
+      - name: Install gitpage dependencies
+        working-directory: gitpage
+        run: npm ci
 
-      - name: Run lint
-        run: ${{ env.LINT_COMMAND }}
+      - name: Run gitpage tests
+        working-directory: gitpage
+        run: npm run test
 
-      - name: Run format check
-        run: ${{ env.FORMAT_COMMAND }}
-
-      - name: Run type check
-        run: ${{ env.TYPECHECK_COMMAND }}
-
-  test:
-    name: Test
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      contents: read
-    steps:
-      - name: Harden runner
-        uses: step-security/harden-runner@v2
-        with:
-          egress-policy: audit
-
-      - name: Checkout
-        uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-          fetch-depth: 1
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          package-manager-cache: false
-
-      - name: Install dependencies
-        run: ${{ env.INSTALL_COMMAND }}
-
-      - name: Run tests
-        run: ${{ env.TEST_COMMAND }}
-
-  build:
-    name: Build
-    runs-on: ubuntu-latest
-    needs:
-      - lint
-      - test
-    timeout-minutes: 30
-    permissions:
-      contents: read
-    steps:
-      - name: Harden runner
-        uses: step-security/harden-runner@v2
-        with:
-          egress-policy: audit
-
-      - name: Checkout
-        uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-          fetch-depth: 1
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          package-manager-cache: false
-
-      - name: Install dependencies
-        run: ${{ env.INSTALL_COMMAND }}
-
-      - name: Build project
-        run: ${{ env.BUILD_COMMAND }}
+      - name: Build gitpage for GitHub Pages (build:gh)
+        working-directory: gitpage
+        run: npm run build:gh

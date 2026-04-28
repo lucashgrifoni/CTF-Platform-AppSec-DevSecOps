@@ -19,7 +19,7 @@
 | [SCORING_MODEL.md](./SCORING_MODEL.md) | Scoring a partir de `ValidationResult`. |
 | [contracts/SCHEMAS.md](./contracts/SCHEMAS.md) | Contratos Zod: matrix, manifest, evidence, validação, score, leaderboard, dashboard, workshop, estado local. |
 | [VALIDATION_ARCHITECTURE.md](./VALIDATION_ARCHITECTURE.md) | Validação em camadas: structural, challenge-specific, policy e lab-tests. |
-| [MASTER_VULNERABILITY_MATRIX.md](./MASTER_VULNERABILITY_MATRIX.md) | **Planeamento** de escala (vs. catálogo actual). |
+| [`projects/catalog/master-challenge-matrix.json`](../projects/catalog/master-challenge-matrix.json) | Matriz canónica do catálogo (10 projectos × 120 desafios). |
 
 ## Guias
 
@@ -44,7 +44,6 @@
 | [AI_USAGE_GUIDELINES.md](./AI_USAGE_GUIDELINES.md) | Uso responsável de IA |
 | [SECURITY_GUARDRAILS.md](./SECURITY_GUARDRAILS.md) | Lab-only; não reuso ofensivo |
 | [DECISIONS.md](./DECISIONS.md) | ADRs leves |
-| [DOCUMENTATION_STATE_POLICY.md](./DOCUMENTATION_STATE_POLICY.md) | Política de “estado atual” vs “snapshot histórico” |
 | [01-foundation/DELIVERABLE-1-ARCHITECTURE.md](./01-foundation/DELIVERABLE-1-ARCHITECTURE.md) | Histórico primeira entrega |
 
 ## Compatibilidade

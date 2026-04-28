@@ -1,0 +1,26 @@
+# Gitleaks configuration — CTF-aware.
+#
+# Inherits the upstream default ruleset and adds an allowlist for paths that
+# contain CTF intentional vulnerable fixtures: challenge starters, lab targets,
+# and templates may include placeholder credentials, sample tokens, or
+# deliberately leaked secrets used to teach detection — they are not real
+# secrets and must not gate the security CI.
+#
+# Real platform code (cli/, platform/, shared/, scoring/, ui/localhost-ui/,
+# scripts/, .github/, gitpage/) remains fully in scope.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "CTF intentional vulnerable fixtures — placeholder credentials by design"
+paths = [
+  '''(^|/)projects/challenges/''',
+  '''(^|/)projects/lab-targets/''',
+  '''(^|/)templates/''',
+  '''(^|/)projects/catalog/''',
+  '''(^|/)docs/05-challenges/''',
+  '''(^|/)node_modules/''',
+  '''(^|/)dist/''',
+  '''(^|/)build/''',
+  '''(^|/)coverage/''',
+]
