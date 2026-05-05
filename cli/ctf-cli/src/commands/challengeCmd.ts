@@ -138,8 +138,17 @@ export function registerChallenge(parent: Command) {
         if (err instanceof Error) return cliExitFail(this, err.message, 1);
         throw err;
       }
-      w.emitJson({ ok: true, points: res.points, leaderboardVersion: res.leaderboard.version });
+      w.emitJson({ ok: true, points: res.points, score: res.score, leaderboardVersion: res.leaderboard.version });
       w.line(`${fmt.success(msg.SUBMISSION_RECORDED)} points=${fmt.points(res.points)}`);
+      const base = res.score.breakdown?.basePoints ?? 0;
+      w.line(fmt.muted(`  base: ${base}`));
+      for (const b of res.score.bonuses) {
+        const sign = b.points >= 0 ? "+" : "";
+        w.line(fmt.muted(`  ${sign}${b.points}  ${b.code}: ${b.reason}`));
+      }
+      for (const d of res.score.deductions) {
+        w.line(fmt.muted(`  -${Math.abs(d.points)} ${d.code}: ${d.reason}`));
+      }
       w.line(fmt.muted(msg.NEXT_LEADERBOARD));
     });
 

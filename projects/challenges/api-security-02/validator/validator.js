@@ -10,7 +10,7 @@ async function safeRead(filePath) {
 }
 
 module.exports.validate = async function validate(workspacePath) {
-  const readme = await safeRead(path.join(workspacePath || "", "starter", "README.md"));
+  const readme = await safeRead(path.join(workspacePath || "",  "README.md"));
   const findings = [];
 
   if (!readme.toLowerCase().includes("mass assignment")) {

@@ -37,6 +37,9 @@ const severityValues = ["low", "medium", "high", "critical"] as const;
 const difficultyValues = ["easy", "medium", "advanced"] as const;
 const statusValues = ["draft", "published", "deprecated"] as const;
 
+const DEMO_PROFILE_IDS = new Set(["p-demo-playablecore"]);
+const DEMO_DISPLAY_NAMES = new Set(["PlayableCore"]);
+
 function asString(value: unknown): string | undefined {
   return typeof value === "string" && value.trim().length > 0 ? value.trim() : undefined;
 }
@@ -193,10 +196,14 @@ async function main() {
     res.json(view);
   });
 
-  app.get("/api/leaderboard", async (_req: Request, res: Response) => {
+  app.get("/api/leaderboard", async (req: Request, res: Response) => {
     const { buildLocalLeaderboardView } = await import("@appsec/platform-core");
     const view = await buildLocalLeaderboardView();
-    res.json(view);
+    const includeDemo = String(req.query.include_demo ?? "").toLowerCase() === "true";
+    const entries = includeDemo
+      ? view.entries
+      : view.entries.filter((e) => !DEMO_PROFILE_IDS.has(e.profileId) && !DEMO_DISPLAY_NAMES.has(e.displayName));
+    res.json({ ...view, entries });
   });
 
   app.get("/api/workshop", async (_req: Request, res: Response) => {
@@ -370,6 +377,10 @@ async function main() {
     } catch (err) {
       return res.status(422).json({ error: err instanceof Error ? err.message : String(err) });
     }
+  });
+
+  app.all("/api/*", (req: Request, res: Response) => {
+    res.status(404).json({ error: `Rota da API não encontrada: ${req.method} ${req.path}` });
   });
 
   app.get("*", (_req: Request, res: Response) => {

@@ -6,6 +6,27 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/) e o versionament
 
 ## [Unreleased]
 
+## [3.1.2] — 2026-05-05
+
+Patch da linha **v3.1.x** com um fix funcional importante (validators dos 120 desafios) e um conjunto de melhorias de UX/i18n na CLI e UI. Sem breaking changes.
+
+### Fixed
+
+- **Validators — path do starter corrigido nos 120 desafios** (`projects/challenges/*/validator/validator.js`): a função `validate(workspacePath)` deixa de procurar `starter/README.md` dentro do workspace — `workspacePath` já aponta para o conteúdo do starter copiado pelo orchestrator, pelo que o segmento `"starter"` adicional gerava `safeRead` sempre vazio e qualquer `README.md` real era ignorado. Aplicado mecanicamente via [`scripts/fixStarterPathInValidators.cjs`](scripts/fixStarterPathInValidators.cjs) (auditável, idempotente, valida sintaxe antes de gravar).
+
+### Added
+
+- **CLI — `submit` mostra breakdown de score:** após `challenge submit` a CLI imprime `base`, cada bónus (`+N code: reason`) e cada dedução (`-N code: reason`) devolvidos pelo scoring engine. Possível agora porque `submitEvidence` (em `platform/core` e `submissionOrchestrationService`) passa a devolver o `ScoreResult` completo.
+- **CLI — `workshop next` sem argumento:** quando há exactamente uma sessão de projecto activa, `ctf workshop next` resolve o `projectId` automaticamente; com várias activas, lista os IDs e pede para especificar.
+- **CLI — `catalog show` enriquecido:** detalhe de desafio passa a incluir `status`, `lab target`, `learning objectives` e formatação tabular consistente.
+- **CLI — i18n EN/PT expandido:** novas chaves para `catalog`, `progress` e `workshop` (`CATALOG_HEADER`, `PROGRESS_ROW`, `WORKSHOP_CHECKPOINT`, `WORKSHOP_NO_ACTIVE_SESSION`, etc.). Strings hard-coded em PT migradas para o módulo `messages/`.
+- **UI — fallback `/api/*` 404 estruturado:** rotas `/api/...` não-existentes deixam de cair no SPA (`index.html`); devolvem `{ error: "Rota da API não encontrada: <method> <path>" }` com status 404.
+- **UI — leaderboard demo opt-in:** `GET /api/leaderboard` filtra por omissão o perfil de demonstração `PlayableCore` (`p-demo-playablecore`); `?include_demo=true` inclui-o.
+
+### Changed
+
+- **`QUICKSTART.md`:** exemplos de `--tag` actualizados (kebab-case + repetição para OR — `--tag devsecops --tag supply-chain`); secção de bundles refere os campos correctos do schema actual (`evidence`, `rootCauseExplanation`, `remediationProposal`, `hardeningProposal`) e clarifica que placeholders/texto curto não recebem bónus de evidência.
+
 ## [3.1.1] — 2026-04-28
 
 Patch de estabilização da linha **v3.1.x**. Não introduz novas funcionalidades — repõe gates de segurança, fecha um aviso de `npm audit`, fortalece o CI remoto e arruma documentação. A tag `v3.1.0` permanece imutável no commit original; `v3.1.1` representa o estado realmente estabilizado.

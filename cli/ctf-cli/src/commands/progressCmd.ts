@@ -4,6 +4,7 @@ import { listProgressForProfile, queryCatalogList } from "@appsec/platform-core"
 
 import { requireActiveProfile } from "../commandUtils";
 import { createWriter } from "../output";
+import { msg } from "../messages/index.js";
 
 export function registerProgress(parent: Command) {
   const pr = parent.command("progress").description("Progresso persistido localmente");
@@ -25,12 +26,12 @@ export function registerProgress(parent: Command) {
       }
       w.emitJson({ profileId: profile.profileId, progress: rows });
       if (!rows.length) {
-        w.line("Sem registos de progresso.");
+        w.line(msg.PROGRESS_NONE);
         return;
       }
       for (const r of rows) {
-        const last = r.lastValidation?.finalDecision ?? "(sem validação)";
-        w.line(`${r.challengeId}: passo=${r.workshopStep} tentativas=${r.attempts} última=${last}`);
+        const last = r.lastValidation?.finalDecision ?? msg.PROGRESS_NO_VALIDATION;
+        w.line(msg.PROGRESS_ROW(r.challengeId, r.workshopStep, r.attempts, last));
       }
     });
 }

@@ -3,6 +3,7 @@ import { Command } from "commander";
 import { createOrActivateProfile } from "@appsec/platform-core";
 
 import { createWriter } from "../output";
+import { msg } from "../messages/index.js";
 
 export function registerProfile(parent: Command) {
   const prof = parent.command("profile").description("Perfil local (leaderboard e progresso)");
@@ -15,6 +16,6 @@ export function registerProfile(parent: Command) {
       const w = createWriter(this);
       const profile = await createOrActivateProfile({ displayName });
       w.emitJson({ ok: true, profile });
-      w.line(`Perfil ativo: ${profile.displayName} (${profile.profileId})`);
+      w.line(msg.PROFILE_ACTIVE(profile.displayName, profile.profileId));
     });
 }

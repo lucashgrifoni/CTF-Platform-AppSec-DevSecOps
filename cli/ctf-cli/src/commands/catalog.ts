@@ -5,6 +5,7 @@ import { queryCatalogList, queryCatalogShow } from "@appsec/platform-core";
 import { catalogFilterFromOptions, collectOption } from "../commandUtils";
 import { cliExitFail, createWriter } from "../output";
 import { fmt } from "../format.js";
+import { msg } from "../messages/index.js";
 
 export function registerCatalog(parent: Command) {
   const catalog = parent.command("catalog").description("Catálogo (master matrix em cache local)");
@@ -32,7 +33,7 @@ export function registerCatalog(parent: Command) {
       const res = await queryCatalogList(filter);
       const payload = { projects: res.projects, challenges: res.challenges };
       w.emitJson(payload);
-      w.line(fmt.bold(`Projetos: ${res.projects.length} | Desafios: ${res.challenges.length}`));
+      w.line(fmt.bold(msg.CATALOG_HEADER(res.projects.length, res.challenges.length)));
       w.line(fmt.separator());
       for (const p of res.projects) {
         const projectChallenges = res.challenges.filter((c) => c.projectId === p.id);
@@ -50,18 +51,29 @@ export function registerCatalog(parent: Command) {
     .action(async function (this: Command, id: string) {
       const w = createWriter(this);
       const res = await queryCatalogShow(id);
-      if (!res) return cliExitFail(this, `ID não encontrado no catálogo: ${id}`);
+      if (!res) return cliExitFail(this, msg.CATALOG_ID_NOT_FOUND(id));
       w.emitJson(res);
       if (res.kind === "project") {
-        w.line(`${fmt.bold("Projecto")} ${fmt.id(res.project.id)}: ${res.project.title}`);
+        w.line(`${fmt.bold(msg.CATALOG_PROJECT_LABEL)} ${fmt.id(res.project.id)}: ${res.project.title}`);
         for (const c of res.challenges) {
           w.line(`  - ${fmt.id(c.id)}  [${fmt.severity(c.severity)}/${fmt.difficulty(c.difficulty)}]  ${c.title}`);
         }
       } else {
-        w.line(`${fmt.bold("Desafio")} ${fmt.id(res.challenge.id)}: ${res.challenge.title}`);
-        w.line(`  project: ${res.challenge.projectId}`);
-        w.line(`  category: ${res.challenge.category} | validation: ${res.challenge.validationType}`);
-        w.line(`  tags: ${res.challenge.technicalTags.join(", ") || "(nenhuma)"}`);
+        const c = res.challenge;
+        w.line(`${fmt.bold(msg.CATALOG_CHALLENGE_LABEL)} ${fmt.id(c.id)}: ${c.title}`);
+        w.line(`  project:    ${c.projectId}`);
+        w.line(`  difficulty: ${fmt.difficulty(c.difficulty)}  |  severity: ${fmt.severity(c.severity)}  |  status: ${c.status}`);
+        w.line(`  category:   ${c.category}  |  validation: ${c.validationType}`);
+        w.line(`  tags:       ${c.technicalTags.join(", ") || msg.CATALOG_TAGS_NONE}`);
+        if (c.labTargetProjectId) {
+          w.line(`  lab target: ${c.labTargetProjectId}`);
+        }
+        if (c.learningObjectives.length > 0) {
+          w.line(fmt.muted("  learning objectives:"));
+          for (const obj of c.learningObjectives) {
+            w.line(`    - ${obj}`);
+          }
+        }
       }
     });
 }

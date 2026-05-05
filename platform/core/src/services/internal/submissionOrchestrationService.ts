@@ -15,7 +15,7 @@ export async function submitEvidence(params: {
   challengeId: string;
   evidenceBundlePath: string;
   nowIso: () => string;
-}): Promise<{ points: number; leaderboard: Leaderboard }> {
+}): Promise<{ points: number; leaderboard: Leaderboard; score: import("@appsec/contracts").ScoreResult }> {
   const progress = await getProgress({
     stateDir: params.stateDir,
     profileId: params.profileId,
@@ -71,5 +71,5 @@ export async function submitEvidence(params: {
     : current;
 
   await saveLeaderboard(params.stateDir, merged);
-  return { points: score.totalPoints, leaderboard: merged };
+  return { points: score.totalPoints, leaderboard: merged, score };
 }

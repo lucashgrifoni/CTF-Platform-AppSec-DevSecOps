@@ -2,7 +2,7 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 async function safeRead(filePath) { try { return await fs.readFile(filePath, "utf8"); } catch { return ""; } }
 module.exports.validate = async function validate(workspacePath) {
-  const readme = (await safeRead(path.join(workspacePath || "", "starter", "README.md"))).toLowerCase();
+  const readme = (await safeRead(path.join(workspacePath || "",  "README.md"))).toLowerCase();
   const findings = [];
   if (!readme.includes("cookies")) findings.push({ code: "missing-keyword-cookies", message: "Starter deve mencionar 'cookies' no contexto do desafio.", severity: "medium" });
   if (!readme.includes("flags")) findings.push({ code: "missing-keyword-flags", message: "Starter deve mencionar 'flags' no contexto do desafio.", severity: "medium" });

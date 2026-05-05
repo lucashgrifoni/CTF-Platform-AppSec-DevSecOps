@@ -10,7 +10,7 @@ async function safeRead(filePath) {
 }
 
 module.exports.validate = async function validate(workspacePath) {
-  const target = await safeRead(path.join(workspacePath || "", "starter", "README.md"));
+  const target = await safeRead(path.join(workspacePath || "",  "README.md"));
   const findings = [];
 
   if (!target.toLowerCase().includes("encoding")) {

@@ -31,4 +31,47 @@ export const EN = {
 
   // Legacy deprecation
   DEPRECATED: (canonical: string, version: string) => `[DEPRECATED] This command will be removed in ${version}. Use: ${canonical}`,
+
+  // Catalog
+  CATALOG_HEADER: (projects: number, challenges: number) => `Projects: ${projects} | Challenges: ${challenges}`,
+  CATALOG_ID_NOT_FOUND: (id: string) => `ID not found in catalog: ${id}`,
+  CATALOG_PROJECT_LABEL: "Project",
+  CATALOG_CHALLENGE_LABEL: "Challenge",
+  CATALOG_TAGS_NONE: "(none)",
+
+  // Progress
+  PROGRESS_NONE: "No progress records.",
+  PROGRESS_ROW: (id: string, step: string, attempts: number, last: string) =>
+    `${id}: step=${step} attempts=${attempts} last=${last}`,
+  PROGRESS_NO_VALIDATION: "(not validated)",
+
+  // Workshop
+  WORKSHOP_INIT_OK: (path: string) => `Workshop started. Workspace: ${path}`,
+  WORKSHOP_NO_SESSIONS: "No workshop sessions recorded.",
+  WORKSHOP_NO_PROGRESS_FOR: (id: string) => `No progress for ${id}.`,
+  WORKSHOP_SESSION_ROW: (id: string, step: string, attempts: number) =>
+    `${id}: step=${step} attempts=${attempts}`,
+  WORKSHOP_TRACK_HEADER: (count: number, active: string) => `Tracks: ${count} | active=${active}`,
+  WORKSHOP_TRACK_NONE: "(none)",
+  WORKSHOP_TRACK_CREATED: "Track created:",
+  WORKSHOP_TRACK_ACTIVE: "Active track:",
+  WORKSHOP_PROJECT_STARTED: (id: string) => `Workshop started for project: ${id}`,
+  WORKSHOP_CHECKPOINT: (pos: number, total: number, id: string) => `Checkpoint ${pos}/${total}: ${id}`,
+  WORKSHOP_NEXT_HINT: (id: string) => `  → Use "ctf challenge start ${id}" to prepare the workspace.`,
+  WORKSHOP_PROJECT_DONE: (n: number) => `Project completed: all ${n} checkpoints done!`,
+  WORKSHOP_NO_ACTIVE_SESSION: "No active workshop session. Use: ctf workshop start <projectId>",
+  WORKSHOP_MULTI_ACTIVE: (ids: string) => `Multiple active sessions (${ids}). Specify projectId.`,
+  WORKSHOP_NO_PROJECT_SESSION: (id: string) =>
+    `No active session for ${id}. Use "ctf workshop start ${id}" to start.`,
+  WORKSHOP_PROJECT_STATUS_LINE: (
+    projectId: string,
+    pos: number,
+    total: number,
+    completed: boolean,
+    current: string,
+  ) =>
+    `Project: ${projectId} | ${pos}/${total} | ${completed ? "completed" : `current: ${current}`}`,
+  WORKSHOP_PROJECT_LIST_EMPTY: "No project sessions. Use: ctf workshop start <projectId>",
+  WORKSHOP_EXPORT_OK: "Export written to:",
+  WORKSHOP_COHORT_HEADER: (track: string, n: number) => `Track: ${track} | challenges: ${n}`,
 } as const;

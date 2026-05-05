@@ -161,7 +161,7 @@ export async function submitEvidence(params: {
   profileId: string;
   challengeId: string;
   evidenceBundlePath: string;
-}): Promise<{ points: number; leaderboard: Leaderboard }> {
+}): Promise<{ points: number; leaderboard: Leaderboard; score: import("@appsec/contracts").ScoreResult }> {
   const stateDir = getStateDir();
   return submitEvidenceOrchestration({
     stateDir,

@@ -46,9 +46,10 @@ npm run ctf -- catalog list
 # Filtrar por dificuldade
 npm run ctf -- catalog list --difficulty easy
 
-# Filtrar por tag (case-insensitive)
-npm run ctf -- catalog list --tag xss
-npm run ctf -- catalog list --tag "api security"
+# Filtrar por tag técnica (case-insensitive; repetir --tag para OR)
+npm run ctf -- catalog list --tag appsec
+npm run ctf -- catalog list --tag api-security
+npm run ctf -- catalog list --tag devsecops --tag supply-chain
 
 # Detalhe de um desafio
 npm run ctf -- catalog show fix-path-traversal-01
@@ -93,7 +94,7 @@ npm run ctf -- submission init \
   --out ~/.appsec-ctf/bundles/fix-path-traversal-01.json
 ```
 
-**Importante:** edita o ficheiro gerado e preenche os campos `rootCause`, `remediation`, e `references` com a tua análise real antes de submeter.
+**Importante:** edita o ficheiro gerado e preenche `evidence`, `rootCauseExplanation`, `remediationProposal`, `hardeningProposal` e `references` com a tua análise real antes de submeter. Bundles com placeholders ou texto demasiado curto não recebem bónus de evidência.
 
 ### 6.6 Submeter
 
