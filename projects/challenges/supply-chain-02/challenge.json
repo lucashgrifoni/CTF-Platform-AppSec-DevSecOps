@@ -1,7 +1,7 @@
 {
   "id": "supply-chain-02",
   "projectId": "software-supply-chain-security",
-  "title": "Typosquatting: detecção e prevenção",
+  "title": "Typosquatting: detection and prevention",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "high",
@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Reconhecer risco",
-    "Aplicar allowlists e tooling"
+    "Recognize risk",
+    "Apply allowlists and tooling"
   ],
   "validationType": "static_analysis",
   "validator": {

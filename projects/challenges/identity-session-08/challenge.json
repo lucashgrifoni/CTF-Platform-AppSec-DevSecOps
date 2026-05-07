@@ -12,8 +12,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Evitar open redirect em OAuth",
-    "Aplicar allowlist e state"
+    "Avoid open redirect in OAuth",
+    "Apply allowlist and state"
   ],
   "validationType": "static_analysis",
   "validator": {

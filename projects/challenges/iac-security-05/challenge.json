@@ -1,7 +1,7 @@
 {
   "id": "iac-security-05",
   "projectId": "iac-security",
-  "title": "IaC drift detection (educacional)",
+  "title": "IaC drift detection (educational)",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "medium",
@@ -12,8 +12,8 @@
     "observability"
   ],
   "learningObjectives": [
-    "Detectar drift",
-    "Definir workflow de correção"
+    "Detect drift",
+    "Define a remediation workflow"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "third-party-code-review-baseline-weak-lab-v1",
-  "title": "Third-party code review baseline (referência fraca)",
-  "description": "Código third-party adicionado sem processo de review. Mitigação: estabelecer baseline de review.",
+  "title": "Third-party code review baseline (weak reference)",
+  "description": "Code third-party added without processo of review. Mitigation: estabelecer baseline of review.",
   "linkedChallengeIds": [
     "supply-chain-11"
   ]

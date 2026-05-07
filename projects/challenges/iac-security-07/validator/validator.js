@@ -4,13 +4,13 @@ async function safeRead(filePath) { try { return await fs.readFile(filePath, "ut
 module.exports.validate = async function validate(workspacePath) {
   const readme = (await safeRead(path.join(workspacePath || "",  "README.md"))).toLowerCase();
   const findings = [];
-  if (!readme.includes("private")) findings.push({ code: "missing-keyword-private", message: "Starter deve mencionar 'private' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("networking")) findings.push({ code: "missing-keyword-networking", message: "Starter deve mencionar 'networking' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("baseline")) findings.push({ code: "missing-keyword-baseline", message: "Starter deve mencionar 'baseline' no contexto do desafio.", severity: "medium" });
+  if (!readme.includes("private")) findings.push({ code: "missing-keyword-private", message: "Starter must mention 'private' in the challenge context.", severity: "medium" });
+  if (!readme.includes("networking")) findings.push({ code: "missing-keyword-networking", message: "Starter must mention 'networking' in the challenge context.", severity: "medium" });
+  if (!readme.includes("baseline")) findings.push({ code: "missing-keyword-baseline", message: "Starter must mention 'baseline' in the challenge context.", severity: "medium" });
   return {
     ok: findings.length === 0,
     findings,
-    evidenceHints: findings.length ? ["Atualize o starter README com contexto e mitigação do desafio."] : [],
+    evidenceHints: findings.length ? ["Update the starter README with the challenge context and mitigation."] : [],
     details: { challengeId: "iac-security-07", check: "starter-readme-keywords" },
   };
 };

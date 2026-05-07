@@ -1,5 +1,5 @@
-# Template: dica (hint)
+# Template: hint
 
-Dicas **opcionais** por desafio — níveis progressivos para não revelar a solução de uma vez.
+**Optional** hints per challenge — progressive levels so the solution is not revealed all at once.
 
-Ver `hint.example.md`.
+See `hint.example.md`.

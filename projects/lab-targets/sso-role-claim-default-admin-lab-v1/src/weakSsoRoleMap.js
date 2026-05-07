@@ -1,8 +1,8 @@
 /**
- * Laboratório — papéis derivados de claims SSO com fallback perigoso para admin.
- * Não usar em produção. Ver desafio identity-session-12.
+ * Lab — papeis deriveds of claims SSO with fallback dangerous for admin.
+ * Do not use in production. See challenge identity-session-12.
  *
- * @param {Record<string, unknown>} claims fragmento de payload já decodificado (no lab não se valida assinatura/iss/aud)
+ * @param {Record<string, unknown>} claims fragment of payload already decoded (no lab not if valid signature/iss/aud)
  * @returns {string[]}
  */
 function rolesFromSsoClaims(claims) {

@@ -1,12 +1,12 @@
 # dependency-scan-gate-always-pass-lab-v1
 
-Exemplo de **dependency** scanning sem **gate** efectivo: o relatório existe, mas o job nunca falha o merge.
+Example of **dependency** scanning without **gate** efectivo: the relatorio existe, but the job never failure the merge.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`cicd-security-03`](../../challenges/cicd-security-03/).
-- O trabalho principal permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`cicd-security-03`](../../challenges/cicd-security-03/).
+- The main work stays in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakDepScanGate.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakDepScanGate.js` — intentionally weak pattern for lab discussion.

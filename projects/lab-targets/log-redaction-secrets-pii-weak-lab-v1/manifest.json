@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "log-redaction-secrets-pii-weak-lab-v1",
-  "title": "Log redaction: secrets/PII ausente (referência fraca)",
-  "description": "Referência educativa para observability-01: logger sem redaction de secrets e PII — tokens, passwords e dados pessoais aparecem em texto claro nos logs. Mitigação: aplicar redaction automático, allowlist de campos loggáveis, testes de não-exposição.",
+  "title": "Log redaction: secrets/PII missing (weak reference)",
+  "description": "Educational reference for observability-01: logger without redaction of secrets and PII — tokens, passwords and data pessoais aparecem in text clear in the logs. Mitigation: apply redaction automatic, allowlist of fields loggable, tests of not-exposure.",
   "linkedChallengeIds": ["observability-01"]
 }

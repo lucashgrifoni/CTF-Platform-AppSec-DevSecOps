@@ -1,12 +1,12 @@
 # artifact-checksum-not-verified-lab-v1
 
-Exemplo de pipeline que promove artefacto sem confirmar **checksum** — quebra de **integrity** face a troca ou corrupção (artifact swapping).
+Example of pipeline that promove artifact without confirmar **checksum** — quebra of **integrity** face the troca or corruption (artifact swapping).
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`cicd-security-04`](../../challenges/cicd-security-04/).
-- O trabalho principal permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`cicd-security-04`](../../challenges/cicd-security-04/).
+- The main work stays in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakArtifactIntegrity.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakArtifactIntegrity.js` — intentionally weak pattern for lab discussion.

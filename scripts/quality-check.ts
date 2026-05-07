@@ -13,7 +13,7 @@ const docsDir = path.join(repoRoot, "docs");
 const officialDistributionDoc = path.join(docsDir, "OFFICIAL_CATALOG_DISTRIBUTION.md");
 const challengePackagesRoot = path.join(repoRoot, "projects", "challenges");
 
-// Compatibilidade temporária: challenges já existentes com formato legado.
+// Temporary compatibility: existing challenges in legacy format.
 const legacyLabTestsAllowList = new Set([
   "fix-path-traversal-01",
   "api-security-01",
@@ -51,7 +51,7 @@ function checkTopLevelStructure(issues: CheckIssue[]): void {
   const required = ["shared", "platform", "scoring", "cli", "ui", "projects", "docs", "scripts"];
   for (const d of required) {
     const p = path.join(repoRoot, d);
-    if (!exists(p)) issues.push({ code: "missing-top-level-dir", message: `Diretório obrigatório ausente: ${d}` });
+    if (!exists(p)) issues.push({ code: "missing-top-level-dir", message: `Required directory missing: ${d}` });
   }
 }
 
@@ -97,7 +97,7 @@ function checkCoreDependsOnUiCli(filePath: string, rel: string, targets: string[
     ) {
       issues.push({
         code: "architecture-boundary-violation",
-        message: `Import proibido em core (dependência de CLI/UI): ${rel} -> ${t}`,
+        message: `Forbidden import in core (CLI/UI dependency): ${rel} -> ${t}`,
       });
     }
   }
@@ -119,7 +119,7 @@ function checkContractsIsolation(filePath: string, rel: string, targets: string[
     ) {
       issues.push({
         code: "architecture-boundary-violation",
-        message: `Import proibido em contracts (dependência externa de camada): ${rel} -> ${t}`,
+        message: `Forbidden import in contracts (external layer dependency): ${rel} -> ${t}`,
       });
     }
   }
@@ -137,7 +137,7 @@ function checkDomainIsolation(filePath: string, rel: string, targets: string[], 
     ) {
       issues.push({
         code: "architecture-boundary-violation",
-        message: `Import proibido em domain (dependência de camada superior): ${rel} -> ${t}`,
+        message: `Forbidden import in domain (upper-layer dependency): ${rel} -> ${t}`,
       });
     }
   }
@@ -151,7 +151,7 @@ function checkNoInterfaceFrameworkInAppServices(filePath: string, rel: string, t
     if (t === "commander" || t === "express" || t === "@types/express") {
       issues.push({
         code: "architecture-boundary-violation",
-        message: `Import proibido em application/services (framework de interface): ${rel} -> ${t}`,
+        message: `Forbidden import in application/services (interface framework): ${rel} -> ${t}`,
       });
     }
   }
@@ -180,23 +180,23 @@ function validateChallengePackage(manifest: ChallengeManifest, issues: CheckIssu
   const validatorPath = path.join(pkgDir, "validator", manifest.validator.entry);
 
   if (!exists(pkgDir)) {
-    issues.push({ code: "missing-challenge-package", message: `Package ausente para challenge ${manifest.id}: ${pkgDir}` });
+    issues.push({ code: "missing-challenge-package", message: `Package missing for challenge ${manifest.id}: ${pkgDir}` });
     return;
   }
   if (exists(challengeJsonPath)) {
     const raw = readJson(challengeJsonPath) as any;
     if (raw.id !== manifest.id)
-      issues.push({ code: "challenge-json-id-mismatch", message: `${manifest.id}: challenge.json id difere do matrix` });
+      issues.push({ code: "challenge-json-id-mismatch", message: `${manifest.id}: challenge.json id differs from matrix` });
     if (raw.projectId !== manifest.projectId) {
       issues.push({
         code: "challenge-json-project-mismatch",
-        message: `${manifest.id}: projectId difere do matrix (${raw.projectId} != ${manifest.projectId})`,
+        message: `${manifest.id}: projectId differs from matrix (${raw.projectId} != ${manifest.projectId})`,
       });
     }
     if (raw.status !== manifest.status) {
       issues.push({
         code: "challenge-json-status-mismatch",
-        message: `${manifest.id}: status difere do matrix (${raw.status} != ${manifest.status})`,
+        message: `${manifest.id}: status differs from matrix (${raw.status} != ${manifest.status})`,
       });
     }
     const rawLab =
@@ -207,27 +207,27 @@ function validateChallengePackage(manifest: ChallengeManifest, issues: CheckIssu
     if (rawLabStr !== manifest.labTargetProjectId) {
       issues.push({
         code: "challenge-json-lab-target-mismatch",
-        message: `${manifest.id}: labTargetProjectId na matriz (${manifest.labTargetProjectId ?? "undefined"}) difere de challenge.json (${rawLabStr ?? "undefined"})`,
+        message: `${manifest.id}: labTargetProjectId in matrix (${manifest.labTargetProjectId ?? "undefined"}) differs from challenge.json (${rawLabStr ?? "undefined"})`,
       });
     }
   } else {
-    issues.push({ code: "missing-challenge-json", message: `challenge.json ausente para ${manifest.id}` });
+    issues.push({ code: "missing-challenge-json", message: `challenge.json missing for ${manifest.id}` });
   }
 
   if (!exists(starterReadmePath)) {
-    issues.push({ code: "missing-starter-readme", message: `${manifest.id}: starter/README.md ausente` });
+    issues.push({ code: "missing-starter-readme", message: `${manifest.id}: starter/README.md missing` });
   }
   if (!exists(validatorPath)) {
     issues.push({
       code: "missing-validator-entry",
-      message: `${manifest.id}: validator entry ausente (${path.relative(repoRoot, validatorPath)})`,
+      message: `${manifest.id}: validator entry missing (${path.relative(repoRoot, validatorPath)})`,
     });
   }
 }
 
 function checkMatrixAndPackages(issues: CheckIssue[]): MasterChallengeMatrix | null {
   if (!exists(matrixPath)) {
-    issues.push({ code: "missing-matrix", message: `Arquivo de matrix ausente: ${path.relative(repoRoot, matrixPath)}` });
+    issues.push({ code: "missing-matrix", message: `Matrix file missing: ${path.relative(repoRoot, matrixPath)}` });
     return null;
   }
   const raw = readJson(matrixPath);
@@ -245,7 +245,7 @@ function checkDocsConsistency(matrix: MasterChallengeMatrix | null, issues: Chec
   if (!exists(officialDistributionDoc)) {
     issues.push({
       code: "missing-doc",
-      message: `Documento obrigatório ausente: ${path.relative(repoRoot, officialDistributionDoc)}`,
+      message: `Required document missing: ${path.relative(repoRoot, officialDistributionDoc)}`,
     });
     return;
   }
@@ -255,7 +255,7 @@ function checkDocsConsistency(matrix: MasterChallengeMatrix | null, issues: Chec
     if (!docRaw.includes(p.title)) {
       issues.push({
         code: "doc-project-missing",
-        message: `OFFICIAL_CATALOG_DISTRIBUTION.md não referencia projeto: ${p.title}`,
+        message: `OFFICIAL_CATALOG_DISTRIBUTION.md does not reference project: ${p.title}`,
       });
     }
   }
@@ -273,7 +273,7 @@ function checkLabTestsContractForNewChallenges(issues: CheckIssue[]): void {
     if (!appearsNewContract) {
       issues.push({
         code: "lab-tests-legacy-not-allowed",
-        message: `Challenge ${challengeId} usa lab-tests legado. Novos challenges devem retornar LabTestRunResult (${rel}).`,
+        message: `Challenge ${challengeId} uses legacy lab-tests. New challenges must return LabTestRunResult (${rel}).`,
       });
     }
   }
@@ -291,7 +291,7 @@ function main(): void {
   checkLabTestsContractForNewChallenges(issues);
 
   if (issues.length > 0) {
-    console.error(`[quality-check] Falha: ${issues.length} problema(s) encontrado(s).`);
+    console.error(`[quality-check] Failed: ${issues.length} issue(s) found.`);
     for (const i of issues) console.error(`  - [${i.code}] ${i.message}`);
     process.exit(1);
   }
@@ -299,7 +299,7 @@ function main(): void {
   const projects = matrix?.projects.length ?? 0;
   const challenges = matrix?.challenges.length ?? 0;
   console.log(
-    `[quality-check] OK — estrutura, arquitetura, matrix/packages, lab-targets e docs consistentes (${projects} projetos / ${challenges} desafios).`,
+    `[quality-check] OK — structure, architecture, matrix/packages, lab-targets and docs consistent (${projects} projects / ${challenges} challenges).`,
   );
 }
 

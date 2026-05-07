@@ -8,50 +8,50 @@
 [![Challenges](https://img.shields.io/badge/challenges-120-blue)](./projects/catalog/master-challenge-matrix.json)
 [![Lab-only](https://img.shields.io/badge/scope-lab--only-orange)](./SECURITY.md)
 
-Plataforma educacional **defensiva**, **local-first**, com **CLI obrigatória** e **UI em localhost**. Não é ferramenta de exploração ofensiva contra sistemas reais.
+A **defensive**, **local-first** educational platform with a **mandatory CLI** and a **localhost UI**. It is not an offensive exploitation tool against real systems.
 
-## Início rápido
+## Quick start
 
-Veja [QUICKSTART.md](./QUICKSTART.md).
+See [QUICKSTART.md](./QUICKSTART.md).
 
-## Documentação
+## Documentation
 
-| Recurso | Link |
+| Resource | Link |
 |--------|------|
-| Visão geral do CTF | [docs/CTF_OVERVIEW.md](docs/CTF_OVERVIEW.md) |
-| Arquitetura | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| CTF overview | [docs/CTF_OVERVIEW.md](docs/CTF_OVERVIEW.md) |
+| Architecture | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | Roadmap | [docs/ROADMAP.md](docs/ROADMAP.md) |
-| Índice `docs/` | [docs/README.md](docs/README.md) |
-| Contribuir | [CONTRIBUTING.md](./CONTRIBUTING.md) |
-| Segurança | [SECURITY.md](./SECURITY.md) |
-| Código de conduta | [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) |
+| `docs/` index | [docs/README.md](docs/README.md) |
+| Contributing | [CONTRIBUTING.md](./CONTRIBUTING.md) |
+| Security | [SECURITY.md](./SECURITY.md) |
+| Code of conduct | [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) |
 | Changelog | [CHANGELOG.md](./CHANGELOG.md) |
-| Licença | [LICENSE](./LICENSE) (MIT) |
-| Lançamento / versão | [docs/RELEASE_VERSIONING.md](docs/RELEASE_VERSIONING.md) |
+| License | [LICENSE](./LICENSE) (MIT) |
+| Release / versioning | [docs/RELEASE_VERSIONING.md](docs/RELEASE_VERSIONING.md) |
 
-## Estrutura do repositório
+## Repository structure
 
 ```
-docs/           Documentação do produto e governança
-templates/      Modelos para challenges, findings, policies e testes
-projects/       Catálogo (`catalog/`) e pacotes de desafio (`challenges/`)
-platform/       Core, validation-runtime, leaderboard-store
-scoring/        Motor de pontuação (consome ValidationReport)
-shared/         Contratos TypeScript (schemas/tipos)
-cli/            Interface de linha de comando
-ui/             Interface web localhost-only
-scripts/        Automação e validação local
+docs/           Product and governance documentation
+templates/      Templates for challenges, findings, policies, and tests
+projects/       Catalog (`catalog/`) and challenge packages (`challenges/`)
+platform/      Core, validation-runtime, leaderboard-store
+scoring/        Scoring engine (consumes ValidationReport)
+shared/         TypeScript contracts (schemas/types)
+cli/            Command-line interface
+ui/             Localhost-only web interface
+scripts/        Local automation and validation
 policies/       Policy packs (IaC, CI/CD, Kubernetes, config)
-local-data/     Estado local opcional; padrão em ~/.appsec-ctf
-.github/        Workflows de CI/CD
+local-data/     Optional local state; defaults to ~/.appsec-ctf
+.github/        CI/CD workflows
 ```
 
-## Comandos comuns
+## Common commands
 
 ```bash
 npm install
 npm run ctf -- bootstrap
-npm run ctf -- profile set "Seu Nome"
+npm run ctf -- profile set "Your Name"
 npm run ctf -- catalog list
 npm run ui
 npm run typecheck
@@ -59,13 +59,13 @@ npm run test
 npm run validate-catalog
 ```
 
-Idioma da CLI: por omissão **inglês**. Para Português Europeu use `CTF_LANG=pt npm run ctf -- catalog list`.
-Cores desligadas automaticamente em pipes/CI ou com `NO_COLOR=1`.
+CLI language: defaults to **English**. For European Portuguese use `CTF_LANG=pt npm run ctf -- catalog list`.
+Colors are disabled automatically in pipes/CI or with `NO_COLOR=1`.
 
-## Estado implementado hoje
+## Current implementation status
 
-Monorepo funcional **local-first / lab-only**: bootstrap, catálogo em `projects/catalog/master-challenge-matrix.json` com **10** projectos lógicos e **120** desafios em estado **`published`** (pacotes em `projects/challenges/<id>/`), validação em camadas, scoring local, leaderboard e dashboard, CLI e UI **localhost**. Não é produto enterprise nem SaaS.
+A working **local-first / lab-only** monorepo: bootstrap, catalog at `projects/catalog/master-challenge-matrix.json` with **10** logical projects and **120** challenges in the **`published`** state (packages under `projects/challenges/<id>/`), layered validation, local scoring, leaderboard and dashboard, **localhost** CLI and UI. It is not an enterprise product or SaaS.
 
-**Lab targets (opcional):** **cento e vinte** desafios têm código de referência adicional em `projects/lab-targets/` ligado por `labTargetProjectId` — cobertura **100%** (lista em [projects/lab-targets/README.md](projects/lab-targets/README.md)).
+**Lab targets (optional):** **one hundred and twenty** challenges have additional reference code under `projects/lab-targets/` linked via `labTargetProjectId` — coverage is **100%** (list in [projects/lab-targets/README.md](projects/lab-targets/README.md)).
 
-Itens futuros estão no [docs/ROADMAP.md](docs/ROADMAP.md) sem serem apresentados como concluídos.
+Future items live in [docs/ROADMAP.md](docs/ROADMAP.md) and are not presented as completed.

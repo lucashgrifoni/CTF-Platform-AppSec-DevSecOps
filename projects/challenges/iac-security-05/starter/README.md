@@ -1,13 +1,13 @@
-# IaC drift detection (educacional)
+# IaC drift detection (educational)
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto relacionado: `projects/lab-targets/iac-drift-undetected-weak-lab-v1/` (baseline sem **detection** de **drift**; conteúdo **educacional** — a **remediação** fica neste pacote).
+- Related project: `projects/lab-targets/iac-drift-undetected-weak-lab-v1/` (baseline without **drift** **detection**; **educational** content — the **remediation** stays in this package).
 
-Objetivo: reforçar prática defensiva deste desafio de forma local e reproduzível.
+Objective: reinforce the defensive practice for this challenge locally and reproducibly.
 
-## Evidência esperada
+## Expected evidence
 
-- Descrição objetiva do cenário e do risco (**IaC** vs realidade; **drift**; **detection**).
-- Proposta de **remediação** concreta e verificável (**mitigação**: reconciliação; **validate** com plan/diff).
-- Estratégia de **hardening** com teste de regressão; políticas **deny** ou bloqueios quando drift crítico for detectado.
+- Objective description of the scenario and the risk (**IaC** vs reality; **drift**; **detection**).
+- Concrete and verifiable **remediation** proposal (**mitigation**: reconciliation; **validate** with plan/diff).
+- **Hardening** strategy with regression test; **deny** policies or blocks when critical drift is detected.

@@ -1,37 +1,37 @@
 # Leaderboard (local)
 
-## Status de contrato (consumo)
+## Contract status (consumption)
 
-- **Fonte canônica de leitura para CLI/UI:** `LeaderboardView` derivado por `buildLocalLeaderboardView`.
-- **Store incremental (`leaderboard.json`):** persistência interna usada no fluxo de submissão e compatibilidade; não é a fonte canônica para consumo externo.
-- Decisão formal: `docs/DECISIONS.md` (ADR-010).
+- **Canonical read source for CLI/UI:** `LeaderboardView` derived by `buildLocalLeaderboardView`.
+- **Incremental store (`leaderboard.json`):** internal persistence used in the submission flow and for compatibility; it is not the canonical source for external consumption.
+- Formal decision: `docs/DECISIONS.md` (ADR-010).
 
-## Comportamento actual (implementado)
+## Current behavior (implemented)
 
-O leaderboard exibido pela CLI/UI é um **read-model determinístico** derivado de:
+The leaderboard shown by the CLI/UI is a **deterministic read-model** derived from:
 
-- bundles em `stateDir/submissions/*.json` (EvidenceBundle validado)
-- catálogo (`master-challenge-matrix.json` / cache)
-- scoring engine (`calculateScore`)
+- bundles in `stateDir/submissions/*.json` (validated EvidenceBundle)
+- the catalog (`master-challenge-matrix.json` / cache)
+- the scoring engine (`calculateScore`)
 
-Isso evita rankings “mock” e garante rastreabilidade: cada ponto vem de submissões reais.
+This avoids "mock" rankings and ensures traceability: every point comes from real submissions.
 
-## O que mostra
+## What it shows
 
-- **ranking por total score**
-- score por:
-  - participante
-  - projeto
-  - severidade
-  - dificuldade
+- **ranking by total score**
+- score by:
+  - participant
+  - project
+  - severity
+  - difficulty
   - technical tag
-- **completed challenges** (melhor score por desafio)
+- **completed challenges** (best score per challenge)
 - **validation success rate** (passes/submissions)
 
-## UI / exportação
+## UI / export
 
-A UI pode ler as mesmas entradas via API interna. Para partilhar resultados numa turma, exporte o JSON local de forma consciente (sem PII desnecessária).
+The UI can read the same entries via the internal API. To share results in a class, export the local JSON consciously (no unnecessary PII).
 
-## Documentação relacionada
+## Related documentation
 
 - [SCORING_MODEL.md](./SCORING_MODEL.md)

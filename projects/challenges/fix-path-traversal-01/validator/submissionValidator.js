@@ -4,8 +4,8 @@ function hasAny(text, words) {
 }
 
 /**
- * Validador de submissão (challenge-specific) — determinístico, lab-only.
- * Regras simples (heurísticas) para garantir cobertura mínima do conteúdo educativo.
+ * Submission validator (challenge-specific) — deterministic, lab-only.
+ * Simple heuristic rules to ensure minimum coverage of the educational content.
  */
 function validateSubmission({ bundle }) {
   const findings = [];
@@ -13,31 +13,31 @@ function validateSubmission({ bundle }) {
   if (!hasAny(bundle.evidence, ["path traversal", "traversal", "../"])) {
     findings.push({
       code: "missing-evidence-topic",
-      message: "Evidência deve mencionar o cenário de path traversal (ex.: '../' ou descrição).",
+      message: "Evidence must mention the path traversal scenario (e.g., '../' or description).",
       severity: "medium",
     });
   }
 
-  if (!hasAny(bundle.rootCauseExplanation, ["path.join", "join", "escape", "baseDir", "diretório base"])) {
+  if (!hasAny(bundle.rootCauseExplanation, ["path.join", "join", "escape", "baseDir", "base directory"])) {
     findings.push({
       code: "root-cause-not-aligned",
-      message: "Causa raiz deve explicar por que `path.join(baseDir, userPath)` permite escapar do baseDir.",
+      message: "Root cause must explain why `path.join(baseDir, userPath)` allows escaping baseDir.",
       severity: "high",
     });
   }
 
-  if (!hasAny(bundle.remediationProposal, ["path.resolve", "resolve", "canonical", "canônico"])) {
+  if (!hasAny(bundle.remediationProposal, ["path.resolve", "resolve", "canonical"])) {
     findings.push({
       code: "remediation-missing-resolve",
-      message: "Remediação deve propor resolução canônica (ex.: `path.resolve`) antes de validar boundary.",
+      message: "Remediation must propose canonical resolution (e.g., `path.resolve`) before validating boundary.",
       severity: "medium",
     });
   }
 
-  if (!hasAny(bundle.hardeningProposal, ["startsWith", "boundary", "prefix", "teste", "regression"])) {
+  if (!hasAny(bundle.hardeningProposal, ["startsWith", "boundary", "prefix", "test", "regression"])) {
     findings.push({
       code: "hardening-missing-boundary",
-      message: "Hardening deve mencionar boundary check (ex.: prefix/startsWith) e/ou testes anti-regressão.",
+      message: "Hardening must mention a boundary check (e.g., prefix/startsWith) and/or anti-regression tests.",
       severity: "low",
     });
   }
@@ -49,8 +49,8 @@ function validateSubmission({ bundle }) {
     evidenceHints: ok
       ? []
       : [
-          "Inclua exemplos concretos (inputs) e explique o efeito no path resolvido.",
-          "Proponha testes/guardrails adicionais para evitar regressão.",
+          "Include concrete examples (inputs) and explain the effect on the resolved path.",
+          "Propose additional tests/guardrails to prevent regression.",
         ],
   };
 }

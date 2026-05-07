@@ -1,7 +1,7 @@
 {
   "id": "iac-security-11",
   "projectId": "iac-security",
-  "title": "Secrets manager: rotação baseline",
+  "title": "Secrets manager: rotation baseline",
   "category": "secrets",
   "difficulty": "medium",
   "severity": "high",
@@ -12,8 +12,8 @@
     "identity"
   ],
   "learningObjectives": [
-    "Definir rotação",
-    "Evitar chaves long-lived"
+    "Define rotation",
+    "Avoid long-lived keys"
   ],
   "validationType": "static_analysis",
   "validator": {

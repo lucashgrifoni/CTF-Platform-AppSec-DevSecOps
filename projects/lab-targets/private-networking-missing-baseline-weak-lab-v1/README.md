@@ -1,12 +1,12 @@
 # private-networking-missing-baseline-weak-lab-v1
 
-Cenário **lab-only**: **networking** sem **baseline** de isolamento — workloads em subnets não **private**.
+Scenario **lab-only**: **networking** without **baseline** of isolation — workloads in subnets not **private**.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`iac-security-07`](../../challenges/iac-security-07/).
-- A **remediação** e o texto de entrega ficam no `starter/` desse desafio.
+- Supporting reading for challenge [`iac-security-07`](../../challenges/iac-security-07/).
+- The **remediation** and the delivery text stay in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakPrivateNetworkingBaseline.js` — topologia intencionalmente fraca para discussão.
+- `src/weakPrivateNetworkingBaseline.js` — topologia intentionally weak for discussion.

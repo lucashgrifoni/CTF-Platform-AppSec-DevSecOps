@@ -28,7 +28,7 @@ export async function runLabTestsForChallenge(params: {
 
 export async function runLabTestsForSelection(params: {
   filter: CatalogListFilter;
-  /** Usa perfil ativo para resolver workspace. */
+  /** Uses the active profile to resolve the workspace. */
   profileId?: string;
 }): Promise<{ challenges: Array<{ manifest: ChallengeManifest; outcome: Awaited<ReturnType<typeof runLabTestsForChallenge>> }> }> {
   const { challenges } = await queryCatalogList(params.filter);
@@ -48,7 +48,7 @@ export async function runLabTestsForSelection(params: {
     const row = profileId ? progress.find((p) => p.challengeId === m.id) : undefined;
     const ws = row?.workspacePath ?? (profileId ? workspacePathFor(stateDir, { profileId, challengeId: m.id }) : "");
     if (!ws) {
-      out.push({ manifest: m, outcome: { ok: false, skipped: true, reason: "Sem profile/workspace" } });
+      out.push({ manifest: m, outcome: { ok: false, skipped: true, reason: "No profile/workspace" } });
       continue;
     }
     out.push({ manifest: m, outcome: await runLabTestsForChallenge({ manifest: m, workspacePath: ws }) });

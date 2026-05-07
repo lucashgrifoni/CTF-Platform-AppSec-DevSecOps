@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "package-scripts-risk-mitigation-weak-lab-v1",
-  "title": "Package scripts: risco e mitigação (referência fraca)",
-  "description": "Scripts de lifecycle executam sem revisão. Mitigação: avaliar risco e aplicar controlos de mitigação.",
+  "title": "Package scripts: risk and mitigation (weak reference)",
+  "description": "Lifecycle scripts run without review. Mitigation: assess risk and apply mitigation controls.",
   "linkedChallengeIds": [
     "supply-chain-10"
   ]

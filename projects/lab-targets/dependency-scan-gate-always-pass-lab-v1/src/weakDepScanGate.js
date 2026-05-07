@@ -1,8 +1,8 @@
 /**
- * Laboratório — dependency scan reportado mas gate nunca bloqueia o pipeline.
- * Não usar em produção. Ver desafio cicd-security-03.
+ * Lab — dependency scan reported but gate never blocks the pipeline.
+ * Do not use in production. See challenge cicd-security-03.
  *
- * @param {{ critical: number; high: number; medium: number }} scanSummary
+ * @param {{ criticall: number; high: number; medium: number }} scanSummary
  * @returns {{ blocked: boolean; reason: string }}
  */
 function applyDependencyGateUnsafe(scanSummary) {

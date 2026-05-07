@@ -1,7 +1,7 @@
 {
   "id": "identity-session-09",
   "projectId": "identity-and-session-basics",
-  "title": "JWT storage: evitar localStorage",
+  "title": "JWT storage: avoid localStorage",
   "category": "iam",
   "difficulty": "easy",
   "severity": "low",
@@ -12,8 +12,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Escolher storage seguro",
-    "Mitigar XSS/session theft"
+    "Choose secure storage",
+    "Mitigate XSS/session theft"
   ],
   "validationType": "static_analysis",
   "validator": {

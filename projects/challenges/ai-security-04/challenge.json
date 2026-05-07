@@ -12,8 +12,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Modelar ameaças",
-    "Validar com revisão humana"
+    "Model threats",
+    "Validate with human review"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -13,7 +13,7 @@ import {
 export const ChallengeManifestSchema = z
   .object({
     id: ChallengeIdSchema,
-    /** Projecto lógico (agrupador no master matrix). */
+    /** Logical project (grouping in the master matrix). */
     projectId: ProjectIdSchema,
     title: z.string().min(1).max(200),
     category: ChallengeCategorySchema,
@@ -27,22 +27,22 @@ export const ChallengeManifestSchema = z
       entry: z.string().min(1),
       validatorId: z.string().min(1).optional(),
     }),
-    /** Opcional: projecto alvo em `projects/lab-targets/<id>/` (laboratório local). */
+    /** Optional: target project in `projects/lab-targets/<id>/` (local laboratory). */
     labTargetProjectId: LabTargetProjectIdSchema.optional(),
-    /** Opcional: policy packs executáveis associados ao desafio (packIds de `policies/packs/`). */
+    /** Optional: executable policy packs associated with the challenge (packIds from `policies/packs/`). */
     policyPackIds: z.array(PolicyPackIdSchema).default([]).optional(),
   })
   .superRefine((v, ctx) => {
     if (v.technicalTags.length > 32) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: "Máximo 32 technicalTags",
+        message: "Maximum 32 technicalTags",
         path: ["technicalTags"],
       });
     }
   });
 
-/** Aceita campos legacy (`tags`) e preenche metadados mínimos em falta (determinístico). */
+/** Accepts legacy fields (`tags`) and fills missing minimum metadata (deterministic). */
 export const ChallengeManifestInputSchema = z.preprocess(
   (raw) => {
     if (!raw || typeof raw !== "object") return raw;

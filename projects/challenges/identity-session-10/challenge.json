@@ -1,7 +1,7 @@
 {
   "id": "identity-session-10",
   "projectId": "identity-and-session-basics",
-  "title": "Audit trail de autenticação",
+  "title": "Authentication audit trail",
   "category": "logging",
   "difficulty": "advanced",
   "severity": "medium",
@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Registrar eventos chave",
-    "Reduzir PII e false positives"
+    "Log key events",
+    "Reduce PII and false positives"
   ],
   "validationType": "static_analysis",
   "validator": {

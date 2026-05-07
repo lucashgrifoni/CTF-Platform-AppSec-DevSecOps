@@ -1,10 +1,10 @@
-# Template: pacote de challenge
+# Template: challenge package
 
-Crie `projects/challenges/<challengeId>/` com:
+Create `projects/challenges/<challengeId>/` with:
 
-- `challenge.json` — alinhado ao manifest em `projects/catalog/master-challenge-matrix.json` (ver `manifest.example.json` aqui).
-- `starter/` — ficheiros iniciais do participante.
-- `validator/` — validador lab-only (sem rede).
-- `docs/` — enunciado defensivo.
+- `challenge.json` — aligned with the manifest in `projects/catalog/master-challenge-matrix.json` (see `manifest.example.json` here).
+- `starter/` — initial files for the participant.
+- `validator/` — lab-only validator (no network).
+- `docs/` — defensive brief.
 
-Consulte [../../docs/MAINTAINER_GUIDE.md](../../docs/MAINTAINER_GUIDE.md) e [../../docs/05-challenges/CHALLENGE-PACKAGE-SPEC.md](../../docs/05-challenges/CHALLENGE-PACKAGE-SPEC.md).
+See [../../docs/MAINTAINER_GUIDE.md](../../docs/MAINTAINER_GUIDE.md) and [../../docs/05-challenges/CHALLENGE-PACKAGE-SPEC.md](../../docs/05-challenges/CHALLENGE-PACKAGE-SPEC.md).

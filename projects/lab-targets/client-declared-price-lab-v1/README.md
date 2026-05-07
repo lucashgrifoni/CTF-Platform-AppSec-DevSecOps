@@ -1,12 +1,12 @@
 # client-declared-price-lab-v1
 
-Exemplo de **price tampering**: `sumCartTotalUnsafe` confia em `clientDeclaredUnitPriceCents` por linha. Um atacante altera o JSON do pedido e paga menos; só **validação server-side** (preço vindo do catálogo no **server**) fecha o buraco.
+Example of **price tampering**: `sumCartTotalUnsafe` trusts `clientDeclaredUnitPriceCents` per linha. An attacker modifies the request JSON and pays less; only **server-side validation** (price coming from the catalog in the **server**) closes the hole.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`business-logic-05`](../../challenges/business-logic-05/).
-- O trabalho principal permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`business-logic-05`](../../challenges/business-logic-05/).
+- The main work stays in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakCheckout.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakCheckout.js` — intentionally weak pattern for lab discussion.

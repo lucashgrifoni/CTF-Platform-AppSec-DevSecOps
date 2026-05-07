@@ -13,8 +13,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Explicar BOLA (Broken Object Level Authorization) em uma API",
-    "Aplicar verificação de ownership antes de retornar objetos"
+    "Explain BOLA (Broken Object Level Authorization) in an API",
+    "Apply an ownership check before returning objects"
   ],
   "validationType": "static_analysis",
   "validator": {

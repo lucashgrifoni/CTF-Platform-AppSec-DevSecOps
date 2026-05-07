@@ -1,12 +1,12 @@
 # alert-fatigue-no-tuning-lab-v1
 
-Cenário **lab-only**: sistema de alertas sem **tuning** — thresholds genéricos causam **alert** **fatigue** sem **baseline** de ruído definida.
+Scenario **lab-only**: system of alerts without **tuning** — generic thresholds cause **alert** **fatigue** without **baseline** of noise defined.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`observability-04`](../../challenges/observability-04/).
-- A **remediação** e o texto de entrega ficam no `starter/` desse desafio.
+- Supporting reading for challenge [`observability-04`](../../challenges/observability-04/).
+- The **remediation** and the delivery text stay in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakAlertConfig.js` — baseline intencionalmente fraco para discussão.
+- `src/weakAlertConfig.js` — baseline intentionally weak for discussion.

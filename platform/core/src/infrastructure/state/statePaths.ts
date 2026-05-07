@@ -2,8 +2,8 @@ import { homedir } from "node:os";
 import path from "node:path";
 
 /**
- * Resolve o directório de estado do laboratório (perfil, progresso, caches).
- * Mesma convenção que a CLI: `APPSEC_CTF_HOME` ou `~/.appsec-ctf`.
+ * Resolves the lab's state directory (profile, progress, caches).
+ * Same convention as the CLI: `APPSEC_CTF_HOME` or `~/.appsec-ctf`.
  */
 export function getStateDir(): string {
   const fromEnv = process.env.APPSEC_CTF_HOME?.trim();

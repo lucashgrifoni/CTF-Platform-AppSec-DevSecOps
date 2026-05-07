@@ -7,7 +7,7 @@ import { cliExitFail } from "./output";
 
 export async function requireActiveProfile(cmd: Command) {
   const profile = await getActiveProfile();
-  if (!profile) return cliExitFail(cmd, "Nenhum perfil ativo. Execute: ctf profile set \"O seu nome\"", 2);
+  if (!profile) return cliExitFail(cmd, "No active profile. Run: ctf profile set \"Your Name\"", 2);
   return profile;
 }
 
@@ -53,8 +53,8 @@ export function catalogFilterFromOptions(opts: {
 }
 
 /**
- * Argumentos após uma sequência consecutiva em `process.argv` (ex.: ["tests","run"]).
- * Remove um único `--` inicial (padrão npm para repassar flags).
+ * Arguments after a consecutive sequence in `process.argv` (e.g. ["tests","run"]).
+ * Removes a single leading `--` (npm convention for forwarding flags).
  */
 export function argvAfterSubcommands(seq: string[]): string[] {
   const raw = process.argv;

@@ -9,15 +9,15 @@ function validateSubmission({ bundle }) {
   if (!hasAny(bundle.evidence, ["0.0.0.0/0", "ingress", "terraform"])) {
     findings.push({
       code: "missing-evidence-topic",
-      message: "Evidência deve mencionar o ingress aberto (0.0.0.0/0) e o arquivo Terraform.",
+      message: "Evidence must mention the open ingress (0.0.0.0/0) and the Terraform file.",
       severity: "medium",
     });
   }
 
-  if (!hasAny(bundle.rootCauseExplanation, ["cidr", "0.0.0.0/0", "exposto", "mundo"])) {
+  if (!hasAny(bundle.rootCauseExplanation, ["cidr", "0.0.0.0/0", "exposed", "world"])) {
     findings.push({
       code: "root-cause-not-aligned",
-      message: "Causa raiz deve explicar por que 0.0.0.0/0 é exposição indevida.",
+      message: "Root cause must explain why 0.0.0.0/0 is undue exposure.",
       severity: "high",
     });
   }
@@ -25,7 +25,7 @@ function validateSubmission({ bundle }) {
   if (!hasAny(bundle.remediationProposal, ["restr", "cidr", "least", "privilege"])) {
     findings.push({
       code: "remediation-not-aligned",
-      message: "Remediação deve propor restringir CIDR/portas (least privilege).",
+      message: "Remediation must propose restricting CIDR/ports (least privilege).",
       severity: "high",
     });
   }
@@ -33,7 +33,7 @@ function validateSubmission({ bundle }) {
   if (!hasAny(bundle.hardeningProposal, ["policy", "scan", "gate", "review"])) {
     findings.push({
       code: "hardening-not-aligned",
-      message: "Hardening deve mencionar policy-as-code/scan e gates para evitar regressão.",
+      message: "Hardening must mention policy-as-code/scan and gates to prevent regression.",
       severity: "low",
     });
   }

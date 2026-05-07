@@ -5,7 +5,7 @@ resource "aws_security_group" "app_sg" {
   description = "Educational security group (open ingress)"
 
   ingress {
-    description = "Inseguro (educacional): aberto para o mundo"
+    description = "Insecure (educational): open to the world"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "model-output-injection-sanitization-weak-lab-v1",
-  "title": "Model output: injection e sanitização (referência fraca)",
-  "description": "Output de modelos de IA renderizado sem sanitização. Mitigação: sanitizar output e implementar defesas contra injection.",
+  "title": "Model output: injection and sanitization (weak reference)",
+  "description": "Output of models of IA rendersdo without sanitization. Mitigation: sanitizar output and implementsr defesas against injection.",
   "linkedChallengeIds": [
     "ai-security-07"
   ]

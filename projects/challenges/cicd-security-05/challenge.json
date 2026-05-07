@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Isolar runners",
-    "Reduzir risco de escape"
+    "Isolate runners",
+    "Reduce escape risk"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -16,7 +16,7 @@ function isVerboseMode(cmd: Command): boolean {
   return process.env.CTF_DEBUG === "1" || Boolean((rootOf(cmd).opts() as { verbose?: boolean }).verbose);
 }
 
-/** Termina o processo; tipo `never` para estreitamento pelo TypeScript. */
+/** Terminates the process; `never` type for TypeScript narrowing. */
 export function cliExitFail(cmd: Command, message: string, exitCode = 2): never {
   if (wantsJsonOutput(cmd)) console.log(JSON.stringify({ ok: false, error: message }));
   else console.error(message);
@@ -24,13 +24,13 @@ export function cliExitFail(cmd: Command, message: string, exitCode = 2): never 
 }
 
 export type CliWriter = {
-  /** Objeto completo (JSON indentado) quando --json; caso contrário não escreve. */
+  /** Full object (indented JSON) when --json; otherwise writes nothing. */
   emitJson: (data: unknown) => void;
-  /** Linha de texto humano (ignorado com --json). */
+  /** Human text line (ignored with --json). */
   line: (...args: unknown[]) => void;
-  /** Debug: só emite com --verbose ou CTF_DEBUG=1, nunca em modo --json. */
+  /** Debug: only emits with --verbose or CTF_DEBUG=1, never in --json mode. */
   debug: (msg: string) => void;
-  /** Erro: com --json vai para stdout como JSON; sem --json stderr texto. */
+  /** Error: with --json goes to stdout as JSON; without --json, plain stderr text. */
   fail: (message: string, exitCode?: number) => never;
 };
 

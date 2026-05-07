@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "k8s-security-context-baseline-weak-lab-v1",
-  "title": "Kubernetes securityContext baseline (referência fraca)",
-  "description": "Deployment sem securityContext adequado: runAsNonRoot não configurado, allowPrivilegeEscalation não bloqueado, privileged ativo. Mitigação: aplicar baseline de securityContext.",
+  "title": "Kubernetes securityContext baseline (weak reference)",
+  "description": "Deployment without securityContext adequate: runAsNonRoot not configured, allowPrivilegeEscalation not blocked, privileged active. Mitigation: apply baseline of securityContext.",
   "linkedChallengeIds": [
     "k8s-container-01"
   ]

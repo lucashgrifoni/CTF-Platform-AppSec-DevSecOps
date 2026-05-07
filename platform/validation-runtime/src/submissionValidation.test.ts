@@ -54,7 +54,7 @@ function minimalPassResult(challengeId: string): ValidationResult {
 }
 
 describe("submission validation (layered)", () => {
-  it("falha estruturalmente quando bundle não bate schema", async () => {
+  it("fails structurally when bundle does not match schema", async () => {
     const manifest = manifestForFixture();
     const out = await validateSubmissionAllLayers({
       rawBundle: { nope: true },
@@ -66,7 +66,7 @@ describe("submission validation (layered)", () => {
     expect(out.challengeSpecific.phaseStatus).toBe("skipped");
   });
 
-  it("falha estruturalmente quando validationResultHash está incorreto", async () => {
+  it("fails structurally when validationResultHash is incorrect", async () => {
     const manifest = manifestForFixture();
     const validationResult = minimalPassResult(manifest.id);
     const rawBundle = {
@@ -93,7 +93,7 @@ describe("submission validation (layered)", () => {
     expect(out.structural.phaseStatus).toBe("failed");
   });
 
-  it("usa submissionValidator.js do package quando existe", async () => {
+  it("uses submissionValidator.js from the package when it exists", async () => {
     const manifest = manifestForFixture();
     const validationResult = minimalPassResult(manifest.id);
     const rawBundle = {
@@ -102,10 +102,10 @@ describe("submission validation (layered)", () => {
       challengeId: manifest.id,
       participant: { profileId: "p-test", displayName: "Test" },
       createdAt: new Date().toISOString(),
-      evidence: "Path traversal com ../ no userPath. Reproduzi e observei o escape do baseDir.".repeat(2),
-      rootCauseExplanation: "O path.join(baseDir, userPath) permite escapar do diretório base se userPath incluir ../.".repeat(2),
-      remediationProposal: "Usar path.resolve e validar boundary (startsWith(baseDir)) antes de aceitar o caminho.".repeat(2),
-      hardeningProposal: "Adicionar testes anti-regressão e boundary check com startsWith.".repeat(2),
+      evidence: "Path traversal with ../ in userPath. Reproduced and observed the baseDir escape.".repeat(2),
+      rootCauseExplanation: "path.join(baseDir, userPath) allows escaping the base directory if userPath includes ../.".repeat(2),
+      remediationProposal: "Use path.resolve and validate boundary (startsWith(baseDir)) before accepting the path.".repeat(2),
+      hardeningProposal: "Add anti-regression tests and a boundary check with startsWith.".repeat(2),
       validationResult,
       attachments: [],
       references: [],
@@ -120,7 +120,7 @@ describe("submission validation (layered)", () => {
     expect(out.challengeSpecific.validatorId).toContain("challenge-specific");
   });
 
-  it("falha de forma explícita quando submissionValidator retorna shape inválido", async () => {
+  it("fails explicitly when submissionValidator returns invalid shape", async () => {
     const manifest = manifestForFixture();
     const tempChallenge = await fs.mkdtemp(path.join(os.tmpdir(), "appsec-sub-val-"));
     await fs.mkdir(path.join(tempChallenge, "validator"), { recursive: true });
@@ -136,10 +136,10 @@ describe("submission validation (layered)", () => {
       challengeId: manifest.id,
       participant: { profileId: "p-test", displayName: "Test" },
       createdAt: new Date().toISOString(),
-      evidence: "Evidência mínima",
-      rootCauseExplanation: "Causa mínima",
-      remediationProposal: "Remediação mínima",
-      hardeningProposal: "Hardening mínimo",
+      evidence: "Minimal evidence",
+      rootCauseExplanation: "Minimal cause",
+      remediationProposal: "Minimal remediation",
+      hardeningProposal: "Minimal hardening",
       validationResult,
       attachments: [],
       references: [],

@@ -8,7 +8,7 @@
       "ruleId": "github-actions-permissions",
       "category": "cicd",
       "severity": "medium",
-      "description": "Evitar permissões excessivas (write-all / contents: write) em workflows."
+      "description": "Avoid excessive permissions (write-all / contents: write) in workflows."
     },
     {
       "type": "forbidden_regex",

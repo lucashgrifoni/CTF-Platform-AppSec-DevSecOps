@@ -1,5 +1,5 @@
 /**
- * Lab-only: logs sem correlation para reconstrução de incident timeline (educational).
+ * Lab-only: logs without correlation to rebuild incident timeline (educational).
  * Contrast with observability-10: centralize logs, normalize timestamps, automate timeline reconstruction.
  */
 

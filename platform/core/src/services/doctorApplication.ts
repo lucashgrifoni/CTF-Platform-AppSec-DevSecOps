@@ -14,7 +14,7 @@ export async function runLabDoctor(): Promise<{ checks: DoctorCheck[]; allOk: bo
   const push = (id: string, ok: boolean, detail: string) => checks.push({ id, ok, detail });
 
   const nodeMajor = Number(process.versions.node.split(".")[0]);
-  push("node-version", nodeMajor >= 22, `Node ${process.versions.node} (mínimo 22)`);
+  push("node-version", nodeMajor >= 22, `Node ${process.versions.node} (minimum 22)`);
 
   const stateDir = getStateDir();
   try {
@@ -33,7 +33,7 @@ export async function runLabDoctor(): Promise<{ checks: DoctorCheck[]; allOk: bo
     const integ = checkMasterMatrixIntegrity(raw);
     sourceOk = integ.ok;
     if (integ.ok) sourceVersion = integ.data.version;
-    push("matrix-integrity", integ.ok, integ.ok ? `matrix em disco ok (versão ${integ.data.version})` : integ.errors.join("; "));
+    push("matrix-integrity", integ.ok, integ.ok ? `matrix on disk ok (version ${integ.data.version})` : integ.errors.join("; "));
   } catch (e: unknown) {
     push("matrix-integrity", false, e instanceof Error ? e.message : String(e));
   }
@@ -41,19 +41,19 @@ export async function runLabDoctor(): Promise<{ checks: DoctorCheck[]; allOk: bo
   try {
     const cached = await jsonFileStore.readJsonFile<unknown>(catalogCachePath(stateDir));
     if (!cached) {
-      push("catalog-cache", true, "Sem cache local (normal antes de `bootstrap`).");
+      push("catalog-cache", true, "No local cache (normal before `bootstrap`).");
     } else {
       const c = checkMasterMatrixIntegrity(cached);
       if (!c.ok) {
-        push("catalog-cache", false, `${c.errors.join("; ")} (recomendado: executar bootstrap para reconstruir cache)`);
+        push("catalog-cache", false, `${c.errors.join("; ")} (recommended: run bootstrap to rebuild cache)`);
       } else if (sourceOk && c.data.version !== sourceVersion) {
         push(
           "catalog-cache",
           false,
-          `Cache v${c.data.version} desalinhado do repo v${sourceVersion}; execute bootstrap.`,
+          `Cache v${c.data.version} out of sync with repo v${sourceVersion}; run bootstrap.`,
         );
       } else {
-        push("catalog-cache", true, `Cache válido (versão ${c.data.version}).`);
+        push("catalog-cache", true, `Valid cache (version ${c.data.version}).`);
       }
     }
   } catch (e: unknown) {

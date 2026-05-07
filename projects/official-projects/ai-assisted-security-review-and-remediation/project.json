@@ -1,7 +1,7 @@
 {
   "id": "ai-assisted-security-review-and-remediation",
   "title": "AI-Assisted Security Review and Remediation",
-  "description": "Revisão e remediação assistida por IA: governança, prompt hygiene, validação, SDLC e riscos de automação.",
+  "description": "AI-assisted review and remediation: governance, prompt hygiene, validation, SDLC and automation risks.",
   "challengeIds": [
     "ai-security-01",
     "ai-security-02",

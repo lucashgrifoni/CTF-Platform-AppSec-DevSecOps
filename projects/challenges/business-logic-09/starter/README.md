@@ -1,13 +1,13 @@
 # Access tiers: entitlement checks
 
-Objetivo: garantir **access** coerente entre **tiers** de produto com **entitlement** resolvido no servidor e **checks** repetidos em cada operação sensível (não só na camada de apresentação).
+Objective: ensure consistent **access** across product **tiers** with **entitlement** resolved on the server and **checks** repeated on every sensitive operation (not only in the presentation layer).
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto alvo relacionado: `projects/lab-targets/entitlement-declared-tier-trust-lab-v1/` (cenário de leitura; o trabalho principal permanece no `starter/`).
+- Related target project: `projects/lab-targets/entitlement-declared-tier-trust-lab-v1/` (read-only scenario; the main work remains in `starter/`).
 
-## Evidência esperada
+## Expected evidence
 
-- Cenário de escalada por confiar em tier ou flags enviadas pelo cliente.
-- Modelo de **entitlements** com fonte de verdade server-side (subscrição, catálogo de features, políticas IAM).
-- Testes que provam negação quando o servidor não concede o tier, independentemente do payload do cliente.
+- Escalation scenario by trusting tier or flags sent by the client.
+- **Entitlements** model with a server-side source of truth (subscription, feature catalog, IAM policies).
+- Tests that prove denial when the server does not grant the tier, regardless of the client payload.

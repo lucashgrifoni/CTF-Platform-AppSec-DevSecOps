@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "sensitive-api-cache-public-lab-v1",
-  "title": "Cache-Control permissivo em respostas de API",
-  "description": "Referência educativa para api-security-11: política de Cache-Control catalogada como public/max-age para todas as rotas, sem no-store em contextos sensíveis. Função pura em laboratório; não envia cabeçalhos HTTP reais.",
+  "title": "Cache-Control permissive in responses of API",
+  "description": "Educational reference for api-security-11: policy of Cache-Control cataloged as public/max-age for all the routes, without no-store in contexts sensitive. Pure function in the lab; does not send headers HTTP real.",
   "linkedChallengeIds": ["api-security-11"]
 }

@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Aplicar securityContext básico (runAsNonRoot, no privilege escalation, not privileged)",
-    "Entender por que defaults inseguros aumentam risco"
+    "Apply a basic securityContext (runAsNonRoot, no privilege escalation, not privileged)",
+    "Understand why insecure defaults increase risk"
   ],
   "validationType": "static_analysis",
   "validator": {

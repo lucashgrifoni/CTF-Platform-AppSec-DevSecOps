@@ -1,13 +1,13 @@
-# Price tampering: validação server-side
+# Price tampering: server-side validation
 
-Objetivo: impedir **price tampering** — o cliente não pode definir o preço final; a **validação** do valor cobrado deve ocorrer no **server** (fonte autoritativa), não no browser.
+Objective: prevent **price tampering** — the client cannot define the final price; the **validation** of the charged amount must occur on the **server** (authoritative source), not in the browser.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto alvo relacionado: `projects/lab-targets/client-declared-price-lab-v1/` (cenário de leitura; o trabalho principal permanece no `starter/`).
+- Related target project: `projects/lab-targets/client-declared-price-lab-v1/` (read-only scenario; the main work remains in `starter/`).
 
-## Evidência esperada
+## Expected evidence
 
-- Cenário de abuso (alteração de preço no pedido) e impacto.
-- Desenho em que o **server** recalcula totais (catálogo / regras) e rejeita discrepâncias.
-- Teste de regressão para impedir confiança no **side** cliente para valores monetários.
+- Abuse scenario (price alteration in the order) and impact.
+- Design where the **server** recalculates totals (catalog / rules) and rejects discrepancies.
+- Regression test to prevent trusting the client **side** for monetary values.

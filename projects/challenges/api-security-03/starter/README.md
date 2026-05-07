@@ -1,13 +1,13 @@
-# Rate limiting e abuse throttling
+# Rate limiting and abuse throttling
 
-Objetivo: controlar abuso de API por limite de taxa e throttling.
+Objective: control API abuse with rate limiting and throttling.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto alvo relacionado: `projects/lab-targets/no-rate-limit-lab-v1/` (cenário de leitura; o trabalho principal permanece no `starter/`).
+- Related target project: `projects/lab-targets/no-rate-limit-lab-v1/` (read-only scenario; the main work remains in `starter/`).
 
-## Evidência esperada
+## Expected evidence
 
-- Cenário de abuso e impacto.
-- Política de limitação (janela/quota/429).
-- Estratégia de monitoramento e alerta.
+- Abuse scenario and impact.
+- Limiting policy (window/quota/429).
+- Monitoring and alerting strategy.

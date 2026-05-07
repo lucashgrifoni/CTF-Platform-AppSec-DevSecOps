@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,19 +8,19 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#app">Saltar para o conteúdo</a>
+    <a class="skip-link" href="#app">Skip to content</a>
     <header class="topbar">
       <div class="topbar__inner">
         <h1>AppSec & DevSecOps CTF Platform</h1>
-        <p class="topbar__sub">Painel operacional em <code>127.0.0.1</code> · apenas laboratório local</p>
+        <p class="topbar__sub">Operational dashboard on <code>127.0.0.1</code> · local lab only</p>
       </div>
     </header>
 
     <nav class="tabs" id="tabs"></nav>
-    <main id="app" class="app-shell" tabindex="-1" aria-label="Conteúdo principal"></main>
+    <main id="app" class="app-shell" tabindex="-1" aria-label="Main content"></main>
 
     <template id="loadingTpl">
-      <div class="loading-state" role="status" aria-live="polite">A carregar conteúdo…</div>
+      <div class="loading-state" role="status" aria-live="polite">Loading content…</div>
     </template>
 
     <script src="./apiClient.js"></script>

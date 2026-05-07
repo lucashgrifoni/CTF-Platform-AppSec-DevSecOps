@@ -9,7 +9,7 @@ import type { PolicyRunResult } from "@appsec/contracts";
 export type PolicyFileOutcome = { path: string; ok: boolean; policyId?: string; errors: string[] };
 
 /**
- * Executa a suíte Vitest do monorepo (stdio herdado; sem shell).
+ * Runs the monorepo's Vitest suite (inherited stdio; no shell).
  */
 export function runVitestSuite(extraArgs: string[]): Promise<number> {
   return new Promise((resolve) => {
@@ -26,7 +26,7 @@ export function runVitestSuite(extraArgs: string[]): Promise<number> {
 }
 
 /**
- * Lê ficheiros `.json` do pack (ordem lexicográfica), valida schema e opcionalmente aplica regras ao workspace.
+ * Reads `.json` files from the pack (lexicographic order), validates the schema and optionally applies rules to the workspace.
  */
 export async function runPolicyPack(params: { packDir: string; workspacePath: string }): Promise<PolicyRunResult> {
   return runPolicyPackRuntime(params);

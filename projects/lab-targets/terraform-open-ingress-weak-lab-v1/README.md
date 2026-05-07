@@ -1,16 +1,16 @@
 # terraform-open-ingress-weak-lab-v1
 
-Exemplo **Terraform** com **ingress** SSH aberto a **`0.0.0.0/0`** (todo o **mundo**). **CIDR** amplo = superfície de ataque desnecessária.
+Exemplo **Terraform** with **ingress** SSH open the **`0.0.0.0/0`** (every the **mundo**). **CIDR** broad = surface of attack desnecessary.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`iac-security-02`](../../challenges/iac-security-02/).
-- O trabalho principal (correcção) permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`iac-security-02`](../../challenges/iac-security-02/).
+- The trabalho principal (fix) remains in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/openIngressWeak.tf` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/openIngressWeak.tf` — intentionally weak pattern for lab discussion.
 
-## Hardening (leitura)
+## Hardening (reading)
 
-- **Policy**-as-code, **scan** estático de IaC e **gate** em CI; **review** de mudanças de rede.
+- **Policy**-the-code, **scan** static of IaC and **gate** in CI; **review** of changes of rede.

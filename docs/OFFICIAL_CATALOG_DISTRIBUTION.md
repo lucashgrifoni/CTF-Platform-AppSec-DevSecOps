@@ -1,12 +1,12 @@
-# Catálogo oficial — distribuição de projetos e desafios
+# Official catalog — projects and challenges distribution
 
-Este documento descreve a composição oficial do catálogo da plataforma: 10 projetos lógicos com 120 desafios publicados.
+This document describes the official composition of the platform catalog: 10 logical projects with 120 published challenges.
 
-Fonte de verdade: `projects/catalog/master-challenge-matrix.json`.
+Source of truth: `projects/catalog/master-challenge-matrix.json`.
 
-## Projetos e contagens
+## Projects and counts
 
-| # | ID | Título | Desafios |
+| # | ID | Title | Challenges |
 |---|-----|--------|----------|
 | 1 | `web-monolith-security` | Web Monolith Security | 12 |
 | 2 | `api-security-fundamentals` | API Security Fundamentals | 12 |
@@ -19,19 +19,19 @@ Fonte de verdade: `projects/catalog/master-challenge-matrix.json`.
 | 9 | `software-supply-chain-security` | Software Supply Chain Security | 12 |
 | 10 | `ai-assisted-security-review-and-remediation` | AI-Assisted Security Review and Remediation | 12 |
 
-**Total: 120 desafios — todos em estado `published`.**
+**Total: 120 challenges — all in `published` state.**
 
-## Critérios de distribuição
+## Distribution criteria
 
-Cada projeto cobre uma área de segurança autónoma e inclui exactamente 12 desafios. A distribuição respeita os modelos definidos em:
+Each project covers a self-contained security area and includes exactly 12 challenges. The distribution follows the models defined in:
 
 - [`DIFFICULTY_MODEL.md`](./DIFFICULTY_MODEL.md) — easy / medium / advanced
 - [`SEVERITY_MODEL.md`](./SEVERITY_MODEL.md) — low / medium / high / critical
-- [`projects/catalog/master-challenge-matrix.json`](../projects/catalog/master-challenge-matrix.json) — matriz canónica (cobertura de vulnerabilidades)
+- [`projects/catalog/master-challenge-matrix.json`](../projects/catalog/master-challenge-matrix.json) — canonical matrix (vulnerability coverage)
 
-## Desafios por categoria e dificuldade
+## Challenges by category and difficulty
 
-| Projeto | Easy | Medium | Advanced |
+| Project | Easy | Medium | Advanced |
 |---------|------|--------|----------|
 | Web Monolith Security | ~4 | ~4 | ~4 |
 | API Security Fundamentals | ~4 | ~4 | ~4 |
@@ -44,29 +44,29 @@ Cada projeto cobre uma área de segurança autónoma e inclui exactamente 12 des
 | Software Supply Chain Security | ~4 | ~4 | ~4 |
 | AI-Assisted Security Review and Remediation | ~4 | ~4 | ~4 |
 
-## Policy packs incluídos
+## Included policy packs
 
-Alguns projetos têm policy packs executáveis associados (campo `policyPackIds` nos manifests):
+Some projects have associated executable policy packs (the `policyPackIds` field in their manifests):
 
-| Pack | `packId` | Projetos alvo |
+| Pack | `packId` | Target projects |
 |------|----------|--------------|
 | IaC: insecure configuration | `edu.iac.insecure-config` | IaC Security |
-| CI/CD: permissões e secrets | `edu.cicd.secrets-and-permissions` | CI/CD Security |
+| CI/CD: permissions and secrets | `edu.cicd.secrets-and-permissions` | CI/CD Security |
 | Kubernetes: securityContext baseline | `edu.k8s.security-context` | Kubernetes and Container Security |
-| Secure config baselines | `edu.config.baselines` | transversal |
+| Secure config baselines | `edu.config.baselines` | cross-cutting |
 
-Consulte [`POLICIES.md`](./POLICIES.md) para detalhes de execução.
+See [`POLICIES.md`](./POLICIES.md) for execution details.
 
 ## Lab targets
 
-Todos os 120 desafios têm lab target em `projects/lab-targets/` (cobertura 100%).  
-Lista completa: [`projects/lab-targets/README.md`](../projects/lab-targets/README.md).
+All 120 challenges have a lab target in `projects/lab-targets/` (100% coverage).  
+Full list: [`projects/lab-targets/README.md`](../projects/lab-targets/README.md).
 
-## Estado de validação
+## Validation status
 
-Verificado automaticamente em cada `ci:check` por:
+Verified automatically on every `ci:check` by:
 
-- `npm run validate-catalog` — schema + integridade referencial
-- `npm run quality:check` — estrutura, packages, docs, lab-targets e lab-tests
+- `npm run validate-catalog` — schema + referential integrity
+- `npm run quality:check` — structure, packages, docs, lab-targets, and lab-tests
 
-Última validação: `v3.0.1`.
+Last validation: `v3.0.1`.

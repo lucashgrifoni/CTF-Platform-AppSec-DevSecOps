@@ -6,7 +6,7 @@ export type CatalogListFilter = {
   severity?: Severity;
   difficulty?: Difficulty;
   status?: ChallengeStatus;
-  /** Corresponde se o desafio tiver qualquer uma destas tags. */
+  /** Matches if the challenge has any of these tags. */
   technicalTagsAny?: string[];
 };
 
@@ -14,7 +14,7 @@ function norm(s: string): string {
   return s.trim().toLowerCase();
 }
 
-/** Filtro determinístico e reutilizável (CLI, UI, serviços). */
+/** Deterministic, reusable filter (CLI, UI, services). */
 export function filterChallengeManifests(challenges: ChallengeManifest[], f: CatalogListFilter): ChallengeManifest[] {
   let out = challenges;
   if (f.challengeId) {

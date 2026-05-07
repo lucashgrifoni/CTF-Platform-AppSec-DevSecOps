@@ -1,7 +1,7 @@
-# Template: política (lab-only)
+# Template: policy (lab-only)
 
-Políticas **transversais** — dados declarativos consumidos pelo pipeline de validação quando implementado.
+**Cross-cutting** policies — declarative data consumed by the validation pipeline once implemented.
 
-- `policy.example.json` — metadados e regras genéricas (nomes/ids são exemplos).
+- `policy.example.json` — generic metadata and rules (names/ids are examples).
 
-Não inclua segredos. Integração: ver [../../docs/ROADMAP.md](../../docs/ROADMAP.md).
+Do not include secrets. Integration: see [../../docs/ROADMAP.md](../../docs/ROADMAP.md).

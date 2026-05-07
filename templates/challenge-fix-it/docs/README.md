@@ -1,5 +1,5 @@
-# Documentação do challenge
+# Challenge documentation
 
-- Contexto defensivo e o que constitui evidência aceitável.
-- Como o participante executa `validate` localmente.
-- Referências apenas a artefatos do lab (sem URLs de produção).
+- Defensive context and what counts as acceptable evidence.
+- How the participant runs `validate` locally.
+- References only to lab artifacts (no production URLs).

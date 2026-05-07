@@ -1,3 +1,3 @@
 # IaC Security
 
-Infra como código segura: Terraform, cloud policies, least privilege, networking, encryption, drift e guardrails.
+Secure infrastructure as code: Terraform, cloud policies, least privilege, networking, encryption, drift and guardrails.

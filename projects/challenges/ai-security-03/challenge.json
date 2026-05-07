@@ -1,7 +1,7 @@
 {
   "id": "ai-security-03",
   "projectId": "ai-assisted-security-review-and-remediation",
-  "title": "Policy: uso de IA no SDLC",
+  "title": "Policy: AI use in the SDLC",
   "category": "devsecops",
   "difficulty": "medium",
   "severity": "medium",
@@ -12,8 +12,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Definir policy",
-    "Aplicar checks localmente"
+    "Define policy",
+    "Apply checks locally"
   ],
   "validationType": "static_analysis",
   "validator": {

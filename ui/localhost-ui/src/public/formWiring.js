@@ -1,5 +1,5 @@
 /**
- * Formulários e wiring de DOM para filtros do catálogo e validação de submissão (localhost UI).
+ * Forms and DOM wiring for catalog filters and submission validation (localhost UI).
  */
 (function exposeFormWiring(globalScope) {
   const severityValues = ["", "low", "medium", "high", "critical"];
@@ -11,10 +11,10 @@
 
     function challengeFiltersUi(current) {
       return `<section class="card" aria-labelledby="filters-heading">
-    <h3 id="filters-heading">Filtros do catálogo</h3>
+    <h3 id="filters-heading">Catalog filters</h3>
     <div class="card__body">
     <fieldset class="filters-fieldset">
-      <legend class="sr-only">Critérios de filtro</legend>
+      <legend class="sr-only">Filter criteria</legend>
     <div class="filters">
       <div><label class="field-label" for="fProject">Project</label><input id="fProject" name="fProject" type="text" autocomplete="off" value="${esc(current.project || "")}" /></div>
       <div><label class="field-label" for="fChallenge">Challenge</label><input id="fChallenge" name="fChallenge" type="text" autocomplete="off" value="${esc(current.challenge || "")}" /></div>
@@ -25,8 +25,8 @@
     </div>
     </fieldset>
     <div class="inline-actions">
-      <button type="button" class="primary" id="applyFilters">Aplicar filtros</button>
-      <button type="button" class="secondary" id="clearFilters">Limpar</button>
+      <button type="button" class="primary" id="applyFilters">Apply filters</button>
+      <button type="button" class="secondary" id="clearFilters">Clear</button>
     </div>
     </div>
   </section>`;
@@ -64,12 +64,12 @@
     }
 
     function submissionSummaryValidate(data) {
-      if (data && data.ok === true) return { kind: "ok", title: "Validação concluída", detail: "Schema e hash do bundle estão consistentes. Veja o payload abaixo para metadata." };
+      if (data && data.ok === true) return { kind: "ok", title: "Validation completed", detail: "Bundle schema and hash are consistent. See the payload below for metadata." };
       const err0 = Array.isArray(data?.errors) && data.errors.length ? String(data.errors[0]) : "";
       return {
         kind: "fail",
-        title: "Validação falhou",
-        detail: err0 || "Consulte a lista de erros no JSON abaixo.",
+        title: "Validation failed",
+        detail: err0 || "See the error list in the JSON below.",
       };
     }
 
@@ -77,27 +77,27 @@
       if (data && data.ok === true)
         return {
           kind: "ok",
-          title: "Score calculado",
-          detail: `Challenge ${data.bundle?.challengeId ? String(data.bundle.challengeId) : ""} — veja pontuação no JSON. Próximo passo: gravar submissão via fluxo de plataforma (CLI) se aplicável.`,
+          title: "Score calculated",
+          detail: `Challenge ${data.bundle?.challengeId ? String(data.bundle.challengeId) : ""} - see score in the JSON. Next step: persist the submission via the platform flow (CLI) if applicable.`,
         };
       const err0 = Array.isArray(data?.errors) && data.errors.length ? String(data.errors[0]) : "";
-      return { kind: "fail", title: "Score não calculado", detail: err0 || "Bundle inválido ou desafio desconhecido no catálogo." };
+      return { kind: "fail", title: "Score not calculated", detail: err0 || "Invalid bundle or unknown challenge in the catalog." };
     }
 
     function submissionForm() {
       return `<section class="card" aria-labelledby="submission-heading">
-    <h3 id="submission-heading">Validação e scoring de bundle</h3>
+    <h3 id="submission-heading">Bundle validation and scoring</h3>
     <div class="card__body">
-    <p class="muted">Informe o caminho absoluto local de um evidence bundle JSON. O servidor apenas lê o ficheiro; não há upload multipart.</p>
-    <div id="submissionBanner" class="submission-result__banner" role="region" aria-label="Resumo do resultado"></div>
-    <label class="field-label" for="bundlePath">Caminho do bundle</label>
-    <input id="bundlePath" name="bundlePath" type="text" autocomplete="off" spellcheck="false" placeholder="C:\\caminho\\evidence.json" aria-describedby="bundlePathHint" />
-    <p id="bundlePathHint" class="field-hint">Use caminho absoluto para evitar ambiguidades entre shells (Windows / Linux).</p>
+    <p class="muted">Enter the local absolute path of an evidence bundle JSON. The server only reads the file; there is no multipart upload.</p>
+    <div id="submissionBanner" class="submission-result__banner" role="region" aria-label="Result summary"></div>
+    <label class="field-label" for="bundlePath">Bundle path</label>
+    <input id="bundlePath" name="bundlePath" type="text" autocomplete="off" spellcheck="false" placeholder="C:\\path\\evidence.json" aria-describedby="bundlePathHint" />
+    <p id="bundlePathHint" class="field-hint">Use an absolute path to avoid ambiguity across shells (Windows / Linux).</p>
     <div class="inline-actions" style="margin-top:var(--space-3)">
-      <button type="button" class="primary" id="btnBundleValidate">Validar schema</button>
-      <button type="button" class="secondary" id="btnBundleScore">Calcular score</button>
+      <button type="button" class="primary" id="btnBundleValidate">Validate schema</button>
+      <button type="button" class="secondary" id="btnBundleScore">Calculate score</button>
     </div>
-    <p id="bundleResultLabel" class="field-label" style="margin-top:var(--space-4)">Resposta (JSON)</p>
+    <p id="bundleResultLabel" class="field-label" style="margin-top:var(--space-4)">Response (JSON)</p>
     <pre id="bundleResult" class="mono muted code-block" role="region" aria-labelledby="bundleResultLabel"></pre>
     </div>
   </section>`;
@@ -108,7 +108,7 @@
       const run = async (path, endpoint, summarize) => {
         const out = $("bundleResult");
         if (banner) banner.innerHTML = "";
-        out.textContent = "A processar…";
+        out.textContent = "Processing...";
         out.className = "mono muted code-block";
         try {
           const data = await api(endpoint, {
@@ -122,7 +122,7 @@
           out.className = "mono muted code-block";
         } catch (e) {
           const msg = e instanceof Error ? e.message : String(e);
-          if (banner) renderSubmissionBanner(banner, "fail", "Pedido falhou", msg);
+          if (banner) renderSubmissionBanner(banner, "fail", "Request failed", msg);
           out.textContent = msg;
           out.className = "mono error code-block";
         }
@@ -131,7 +131,7 @@
       const requirePath = (path) => {
         if (path) return true;
         const out = $("bundleResult");
-        if (banner) renderSubmissionBanner(banner, "warn", "Caminho vazio", "Indique o caminho absoluto do bundle JSON.");
+        if (banner) renderSubmissionBanner(banner, "warn", "Empty path", "Provide the absolute path to the JSON bundle.");
         out.textContent = "";
         out.className = "mono muted code-block";
         return false;

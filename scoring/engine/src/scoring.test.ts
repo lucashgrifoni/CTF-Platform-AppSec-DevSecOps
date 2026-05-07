@@ -20,7 +20,7 @@ describe("scoring-engine", () => {
     validator: { entry: "validator.js" },
   };
 
-  it("pontua quando finalDecision é pass", () => {
+  it("scores when finalDecision is pass", () => {
     const result: ValidationResult = buildValidationResultFromChallengePhase({
       challengeId: "test-challenge-01",
       aggregateValidatorId: "v1",
@@ -36,7 +36,7 @@ describe("scoring-engine", () => {
     expect(score.pointsByCategory.appsec).toBe(100);
   });
 
-  it("aplica bónus/deduções com evidence (explicável)", () => {
+  it("applies bonuses/deductions with evidence (explainable)", () => {
     const result: ValidationResult = buildValidationResultFromChallengePhase({
       challengeId: "test-challenge-01",
       aggregateValidatorId: "v1",
@@ -50,10 +50,10 @@ describe("scoring-engine", () => {
       challengeId: "test-challenge-01",
       participant: { profileId: "p-1", displayName: "Test" },
       createdAt: new Date(0).toISOString(),
-      evidence: "Path traversal com ../ e observação detalhada.".repeat(10),
-      rootCauseExplanation: "O bug é o path.join e o base dir permite escapar. Use resolve.".repeat(10),
-      remediationProposal: "Usar path.resolve e boundary com startsWith/prefix no baseDir.".repeat(8),
-      hardeningProposal: "Adicionar testes de regressão e policy checks para hardening.".repeat(6),
+      evidence: "Path traversal with ../ and detailed observation.".repeat(10),
+      rootCauseExplanation: "The bug is path.join and the base dir allows escaping. Use resolve.".repeat(10),
+      remediationProposal: "Use path.resolve and boundary with startsWith/prefix on baseDir.".repeat(8),
+      hardeningProposal: "Add regression tests and policy checks for hardening.".repeat(6),
       validationResult: result,
       attachments: [],
       references: [],
@@ -66,7 +66,7 @@ describe("scoring-engine", () => {
     expect(typeof score.breakdown?.basePoints).toBe("number");
   });
 
-  it("zero pontos quando finalDecision é fail", () => {
+  it("zero points when finalDecision is fail", () => {
     const result: ValidationResult = buildValidationResultFromChallengePhase({
       challengeId: "test-challenge-01",
       aggregateValidatorId: "v1",

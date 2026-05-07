@@ -1,7 +1,7 @@
 {
   "id": "identity-session-03",
   "projectId": "identity-and-session-basics",
-  "title": "JWT: validação de alg e claims",
+  "title": "JWT: alg and claims validation",
   "category": "iam",
   "difficulty": "medium",
   "severity": "critical",
@@ -12,8 +12,8 @@
     "secure-coding"
   ],
   "learningObjectives": [
-    "Validar alg/iss/aud/exp",
-    "Evitar confusão de chaves"
+    "Validate alg/iss/aud/exp",
+    "Avoid key confusion"
   ],
   "validationType": "static_analysis",
   "validator": {

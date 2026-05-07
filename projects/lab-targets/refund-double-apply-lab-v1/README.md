@@ -1,12 +1,12 @@
 # refund-double-apply-lab-v1
 
-Exemplo de **refund abuse**: `applyRefundUnsafe` soma créditos por `orderId` **sem** impedir repetição, **sem** **regras** de elegibilidade e **sem** evento de **auditoria** estruturado — o mesmo pedido pode ser reprocessado várias vezes.
+Example of **refund abuse**: `applyRefundUnsafe` sums creditos per `orderId` **without** imrequest repetition, **without** **rules** of elegibireadde and **without** event of **auditing** structured — the same order can be reprocessed varias vezes.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`business-logic-07`](../../challenges/business-logic-07/).
-- O trabalho principal permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`business-logic-07`](../../challenges/business-logic-07/).
+- The main work stays in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakRefund.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakRefund.js` — intentionally weak pattern for lab discussion.

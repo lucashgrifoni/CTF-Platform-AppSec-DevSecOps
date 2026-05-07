@@ -7,14 +7,14 @@ export const PhaseValidationBlockSchema = z
     phaseStatus: PhaseStatusSchema,
     validatorId: z.string().min(1).max(120).optional(),
     findings: z.array(ValidationFindingSchema).default([]),
-    /** ISO-8601 obrigatório se phaseStatus !== skipped */
+    /** ISO-8601 required when phaseStatus !== skipped */
     executedAt: z.string().min(1).optional(),
   })
   .superRefine((val, ctx) => {
     if (val.phaseStatus !== "skipped" && !val.executedAt) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: "executedAt é obrigatório quando a fase não está skipped",
+        message: "executedAt is required when the phase is not skipped",
         path: ["executedAt"],
       });
     }

@@ -6,8 +6,8 @@ function relPosix(repo: string, absolute: string): string {
 }
 
 /**
- * Garante que cada id da matriz tem diretório de package em `projects/challenges/<id>`.
- * `repoRootForPackages` permite testes com árvore temporária (default: cwd).
+ * Ensures each matrix id has a package directory in `projects/challenges/<id>`.
+ * `repoRootForPackages` allows tests with a temporary tree (default: cwd).
  */
 export function collectMissingChallengePackageDirs(
   challengeIds: readonly string[],
@@ -21,11 +21,11 @@ export function collectMissingChallengePackageDirs(
     try {
       st = fs.statSync(dir);
     } catch {
-      errors.push(`Pasta de package ausente para desafio "${id}" (esperado: ${relPosix(repoRootForPackages, dir)}/)`);
+      errors.push(`Package folder missing for challenge "${id}" (expected: ${relPosix(repoRootForPackages, dir)}/)`);
       continue;
     }
     if (!st.isDirectory()) {
-      errors.push(`Caminho para desafio "${id}" existe mas não é um diretório: ${relPosix(repoRootForPackages, dir)}`);
+      errors.push(`Path for challenge "${id}" exists but is not a directory: ${relPosix(repoRootForPackages, dir)}`);
     }
   }
   return errors;

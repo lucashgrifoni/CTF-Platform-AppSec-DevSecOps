@@ -1,92 +1,92 @@
 # Quick Start — AppSec & DevSecOps CTF Platform
 
-Objetivo: obter o primeiro score em < 10 minutos, sem depender de serviços externos.
+Goal: get your first score in under 10 minutes, without depending on external services.
 
-## Pré-requisitos
+## Prerequisites
 
 - Node.js **22+**
 - Git
 
-## Passo 1 — Instalar
+## Step 1 — Install
 
 ```bash
 npm install
 ```
 
-## Passo 2 — Inicializar a plataforma
+## Step 2 — Initialize the platform
 
 ```bash
 npm run ctf -- bootstrap
 ```
 
-Output esperado: `stateDir=~/.appsec-ctf catalogVersion=2`
+Expected output: `stateDir=~/.appsec-ctf catalogVersion=2`
 
-Se algo falhar, corre `npm run ctf -- doctor` para ver quais checks falharam.
+If something fails, run `npm run ctf -- doctor` to see which checks failed.
 
-## Passo 3 — Criar o teu perfil
+## Step 3 — Create your profile
 
 ```bash
-npm run ctf -- profile set "O Teu Nome"
+npm run ctf -- profile set "Your Name"
 ```
 
-## Passo 4 — Verificar integridade
+## Step 4 — Verify integrity
 
 ```bash
 npm run ctf -- doctor
 ```
 
-14/14 checks devem passar. Se houver falhas, corre `npm run ctf -- bootstrap` de novo.
+14/14 checks should pass. If there are failures, run `npm run ctf -- bootstrap` again.
 
-## Passo 5 — Explorar o catálogo
+## Step 5 — Explore the catalog
 
 ```bash
-# Listar todos os 120 desafios (10 projectos)
+# List all 120 challenges (10 projects)
 npm run ctf -- catalog list
 
-# Filtrar por dificuldade
+# Filter by difficulty
 npm run ctf -- catalog list --difficulty easy
 
-# Filtrar por tag técnica (case-insensitive; repetir --tag para OR)
+# Filter by technical tag (case-insensitive; repeat --tag for OR)
 npm run ctf -- catalog list --tag appsec
 npm run ctf -- catalog list --tag api-security
 npm run ctf -- catalog list --tag devsecops --tag supply-chain
 
-# Detalhe de um desafio
+# Show details of a challenge
 npm run ctf -- catalog show fix-path-traversal-01
 ```
 
-## Passo 6 — Tutorial: O teu primeiro desafio
+## Step 6 — Tutorial: your first challenge
 
-### 6.1 Iniciar o desafio
+### 6.1 Start the challenge
 
 ```bash
 npm run ctf -- challenge start fix-path-traversal-01
 ```
 
-O workspace será criado em `~/.appsec-ctf/workspaces/<profileId>/fix-path-traversal-01/`.
+The workspace will be created at `~/.appsec-ctf/workspaces/<profileId>/fix-path-traversal-01/`.
 
-### 6.2 Validar antes de corrigir (para ver o feedback)
-
-```bash
-npm run ctf -- challenge validate fix-path-traversal-01
-```
-
-Deverás ver `✗ fail | points=0` com os problemas listados.
-
-### 6.3 Corrigir a vulnerabilidade
-
-Abre o workspace e corrige o código vulnerável conforme o feedback da validação.
-O desafio `fix-path-traversal-01` tem um `path.join()` vulnerável em `lib/pathResolver.js`.
-
-### 6.4 Validar após a correcção
+### 6.2 Validate before fixing (to see the feedback)
 
 ```bash
 npm run ctf -- challenge validate fix-path-traversal-01
 ```
 
-Output esperado: `✓ pass | points=70`
+You should see `✗ fail | points=0` with the issues listed.
 
-### 6.5 Criar o evidence bundle
+### 6.3 Fix the vulnerability
+
+Open the workspace and fix the vulnerable code as described in the validation feedback.
+The `fix-path-traversal-01` challenge has a vulnerable `path.join()` in `lib/pathResolver.js`.
+
+### 6.4 Validate after fixing
+
+```bash
+npm run ctf -- challenge validate fix-path-traversal-01
+```
+
+Expected output: `✓ pass | points=70`
+
+### 6.5 Create the evidence bundle
 
 ```bash
 npm run ctf -- submission init \
@@ -94,98 +94,98 @@ npm run ctf -- submission init \
   --out ~/.appsec-ctf/bundles/fix-path-traversal-01.json
 ```
 
-**Importante:** edita o ficheiro gerado e preenche `evidence`, `rootCauseExplanation`, `remediationProposal`, `hardeningProposal` e `references` com a tua análise real antes de submeter. Bundles com placeholders ou texto demasiado curto não recebem bónus de evidência.
+**Important:** edit the generated file and fill in `evidence`, `rootCauseExplanation`, `remediationProposal`, `hardeningProposal`, and `references` with your real analysis before submitting. Bundles with placeholders or text that is too short will not receive the evidence bonus.
 
-### 6.6 Submeter
+### 6.6 Submit
 
 ```bash
 npm run ctf -- challenge submit fix-path-traversal-01 \
   --evidence ~/.appsec-ctf/bundles/fix-path-traversal-01.json
 ```
 
-### 6.7 Ver o leaderboard
+### 6.7 View the leaderboard
 
 ```bash
 npm run ctf -- leaderboard show
 ```
 
-## Passo 7 — Modo Workshop (para instrutores)
+## Step 7 — Workshop mode (for instructors)
 
 ```bash
-# Criar uma track com todos os desafios de um projecto
+# Create a track with all challenges in a project
 npm run ctf -- workshop tracks create \
-  --id minha-track \
+  --id my-track \
   --title "Web Security" \
   --project web-monolith-security
 
-npm run ctf -- workshop tracks activate minha-track
+npm run ctf -- workshop tracks activate my-track
 
-# Ver estado do coorte
+# View cohort status
 npm run ctf -- workshop status-cohort
 
-# Iniciar modo sequencial
+# Start sequential mode
 npm run ctf -- workshop start web-monolith-security
 ```
 
-## Diferença entre `validate` e `validate-full`
+## Difference between `validate` and `validate-full`
 
-| Comando                             | O que verifica                                                                                          |
+| Command                             | What it checks                                                                                          |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `challenge validate`                | Validadores do pacote (estrutura e lógica de segurança)                                                 |
-| `submission validate --bundle`      | Schema JSON do evidence bundle                                                                          |
-| `submission validate-full --bundle` | Schema + qualidade da evidência (root cause, remediation, referências técnicas) + políticas + lab-tests |
+| `challenge validate`                | Package validators (structure and security logic)                                                       |
+| `submission validate --bundle`      | Evidence bundle JSON schema                                                                             |
+| `submission validate-full --bundle` | Schema + evidence quality (root cause, remediation, technical references) + policies + lab tests       |
 
-O fluxo mínimo recomendado:
+The recommended minimal flow:
 
 ```
-challenge start → challenge validate → (pass) → submission init → editar bundle → challenge submit
+challenge start → challenge validate → (pass) → submission init → edit bundle → challenge submit
 ```
 
-## UI Web (localhost)
+## Web UI (localhost)
 
 ```bash
 npm run ui
-# Abre http://127.0.0.1:3000
+# Open http://127.0.0.1:3000
 ```
 
-A UI mostra dashboard de progresso, catálogo, leaderboard e estado do workshop.
-As acções (iniciar, validar, submeter) são feitas via CLI.
+The UI shows a progress dashboard, catalog, leaderboard, and workshop status.
+Actions (start, validate, submit) are performed via the CLI.
 
-## Tab Completion (autocompletion)
+## Tab completion (autocompletion)
 
 ```bash
-# bash — adicionar ao ~/.bashrc
+# bash — add to ~/.bashrc
 eval "$(npm run ctf -- completions bash)"
 
-# zsh — adicionar ao ~/.zshrc
+# zsh — add to ~/.zshrc
 eval "$(npm run ctf -- completions zsh)"
 
 # fish
 npm run ctf -- completions fish > ~/.config/fish/completions/ctf.fish
 ```
 
-## Língua da Interface
+## Interface language
 
-Por defeito o CLI usa inglês. Para mudar para Português:
+By default the CLI uses English. To switch to Portuguese:
 
 ```bash
 export CTF_LANG=pt
 npm run ctf -- catalog list
 ```
 
-Ou por sessão: `CTF_LANG=pt npm run ctf -- catalog list`.
+Or per session: `CTF_LANG=pt npm run ctf -- catalog list`.
 
-## Variáveis de Ambiente
+## Environment variables
 
-| Variável          | Descrição                                                           |
-| ----------------- | ------------------------------------------------------------------- |
-| `APPSEC_CTF_HOME` | Directório de estado alternativo (padrão: `~/.appsec-ctf`)          |
-| `CTF_DEBUG=1`     | Activar output detalhado para debugging (equivalente a `--verbose`) |
-| `CTF_LANG`        | Língua da interface: `en` (padrão) ou `pt`                          |
-| `NO_COLOR=1`      | Desactivar cor na saída do CLI                                      |
-| `PORT`            | Porta da UI (padrão: 3000)                                          |
+| Variable          | Description                                                          |
+| ----------------- | -------------------------------------------------------------------- |
+| `APPSEC_CTF_HOME` | Alternative state directory (default: `~/.appsec-ctf`)               |
+| `CTF_DEBUG=1`     | Enable detailed output for debugging (equivalent to `--verbose`)     |
+| `CTF_LANG`        | Interface language: `en` (default) or `pt`                           |
+| `NO_COLOR=1`      | Disable color in CLI output                                          |
+| `PORT`            | UI port (default: 3000)                                              |
 
-## Mais informação
+## More information
 
 - `docs/CLI_GUIDE.md`
 - `docs/UI_GUIDE.md`

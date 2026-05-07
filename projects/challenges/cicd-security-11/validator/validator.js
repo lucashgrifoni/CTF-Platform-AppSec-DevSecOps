@@ -4,14 +4,14 @@ async function safeRead(filePath) { try { return await fs.readFile(filePath, "ut
 module.exports.validate = async function validate(workspacePath) {
   const readme = (await safeRead(path.join(workspacePath || "",  "README.md"))).toLowerCase();
   const findings = [];
-  if (!readme.includes("policies")) findings.push({ code: "missing-keyword-policies", message: "Starter deve mencionar 'policies' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("code")) findings.push({ code: "missing-keyword-code", message: "Starter deve mencionar 'code' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("pack")) findings.push({ code: "missing-keyword-pack", message: "Starter deve mencionar 'pack' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("educacional")) findings.push({ code: "missing-keyword-educacional", message: "Starter deve mencionar 'educacional' no contexto do desafio.", severity: "medium" });
+  if (!readme.includes("policies")) findings.push({ code: "missing-keyword-policies", message: "Starter must mention 'policies' in the challenge context.", severity: "medium" });
+  if (!readme.includes("code")) findings.push({ code: "missing-keyword-code", message: "Starter must mention 'code' in the challenge context.", severity: "medium" });
+  if (!readme.includes("pack")) findings.push({ code: "missing-keyword-pack", message: "Starter must mention 'pack' in the challenge context.", severity: "medium" });
+  if (!readme.includes("educational")) findings.push({ code: "missing-keyword-educational", message: "Starter must mention 'educational' in the challenge context.", severity: "medium" });
   return {
     ok: findings.length === 0,
     findings,
-    evidenceHints: findings.length ? ["Atualize o starter README com contexto e mitigação do desafio."] : [],
+    evidenceHints: findings.length ? ["Update the starter README with the challenge context and mitigation."] : [],
     details: { challengeId: "cicd-security-11", check: "starter-readme-keywords" },
   };
 };

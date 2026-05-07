@@ -4,13 +4,13 @@ async function safeRead(filePath) { try { return await fs.readFile(filePath, "ut
 module.exports.validate = async function validate(workspacePath) {
   const readme = (await safeRead(path.join(workspacePath || "",  "README.md"))).toLowerCase();
   const findings = [];
-  if (!readme.includes("typosquatting")) findings.push({ code: "missing-keyword-typosquatting", message: "Starter deve mencionar 'typosquatting' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("detec")) findings.push({ code: "missing-keyword-detec", message: "Starter deve mencionar 'detec' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("preven")) findings.push({ code: "missing-keyword-preven", message: "Starter deve mencionar 'preven' no contexto do desafio.", severity: "medium" });
+  if (!readme.includes("typosquatting")) findings.push({ code: "missing-keyword-typosquatting", message: "Starter must mention 'typosquatting' in the challenge context.", severity: "medium" });
+  if (!readme.includes("detect")) findings.push({ code: "missing-keyword-detect", message: "Starter must mention 'detect' in the challenge context.", severity: "medium" });
+  if (!readme.includes("prevent")) findings.push({ code: "missing-keyword-prevent", message: "Starter must mention 'prevent' in the challenge context.", severity: "medium" });
   return {
     ok: findings.length === 0,
     findings,
-    evidenceHints: findings.length ? ["Atualize o starter README com contexto e mitigação do desafio."] : [],
+    evidenceHints: findings.length ? ["Update the starter README with the challenge context and mitigation."] : [],
     details: { challengeId: "supply-chain-02", check: "starter-readme-keywords" },
   };
 };

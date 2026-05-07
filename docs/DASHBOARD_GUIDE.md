@@ -1,35 +1,35 @@
 # Dashboard
 
-## Estado actual
+## Current state
 
-A UI local (`ui/localhost-ui`) expõe dashboards derivados do estado local e catálogo, sem “analytics” inventada.
+The local UI (`ui/localhost-ui`) exposes dashboards derived from local state and catalog, with no invented "analytics".
 
-## Read-model (implementado)
+## Read-model (implemented)
 
-O dashboard consome apenas **modelos derivados** (`DashboardAggregate`, `DashboardCohortView` em `@appsec/contracts`), calculados no core a partir de:
+The dashboard consumes only **derived models** (`DashboardAggregate`, `DashboardCohortView` in `@appsec/contracts`), computed in the core from:
 
-| Fonte | Conteúdo usado |
+| Source | Content used |
 |-------|------------------|
-| Estado local (`APPSEC_CTF_HOME`, tipicamente `~/.appsec-ctf`) | `progress.json` — array de `ProgressState` (`lastValidation` = último `ValidationResult` por desafio; `workshopStep`, `attempts`, …) |
-| Mesmo estado | `submissions/` — evidence bundles já validados (para *best score* por desafio e lista de completados) |
-| Catálogo | Matriz em cache pós-`bootstrap` (projectos, manifests de desafio) |
+| Local state (`APPSEC_CTF_HOME`, typically `~/.appsec-ctf`) | `progress.json` — array of `ProgressState` (`lastValidation` = last `ValidationResult` per challenge; `workshopStep`, `attempts`, …) |
+| Same state | `submissions/` — already-validated evidence bundles (for *best score* per challenge and the list of completed items) |
+| Catalog | Matrix cached after `bootstrap` (projects, challenge manifests) |
 
-**Sem** duplicar regras de validação ou scoring na UI: a CLI e o servidor chamam `buildDashboardAggregateForProfile` / `buildDashboardCohortView` em `platform/core/src/services/dashboardApplication.ts`; a agregação determinística está em `platform/core/src/domain/dashboardBuilders.ts` (`buildDashboardAggregateFromData`, `buildDashboardCohortViewFromData`).
+**No** duplication of validation or scoring rules in the UI: the CLI and the server call `buildDashboardAggregateForProfile` / `buildDashboardCohortView` in `platform/core/src/services/dashboardApplication.ts`; the deterministic aggregation lives in `platform/core/src/domain/dashboardBuilders.ts` (`buildDashboardAggregateFromData`, `buildDashboardCohortViewFromData`).
 
-### Métricas expostas (v1)
+### Exposed metrics (v1)
 
 - Overall progress
-- Por projeto / severidade / dificuldade / technical tag
-- Score acumulado (melhor por desafio a partir de submissões locais)
-- *Validation success rate* (a partir de `progress.lastValidation`)
-- Cobertura de completados (IDs + contagem)
-- Visão de coorte (workshop) a partir de todos os perfis locais
+- By project / severity / difficulty / technical tag
+- Cumulative score (best per challenge from local submissions)
+- *Validation success rate* (from `progress.lastValidation`)
+- Coverage of completed items (IDs + count)
+- Cohort view (workshop) across all local profiles
 
-## CLI e UI
+## CLI and UI
 
-- CLI: `ctf dashboard build` e `ctf dashboard cohort`
-- UI: aba **Progress Dashboard** (inclui tabela de coorte quando há perfis)
+- CLI: `ctf dashboard build` and `ctf dashboard cohort`
+- UI: the **Progress Dashboard** tab (includes a cohort table when profiles are present)
 
-## Roadmap (evoluções opcionais)
+## Roadmap (optional improvements)
 
-Melhorias adicionais (ex. histórico temporal de validações, novos cortes) podem ser priorizadas em [ROADMAP.md](./ROADMAP.md); o read-model v1 (agregações por projeto, severidade, dificuldade, tag técnica, coorte) está implementado e testado (`dashboardBuilders.test.ts`, E2E publicados).
+Additional improvements (e.g., temporal validation history, new cuts) can be prioritized in [ROADMAP.md](./ROADMAP.md); the v1 read-model (aggregations by project, severity, difficulty, technical tag, cohort) is implemented and tested (`dashboardBuilders.test.ts`, published E2E).

@@ -1,9 +1,9 @@
-# Fronteiras entre módulos (actual)
+# Module boundaries (current)
 
 ## 1. `shared/contracts` (`@appsec/contracts`)
 
-**Pode:** tipos, Zod, helpers sem IO.  
-**Não pode:** importar `platform/`, `cli/`, `ui/`.
+**Can:** types, Zod, IO-free helpers.  
+**Cannot:** import `platform/`, `cli/`, `ui/`.
 
 ---
 
@@ -11,68 +11,68 @@
 
 ### `domain/`
 
-**Pode:** lógica pura (workshop steps, etc.).  
-**Não pode:** importar `infrastructure/` ou `cli/` / `ui/`.
+**Can:** pure logic (workshop steps, etc.).  
+**Cannot:** import `infrastructure/` or `cli/` / `ui/`.
 
 ### `application/` + `services/`
 
-**Pode:** orquestração de casos de uso; depende de `contracts`, `validation-runtime`, `scoring-engine`, `leaderboard-store`.  
-**Não pode:** importar `express` ou `commander`.
+**Can:** use case orchestration; depends on `contracts`, `validation-runtime`, `scoring-engine`, `leaderboard-store`.  
+**Cannot:** import `express` or `commander`.
 
 ### `infrastructure/`
 
-**Pode:** paths do repo, estado local, cópia de ficheiros, hash.
+**Can:** repo paths, local state, file copying, hashing.
 
 ---
 
 ## 3. `platform/validation-runtime` (`@appsec/validation-runtime`)
 
-**Pode:** executar validadores declarados pelos pacotes em `projects/challenges/`.  
-**Não pode:** calcular pontuação ou persistir estado do participante.
+**Can:** run validators declared by packages in `projects/challenges/`.  
+**Cannot:** compute scores or persist participant state.
 
 ---
 
 ## 4. `scoring/engine` (`@appsec/scoring-engine`)
 
-**Pode:** `calculateScore(manifest, report)`.  
-**Não pode:** ler workspace do participante nem importar `validation-runtime`.
+**Can:** `calculateScore(manifest, report)`.  
+**Cannot:** read the participant's workspace or import `validation-runtime`.
 
 ---
 
 ## 5. `platform/leaderboard-store` (`@appsec/leaderboard-store`)
 
-**Pode:** merge e persistência de `leaderboard.json`.  
-**Não pode:** inferir pass/fail do desafio (usa score já calculado).
+**Can:** merge and persist `leaderboard.json`.  
+**Cannot:** infer pass/fail of the challenge (uses the already-calculated score).
 
 ---
 
 ## 6. `cli/`
 
-**Pode:** Commander, stdio, exit codes.  
-**Não pode:** conter regra de validação; só chama `platform/core`.
+**Can:** Commander, stdio, exit codes.  
+**Cannot:** contain validation rules; only calls `platform/core`.
 
 ---
 
 ## 7. `ui/`
 
-**Pode:** Express em `127.0.0.1`, assets estáticos.  
-**Não pode:** duplicar serialização de evidence ou paths de workspace.
+**Can:** Express on `127.0.0.1`, static assets.  
+**Cannot:** duplicate evidence serialization or workspace paths.
 
 ---
 
 ## 8. `projects/challenges/*`
 
-Conteúdo versionado; não é pacote npm. Lido via paths em `platform/core`.
+Versioned content; not an npm package. Read via paths in `platform/core`.
 
 ---
 
-## Matriz rápida
+## Quick matrix
 
-| De → Para | contracts | platform/core | validation-runtime | scoring | leaderboard | cli/ui |
+| From → To | contracts | platform/core | validation-runtime | scoring | leaderboard | cli/ui |
 |-----------|-----------|---------------|-------------------|---------|-------------|--------|
 | contracts | — | ✗ | ✗ | ✗ | ✗ | ✗ |
-| platform/core | ✓ | interno | ✓ | ✓ | ✓ | ✗ |
-| validation-runtime | ✓ | ✗ | interno | ✗ | ✗ | ✗ |
-| scoring-engine | ✓ | ✗ | ✗ | interno | ✗ | ✗ |
-| leaderboard-store | ✓ | ✗ | ✗ | ✗ | interno | ✗ |
-| cli / ui | ✓ (opc.) | ✓ | ✗ | ✗ | ✗ | — |
+| platform/core | ✓ | internal | ✓ | ✓ | ✓ | ✗ |
+| validation-runtime | ✓ | ✗ | internal | ✗ | ✗ | ✗ |
+| scoring-engine | ✓ | ✗ | ✗ | internal | ✗ | ✗ |
+| leaderboard-store | ✓ | ✗ | ✗ | ✗ | internal | ✗ |
+| cli / ui | ✓ (opt.) | ✓ | ✗ | ✗ | ✗ | — |

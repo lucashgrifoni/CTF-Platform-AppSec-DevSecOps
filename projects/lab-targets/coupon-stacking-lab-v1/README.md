@@ -1,12 +1,12 @@
 # coupon-stacking-lab-v1
 
-Exemplo de **abuso de regra de negócio** em checkout: `priceAfterCouponsUnsafe` aceita **vários** códigos de cupão e **soma** os descontos sobre o subtotal **sem** tecto máximo, **sem** marcar cupões incompatíveis e **sem** impor uma única política server-side de combinação.
+Example of **abuse of rule of negocio** in checkout: `priceAfterCouponsUnsafe` accepts **varios** codes of coupon and **soma** the discounts about the subtotal **without** tecto maximum, **without** marcar coupons incompativeis and **without** imper a unique policy server-side of combination.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`business-logic-02`](../../challenges/business-logic-02/).
-- O trabalho principal permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`business-logic-02`](../../challenges/business-logic-02/).
+- The main work stays in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakPricing.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakPricing.js` — intentionally weak pattern for lab discussion.

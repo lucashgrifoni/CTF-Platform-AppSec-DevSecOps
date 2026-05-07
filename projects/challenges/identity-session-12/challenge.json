@@ -12,8 +12,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Evitar privilege escalation",
-    "Validar mapping e defaults"
+    "Avoid privilege escalation",
+    "Validate mapping and defaults"
   ],
   "validationType": "static_analysis",
   "validator": {

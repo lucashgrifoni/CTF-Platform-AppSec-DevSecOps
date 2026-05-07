@@ -1,13 +1,13 @@
-# Projects (catálogo e desafios)
+# Projects (catalog and challenges)
 
-| Pasta | Conteúdo |
+| Folder | Content |
 |-------|-----------|
-| `catalog/` | `master-challenge-matrix.json` — fonte de verdade do inventário. |
-| `challenges/` | Um directório por `challengeId` com starter, validator e docs. |
+| `catalog/` | `master-challenge-matrix.json` — source of truth for the inventory. |
+| `challenges/` | One directory per `challengeId` with starter, validator, and docs. |
 
-O código **alvo** completo de cada um dos 10 projetos da visão será acrescentado de forma incremental (ver [../docs/ROADMAP.md](../docs/ROADMAP.md)).
+The full **target** code for each of the 10 projects in the vision will be added incrementally (see [../docs/ROADMAP.md](../docs/ROADMAP.md)).
 
-## Convenção de IDs
+## ID convention
 
-- `kebab-case`, estáveis depois de publicados.
-- Evite renomear após participantes criarem workspaces locais.
+- `kebab-case`, stable after publication.
+- Avoid renaming after participants create local workspaces.

@@ -1,8 +1,8 @@
 const path = require("node:path");
 
 /**
- * Contrato recomendado (novo): retornar LabTestRunResult.
- * Mantém execução local, determinística e sem rede.
+ * Recommended (new) contract: return LabTestRunResult.
+ * Keeps execution local, deterministic, and offline.
  */
 module.exports.runLabTests = async function runLabTests({ workspacePath, manifest }) {
   const executedAt = new Date().toISOString();
@@ -19,10 +19,10 @@ module.exports.runLabTests = async function runLabTests({ workspacePath, manifes
   const cases = [
     {
       id: "starter-readme-present",
-      title: "Starter contém README.md",
+      title: "Starter contains README.md",
       ok: exists,
       severity: "low",
-      message: exists ? "README.md encontrado no workspace." : "README.md ausente no workspace.",
+      message: exists ? "README.md found in workspace." : "README.md missing in workspace.",
     },
   ];
 

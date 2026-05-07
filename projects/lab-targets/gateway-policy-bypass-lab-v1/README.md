@@ -1,12 +1,12 @@
 # gateway-policy-bypass-lab-v1
 
-Exemplo mínimo de **gateway sem guardrails**: existe um hook que deveria aplicar **policies** (rate limit, JWT, path allowlist, etc.), mas a decisão é **sempre** `allow` — o *policy pack* é ignorado.
+Minimal example of **gateway without guardrails**: existand the hook that deveria apply **policies** (runtil limit, JWT, path allowlist, etc.), but the decision is **always** `allow` — the *policy pack* is ignored.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`api-security-12`](../../challenges/api-security-12/).
-- A solução esperada articula-se no `starter/` desse desafio.
+- Supporting reading for challenge [`api-security-12`](../../challenges/api-security-12/).
+- The solution expected articula-if in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/gatewayPolicyStub.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/gatewayPolicyStub.js` — intentionally weak pattern for lab discussion.

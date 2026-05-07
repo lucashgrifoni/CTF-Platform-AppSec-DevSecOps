@@ -1,86 +1,86 @@
-# Design system leve — UI localhost (`ui/localhost-ui`)
+# Lightweight design system — localhost UI (`ui/localhost-ui`)
 
-Este documento descreve os **tokens e padrões visuais** da UI operacional local (HTML/CSS/JS vanilla). Não se aplica ao site `gitpage/`.
+This document describes the **tokens and visual patterns** of the local operations UI (vanilla HTML/CSS/JS). It does not apply to the `gitpage/` site.
 
-## Fonte de verdade no código
+## Source of truth in code
 
-- Tokens e componentes: `ui/localhost-ui/src/public/styles.css` (`:root` + classes utilitárias).
+- Tokens and components: `ui/localhost-ui/src/public/styles.css` (`:root` + utility classes).
 
-## Paleta de referência
+## Reference palette
 
-Base: ficheiro `Paleta_Cores_CTF_Plataform.png` (cores declaradas no projecto).
+Base: file `Paleta_Cores_CTF_Plataform.png` (colors declared in the project).
 
-| Token CSS | Hex | Uso |
+| CSS token | Hex | Usage |
 |-----------|-----|-----|
-| `--palette-ink` | `#001C24` | Fundos profundos, navegação, texto sobre claro derivado do tema |
-| `--palette-accent` | `#FE9402` | CTA primário, foco, destaques controlados |
-| `--palette-accent-hot` | `#FD5602` | Hover de CTA, avisos fortes |
-| `--palette-danger` | `#ED0106` | Erro, falha crítica, severidade máxima |
-| `--palette-earth` | `#7A3427` | Chips de contexto, severidade média, superfícies de apoio |
-| `--palette-rose` | `#D17A7A` | Badges neutros-quentes, categorias |
+| `--palette-ink` | `#001C24` | Deep backgrounds, navigation, theme-derived text on light surfaces |
+| `--palette-accent` | `#FE9402` | Primary CTA, focus, controlled highlights |
+| `--palette-accent-hot` | `#FD5602` | CTA hover, strong warnings |
+| `--palette-danger` | `#ED0106` | Error, critical failure, maximum severity |
+| `--palette-earth` | `#7A3427` | Context chips, medium severity, supporting surfaces |
+| `--palette-rose` | `#D17A7A` | Neutral-warm badges, categories |
 
-### Semântica funcional
+### Functional semantics
 
-- **Accent**: poucos elementos por vista; máximo de hierarquia sem saturar.
-- **Danger**: estados de erro de validação, checks FAILED, badges `critical`.
-- **Success** (`--color-success`): derivado para WCAG em feedback “OK” (verde técnico contido); documentado porque a paleta principal não inclui verde puro.
-- **Warning**: alinhado ao laranja forte (`--palette-accent-hot`) com fundos suaves.
+- **Accent**: few elements per view; maximum hierarchy without saturating.
+- **Danger**: validation error states, FAILED checks, `critical` badges.
+- **Success** (`--color-success`): derived for WCAG-friendly "OK" feedback (a contained technical green); documented because the main palette has no pure green.
+- **Warning**: aligned to the strong orange (`--palette-accent-hot`) with soft backgrounds.
 
-## Superfícies e texto
+## Surfaces and text
 
-- `--color-bg`, `--color-bg-subtle`: fundo da aplicação (cinza-azulado claro, legível com tinta escura).
-- `--color-surface`, `--color-surface-raised`, `--color-surface-dark`: cartões, project cards, blocos `pre`.
-- `--color-text`, `--color-text-muted`, `--color-text-inverse`: hierarquia de leitura.
+- `--color-bg`, `--color-bg-subtle`: application background (light blue-gray, legible with dark ink).
+- `--color-surface`, `--color-surface-raised`, `--color-surface-dark`: cards, project cards, `pre` blocks.
+- `--color-text`, `--color-text-muted`, `--color-text-inverse`: reading hierarchy.
 
-## Espaçamento
+## Spacing
 
-Escala `--space-1` … `--space-8` (múltiplos de 4px). Preferir estes valores em `padding`/`gap` novos.
+Scale `--space-1` … `--space-8` (multiples of 4px). Prefer these values for new `padding`/`gap`.
 
-## Raio e sombra
+## Radius and shadow
 
 - `--radius-sm` / `--radius-md` / `--radius-lg`
 - `--shadow-sm` / `--shadow-md` / `--shadow-lg`
 
-## Tipografia
+## Typography
 
 - Sans: `Inter` (fallback `system-ui`…).
-- Mono: stack `ui-monospace`… para IDs e JSON.
+- Mono: `ui-monospace`… stack for IDs and JSON.
 
-## Botões
+## Buttons
 
-Classes / elementos:
+Classes / elements:
 
-- `button.primary` — gradiente accent, texto escuro no estado normal; hover com mais contraste.
-- `button.secondary` — superfície clara, borda forte.
-- `button.ghost` — mínimo ruído.
-- `button.danger` — acção destrutiva (quando existir no produto).
-- `a.btn-link` — CTA inline em cartões (evita `<button>` dentro de estruturas de lista complexas).
+- `button.primary` — accent gradient, dark text in the normal state; hover with stronger contrast.
+- `button.secondary` — light surface, strong border.
+- `button.ghost` — minimum visual noise.
+- `button.danger` — destructive action (when present in the product).
+- `a.btn-link` — inline CTA in cards (avoids `<button>` inside complex list structures).
 
-Estados: `:hover`, `:focus-visible`, `:disabled` (opacidade reduzida).
+States: `:hover`, `:focus-visible`, `:disabled` (reduced opacity).
 
-## Cartões
+## Cards
 
-- `.card` — padrão claro.
-- `.card--muted`, `.card--emphasis`, `.card--flush` — variantes.
-- `.project-card` — tema escuro alinhado ao ink/accent (substitui o antigo menta).
+- `.card` — default light.
+- `.card--muted`, `.card--emphasis`, `.card--flush` — variants.
+- `.project-card` — dark theme aligned with ink/accent (replaces the previous mint).
 
-## Alertas
+## Alerts
 
 - `.alert`, `.alert--info`, `.alert--success`, `.alert--warning`, `.alert--danger`
-- Título: `.alert__title`
+- Title: `.alert__title`
 
 ## Badges
 
 - `.badge`, `.badge--accent`, `.badge--earth`, `.badge--danger`, `.badge--rose`, `.badge--ok`, `.badge--warn`
 
-## Formulários
+## Forms
 
 - `.field-label`, `.field-hint`, `.field-error`
-- `fieldset.filters-fieldset` + `legend.sr-only` para agrupar filtros sem ruído visual.
+- `fieldset.filters-fieldset` + `legend.sr-only` to group filters without visual noise.
 
-## Tabelas
+## Tables
 
-- Wrapper `.data-table-wrap` + `.data-table` — scroll horizontal em viewports estreitas.
+- Wrapper `.data-table-wrap` + `.data-table` — horizontal scroll on narrow viewports.
 
 ## Leaderboard
 
@@ -88,15 +88,15 @@ Estados: `:hover`, `:focus-visible`, `:disabled` (opacidade reduzida).
 
 ## Focus
 
-Anel: `outline` 2px `var(--color-focus-ring)` (accent), `outline-offset` 2px — aplicado a links, botões e controlos.
+Ring: `outline` 2px `var(--color-focus-ring)` (accent), `outline-offset` 2px — applied to links, buttons, and controls.
 
-## Exemplos de combinação
+## Combination examples
 
-1. **Topo + tabs**: ink no gradiente da topbar; linha inferior com transparência em accent.
-2. **Cartão de projeto**: fundo dark +.glyph em accent + bordo sutil accent.
-3. **Severidade critical**: badge `--danger`; high/warn com `--warn` / earth.
-4. **Sucesso de health check**: ícone textual com cor `--color-success`, não banner laranja.
+1. **Top + tabs**: ink in the topbar gradient; bottom line with transparent accent.
+2. **Project card**: dark background + accent glyph + subtle accent border.
+3. **Critical severity**: `--danger` badge; high/warn with `--warn` / earth.
+4. **Health check success**: textual icon with `--color-success`, not an orange banner.
 
-## Compatibilidade
+## Compatibility
 
-Uso moderado de `color-mix()` para variantes suaves (navegadores modernos). Em ambientes muito antigos, alguns estados podem degradar para cores sólidas aproximadas.
+Moderate use of `color-mix()` for soft variants (modern browsers). On very old environments, some states may degrade to approximate solid colors.

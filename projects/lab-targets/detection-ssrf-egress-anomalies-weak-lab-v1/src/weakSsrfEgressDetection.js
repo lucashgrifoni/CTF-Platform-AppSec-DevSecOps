@@ -1,5 +1,5 @@
 /**
- * Lab-only: sem detecção de SSRF e egress anomalies (educational).
+ * Lab-only: without SSRF and egress detection anomalies (educational).
  * Contrast with observability-09: log all egress, detect off-allowlist destinations, alert on anomalies.
  */
 

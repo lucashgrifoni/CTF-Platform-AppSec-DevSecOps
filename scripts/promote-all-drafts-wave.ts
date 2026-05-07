@@ -30,20 +30,20 @@ function toKeywords(title: string): string[] {
 function starterReadme(title: string): string {
   return `# ${title}
 
-Objetivo: reforçar prática defensiva deste desafio de forma local e reproduzível.
+Objective: reinforce the defensive practice of this challenge locally and reproducibly.
 
-## Evidência esperada
+## Expected evidence
 
-- Descrição objetiva do cenário e do risco.
-- Proposta de remediação concreta e verificável.
-- Estratégia de hardening com teste de regressão.
+- Objective description of the scenario and the risk.
+- Concrete and verifiable remediation proposal.
+- Hardening strategy with a regression test.
 `;
 }
 
 function validatorJs(challengeId: string, title: string): string {
   const keywords = toKeywords(title);
   const kwChecks = keywords
-    .map((k) => `if (!readme.includes(${JSON.stringify(k)})) findings.push({ code: "missing-keyword-${k}", message: "Starter deve mencionar '${k}' no contexto do desafio.", severity: "medium" });`)
+    .map((k) => `if (!readme.includes(${JSON.stringify(k)})) findings.push({ code: "missing-keyword-${k}", message: "Starter must mention '${k}' in the challenge context.", severity: "medium" });`)
     .join("\n  ");
   return `const fs = require("node:fs/promises");
 const path = require("node:path");
@@ -55,7 +55,7 @@ module.exports.validate = async function validate(workspacePath) {
   return {
     ok: findings.length === 0,
     findings,
-    evidenceHints: findings.length ? ["Atualize o starter README com contexto e mitigação do desafio."] : [],
+    evidenceHints: findings.length ? ["Update the starter README with the challenge context and mitigation."] : [],
     details: { challengeId: ${JSON.stringify(challengeId)}, check: "starter-readme-keywords" },
   };
 };
@@ -75,14 +75,14 @@ function validateSubmission({ bundle }) {
   if (!hasAny(bundle.evidence, kws)) {
     findings.push({
       code: "missing-evidence-topic",
-      message: "Evidência deve mencionar elementos centrais do desafio.",
+      message: "Evidence must mention core elements of the challenge.",
       severity: "medium",
     });
   }
   if (!hasAny(bundle.remediationProposal, ["remedia", "mitig", "validate", "hardening", "deny"])) {
     findings.push({
       code: "remediation-not-aligned",
-      message: "Remediação deve ser concreta e alinhada com mitigação defensiva.",
+      message: "Remediation must be concrete and aligned with defensive mitigation.",
       severity: "high",
     });
   }

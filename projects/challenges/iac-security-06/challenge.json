@@ -1,7 +1,7 @@
 {
   "id": "iac-security-06",
   "projectId": "iac-security",
-  "title": "Cloud logging: habilitar audit logs",
+  "title": "Cloud logging: enable audit logs",
   "category": "logging",
   "difficulty": "easy",
   "severity": "low",
@@ -12,8 +12,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Habilitar logs essenciais",
-    "Evitar PII em excesso"
+    "Enable essential logs",
+    "Avoid excessive PII"
   ],
   "validationType": "static_analysis",
   "validator": {

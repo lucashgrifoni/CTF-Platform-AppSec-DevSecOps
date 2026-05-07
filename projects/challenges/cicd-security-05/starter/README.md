@@ -1,13 +1,13 @@
 # Runner hardening baseline
 
-Objetivo: definir um **baseline** de **hardening** para **runners** de CI (isolamento, least privilege, superfície reduzida) e reduzir risco de escape ou movimento lateral.
+Objective: define a **hardening** **baseline** for CI **runners** (isolation, least privilege, reduced surface) and reduce the risk of escape or lateral movement.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto relacionado: `projects/lab-targets/ci-runner-weak-isolation-lab-v1/` (cenário de leitura; evidência e **baseline** continuam neste `starter/`).
+- Related project: `projects/lab-targets/ci-runner-weak-isolation-lab-v1/` (read-only scenario; evidence and **baseline** continue in this `starter/`).
 
-## Evidência esperada
+## Expected evidence
 
-- Descrição objetiva do cenário e do risco.
-- Proposta de remediação concreta e verificável.
-- Estratégia de **hardening** com teste de regressão (ex.: política de **runner** revisada e aplicada em pipeline de teste).
+- Objective description of the scenario and the risk.
+- Concrete and verifiable remediation proposal.
+- **Hardening** strategy with regression test (e.g., **runner** policy reviewed and applied in a test pipeline).

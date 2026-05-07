@@ -18,7 +18,7 @@ async function readProfiles(stateDir: string): Promise<Profile[]> {
   }
 }
 
-/** Read-model agregado (CLI/UI); determinístico para o mesmo estado + catálogo. */
+/** Aggregated read-model (CLI/UI); deterministic for the same state + catalog. */
 export async function buildDashboardAggregateForProfile(params: { profileId: string; stateDir?: string }): Promise<DashboardAggregate> {
   const stateDir = params.stateDir ?? getStateDir();
   const generatedAt = new Date().toISOString();
@@ -35,7 +35,7 @@ export async function buildDashboardAggregateForProfile(params: { profileId: str
   });
 }
 
-/** Visão de coorte (workshop): deriva comparações de todos os perfis locais. */
+/** Cohort view (workshop): derives comparisons across all local profiles. */
 export async function buildDashboardCohortView(params?: { stateDir?: string }): Promise<DashboardCohortView> {
   const stateDir = params?.stateDir ?? getStateDir();
   const generatedAt = new Date().toISOString();

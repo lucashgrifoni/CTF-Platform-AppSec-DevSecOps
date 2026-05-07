@@ -1,12 +1,12 @@
 # oauth-redirect-prefix-only-lab-v1
 
-Exemplo de **allowlist fraca** em OAuth: `redirect_uri` é tratado como válido quando **começa com** uma string de configuração (prefixo), **sem** parsing RFC 3986 nem igualdade exacta com entradas registadas. Isso pode aceitar URIs de atacante que partilham o prefixo mas **não** estão na allowlist real.
+Example of **allowlist weak** in OAuth: `redirect_uri` is treated as valid when **comeca with** a string of configuration (prefixed), **without** parsing RFC 3986 or igualdade exact with inputs logged. That can acceptsr URIs of attacker that partilham the prefixed but **not** are in the allowlist real.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`identity-session-08`](../../challenges/identity-session-08/).
-- O trabalho principal permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`identity-session-08`](../../challenges/identity-session-08/).
+- The main work stays in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakRedirectAllowlist.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakRedirectAllowlist.js` — intentionally weak pattern for lab discussion.

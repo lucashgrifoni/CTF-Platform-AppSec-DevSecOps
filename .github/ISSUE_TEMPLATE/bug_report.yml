@@ -1,5 +1,5 @@
 name: Bug report
-description: Reporte um defeito reprodutível na plataforma (CLI, UI, core, desafios ou CI).
+description: Report a reproducible defect in the platform (CLI, UI, core, challenges, or CI).
 title: "[bug]: "
 labels:
   - bug
@@ -8,86 +8,86 @@ body:
   - type: markdown
     attributes:
       value: |
-        Obrigado por reportar. Antes de continuar, confirme:
-        - **NÃO** use este formulário para vulnerabilidades de segurança — siga `SECURITY.md`.
-        - Pesquise issues existentes para evitar duplicados.
+        Thanks for reporting. Before proceeding, please confirm:
+        - **DO NOT** use this form for security vulnerabilities — follow `SECURITY.md`.
+        - Search existing issues to avoid duplicates.
   - type: input
     id: version
     attributes:
-      label: Versão
-      description: Saída de `npm run ctf -- --version` ou tag do Git usada.
+      label: Version
+      description: Output of `npm run ctf -- --version` or the Git tag in use.
       placeholder: "3.1.0"
     validations:
       required: true
   - type: dropdown
     id: area
     attributes:
-      label: Área afetada
+      label: Affected area
       multiple: true
       options:
         - CLI
-        - UI localhost
-        - Core / validação
-        - Catálogo / desafio específico
+        - Localhost UI
+        - Core / validation
+        - Catalog / specific challenge
         - Policy packs
         - CI/CD
-        - Documentação
-        - Outro
+        - Documentation
+        - Other
     validations:
       required: true
   - type: input
     id: os
     attributes:
-      label: Sistema operativo
+      label: Operating system
       placeholder: "Windows 11 Pro 23H2 / macOS 15.2 / Ubuntu 24.04"
     validations:
       required: true
   - type: input
     id: node
     attributes:
-      label: Versão do Node.js
-      description: Saída de `node --version`.
+      label: Node.js version
+      description: Output of `node --version`.
       placeholder: "v22.11.0"
     validations:
       required: true
   - type: textarea
     id: reproduction
     attributes:
-      label: Passos para reproduzir
-      description: Sequência mínima que expõe o problema.
+      label: Steps to reproduce
+      description: Minimal sequence that exposes the problem.
       placeholder: |
         1. `npm install`
         2. `npm run ctf -- challenge start fix-path-traversal-01`
         3. `npm run ctf -- challenge validate fix-path-traversal-01`
-        4. Observar erro ...
+        4. Observe error ...
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: Comportamento esperado
+      label: Expected behavior
     validations:
       required: true
   - type: textarea
     id: actual
     attributes:
-      label: Comportamento observado
-      description: Inclua mensagem de erro, stack trace relevante, ou screenshot se for UI.
+      label: Observed behavior
+      description: Include error message, relevant stack trace, or a screenshot if it is UI.
     validations:
       required: true
   - type: textarea
     id: context
     attributes:
-      label: Contexto adicional
-      description: Configuração atípica, variáveis de ambiente relevantes (sem secrets), logs.
+      label: Additional context
+      description: Atypical configuration, relevant environment variables (no secrets), logs.
     validations:
       required: false
   - type: checkboxes
     id: confirmations
     attributes:
-      label: Confirmações
+      label: Confirmations
       options:
-        - label: Pesquisei issues existentes antes de abrir
+        - label: I searched existing issues before opening
           required: true
-        - label: Este não é um reporte de vulnerabilidade (usaria SECURITY.md se fosse)
+        - label: This is not a vulnerability report (I would use SECURITY.md if it were)
           required: true

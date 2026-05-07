@@ -1,12 +1,12 @@
 # log-redaction-secrets-pii-weak-lab-v1
 
-Cenário **lab-only**: **log**ger sem **redaction** de **secrets** e **PII** — tokens, passwords e dados pessoais em texto claro nos logs.
+Scenario **lab-only**: **log**ger without **redaction** of **secrets** and **PII** — tokens, passwords and data pessoais in text clear in the logs.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`observability-01`](../../challenges/observability-01/).
-- A **remediação** e o texto de entrega ficam no `starter/` desse desafio.
+- Supporting reading for challenge [`observability-01`](../../challenges/observability-01/).
+- The **remediation** and the delivery text stay in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakLogRedaction.js` — baseline intencionalmente fraco para discussão.
+- `src/weakLogRedaction.js` — baseline intentionally weak for discussion.

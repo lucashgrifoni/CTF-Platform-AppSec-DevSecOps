@@ -10,15 +10,15 @@ function runLabTests({ workspacePath }) {
   } catch {
     return {
       ok: false,
-      findings: [{ code: "missing-file", message: `Não foi possível ler ${target}.`, severity: "high" }],
+      findings: [{ code: "missing-file", message: `Could not read ${target}.`, severity: "high" }],
     };
   }
 
   if (/permissions:\s*write-all/i.test(raw) || /contents:\s*write/i.test(raw)) {
-    findings.push({ code: "lab-permissions", message: "Permissões excessivas ainda presentes.", severity: "high" });
+    findings.push({ code: "lab-permissions", message: "Excessive permissions still present.", severity: "high" });
   }
   if (/secrets\./i.test(raw) && /echo/i.test(raw)) {
-    findings.push({ code: "lab-secrets-echo", message: "Secrets ainda são referenciados em logs/echo.", severity: "critical" });
+    findings.push({ code: "lab-secrets-echo", message: "Secrets are still referenced in logs/echo.", severity: "critical" });
   }
 
   return { ok: findings.length === 0, findings };

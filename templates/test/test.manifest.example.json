@@ -3,5 +3,5 @@
   "command": "node ./scripts/run-lab-tests.mjs",
   "workdir_relative_to_challenge": ".",
   "timeout_ms": 60000,
-  "notes": "Exemplo apenas — comando não existe até ser implementado no pacote."
+  "notes": "Example only — command does not exist until implemented in the package."
 }

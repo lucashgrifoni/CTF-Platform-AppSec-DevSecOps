@@ -9,8 +9,8 @@ function validate(workspacePath) {
   } catch {
     return {
       ok: false,
-      findings: [{ code: "missing-file", message: `Arquivo ausente no workspace: ${target}`, severity: "high" }],
-      evidenceHints: ["Inicie o challenge para copiar o starter para o workspace."],
+      findings: [{ code: "missing-file", message: `File missing in workspace: ${target}`, severity: "high" }],
+      evidenceHints: ["Start the challenge to copy the starter into the workspace."],
     };
   }
 
@@ -18,7 +18,7 @@ function validate(workspacePath) {
   if (raw.includes("0.0.0.0/0") || raw.includes("::/0")) {
     findings.push({
       code: "open-ingress",
-      message: "Ingress aberto detectado (0.0.0.0/0 ou ::/0). Restrinja CIDR conforme o cenário.",
+      message: "Open ingress detected (0.0.0.0/0 or ::/0). Restrict CIDR according to the scenario.",
       severity: "high",
     });
   }
@@ -26,7 +26,7 @@ function validate(workspacePath) {
   return {
     ok: findings.length === 0,
     findings,
-    evidenceHints: ["Evite exposição ampla; aplique least privilege em CIDRs e portas."],
+    evidenceHints: ["Avoid broad exposure; apply least privilege to CIDRs and ports."],
   };
 }
 

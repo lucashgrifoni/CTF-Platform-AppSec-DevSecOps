@@ -1,12 +1,12 @@
 # debit-check-then-act-race-lab-v1
 
-Exemplo de **condição de corrida** em lógica financeira: `tryDebitUnsafe` implementa **ler → validar → escrever** em passos separados. Com pedidos paralelos, dois fluxos podem observar saldo suficiente **antes** de qualquer escrita — **double spend** até o modelo ser tornado atómico (BD transaccional, optimistic locking, idempotency keys, etc.).
+Example of **race condition** in financial logic: `tryDebitUnsafe` implements **read → validate → write** in separate steps. With orders parallel, two flows can observe sufficient balance **before** of any write — **double spend** until the model becomes atomic (transactional DB, optimistic locking, idempotency keys, etc.).
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`business-logic-01`](../../challenges/business-logic-01/).
-- O trabalho principal permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`business-logic-01`](../../challenges/business-logic-01/).
+- The main work stays in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakDebit.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakDebit.js` — intentionally weak pattern for lab discussion.

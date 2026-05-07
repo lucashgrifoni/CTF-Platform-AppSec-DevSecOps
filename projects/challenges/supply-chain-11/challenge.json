@@ -12,8 +12,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Definir checklist",
-    "Aplicar revisão proporcional"
+    "Define checklist",
+    "Apply proportional review"
   ],
   "validationType": "static_analysis",
   "validator": {

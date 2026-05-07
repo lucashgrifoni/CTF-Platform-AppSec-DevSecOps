@@ -9,7 +9,7 @@ function validateSubmission({ bundle }) {
   if (!hasAny(bundle.evidence, ["securitycontext", "runasnonroot", "privileged", "kubernetes"])) {
     findings.push({
       code: "missing-evidence-topic",
-      message: "Evidência deve mencionar securityContext e as flags principais.",
+      message: "Evidence must mention securityContext and the main flags.",
       severity: "medium",
     });
   }
@@ -17,7 +17,7 @@ function validateSubmission({ bundle }) {
   if (!hasAny(bundle.rootCauseExplanation, ["default", "privilege", "escalation", "non-root"])) {
     findings.push({
       code: "root-cause-not-aligned",
-      message: "Causa raiz deve explicar por que defaults inseguros aumentam risco (privileged/escalation/root).",
+      message: "Root cause must explain why insecure defaults increase risk (privileged/escalation/root).",
       severity: "high",
     });
   }
@@ -25,7 +25,7 @@ function validateSubmission({ bundle }) {
   if (!hasAny(bundle.remediationProposal, ["runasnonroot", "allowprivilegeescalation", "privileged"])) {
     findings.push({
       code: "remediation-not-aligned",
-      message: "Remediação deve citar as três flags (runAsNonRoot, allowPrivilegeEscalation, privileged).",
+      message: "Remediation must cite the three flags (runAsNonRoot, allowPrivilegeEscalation, privileged).",
       severity: "high",
     });
   }
@@ -33,7 +33,7 @@ function validateSubmission({ bundle }) {
   if (!hasAny(bundle.hardeningProposal, ["policy", "admission", "gate", "scan"])) {
     findings.push({
       code: "hardening-not-aligned",
-      message: "Hardening deve mencionar policies/admission controls e gates para manifests.",
+      message: "Hardening must mention policies/admission controls and gates for manifests.",
       severity: "low",
     });
   }

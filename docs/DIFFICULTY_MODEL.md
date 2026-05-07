@@ -1,20 +1,20 @@
-# Modelo de dificuldade
+# Difficulty model
 
-## Valores no contrato
+## Contract values
 
-Cada desafio no catálogo inclui `difficulty` com um de:
+Each challenge in the catalog includes `difficulty` with one of:
 
-| Valor | Significado pedagógico |
+| Value | Pedagogical meaning |
 |-------|-------------------------|
-| `easy` | Conceito focal; poucos ficheiros; remediação directa. |
-| `medium` | Interação entre componentes ou mais passos de análise. |
-| `advanced` | Cenários mais amplos ou trade-offs (ainda em âmbito lab). |
+| `easy` | Focal concept; few files; direct remediation. |
+| `medium` | Interaction between components or more analysis steps. |
+| `advanced` | Broader scenarios or trade-offs (still within lab scope). |
 
-## Uso
+## Usage
 
-- **Metadados** para filtros, dashboards e progressão sugerida.
-- **Scoring:** o motor pode aplicar multiplicador por dificuldade (implementação actual em `scoring/engine`; ver [SCORING_MODEL.md](./SCORING_MODEL.md)).
+- **Metadata** for filters, dashboards, and suggested progression.
+- **Scoring:** the engine may apply a difficulty multiplier (current implementation in `scoring/engine`; see [SCORING_MODEL.md](./SCORING_MODEL.md)).
 
-## Distribuição planeada (visão)
+## Planned distribution (vision)
 
-Por projeto-alvo, a visão fala em **3 easy / 4 medium / 3 advanced** por conjunto de 12 desafios; o repositório **ainda não** contém todos esses desafios — ver [ROADMAP.md](./ROADMAP.md).
+Per target project, the vision calls for **3 easy / 4 medium / 3 advanced** in each set of 12 challenges; the repository **does not yet** contain all of those challenges — see [ROADMAP.md](./ROADMAP.md).

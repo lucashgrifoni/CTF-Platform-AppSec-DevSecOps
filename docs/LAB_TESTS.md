@@ -1,36 +1,36 @@
 # Lab-only executable tests
 
-Objetivo: testes executáveis locais para:
+Goal: locally executable tests to:
 
-- validar fixes
-- validar hardening
-- verificar conformidade mínima
-- reduzir risco de regressão
+- validate fixes
+- validate hardening
+- check minimum compliance
+- reduce regression risk
 
-## Contrato (challenge package)
+## Contract (challenge package)
 
-Em `projects/challenges/<challengeId>/lab-tests/run.js` (CommonJS), exporte:
+In `projects/challenges/<challengeId>/lab-tests/run.js` (CommonJS), export:
 
 - `runLabTests({ workspacePath, bundle?, manifest })`
 
-Pode retornar:
+It can return:
 
-1) **Novo contrato (preferido)**: `LabTestRunResult` (ver `shared/contracts/src/lab-tests.ts`)
-2) **Legacy** (compatível): `{ ok: boolean, findings: Array<{code,message,severity}> }`
+1) **New contract (preferred)**: `LabTestRunResult` (see `shared/contracts/src/lab-tests.ts`)
+2) **Legacy** (compatible): `{ ok: boolean, findings: Array<{code,message,severity}> }`
 
-> Regra de evolução: para **novos challenges**, use apenas o contrato novo (`LabTestRunResult`).
-> O formato legacy é mantido temporariamente apenas para compatibilidade com pacotes já existentes.
+> Evolution rule: for **new challenges**, use only the new contract (`LabTestRunResult`).
+> The legacy format is kept temporarily only for compatibility with already-existing packages.
 
-## Runner reutilizável
+## Reusable runner
 
-`@appsec/lab-tests-runtime` (`platform/lab-tests-runtime`) carrega e normaliza o resultado:
+`@appsec/lab-tests-runtime` (`platform/lab-tests-runtime`) loads and normalizes the result:
 
-- converte legacy → `LabTestRunResult`
-- output determinístico e estruturado
+- converts legacy → `LabTestRunResult`
+- deterministic, structured output
 
-### Modos de execução
+### Execution modes
 
-**Modo padrão (mesmo processo):**
+**Default mode (same process):**
 
 ```typescript
 const result = await runChallengeLabTests({
@@ -40,7 +40,7 @@ const result = await runChallengeLabTests({
 });
 ```
 
-**Modo isolado (processo filho — recomendado para testes não-confiáveis):**
+**Isolated mode (child process — recommended for untrusted tests):**
 
 ```typescript
 const result = await runChallengeLabTests({
@@ -48,48 +48,48 @@ const result = await runChallengeLabTests({
   challengePackagePath,
   workspacePath,
   isolated: true,
-  timeoutMs: 30_000, // padrão: 30s
+  timeoutMs: 30_000, // default: 30s
 });
 ```
 
-## Sandbox (modo `isolated: true`)
+## Sandbox (`isolated: true` mode)
 
-Quando `isolated: true`, o runner executa o `run.js` num **processo filho** com:
+When `isolated: true`, the runner executes `run.js` in a **child process** with:
 
-- **Processo separado** — crash ou saída inesperada não afecta o processo pai
-- **Stdin fechado** — sem leitura de input interactivo
-- **Ambiente de variáveis limpo** — apenas `PATH`, `HOME` e `WORKSPACE_PATH` são herdados; credenciais e secrets do ambiente pai não são expostos
-- **Timeout forçado** (`SIGKILL` ao atingir `timeoutMs`) — padrão 30 segundos
-- **Stdout limitado** a 512 KB — previne uso excessivo de memória com output gigante
-- **Ficheiros temporários** limpos após execução (success ou falha)
+- **Separate process** — a crash or unexpected exit does not affect the parent process
+- **stdin closed** — no interactive input
+- **Clean environment variables** — only `PATH`, `HOME`, and `WORKSPACE_PATH` are inherited; credentials and secrets from the parent environment are not exposed
+- **Forced timeout** (`SIGKILL` when `timeoutMs` is reached) — default 30 seconds
+- **Stdout limited** to 512 KB — prevents excessive memory use from huge output
+- **Temporary files** are cleaned up after execution (success or failure)
 
-### Requisitos por SO
+### Per-OS requirements
 
-| SO | Requisito |
+| OS | Requirement |
 |----|-----------|
-| Linux / macOS | Node.js 18+ (sem dependências externas) |
-| Windows | Node.js 18+ (sem dependências externas) |
+| Linux / macOS | Node.js 18+ (no external dependencies) |
+| Windows | Node.js 18+ (no external dependencies) |
 
-O modo isolado usa apenas APIs nativas do Node (`child_process.spawn`, `fs`, `os.tmpdir`), sem depender de Docker, WSL, ou sandbox de SO específico.
+Isolated mode uses only native Node APIs (`child_process.spawn`, `fs`, `os.tmpdir`), with no dependency on Docker, WSL, or any OS-specific sandbox.
 
-> **Limitação conhecida:** O sandbox protege contra crashes e timeouts, mas **não** isola acessos ao filesystem nem ao sistema de rede. O code de `run.js` pode ler ficheiros fora do `workspacePath`. Use apenas com código de confiança (pacotes do repositório).
+> **Known limitation:** the sandbox protects against crashes and timeouts, but does **not** isolate filesystem or network access. The code in `run.js` can read files outside `workspacePath`. Use only with trusted code (packages from this repository).
 
-## Execução
+## Execution
 
-- **CLI**: `npm run ctf -- lab-tests run [filtros...]`
-- **Pipeline de validação**: fase `executableTest` do `ValidationResult` (camadas)
-- **Workshop**: usa o mesmo workspace; pode ser chamado pela CLI com o perfil ativo
+- **CLI**: `npm run ctf -- lab-tests run [filters...]`
+- **Validation pipeline**: the `executableTest` phase of the layered `ValidationResult`
+- **Workshop**: uses the same workspace; can be invoked from the CLI with the active profile
 
-## Regras de segurança (lab-only)
+## Security rules (lab-only)
 
-- sem rede
-- sem cloud/contas reais
-- sem depender de sistemas de produção
-- evitar shell; prefira APIs Node e inspeção local do workspace
+- no network
+- no real cloud/accounts
+- no dependency on production systems
+- avoid the shell; prefer Node APIs and local workspace inspection
 
-## Como adicionar um novo teste
+## How to add a new test
 
-1. Crie `lab-tests/run.js` no package do desafio.
-2. Implemente checks pequenos e focados (casos).
-3. Retorne `LabTestRunResult` com casos explícitos, severidade e mensagens educativas.
-4. Mantenha determinismo (sem random, sem tempo, sem rede).
+1. Create `lab-tests/run.js` in the challenge package.
+2. Implement small, focused checks (cases).
+3. Return a `LabTestRunResult` with explicit cases, severity, and educational messages.
+4. Keep determinism (no randomness, no time, no network).

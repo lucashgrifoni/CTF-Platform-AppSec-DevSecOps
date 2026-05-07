@@ -1,12 +1,12 @@
 # incident-timeline-audit-correlation-weak-lab-v1
 
-Cenário **lab-only**: logs de **incident** sem **audit** **correlation** — impossível reconstruir **timeline** completa de um ataque.
+Scenario **lab-only**: logs of **incident** without **audit** **correlation** — impossible to reconstruct **timeline** complete of an attack.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`observability-10`](../../challenges/observability-10/).
-- A **remediação** e o texto de entrega ficam no `starter/` desse desafio.
+- Supporting reading for challenge [`observability-10`](../../challenges/observability-10/).
+- The **remediation** and the delivery text stay in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakIncidentTimeline.js` — baseline intencionalmente fraco para discussão.
+- `src/weakIncidentTimeline.js` — baseline intentionally weak for discussion.

@@ -12,8 +12,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Desabilitar automount",
-    "Aplicar SA dedicada por workload"
+    "Disable automount",
+    "Apply a dedicated SA per workload"
   ],
   "validationType": "static_analysis",
   "validator": {

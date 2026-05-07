@@ -1,13 +1,13 @@
-# Encryption at rest: obrigatoriedade
+# Encryption at rest: required by policy
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto relacionado: `projects/lab-targets/encryption-at-rest-disabled-weak-lab-v1/` (baseline fraco; o trabalho escrito e a **remediação** ficam neste pacote).
+- Related project: `projects/lab-targets/encryption-at-rest-disabled-weak-lab-v1/` (weak baseline; written work and **remediation** stay in this package).
 
-Objetivo: reforçar prática defensiva deste desafio de forma local e reproduzível.
+Objective: reinforce the defensive practice for this challenge locally and reproducibly.
 
-## Evidência esperada
+## Expected evidence
 
-- Descrição objetiva do cenário e do risco.
-- Proposta de **remediação** concreta e verificável (inclua **mitigação**: SSE/KMS, **validate** em pipeline).
-- Estratégia de **hardening** com teste de regressão; considere políticas **deny** para dados sem cifra em **rest**.
+- Objective description of the scenario and the risk.
+- Concrete and verifiable **remediation** proposal (include **mitigation**: SSE/KMS, **validate** in pipeline).
+- **Hardening** strategy with regression test; consider **deny** policies for unencrypted data at **rest**.

@@ -1,27 +1,27 @@
-# Modo workshop
+# Workshop mode
 
-## Princípio
+## Principle
 
-O workshop **não** duplica a lógica do core. Orquestra passos pedagógicos que chamam os **mesmos** serviços de aplicação que a CLI (`bootstrap`, `start`, `validate`, `submit`).
+The workshop **does not** duplicate core logic. It orchestrates pedagogical steps that call the **same** application services as the CLI (`bootstrap`, `start`, `validate`, `submit`).
 
-## Passos (modelo conceptual)
+## Steps (conceptual model)
 
-| Passo | Descrição | Operação típica |
+| Step | Description | Typical operation |
 |-------|-----------|-----------------|
-| `plan` | Leitura do enunciado e plano de evidências | (UX; sem estado obrigatório no core hoje) |
-| `workspace` | Starter disponível após `start` | `start <challengeId>` |
-| `validate` | Relatório guardado em `progress.json` | `validate <challengeId>` |
-| `submit` | Evidence bundle + leaderboard | `submit …` quando disponível |
+| `plan` | Read the brief and plan evidence | (UX; no required core state today) |
+| `workspace` | Starter is available after `start` | `start <challengeId>` |
+| `validate` | Report stored in `progress.json` | `validate <challengeId>` |
+| `submit` | Evidence bundle + leaderboard | `submit …` when available |
 
-O campo `workshopStep` em `shared/contracts` reflecte o último passo alcançado; a UI pode mostrar o mesmo estado via API.
+The `workshopStep` field in `shared/contracts` reflects the last step reached; the UI can show the same state via the API.
 
-## Instrutor
+## Instructor
 
-Ver [INSTRUCTOR_GUIDE.md](./INSTRUCTOR_GUIDE.md). Não forkar repositório só para "modo workshop"; usar flags/estado em `platform/core` conforme evolução.
+See [INSTRUCTOR_GUIDE.md](./INSTRUCTOR_GUIDE.md). Do not fork the repository just for "workshop mode"; use flags/state in `platform/core` as it evolves.
 
-## Tracks, coorte e export
+## Tracks, cohort, and export
 
-Além de `init/status`, o modo workshop suporta orquestração local por tracks:
+In addition to `init/status`, workshop mode supports local orchestration by tracks:
 
 ```bash
 npm run ctf -- workshop tracks create --id ws-api --title "API Focus" --project api-security-fundamentals --severity high
@@ -30,81 +30,81 @@ npm run ctf -- workshop status-cohort
 npm run ctf -- workshop export --out workshop/ws-api.json
 ```
 
-- `tracks create`: define subconjunto por filtros (`project`, `difficulty`, `severity`, `status`, `tag`) e/ou `--challenge`.
-- `status-cohort`: agrega progresso local para comparação de participantes.
-- `export`: grava resultado local em `APPSEC_CTF_HOME/exports` (guardrail de segurança local).
+- `tracks create`: defines a subset by filters (`project`, `difficulty`, `severity`, `status`, `tag`) and/or `--challenge`.
+- `status-cohort`: aggregates local progress for participant comparison.
+- `export`: writes the local result to `APPSEC_CTF_HOME/exports` (local security guardrail).
 
-## Workshop sequencial por projecto (checkpoints)
+## Sequential per-project workshop (checkpoints)
 
-Permite percorrer todos os desafios de um projecto em sequência — checkpoint a checkpoint — sem fork do core.
+Lets a participant walk through every challenge of a project sequentially — checkpoint by checkpoint — without forking the core.
 
-### Fluxo
+### Flow
 
 ```
-workshop start <projectId>   →  prepara sessão no checkpoint 1
-ctf challenge start <id>     →  prepara workspace do desafio actual
-ctf challenge validate <id>  →  valida e avança internamente
-workshop next <projectId>    →  move para o checkpoint seguinte
-workshop project-status      →  mostra progresso de todos os projectos
+workshop start <projectId>   →  prepares the session at checkpoint 1
+ctf challenge start <id>     →  prepares the workspace for the current challenge
+ctf challenge validate <id>  →  validates and advances internally
+workshop next <projectId>    →  moves to the next checkpoint
+workshop project-status      →  shows progress for every project
 ```
 
-### Comandos
+### Commands
 
-**Iniciar workshop de projecto:**
+**Start a project workshop:**
 ```bash
 npm run ctf -- workshop start api-security-fundamentals
 # Output:
-# Workshop iniciado para projecto: api-security-fundamentals
+# Workshop started for project: api-security-fundamentals
 # Checkpoint 1/12: api-security-01
-# Use "ctf challenge start api-security-01" para preparar o workspace.
+# Use "ctf challenge start api-security-01" to prepare the workspace.
 ```
 
-**Avançar para o próximo checkpoint:**
+**Advance to the next checkpoint:**
 ```bash
 npm run ctf -- workshop next api-security-fundamentals
 # Output:
 # Checkpoint 2/12: api-security-02
-# Use "ctf challenge start api-security-02" para preparar o workspace.
+# Use "ctf challenge start api-security-02" to prepare the workspace.
 ```
 
-**Ver estado do workshop de projecto:**
+**View project workshop status:**
 ```bash
-# Estado de um projecto específico:
+# Status for a specific project:
 npm run ctf -- workshop project-status api-security-fundamentals
 
-# Todos os projectos com sessão activa:
+# All projects with an active session:
 npm run ctf -- workshop project-status
 ```
 
-### API da UI (endpoints de projecto)
+### UI API (project endpoints)
 
 ```
 GET /api/workshop/project/sessions
-  → Lista todas as sessões de projecto do perfil activo
+  → Lists all project sessions for the active profile
 
 GET /api/workshop/project/:projectId/status
-  → Estado detalhado: checkpoint actual, progresso N/total, completado?
+  → Detailed status: current checkpoint, N/total progress, completed?
 ```
 
-### Contrato de estado
+### State contract
 
-`WorkshopProjectSession` (em `shared/contracts/src/workshop.ts`):
+`WorkshopProjectSession` (in `shared/contracts/src/workshop.ts`):
 
 ```typescript
 {
   sessionId: string;          // "<profileId>::project::<projectId>"
   profileId: string;
   projectId: string;
-  checkpoints: string[];      // challengeIds em ordem, derivados do catálogo
-  currentIndex: number;       // índice 0-based do checkpoint actual
+  checkpoints: string[];      // challengeIds in order, derived from the catalog
+  currentIndex: number;       // 0-based index of the current checkpoint
   startedAt: string;          // ISO date
   updatedAt: string;
 }
 ```
 
-### Garantias de arquitectura
+### Architectural guarantees
 
-- Zero fork do core: usa apenas `queryCatalogShow` + `jsonFileStore` + schemas Zod existentes
-- Sessão persistida em `APPSEC_CTF_HOME/workshop-project-sessions.json`
-- Reinício idempotente: `workshop start <projectId>` repõe o índice a 0 se já existir sessão
-- Checkpoints são os challengeIds do projecto, ordenados lexicograficamente (ordem natural por id)
+- Zero core forks: uses only `queryCatalogShow` + `jsonFileStore` + existing Zod schemas
+- Session persisted to `APPSEC_CTF_HOME/workshop-project-sessions.json`
+- Idempotent restart: `workshop start <projectId>` resets the index to 0 if a session already exists
+- Checkpoints are the project's challengeIds, sorted lexicographically (natural id order)

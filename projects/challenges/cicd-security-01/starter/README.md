@@ -1,13 +1,13 @@
 # Pipeline permissions: least privilege
 
-Objetivo: aplicar **least** **privilege** na **pipeline** de CI/CD: **permissions** explícitas e mínimas por job, evitando tokens ou scopes largos “por conveniência”.
+Objective: apply **least** **privilege** in the CI/CD **pipeline**: explicit and minimum **permissions** per job, avoiding broad tokens or scopes "for convenience".
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto alvo relacionado: `projects/lab-targets/workflow-token-overprivileged-lab-v1/` (cenário de leitura; o trabalho principal permanece no `starter/`).
+- Related target project: `projects/lab-targets/workflow-token-overprivileged-lab-v1/` (read-only scenario; the main work remains in `starter/`).
 
-## Evidência esperada
+## Expected evidence
 
-- Inventário de jobs e **permissions** reais vs necessárias.
-- Política de `GITHUB_TOKEN` (read-only por defeito quando possível) e PATs com scope mínimo.
-- Teste ou revisão que falha quando novos scopes **privilege** são adicionados sem justificação.
+- Inventory of jobs and actual **permissions** vs. needed ones.
+- `GITHUB_TOKEN` policy (read-only by default whenever possible) and PATs with minimum scope.
+- Test or review that fails when new **privilege** scopes are added without justification.

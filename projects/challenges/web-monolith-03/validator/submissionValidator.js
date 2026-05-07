@@ -5,8 +5,8 @@ function hasAny(text, words) {
 
 function validateSubmission({ bundle }) {
   const findings = [];
-  if (!hasAny(bundle.evidence, ["xss", "reflected", "payload", "output"])) findings.push({ code: "missing-evidence-topic", message: "Evidência deve mencionar reflected XSS e payload de reprodução.", severity: "medium" });
-  if (!hasAny(bundle.remediationProposal, ["escape", "encoding", "context"])) findings.push({ code: "remediation-not-aligned", message: "Remediação deve citar encoding/escape por contexto.", severity: "high" });
+  if (!hasAny(bundle.evidence, ["xss", "reflected", "payload", "output"])) findings.push({ code: "missing-evidence-topic", message: "Evidence must mention reflected XSS and a reproduction payload.", severity: "medium" });
+  if (!hasAny(bundle.remediationProposal, ["escape", "encoding", "context"])) findings.push({ code: "remediation-not-aligned", message: "Remediation must cite context-aware encoding/escape.", severity: "high" });
   return { ok: findings.length === 0, findings, evidenceHints: [] };
 }
 

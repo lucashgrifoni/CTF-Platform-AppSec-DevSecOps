@@ -1,7 +1,7 @@
 {
   "id": "my-challenge-id",
   "projectId": "my-project-id",
-  "title": "Título do desafio (defensivo)",
+  "title": "Challenge title (defensive)",
   "difficulty": "easy",
   "severity": "medium",
   "tags": ["appsec", "lab-only"],

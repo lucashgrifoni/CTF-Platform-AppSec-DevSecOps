@@ -1,13 +1,13 @@
 # Inventory abuse: oversell prevention
 
-Objetivo: impedir **abuse** de **inventory** que leva a **oversell** (vender stock inexistente) e documentar **prevention** com operações atómicas (transacção, lock, fila).
+Objective: prevent **inventory** **abuse** that leads to **oversell** (selling non-existent stock) and document **prevention** with atomic operations (transaction, lock, queue).
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto alvo relacionado: `projects/lab-targets/inventory-oversell-check-then-act-lab-v1/` (cenário de leitura; o trabalho principal permanece no `starter/`).
+- Related target project: `projects/lab-targets/inventory-oversell-check-then-act-lab-v1/` (read-only scenario; the main work remains in `starter/`).
 
-## Evidência esperada
+## Expected evidence
 
-- Cenário de corrida / **oversell** e impacto.
-- Desenho de **prevention** (BD, idempotência de reserva, reconciliação de stock).
-- Teste de regressão sob concorrência simulada ou invariantes de stock.
+- Race / **oversell** scenario and impact.
+- **Prevention** design (DB, reservation idempotency, stock reconciliation).
+- Regression test under simulated concurrency or stock invariants.

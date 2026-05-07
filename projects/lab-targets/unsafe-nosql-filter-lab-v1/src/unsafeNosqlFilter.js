@@ -1,12 +1,12 @@
 /**
- * Laboratório — filtro de documento pass-through (anti-pattern NoSQL).
- * Não executa queries. Ver desafio api-security-05.
+ * Lab — filter of document pass-through (anti-pattern NoSQL).
+ * Do does not perform queries. See challenge api-security-05.
  *
- * @param {Record<string, unknown>} clientFilter filtros vindos do cliente (laboratório)
+ * @param {Record<string, unknown>} clientFilter filters coming from the client (lab)
  * @returns {{ findFilter: Record<string, unknown> }}
  */
 function buildUserFindFilter(clientFilter) {
-  // Intencional: operadores como $gt, $ne, $regex podem ser injectados pelo cliente.
+  // Intentional: operators as $gt, $ne, $regex can be injectados by the client.
   return { findFilter: { ...clientFilter } };
 }
 

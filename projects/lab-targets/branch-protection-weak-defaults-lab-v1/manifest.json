@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "branch-protection-weak-defaults-lab-v1",
-  "title": "CI: branch sem protections nem required checks",
-  "description": "Referência educativa para cicd-security-07: política default permissiva (sem PR obrigatório, sem status checks, force-push permitido). Mitigação: branch protections na default; required checks alinhados ao pipeline; revisão e bloqueio de bypass administrativo não justificado.",
+  "title": "CI: branch without protections or required checks",
+  "description": "Educational reference for cicd-security-07: permissive default policy (without required PR, without status checks, force-push allowed). Mitigation: branch protections on default; required checks aligned to the pipeline; review and block of administrative bypass not justified.",
   "linkedChallengeIds": ["cicd-security-07"]
 }

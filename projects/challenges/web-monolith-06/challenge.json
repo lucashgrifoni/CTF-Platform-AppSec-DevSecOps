@@ -1,7 +1,7 @@
 {
   "id": "web-monolith-06",
   "projectId": "web-monolith-security",
-  "title": "File upload: validação e armazenamento seguro",
+  "title": "File upload: validation and secure storage",
   "category": "appsec",
   "difficulty": "medium",
   "severity": "high",
@@ -12,8 +12,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Aplicar validação de tipo/tamanho",
-    "Evitar execução e path traversal indireto"
+    "Apply type/size validation",
+    "Avoid execution and indirect path traversal"
   ],
   "validationType": "static_analysis",
   "validator": {

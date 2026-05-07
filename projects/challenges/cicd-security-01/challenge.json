@@ -12,8 +12,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Reduzir permissões",
-    "Evitar token excessivo"
+    "Reduce permissions",
+    "Avoid excessive tokens"
   ],
   "validationType": "static_analysis",
   "validator": {

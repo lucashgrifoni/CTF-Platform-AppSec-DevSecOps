@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "encryption-at-rest-disabled-weak-lab-v1",
-  "title": "Armazenamento com encryption at rest desactivada (referência fraca)",
-  "description": "Referência educativa para iac-security-03: baseline onde encryption at rest não é obrigatória. Mitigação: obrigatoriedade de SSE/KMS, políticas deny para recursos sem cifra, validação em pipeline e hardening por defeito seguro.",
+  "title": "Storage with encryption at rest desactiveda (weak reference)",
+  "description": "Educational reference for iac-security-03: baseline where encryption at rest not is required. Mitigation: mandatory requirement of SSE/KMS, deny policies for recursos without encrypts, validation in pipeline and hardening by default secure.",
   "linkedChallengeIds": ["iac-security-03"]
 }

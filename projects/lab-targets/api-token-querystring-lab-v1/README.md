@@ -1,14 +1,14 @@
 # api-token-querystring-lab-v1
 
-Exemplo mínimo de **mau manuseamento de token**: o identificador de sessão/API é lido **directamente da query string**, onde aparece em registos de acesso, caches intermediários e cabeçalhos `Referer`.
+Minimal example of **mau handling of token**: the identifier of the session/API is read **directly of the query string**, where aparece in logs of access, caches intermedailys and headers `Referer`.
 
-Este módulo **não** implementa OAuth nem verifica JWT; apenas modela o anti-pattern para discussão em laboratório.
+This module **not** implements OAuth or verifies JWT; only models the anti-pattern for lab discussion.
 
-## Uso
+## Usage
 
-- Leitura de apoio ao desafio [`api-security-04`](../../challenges/api-security-04/).
-- A correção esperada está no `starter/` desse desafio.
+- Supporting reading for the challenge [`api-security-04`](../../challenges/api-security-04/).
+- The expected fix is in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/unsafeTokenFromQuery.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/unsafeTokenFromQuery.js` — intentionally weak pattern for lab discussion.

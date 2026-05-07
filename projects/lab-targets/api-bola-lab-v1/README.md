@@ -1,12 +1,12 @@
 # api-bola-lab-v1
 
-Exemplo mínimo de **BOLA**: leitura de recurso por ID **sem** validar que o recurso pertence ao utilizador autenticado.
+Minimal example of **BOLA**: resource read by ID **without** validating that the resource belongs to the authenticated user.
 
-## Uso
+## Usage
 
-- Leitura de apoio ao desafio [`api-security-01`](../../challenges/api-security-01/).
-- A correção esperada está no `starter/lib/orders.js` do desafio.
+- Supporting reading for the [`api-security-01`](../../challenges/api-security-01/) challenge.
+- The expected fix is in `starter/lib/orders.js` of the challenge.
 
-## Ficheiros
+## Files
 
-- `src/insecureOrders.js` — padrão intencionalmente vulnerável para discussão em laboratório.
+- `src/insecureOrders.js` — intentionally vulnerable pattern for lab discussion.

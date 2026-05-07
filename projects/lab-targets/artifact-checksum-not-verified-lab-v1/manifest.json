@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "artifact-checksum-not-verified-lab-v1",
-  "title": "CI: artefacto sem verificação de checksum (integridade fraca)",
-  "description": "Referência educativa para cicd-security-04: digest esperado existe no manifesto mas o passo de verify é omitido ou sempre sucede. Mitigação: comparar checksum antes de usar/promover artefacto; falhar pipeline em divergência; provenance assinada quando aplicável.",
+  "title": "CI: artifact without verification of checksum (integrity weak)",
+  "description": "Educational reference for cicd-security-04: digest expected existe in the manifesto but the step of verify is omitido or always sucede. Mitigation: comparar checksum before of usesr/promover artifact; failurer pipeline in divergence; provenance assinada when applicable.",
   "linkedChallengeIds": ["cicd-security-04"]
 }

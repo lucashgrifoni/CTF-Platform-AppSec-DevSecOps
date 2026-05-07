@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "entitlement-declared-tier-trust-lab-v1",
-  "title": "Entitlements: confiança no tier declarado pelo cliente",
-  "description": "Referência educativa para business-logic-09: o nível de acesso efectivo prioriza um campo fornecido pelo cliente em vez da resolução server-side (subscrição, licença, IAM). Mitigação: entitlements só a partir de fonte de verdade no servidor; checagens em cada acção sensível, não só na UI.",
+  "title": "Entitlements: trustsnca in the tier declared by the client",
+  "description": "Educational reference for business-logic-09: the level of access efectivo prioriza a field provided by the client instead of the resolution server-side (subscription, licenca, IAM). Mitigation: entitlements so from source of truth in the server; checagens in each action sensitive, not so in the UI.",
   "linkedChallengeIds": ["business-logic-09"]
 }

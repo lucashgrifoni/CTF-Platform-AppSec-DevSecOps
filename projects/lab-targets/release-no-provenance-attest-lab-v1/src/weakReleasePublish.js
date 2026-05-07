@@ -1,6 +1,6 @@
 /**
- * Laboratório — publicação de release sem assinatura nem provenance.
- * Não usar em produção. Ver desafio cicd-security-12.
+ * Lab — publication of release without signature or provenance.
+ * Do not use in production. See challenge cicd-security-12.
  *
  * @param {string} artifactPath
  * @returns {{ published: boolean, signingApplied: boolean, provenanceAttached: boolean }}

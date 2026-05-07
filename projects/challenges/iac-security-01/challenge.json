@@ -1,7 +1,7 @@
 {
   "id": "iac-security-01",
   "projectId": "iac-security",
-  "title": "S3/public bucket: bloquear acesso público",
+  "title": "S3/public bucket: block public access",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "low",
@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Identificar exposição",
-    "Aplicar configuração segura"
+    "Identify exposure",
+    "Apply secure configuration"
   ],
   "validationType": "static_analysis",
   "validator": {

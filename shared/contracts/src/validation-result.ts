@@ -38,7 +38,7 @@ function findingsToFeedback(
   }));
 }
 
-/** Constrói um resultado completo quando só a fase challenge-specific corre (runtime actual). */
+/** Builds a complete result when only the challenge-specific phase runs (current runtime). */
 export function buildValidationResultFromChallengePhase(params: {
   challengeId: string;
   aggregateValidatorId: string;

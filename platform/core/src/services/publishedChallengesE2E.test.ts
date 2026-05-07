@@ -19,49 +19,49 @@ function getRichSubmissionText(challengeId: string): {
 } {
   const byChallenge: Record<string, string> = {
     "fix-path-traversal-01":
-      "path traversal ../ path.join escape do baseDir em path resolver; teste de regressão para boundary prefix startsWith.",
+      "path traversal ../ path.join escapes baseDir in path resolver; regression test for boundary prefix startsWith.",
     "api-security-01":
-      "BOLA object level authorization com id enumeration order-2; ownership check server-side deny by default.",
+      "BOLA object level authorization with id enumeration order-2; server-side ownership check deny by default.",
     "cicd-security-02":
-      "github actions workflow com risco em logs de secrets; permissions write-all sem least privilege.",
+      "github actions workflow with risk in secrets logs; permissions write-all without least privilege.",
     "iac-security-02":
-      "terraform ingress 0.0.0.0/0 com CIDR exposto ao mundo; restrição por least privilege.",
+      "terraform ingress 0.0.0.0/0 with CIDR exposed to the world; least-privilege restriction.",
     "k8s-container-01":
-      "kubernetes securityContext runAsNonRoot allowPrivilegeEscalation privileged em baseline defensivo.",
+      "kubernetes securityContext runAsNonRoot allowPrivilegeEscalation privileged in defensive baseline.",
     "web-monolith-02":
-      "output encoding template safety e risco de xss; escape por contexto com encode de saída.",
+      "output encoding template safety and xss risk; per-context escape with output encoding.",
     "api-security-02":
-      "mass assignment em API; schema validation e allowlist server-side deny-by-default.",
+      "mass assignment in API; schema validation and allowlist server-side deny-by-default.",
     "identity-session-02":
-      "session fixation com reuso de sessão; rotate session id e regenerate no login.",
+      "session fixation with session reuse; rotate session id and regenerate on login.",
     "business-logic-02":
-      "coupon stacking em regra de negócio; discount limit e validação de regra deny.",
+      "coupon stacking in business rule; discount limit and rule validation deny.",
     "cicd-security-03":
-      "dependency scan no pipeline; CVE threshold, policy gate e bloqueio proporcional no CI.",
+      "dependency scan in the pipeline; CVE threshold, policy gate and proportional blocking in CI.",
     "web-monolith-03":
-      "reflected xss com payload em output; encoding e escape com teste de regressão.",
+      "reflected xss with payload in output; encoding and escape with regression test.",
     "api-security-03":
-      "rate limiting e abuse throttling com janela, quota e resposta 429.",
+      "rate limiting and abuse throttling with window, quota and 429 response.",
     "identity-session-03":
-      "jwt com validação de alg e claims iss aud exp; verificação de assinatura.",
+      "jwt with alg validation and iss aud exp claims; signature verification.",
     "business-logic-03":
-      "workflow bypass por step skipping; state machine server-side com precondições.",
+      "workflow bypass via step skipping; server-side state machine with preconditions.",
     "cicd-security-04":
-      "artifact integrity com checksum e verify gate no pipeline para evitar swapping.",
+      "artifact integrity with checksum and verify gate in the pipeline to prevent swapping.",
   };
 
-  const generic = "policy gate scan review e testes anti-regressão para impedir reintrodução da falha.";
+  const generic = "policy gate scan review and anti-regression tests to prevent re-introduction of the flaw.";
   const base = byChallenge[challengeId] ?? generic;
   return {
-    evidence: `Evidência técnica: ${base}`,
-    rootCauseExplanation: `Causa raiz: ${base}; defaults inseguros e ausência de controles de ownership/boundary/permissões.`,
-    remediationProposal: `Remediação proposta: aplicar correção concreta com least privilege e validação server-side para ${challengeId}.`,
-    hardeningProposal: `Hardening: ${generic} admission controls, logging e alertas locais.`,
+    evidence: `Technical evidence: ${base}`,
+    rootCauseExplanation: `Root cause: ${base}; insecure defaults and missing ownership/boundary/permission controls.`,
+    remediationProposal: `Proposed remediation: apply a concrete fix with least privilege and server-side validation for ${challengeId}.`,
+    hardeningProposal: `Hardening: ${generic} admission controls, logging and local alerts.`,
   };
 }
 
 describe("published challenges e2e loop", () => {
-  it("executa start->validate->validate-full->score->submit e projeções para todos published", async () => {
+  it("runs start->validate->validate-full->score->submit and projections for all published", async () => {
     const prevHome = process.env.APPSEC_CTF_HOME;
     const tempHome = await fs.mkdtemp(path.join(os.tmpdir(), "appsec-ctf-e2e-"));
     process.env.APPSEC_CTF_HOME = tempHome;
@@ -124,7 +124,7 @@ describe("published challenges e2e loop", () => {
     }
   });
 
-  it("cobre variações de submissão inválida (hash e challengeId mismatch)", async () => {
+  it("covers invalid submission variations (hash and challengeId mismatch)", async () => {
     const prevHome = process.env.APPSEC_CTF_HOME;
     const tempHome = await fs.mkdtemp(path.join(os.tmpdir(), "appsec-ctf-e2e-invalid-"));
     process.env.APPSEC_CTF_HOME = tempHome;

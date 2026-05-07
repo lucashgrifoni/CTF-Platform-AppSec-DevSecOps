@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "detection-rule-brute-force-missing-lab-v1",
-  "title": "Detection rule: brute-force ausente (referência fraca)",
-  "description": "Referência educativa para observability-03: sistema sem detection rule para brute-force — múltiplas falhas de login consecutivas não disparam alertas nem bloqueios. Mitigação: criar rule com threshold de falhas, janela temporal e acção de bloqueio/alerta.",
+  "title": "Detection rule: brute-force missing (weak reference)",
+  "description": "Educational reference for observability-03: system without detection rule for brute-force — multiple failures of login consecutive not trigger alerts or blocks. Mitigation: create rule with threshold of failures, window time and action of block/alert.",
   "linkedChallengeIds": ["observability-03"]
 }

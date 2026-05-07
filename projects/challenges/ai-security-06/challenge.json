@@ -1,7 +1,7 @@
 {
   "id": "ai-security-06",
   "projectId": "ai-assisted-security-review-and-remediation",
-  "title": "Data governance: classificação e redaction",
+  "title": "Data governance: classification and redaction",
   "category": "privacy",
   "difficulty": "easy",
   "severity": "high",
@@ -12,8 +12,8 @@
     "observability"
   ],
   "learningObjectives": [
-    "Classificar dados",
-    "Aplicar redaction e minimização"
+    "Classify data",
+    "Apply redaction and minimization"
   ],
   "validationType": "static_analysis",
   "validator": {

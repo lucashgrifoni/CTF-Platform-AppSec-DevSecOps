@@ -1,13 +1,13 @@
 # Terraform state secrets hygiene
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto relacionado: `projects/lab-targets/terraform-state-secrets-plaintext-weak-lab-v1/` (**Terraform** **state** com **secrets** sem **hygiene**; a **remediação** fica neste pacote).
+- Related project: `projects/lab-targets/terraform-state-secrets-plaintext-weak-lab-v1/` (**Terraform** **state** with **secrets** without **hygiene**; the **remediation** stays in this package).
 
-Objetivo: reforçar prática defensiva deste desafio de forma local e reproduzível.
+Objective: reinforce the defensive practice for this challenge locally and reproducibly.
 
-## Evidência esperada
+## Expected evidence
 
-- Descrição objetiva do cenário e do risco (**terraform** **state**; **secrets**; **hygiene** de armazenamento).
-- Proposta de **remediação** concreta e verificável (**mitigação**; **validate** pipelines e backends).
-- Estratégia de **hardening** com teste de regressão; políticas **deny** para state/backends inseguros.
+- Objective description of the scenario and the risk (**terraform** **state**; **secrets**; storage **hygiene**).
+- Concrete and verifiable **remediation** proposal (**mitigation**; **validate** pipelines and backends).
+- **Hardening** strategy with regression test; **deny** policies for insecure state/backends.

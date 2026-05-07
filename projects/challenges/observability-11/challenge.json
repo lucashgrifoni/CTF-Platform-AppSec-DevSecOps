@@ -1,7 +1,7 @@
 {
   "id": "observability-11",
   "projectId": "logging-monitoring-and-detection",
-  "title": "AuthZ failures: logging seguro",
+  "title": "AuthZ failures: secure logging",
   "category": "devsecops",
   "difficulty": "medium",
   "severity": "medium",
@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Logar failures úteis",
-    "Evitar PII e brute-force help"
+    "Log useful failures",
+    "Avoid PII and brute-force aids"
   ],
   "validationType": "static_analysis",
   "validator": {

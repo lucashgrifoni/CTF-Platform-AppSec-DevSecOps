@@ -1,17 +1,17 @@
-# Políticas executáveis (lab-only)
+# Executable policies (lab-only)
 
-Esta pasta guarda **políticas versionadas** referenciadas pelo pipeline de validação (fase incremental).
+This folder holds **versioned policies** referenced by the validation pipeline (incremental phase).
 
-## Propósito
+## Purpose
 
-- Regras transversais: tamanho de arquivos, padrões proibidos em configs, presença de cabeçalhos em documentos de remediação, etc.
-- Nada aqui deve depender de segredos, domínios reais ou serviços externos.
+- Cross-cutting rules: file sizes, forbidden patterns in configs, presence of headers in remediation documents, etc.
+- Nothing here should depend on secrets, real domains, or external services.
 
-## Integração (desenho)
+## Integration (design)
 
-1. O `validation-runtime` aplica políticas **após** checagens estruturais e **junto com** validadores específicos do challenge, agregando `findings` no mesmo `ValidationReport` (ou em etapas compostas antes do scoring).
-2. Manifests ou o master matrix podem referenciar ids de política (`policyIds: []`) quando essa funcionalidade estiver implementada.
+1. The `validation-runtime` applies policies **after** structural checks and **together with** challenge-specific validators, aggregating `findings` in the same `ValidationReport` (or in composite steps before scoring).
+2. Manifests or the master matrix may reference policy ids (`policyIds: []`) once that functionality is implemented.
 
-## Estado atual
+## Current status
 
-Nenhuma política obrigatória é carregada ainda; a pasta existe para contratos de contribuição e evolução sem reestruturar o monorepo.
+No mandatory policy is loaded yet; the folder exists for contribution and evolution contracts without restructuring the monorepo.

@@ -4,16 +4,16 @@ async function safeRead(filePath) { try { return await fs.readFile(filePath, "ut
 module.exports.validate = async function validate(workspacePath) {
   const readme = (await safeRead(path.join(workspacePath || "",  "README.md"))).toLowerCase();
   const findings = [];
-  if (!readme.includes("depend")) findings.push({ code: "missing-keyword-depend", message: "Starter deve mencionar 'depend' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("ncia")) findings.push({ code: "missing-keyword-ncia", message: "Starter deve mencionar 'ncia' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("vulner")) findings.push({ code: "missing-keyword-vulner", message: "Starter deve mencionar 'vulner' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("vel")) findings.push({ code: "missing-keyword-vel", message: "Starter deve mencionar 'vel' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("triage")) findings.push({ code: "missing-keyword-triage", message: "Starter deve mencionar 'triage' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("patch")) findings.push({ code: "missing-keyword-patch", message: "Starter deve mencionar 'patch' no contexto do desafio.", severity: "medium" });
+  if (!readme.includes("depend")) findings.push({ code: "missing-keyword-depend", message: "Starter must mention 'depend' in the challenge context.", severity: "medium" });
+  if (!readme.includes("ency")) findings.push({ code: "missing-keyword-ency", message: "Starter must mention 'ency' in the challenge context.", severity: "medium" });
+  if (!readme.includes("vulner")) findings.push({ code: "missing-keyword-vulner", message: "Starter must mention 'vulner' in the challenge context.", severity: "medium" });
+  if (!readme.includes("able")) findings.push({ code: "missing-keyword-able", message: "Starter must mention 'able' in the challenge context.", severity: "medium" });
+  if (!readme.includes("triage")) findings.push({ code: "missing-keyword-triage", message: "Starter must mention 'triage' in the challenge context.", severity: "medium" });
+  if (!readme.includes("patch")) findings.push({ code: "missing-keyword-patch", message: "Starter must mention 'patch' in the challenge context.", severity: "medium" });
   return {
     ok: findings.length === 0,
     findings,
-    evidenceHints: findings.length ? ["Atualize o starter README com contexto e mitigação do desafio."] : [],
+    evidenceHints: findings.length ? ["Update the starter README with the challenge context and mitigation."] : [],
     details: { challengeId: "web-monolith-12", check: "starter-readme-keywords" },
   };
 };

@@ -1,13 +1,13 @@
-# Branch protections e required checks
+# Branch protections and required checks
 
-Objetivo: aplicar **protections** na **branch** principal (ou release) e exigir **required** **checks** de CI antes do merge, reduzindo bypass por permissões excessivas ou política vazia.
+Objective: apply **protections** on the main (or release) **branch** and require CI **required** **checks** before merge, reducing bypass via excessive permissions or empty policy.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto relacionado: `projects/lab-targets/branch-protection-weak-defaults-lab-v1/` (cenário de leitura; evidência e política de **branch** continuam neste `starter/`).
+- Related project: `projects/lab-targets/branch-protection-weak-defaults-lab-v1/` (read-only scenario; evidence and **branch** policy continue in this `starter/`).
 
-## Evidência esperada
+## Expected evidence
 
-- Descrição objetiva do cenário e do risco.
-- Proposta de remediação concreta e verificável.
-- Lista de **checks** obrigatórios e como validar que **protections** estão activas (incl. auditoria periódica).
+- Objective description of the scenario and the risk.
+- Concrete and verifiable remediation proposal.
+- List of required **checks** and how to validate that **protections** are active (including periodic auditing).

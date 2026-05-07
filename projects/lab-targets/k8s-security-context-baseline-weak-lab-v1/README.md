@@ -8,4 +8,4 @@ Weak Kubernetes deployment with missing securityContext controls.
 - `privileged` not set to false
 
 ## Objective
-Apply the securityContext baseline: runAsNonRoot, no privilege escalation, non-privileged.
+Apply the securityContext baseline: runAsNonRoot, in the privilege escalation, non-privileged.

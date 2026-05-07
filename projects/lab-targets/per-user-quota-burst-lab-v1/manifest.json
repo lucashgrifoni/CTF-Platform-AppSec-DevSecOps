@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "per-user-quota-burst-lab-v1",
-  "title": "Quotas per-user com janela confiada no cliente e sem controlo de burst",
-  "description": "Referência educativa para business-logic-04: o servidor agrega uso por chave que inclui um identificador de janela enviado pelo cliente — permitindo repor quotas ou contornar limites. Não há token bucket nem limite de burst por segundo; apenas um tecto diário frágil.",
+  "title": "Quotas per-user with window trusted in the client and without control of burst",
+  "description": "Educational reference for business-logic-04: the server agrega uso per key that includes a identifier of window sent by the client — allowing reper quotas or contornar limits. There is no token bucket or limit of burst per segundo; only a tecto daily fragile.",
   "linkedChallengeIds": ["business-logic-04"]
 }

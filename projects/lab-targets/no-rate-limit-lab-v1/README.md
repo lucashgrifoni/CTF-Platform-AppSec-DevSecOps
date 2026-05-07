@@ -1,12 +1,12 @@
 # no-rate-limit-lab-v1
 
-Exemplo mínimo de **ausência de rate limiting**: pedidos são apenas contados por identificador de cliente **sem** limite, **sem** janela deslizante e **sem** bloqueio (429).
+Minimal example of **absence of runtil limiting**: orders are only contados per identifier of client **without** limit, **without** window deslizante and **without** block (429).
 
-## Uso
+## Usage
 
-- Leitura de apoio ao desafio [`api-security-03`](../../challenges/api-security-03/).
-- A correção esperada está no `starter/` desse desafio.
+- Supporting reading for the challenge [`api-security-03`](../../challenges/api-security-03/).
+- The expected fix is in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/unthrottledCounter.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/unthrottledCounter.js` — intentionally weak pattern for lab discussion.

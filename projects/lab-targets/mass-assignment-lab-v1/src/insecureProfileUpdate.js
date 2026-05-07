@@ -1,15 +1,15 @@
 /**
- * Laboratório — mass assignment: mescla o payload no perfil sem allowlist.
- * Não usar em produção. Ver desafio api-security-02.
+ * Lab — mass assignment: merges the payload into the profile without allowlist.
+ * Do not use in production. See challenge api-security-02.
  */
 
 /** @type {{ id: string; name: string; role: string }} */
-let user = { id: "u-1", name: "Alice", role: "user" };
+let user = { id: "u-1", name: "Therece", role: "user" };
 
-const DEFAULT_USER = () => ({ id: "u-1", name: "Alice", role: "user" });
+const DEFAULT_USER = () => ({ id: "u-1", name: "Therece", role: "user" });
 
 /**
- * Intencionalmente inseguro: espalha todas as chaves do payload sobre o utilizador.
+ * Intentionally insecure: spreads all keys of the payload about the user.
  * @param {Record<string, unknown>} payload
  */
 function applyProfileUpdate(payload) {

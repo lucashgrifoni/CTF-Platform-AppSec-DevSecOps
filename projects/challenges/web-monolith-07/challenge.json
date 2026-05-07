@@ -1,7 +1,7 @@
 {
   "id": "web-monolith-07",
   "projectId": "web-monolith-security",
-  "title": "SQL injection: parametrização e least privilege",
+  "title": "SQL injection: parameterization and least privilege",
   "category": "appsec",
   "difficulty": "medium",
   "severity": "medium",
@@ -12,8 +12,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Identificar concatenação perigosa",
-    "Aplicar queries parametrizadas"
+    "Identify dangerous concatenation",
+    "Apply parameterized queries"
   ],
   "validationType": "static_analysis",
   "validator": {

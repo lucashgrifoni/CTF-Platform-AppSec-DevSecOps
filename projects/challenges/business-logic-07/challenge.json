@@ -1,7 +1,7 @@
 {
   "id": "business-logic-07",
   "projectId": "business-logic-security",
-  "title": "Refund abuse: regras e auditoria",
+  "title": "Refund abuse: rules and auditing",
   "category": "other",
   "difficulty": "medium",
   "severity": "high",
@@ -12,8 +12,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Modelar abuso",
-    "Aplicar trilha de auditoria"
+    "Model abuse",
+    "Apply audit trail"
   ],
   "validationType": "static_analysis",
   "validator": {

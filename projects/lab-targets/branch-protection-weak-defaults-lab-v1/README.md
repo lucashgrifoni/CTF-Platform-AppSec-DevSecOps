@@ -1,12 +1,12 @@
 # branch-protection-weak-defaults-lab-v1
 
-Exemplo de **branch** sem **protections** úteis e sem **required** **checks** no fluxo de integração — merge directo e pipelines ignorados.
+Example of **branch** without **protections** uteis and without **required** **checks** in the flow of integration — merge direct and pipelines ignoreds.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`cicd-security-07`](../../challenges/cicd-security-07/).
-- O trabalho principal permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`cicd-security-07`](../../challenges/cicd-security-07/).
+- The main work stays in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakBranchPolicy.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakBranchPolicy.js` — intentionally weak pattern for lab discussion.

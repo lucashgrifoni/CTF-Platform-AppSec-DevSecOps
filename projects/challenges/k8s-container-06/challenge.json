@@ -1,7 +1,7 @@
 {
   "id": "k8s-container-06",
   "projectId": "kubernetes-and-container-security",
-  "title": "Admission controls: policies básicas",
+  "title": "Admission controls: basic policies",
   "category": "devsecops",
   "difficulty": "advanced",
   "severity": "high",
@@ -12,8 +12,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Definir regras",
-    "Aplicar enforcement mínimo"
+    "Define rules",
+    "Apply minimum enforcement"
   ],
   "validationType": "static_analysis",
   "validator": {

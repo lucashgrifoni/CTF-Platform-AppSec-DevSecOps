@@ -16,7 +16,7 @@ module.exports.validate = async function validate(workspacePath) {
   if (!readme.toLowerCase().includes("mass assignment")) {
     findings.push({
       code: "missing-mass-assignment-guidance",
-      message: "Starter deve orientar risco de mass assignment e impacto em campos sensíveis.",
+      message: "Starter must guide on the risk of mass assignment and impact on sensitive fields.",
       severity: "medium",
     });
   }
@@ -24,7 +24,7 @@ module.exports.validate = async function validate(workspacePath) {
   if (!readme.toLowerCase().includes("schema")) {
     findings.push({
       code: "missing-schema-validation-guidance",
-      message: "Starter deve orientar validação de schema e allowlist de campos.",
+      message: "Starter must guide on schema validation and field allowlist.",
       severity: "high",
     });
   }
@@ -32,7 +32,7 @@ module.exports.validate = async function validate(workspacePath) {
   return {
     ok: findings.length === 0,
     findings,
-    evidenceHints: findings.length ? ["Descreva os campos permitidos e quais devem ser negados por default."] : [],
+    evidenceHints: findings.length ? ["Describe the allowed fields and which must be denied by default."] : [],
     details: { challengeId: "api-security-02", check: "starter-readme-guidance" },
   };
 };

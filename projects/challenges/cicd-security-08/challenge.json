@@ -1,7 +1,7 @@
 {
   "id": "cicd-security-08",
   "projectId": "cicd-security",
-  "title": "OIDC e tokens de curta duração",
+  "title": "OIDC and short-lived tokens",
   "category": "devsecops",
   "difficulty": "advanced",
   "severity": "low",
@@ -12,8 +12,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Evitar tokens long-lived",
-    "Aplicar OIDC e audience"
+    "Avoid long-lived tokens",
+    "Apply OIDC and audience"
   ],
   "validationType": "static_analysis",
   "validator": {

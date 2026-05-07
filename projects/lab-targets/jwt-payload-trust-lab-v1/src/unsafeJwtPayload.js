@@ -1,6 +1,6 @@
 /**
- * Laboratório — confia no payload JWT sem verificar assinatura nem claims.
- * Ver desafio identity-session-03.
+ * Lab — trusts the payload JWT without verifying signature or claims.
+ * See challenge identity-session-03.
  *
  * @param {string} token compact JWT (3 segmentos)
  * @returns {Record<string, unknown> | null}

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "ai-remediation-qa-verification-weak-lab-v1",
-  "title": "AI remediation QA: verificação determinística (referência fraca)",
-  "description": "Remediações sugeridas por IA aceites sem verificação determinística. Mitigação: aplicar verificação determinística.",
+  "title": "AI remediation QA: verification deterministic (weak reference)",
+  "description": "Remediactions sumanaged per IA accepted without verification deterministic. Mitigation: apply verification deterministic.",
   "linkedChallengeIds": [
     "ai-security-11"
   ]

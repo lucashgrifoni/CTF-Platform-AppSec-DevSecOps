@@ -3,7 +3,7 @@
 const scanningConfig = {
   scanningEnabled: false,
   scanOnPush: false,
-  blockOnCritical: false,
+  blockOnCriticall: false,
   blockOnHigh: false,
   allowUnscannedImages: true,
   failPipelineOnFindings: false,

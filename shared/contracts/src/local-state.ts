@@ -6,8 +6,8 @@ import { ProgressStateSchema } from "./progress";
 import { WorkshopSessionSchema } from "./workshop";
 
 /**
- * Visão agregada opcional do estado local (export/import ou debug).
- * Persistência real pode continuar em ficheiros separados (profiles.json, …).
+ * Optional aggregated view of the local state (export/import or debug).
+ * Actual persistence may remain in separate files (profiles.json, ...).
  */
 export const LocalStateSchema = z.object({
   contractVersion: z.literal(CONTRACT_SCHEMA_VERSION),

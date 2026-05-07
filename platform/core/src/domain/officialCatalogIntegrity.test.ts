@@ -14,7 +14,7 @@ function countBy<T extends string>(items: T[]): Record<string, number> {
 }
 
 describe("official catalog integrity", () => {
-  it("tem 10 projetos e 120 challenges (12 por projeto)", async () => {
+  it("has 10 projects and 120 challenges (12 per project)", async () => {
     const raw = JSON.parse(await fs.readFile(getMasterMatrixPath(), "utf8")) as unknown;
     const m: MasterChallengeMatrix = parseMasterChallengeMatrix(raw);
     expect(m.projects.length).toBe(10);
@@ -27,7 +27,7 @@ describe("official catalog integrity", () => {
     }
   });
 
-  it("distribuição difficulty/severity por projeto segue baseline (5/4/3 e 2/4/4/2)", async () => {
+  it("difficulty/severity distribution per project follows baseline (5/4/3 and 2/4/4/2)", async () => {
     const raw = JSON.parse(await fs.readFile(getMasterMatrixPath(), "utf8")) as unknown;
     const m = parseMasterChallengeMatrix(raw);
 

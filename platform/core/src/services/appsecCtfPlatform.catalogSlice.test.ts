@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { bootstrapLab, getCatalogMatrix, listChallenges, resolveChallengeManifest } from "./appsecCtfPlatform";
 
 describe("appsecCtfPlatform catalog slice", () => {
-  it("preserva leitura de catálogo e resolução de manifest", async () => {
+  it("preserves catalog read and manifest resolution", async () => {
     const prevHome = process.env.APPSEC_CTF_HOME;
     const tempHome = await fs.mkdtemp(path.join(os.tmpdir(), "appsec-ctf-catalog-"));
     process.env.APPSEC_CTF_HOME = tempHome;

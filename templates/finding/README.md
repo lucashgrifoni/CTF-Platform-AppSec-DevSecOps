@@ -1,11 +1,11 @@
-# Template: finding (evidência pedagógica)
+# Template: finding (pedagogical evidence)
 
-Use para documentar uma observação **esperada** no desafio (não precisa ser ficheiro runtime obrigatório).
+Use this to document an **expected** observation in the challenge (does not need to be a mandatory runtime file).
 
-## Exemplo YAML
+## YAML example
 
-Ver `finding.example.yaml`. Campos sugeridos:
+See `finding.example.yaml`. Suggested fields:
 
-- `id`, `title`, `category` (ex.: appsec-ci)
-- `expected_evience` — o que o participante deve citar na submissão
-- `misconception` — erro comum
+- `id`, `title`, `category` (e.g., appsec-ci)
+- `expected_evidence` — what the participant should cite in the submission
+- `misconception` — common mistake

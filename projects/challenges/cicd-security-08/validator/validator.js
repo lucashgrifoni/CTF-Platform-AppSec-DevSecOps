@@ -4,14 +4,14 @@ async function safeRead(filePath) { try { return await fs.readFile(filePath, "ut
 module.exports.validate = async function validate(workspacePath) {
   const readme = (await safeRead(path.join(workspacePath || "",  "README.md"))).toLowerCase();
   const findings = [];
-  if (!readme.includes("oidc")) findings.push({ code: "missing-keyword-oidc", message: "Starter deve mencionar 'oidc' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("tokens")) findings.push({ code: "missing-keyword-tokens", message: "Starter deve mencionar 'tokens' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("curta")) findings.push({ code: "missing-keyword-curta", message: "Starter deve mencionar 'curta' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("dura")) findings.push({ code: "missing-keyword-dura", message: "Starter deve mencionar 'dura' no contexto do desafio.", severity: "medium" });
+  if (!readme.includes("oidc")) findings.push({ code: "missing-keyword-oidc", message: "Starter must mention 'oidc' in the challenge context.", severity: "medium" });
+  if (!readme.includes("tokens")) findings.push({ code: "missing-keyword-tokens", message: "Starter must mention 'tokens' in the challenge context.", severity: "medium" });
+  if (!readme.includes("short")) findings.push({ code: "missing-keyword-short", message: "Starter must mention 'short' in the challenge context.", severity: "medium" });
+  if (!readme.includes("duration")) findings.push({ code: "missing-keyword-duration", message: "Starter must mention 'duration' in the challenge context.", severity: "medium" });
   return {
     ok: findings.length === 0,
     findings,
-    evidenceHints: findings.length ? ["Atualize o starter README com contexto e mitigação do desafio."] : [],
+    evidenceHints: findings.length ? ["Update the starter README with the challenge context and mitigation."] : [],
     details: { challengeId: "cicd-security-08", check: "starter-readme-keywords" },
   };
 };

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "fraud-signals-unstructured-log-lab-v1",
-  "title": "Fraud: logging não estruturado e regras de detecção vazias",
-  "description": "Referência educativa para business-logic-06: tentativas de pagamento são registadas como texto livre (ruído, risco de PII) sem campos estáveis para SIEM ou regras de detecção; as heurísticas de fraud signals devolvem sempre 'ok'. Correcção: eventos estruturados, correlação, redução de PII e regras de detecção testáveis.",
+  "title": "Fraud: logging not structured and rules of detection vazias",
+  "description": "Educational reference for business-logic-06: attempts of payment are logged as text livre (noise, risk of PII) without fields stable for SIEM or rules of detection; the heuristics of fraud signals returnsm always 'ok'. Fix: events structureds, correlation, reduction of PII and rules of detection testable.",
   "linkedChallengeIds": ["business-logic-06"]
 }

@@ -1,10 +1,10 @@
 # Infrastructure (`platform/core/src/infrastructure`)
 
-Adaptadores de IO e utilitários de baixo nível:
+IO adapters and low-level utilities:
 
-- **`repo/`**: localização do repositório e dados versionados (`projects/`).
-- **`state/`**: caminhos do estado do participante e escrita JSON atômica.
-- **`fileUtils/`**: cópia recursiva de starters.
-- **`crypto/`**: hash determinístico para evidence e integridade.
+- **`repo/`**: repository location and versioned data (`projects/`).
+- **`state/`**: participant state paths and atomic JSON writing.
+- **`fileUtils/`**: recursive copy of starters.
+- **`crypto/`**: deterministic hashing for evidence and integrity.
 
-Nenhuma regra de **pontuação** ou **validação de negócio** deve ser adicionada aqui — apenas persistência e integração mecânica.
+No **scoring** or **business validation** rules should be added here — only persistence and mechanical integration.

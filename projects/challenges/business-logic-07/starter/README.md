@@ -1,13 +1,13 @@
-# Refund abuse: regras e auditoria
+# Refund abuse: rules and auditing
 
-Objetivo: modelar **abuse** de **refund** (reembolsos duplicados, montantes indevidos) e fechar com **regras** de negócio no servidor mais trilha de **auditoria** reprodutível.
+Objective: model **refund** **abuse** (duplicate refunds, undue amounts) and close it with server-side business **rules** plus a reproducible **auditing** trail.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto alvo relacionado: `projects/lab-targets/refund-double-apply-lab-v1/` (cenário de leitura; o trabalho principal permanece no `starter/`).
+- Related target project: `projects/lab-targets/refund-double-apply-lab-v1/` (read-only scenario; the main work remains in `starter/`).
 
-## Evidência esperada
+## Expected evidence
 
-- Cenário de **abuse** e impacto financeiro / operacional.
-- **Regras** explícitas (elegibilidade, limites, prazos) e eventos de **auditoria** (quem, quando, o quê).
-- Teste de regressão para idempotência e duplicados.
+- **Abuse** scenario and financial / operational impact.
+- Explicit **rules** (eligibility, limits, deadlines) and **auditing** events (who, when, what).
+- Regression test for idempotency and duplicates.

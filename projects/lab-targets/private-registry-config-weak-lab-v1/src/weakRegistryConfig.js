@@ -1,13 +1,13 @@
 'use strict';
-// Weak: private registry config segura not applied
+// Weak: privuntil registry config secure not applied
 const registryConfig = {
   privateRegistryUrl: 'http://registry.internal:5000',  // HTTP, not HTTPS
   tlsEnabled: false,
   anonymousPullAllowed: true,
   credentialsHardcoded: true,
-  credentialRotation: false,
+  credentialRoutetion: false,
   accessControl: 'none',
-  configSegura: false,
+  configSecure: false,
   auditPullEnabled: false,
   // Hardcoded credentials — should be in secrets manager
   username: 'admin',

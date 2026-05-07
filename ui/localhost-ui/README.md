@@ -1,10 +1,10 @@
 # `localhost-ui`
 
-UI complementar servida em **127.0.0.1**.
+Companion UI served on **127.0.0.1**.
 
-- API local fina em `src/server.ts` (delegando para `@appsec/platform-core`).
-- Frontend estático em `src/public/` com rotas `#/...`.
-- Sem duplicação de regras de negócio no cliente.
+- Thin local API in `src/server.ts` (delegating to `@appsec/platform-core`).
+- Static frontend in `src/public/` with `#/...` routes.
+- No duplication of business rules on the client.
 
 ## Startup
 
@@ -12,6 +12,6 @@ UI complementar servida em **127.0.0.1**.
 npm run ui
 ```
 
-Depois abra `http://127.0.0.1:3000`.
+Then open `http://127.0.0.1:3000`.
 
-Ver também: `docs/ARCHITECTURE.md` (seção local-first).
+See also: `docs/ARCHITECTURE.md` (local-first section).

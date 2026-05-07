@@ -9,14 +9,14 @@ function validateSubmission({ bundle }) {
   if (!hasAny(bundle.evidence, ["mass assignment", "schema", "allowlist", "api"])) {
     findings.push({
       code: "missing-evidence-topic",
-      message: "Evidência deve mencionar mass assignment e validação por schema/allowlist.",
+      message: "Evidence must mention mass assignment and schema/allowlist validation.",
       severity: "medium",
     });
   }
   if (!hasAny(bundle.remediationProposal, ["allowlist", "schema", "deny", "server-side"])) {
     findings.push({
       code: "remediation-not-aligned",
-      message: "Remediação deve definir campos permitidos e negar campos extras por default.",
+      message: "Remediation must define allowed fields and deny extra fields by default.",
       severity: "high",
     });
   }

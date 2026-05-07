@@ -26,26 +26,26 @@ function printFeedbackSummary(
   }
   const phases = [...byPhase.entries()].map(([k, v]) => `${k}:${v}`).join(", ");
   const severities = [...bySeverity.entries()].map(([k, v]) => `${k}:${v}`).join(", ");
-  w.line(`Resumo feedback -> phases[${phases}] severities[${severities}]`);
+  w.line(`Feedback summary -> phases[${phases}] severities[${severities}]`);
 }
 
 export function registerSubmission(parent: Command) {
-  const sub = parent.command("submission").description("Validar e pontuar bundles sem gravar leaderboard");
+  const sub = parent.command("submission").description("Validate and score bundles without writing the leaderboard");
 
   sub
     .command("init")
-    .description("Gera um evidence bundle template a partir da última validação do desafio (hash correto)")
+    .description("Generate an evidence bundle template from the latest challenge validation (correct hash)")
     .requiredOption("--challenge <id>", "ChallengeId")
-    .requiredOption("--out <path>", "Ficheiro JSON de saída")
-    .option("--submission-id <id>", "submissionId (opcional)")
-    .option("--created-at <iso>", "createdAt ISO8601 (opcional; útil para determinismo)")
-    .option("--local-alias <alias>", "Alias local (opcional)")
+    .requiredOption("--out <path>", "Output JSON file")
+    .option("--submission-id <id>", "submissionId (optional)")
+    .option("--created-at <iso>", "createdAt ISO8601 (optional; useful for determinism)")
+    .option("--local-alias <alias>", "Local alias (optional)")
     .action(async function (this: Command) {
       const w = createWriter(this);
       const o = this.opts<{ challenge: string; out: string; submissionId?: string; createdAt?: string; localAlias?: string }>();
       const profile = await getActiveProfile();
       if (!profile) {
-        w.emitJson({ ok: false, error: 'Nenhum perfil ativo. Use: ctf profile set "Nome"' });
+        w.emitJson({ ok: false, error: 'No active profile. Run: ctf profile set "Your Name"' });
         process.exit(2);
       }
       const bundle = await generateEvidenceBundleTemplate({
@@ -58,22 +58,22 @@ export function registerSubmission(parent: Command) {
       await fs.mkdir(path.dirname(path.resolve(o.out)), { recursive: true });
       await fs.writeFile(o.out, `${JSON.stringify(bundle, null, 2)}\n`, "utf8");
       w.emitJson({ ok: true, out: o.out, submissionId: bundle.submissionId, challengeId: bundle.challengeId });
-      w.line(`Bundle template escrito em: ${o.out}`);
+      w.line(`Bundle template written to: ${o.out}`);
       w.line(`submissionId=${bundle.submissionId} challengeId=${bundle.challengeId}`);
     });
 
   sub
     .command("validate")
-    .description("Valida schema do evidence bundle + hash determinístico de validationResult")
-    .requiredOption("--bundle <path>", "Ficheiro JSON do bundle")
+    .description("Validate the evidence bundle schema + deterministic hash of validationResult")
+    .requiredOption("--bundle <path>", "Bundle JSON file")
     .addHelpText(
       "after",
       `
-Validação rápida, APENAS estrutural:
-  - Schema JSON do bundle (campos obrigatórios, tipos)
-  - Hash determinístico de validationResult
+Quick validation, STRUCTURAL only:
+  - Bundle JSON schema (required fields, types)
+  - Deterministic hash of validationResult
 
-Para validação completa em 4 camadas (estrutural + challenge + policy + lab-tests),
+For full 4-layer validation (structural + challenge + policy + lab-tests),
 use: ctf submission validate-full --bundle <path>
 `,
     )
@@ -83,28 +83,28 @@ use: ctf submission validate-full --bundle <path>
       const r = await validateSubmissionBundle({ bundlePath: bundle });
       if (!r.ok) {
         w.emitJson({ ok: false, errors: r.errors });
-        for (const e of r.errors) w.line(`erro: ${e}`);
+        for (const e of r.errors) w.line(`error: ${e}`);
         process.exit(1);
       }
       w.emitJson({ ok: true, challengeId: r.bundle.challengeId, submissionId: r.bundle.submissionId });
-      w.line(`Bundle válido (${r.bundle.submissionId}) para desafio ${r.bundle.challengeId}.`);
+      w.line(`Valid bundle (${r.bundle.submissionId}) for challenge ${r.bundle.challengeId}.`);
     });
 
   sub
     .command("validate-full")
-    .description("Validação em camadas (structural + challenge-specific + policy + lab-tests)")
-    .requiredOption("--bundle <path>", "Ficheiro JSON do bundle")
-    .option("--workspace <path>", "Workspace do desafio (opcional; para policy/lab-tests)")
+    .description("Layered validation (structural + challenge-specific + policy + lab-tests)")
+    .requiredOption("--bundle <path>", "Bundle JSON file")
+    .option("--workspace <path>", "Challenge workspace (optional; for policy/lab-tests)")
     .addHelpText(
       "after",
       `
-Validação completa em 4 camadas sequenciais (fail-fast):
-  1. structural — schema JSON do bundle (igual a "submission validate")
-  2. challenge  — qualidade da evidência (root cause, remediation, referências)
-  3. policy     — conformidade com policy packs associados ao desafio, se aplicável
-  4. lab-tests  — execução dos testes automáticos do desafio, se aplicável
+Full 4-layer sequential validation (fail-fast):
+  1. structural — bundle JSON schema (same as "submission validate")
+  2. challenge  — evidence quality (root cause, remediation, references)
+  3. policy     — conformance with policy packs associated with the challenge, if applicable
+  4. lab-tests  — execution of the challenge's automatic tests, if applicable
 
-Use "submission validate" para verificação rápida apenas do schema.
+Use "submission validate" for a quick schema-only check.
 `,
     )
     .action(async function (this: Command) {
@@ -113,7 +113,7 @@ Use "submission validate" para verificação rápida apenas do schema.
       const out = await validateSubmissionFileAllLayers({ bundlePath: o.bundle, workspacePath: o.workspace });
       w.emitJson(out);
       w.line(`finalDecision=${out.result?.finalDecision ?? "n/a"}`);
-      if (!out.ok) w.line(`erro=${out.error}`);
+      if (!out.ok) w.line(`error=${out.error}`);
       if (out.result?.feedback?.length) {
         printFeedbackSummary(w, out.result.feedback);
         for (const f of out.result.feedback) w.line(`- ${f.code} (${f.phase}, ${f.severity}): ${f.message}`);
@@ -123,15 +123,15 @@ Use "submission validate" para verificação rápida apenas do schema.
 
   sub
     .command("score")
-    .description("Calcula ScoreResult a partir do bundle (sem persistência)")
-    .requiredOption("--bundle <path>", "Ficheiro JSON do bundle")
+    .description("Compute ScoreResult from a bundle (no persistence)")
+    .requiredOption("--bundle <path>", "Bundle JSON file")
     .action(async function (this: Command) {
       const w = createWriter(this);
       const { bundle } = this.opts<{ bundle: string }>();
       const r = await scoreSubmissionBundle({ bundlePath: bundle });
       if (!r.ok) {
         w.emitJson({ ok: false, errors: r.errors });
-        for (const e of r.errors) w.line(`erro: ${e}`);
+        for (const e of r.errors) w.line(`error: ${e}`);
         process.exit(1);
       }
       w.emitJson({ ok: true, score: r.score, challengeId: r.bundle.challengeId });

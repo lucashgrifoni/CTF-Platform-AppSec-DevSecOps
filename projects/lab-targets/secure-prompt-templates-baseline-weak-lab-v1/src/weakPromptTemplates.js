@@ -12,7 +12,7 @@ const promptTemplateConfig = {
 };
 
 function buildFromTemplate(template, userInput) {
-  // Weak: no secure baseline — direct string interpolation
+  // Weak: in the secure baseline — direct string interpolation
   return template.replace('{{input}}', userInput);
 }
 

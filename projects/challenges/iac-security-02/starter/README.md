@@ -1,32 +1,32 @@
-# IaC (Terraform): open ingress (Fix-it)
+# Terraform: open ingress (Fix-it)
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto relacionado: `projects/lab-targets/terraform-open-ingress-weak-lab-v1/` (mesmo anti-padrão em `.tf`; a correcção continua neste `starter/main.tf`).
+- Related project: `projects/lab-targets/terraform-open-ingress-weak-lab-v1/` (same anti-pattern in `.tf`; the fix continues in this `starter/main.tf`).
 
-## Cenário (lab-only, educativo)
+## Scenario (lab-only, educational)
 
-O arquivo **Terraform** contém uma regra de **ingress** que permite acesso do **mundo** inteiro (**exposto** via **`0.0.0.0/0`** e **CIDR** demasiado amplo).
+The **Terraform** file contains an **ingress** rule that allows access from the **entire world** (**exposed** via **`0.0.0.0/0`** and an overly broad **CIDR**).
 
-## Componente afetado
+## Affected component
 
 - `main.tf`
 
-## O que revisar
+## What to review
 
-- Regras `ingress` e CIDRs
-- Portas expostas
+- `ingress` rules and CIDRs
+- Exposed ports
 
-## O que você deve fazer
+## What you must do
 
-1. Remover `0.0.0.0/0` (e `::/0` se existir)
-2. **Restringir** a rede conforme o cenário (ex.: **CIDR** interno/documentado) e aplicar **least** **privilege**
+1. Remove `0.0.0.0/0` (and `::/0` if present)
+2. **Restrict** the network according to the scenario (e.g., internal/documented **CIDR**) and apply **least** **privilege**
 
-## Fix-it — vocabulário útil na submissão
+## Fix-it — useful vocabulary in the submission
 
-- **Policy**-as-code, **scan** de IaC, **gate** em pipeline e **review** de PR para evitar regressão de regras abertas.
+- **Policy**-as-code, IaC **scan**, pipeline **gate**, and PR **review** to prevent regression of open rules.
 
-## Critérios de aceitação
+## Acceptance criteria
 
-- Nenhuma ocorrência de `0.0.0.0/0` ou `::/0` em `.tf`
+- No occurrence of `0.0.0.0/0` or `::/0` in `.tf`
 

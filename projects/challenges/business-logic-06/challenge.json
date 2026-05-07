@@ -1,7 +1,7 @@
 {
   "id": "business-logic-06",
   "projectId": "business-logic-security",
-  "title": "Fraud signals: logging e detecção",
+  "title": "Fraud signals: logging and detection",
   "category": "devsecops",
   "difficulty": "advanced",
   "severity": "medium",
@@ -12,8 +12,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Definir sinais",
-    "Reduzir log noise e PII"
+    "Define signals",
+    "Reduce log noise and PII"
   ],
   "validationType": "static_analysis",
   "validator": {

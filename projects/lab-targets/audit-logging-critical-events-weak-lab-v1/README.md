@@ -1,12 +1,12 @@
-# audit-logging-critical-events-weak-lab-v1
+# audit-logging-criticall-events-weak-lab-v1
 
-Cenário **lab-only**: sistema sem **audit** **logging** para **eventos** crí**ticos** — login, privilege escalation e admin actions não são registados.
+Scenario **lab-only**: system without **audit** **logging** for **events** **criticall** — login, privilege escalation and admin actions not are logged.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`observability-02`](../../challenges/observability-02/).
-- A **remediação** e o texto de entrega ficam no `starter/` desse desafio.
+- Supporting reading for challenge [`observability-02`](../../challenges/observability-02/).
+- The **remediation** and the delivery text stay in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakAuditLogging.js` — baseline intencionalmente fraco para discussão.
+- `src/weakAuditLogging.js` — baseline intentionally weak for discussion.

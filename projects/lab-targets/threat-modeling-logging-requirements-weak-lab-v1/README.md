@@ -1,12 +1,12 @@
 # threat-modeling-logging-requirements-weak-lab-v1
 
-Cenário **lab-only**: **threat** **modeling** sem **logging** **requirements** — adversary actions não mapeados a eventos detectáveis.
+Scenario **lab-only**: **threat** **modeling** without **logging** **requirements** — adversary actions not mapeados the events detectable.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`observability-08`](../../challenges/observability-08/).
-- A **remediação** e o texto de entrega ficam no `starter/` desse desafio.
+- Supporting reading for challenge [`observability-08`](../../challenges/observability-08/).
+- The **remediation** and the delivery text stay in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakThreatModelLogging.js` — baseline intencionalmente fraco para discussão.
+- `src/weakThreatModelLogging.js` — baseline intentionally weak for discussion.

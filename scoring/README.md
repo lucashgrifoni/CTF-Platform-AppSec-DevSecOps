@@ -1,5 +1,5 @@
 # Scoring
 
-| Pacote | Nome npm | Função |
+| Package | npm Name | Role |
 |--------|-----------|--------|
-| `engine/` | `@appsec/scoring-engine` | Pontuação a partir de `ValidationReport` + manifest |
+| `engine/` | `@appsec/scoring-engine` | Scoring from `ValidationReport` + manifest |

@@ -1,12 +1,12 @@
 # entitlement-declared-tier-trust-lab-v1
 
-Exemplo de **falha de entitlement** em **access tiers**: `resolveEffectiveTierUnsafe` aceita **prioridade** a um tier **declarado** pelo cliente — bypass de **checks** server-side e escalada para funcionalidades premium.
+Example of **entitlement failure** in **access tiers**: `resolveEffectiveTierUnsafe` accepts **prioridade** to the tier **declared** by the client — bypass of **checks** server-side and escalation to premium features.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`business-logic-09`](../../challenges/business-logic-09/).
-- O trabalho principal permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`business-logic-09`](../../challenges/business-logic-09/).
+- The main work stays in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakEntitlements.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakEntitlements.js` — intentionally weak pattern for lab discussion.

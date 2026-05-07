@@ -1,6 +1,6 @@
 import { CONTRACT_SCHEMA_VERSION, type ProgressState, type WorkshopSession } from "@appsec/contracts";
 
-/** Deriva uma visão de sessão workshop a partir do estado persistido (sem novo armazenamento). */
+/** Derives a workshop session view from the persisted state (no new storage). */
 export function workshopSessionFromProgress(p: ProgressState): WorkshopSession {
   return {
     contractVersion: CONTRACT_SCHEMA_VERSION,

@@ -10,13 +10,13 @@ export type SubmissionValidateResult =
   | { ok: true; bundle: EvidenceBundle }
   | { ok: false; errors: string[] };
 
-/** Validação reutilizável (CLI/UI) sem efeitos laterais. */
+/** Reusable validation (CLI/UI) without side effects. */
 export async function validateSubmissionBundle(params: { bundlePath: string }): Promise<SubmissionValidateResult> {
   let parsedJson: unknown;
   try {
     parsedJson = JSON.parse(await fs.readFile(params.bundlePath, "utf8"));
   } catch (e: unknown) {
-    return { ok: false, errors: [e instanceof Error ? e.message : "Ficheiro JSON inválido"] };
+    return { ok: false, errors: [e instanceof Error ? e.message : "Invalid JSON file"] };
   }
   const v = validateEvidenceBundle(parsedJson);
   if (!v.success) {
@@ -30,13 +30,13 @@ export async function validateSubmissionBundle(params: { bundlePath: string }): 
   if (hash !== bundle.validationResultHash) {
     return {
       ok: false,
-      errors: ["validationResultHash não coincide com o hash determinístico de validationResult."],
+      errors: ["validationResultHash does not match the deterministic hash of validationResult."],
     };
   }
   return { ok: true, bundle };
 }
 
-/** Calcula pontuação sem gravar leaderboard ou submissões. */
+/** Computes the score without writing to the leaderboard or submissions. */
 export async function scoreSubmissionBundle(params: { bundlePath: string; stateDir?: string }) {
   const v = await validateSubmissionBundle({ bundlePath: params.bundlePath });
   if (!v.ok) return { ok: false as const, errors: v.errors };
@@ -46,7 +46,7 @@ export async function scoreSubmissionBundle(params: { bundlePath: string; stateD
   } catch (e: unknown) {
     return {
       ok: false as const,
-      errors: [e instanceof Error ? e.message : "Desafio desconhecido no catálogo."],
+      errors: [e instanceof Error ? e.message : "Unknown challenge in catalog."],
     };
   }
   const score = calculateScore({ manifest, result: v.bundle.validationResult, evidence: v.bundle });

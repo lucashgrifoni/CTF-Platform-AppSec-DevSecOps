@@ -8,4 +8,4 @@ Weak third-party code review baseline: no structured review process for external
 - No party accountability for adopted packages
 
 ## Objective
-Establish a third-party code review baseline with documented criteria and approval gates.
+Establish the third-party code review baseline with documented criteria and approval gates.

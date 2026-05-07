@@ -1,12 +1,12 @@
 /**
- * Laboratório — parse de JSON de entrada sem validação de esquema.
- * Não grava estado. Ver desafio web-monolith-09.
+ * Lab — parse of JSON of input without validation of scheme.
+ * Do not grava state. See challenge web-monolith-09.
  *
- * @param {string} rawBody corpo textual (laboratório)
+ * @param {string} rawBody body textual (lab)
  * @returns {unknown}
  */
 function parseRequestBodyTrustingJson(rawBody) {
-  // Intencional: sem schema, sem reviver defensivo, sem rejeitar __proto__/constructor jogadas.
+  // Intentional: without schema, without reviver defensive, without reject __proto__/constructor jogadas.
   return JSON.parse(rawBody);
 }
 

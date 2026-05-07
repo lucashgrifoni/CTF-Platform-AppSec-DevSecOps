@@ -1,7 +1,7 @@
 {
   "id": "cicd-security",
   "title": "CI/CD Security",
-  "description": "Pipelines seguros: permissões, secrets, artefatos, runners, gates, SAST/DAST, assinaturas e políticas.",
+  "description": "Secure pipelines: permissions, secrets, artifacts, runners, gates, SAST/DAST, signatures and policies.",
   "challengeIds": [
     "cicd-security-01",
     "cicd-security-02",

@@ -1,6 +1,6 @@
 /**
- * Laboratório — política de password superficial e login sem throttling (cred stuffing amigável).
- * Não usar em produção. Ver desafio identity-session-07.
+ * Lab — policy of password superficial and login without throttling (cred stuffing friendly).
+ * Do not use in production. See challenge identity-session-07.
  */
 
 const MIN_LENGTH_SUPERFICIAL = 6;
@@ -14,8 +14,8 @@ function passwordMeetsPolicy(plainPassword) {
 }
 
 /**
- * @param {number} failedAttemptsInWindow falhas recentes na mesma conta ou IP (ignoradas intencionalmente)
- * @returns {boolean} se um novo POST /login deve ser processado sem atraso
+ * @param {number} failedAttemptsInWindow failures recentes in the same account or IP (ignoreds intentionally)
+ * @returns {boolean} sand the new POST /login should be processed without delay
  */
 function allowLoginAttemptWithoutThrottle(failedAttemptsInWindow) {
   void failedAttemptsInWindow;

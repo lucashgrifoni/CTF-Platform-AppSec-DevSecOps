@@ -1,8 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * E2E da UI operacional em `ui/localhost-ui`.
- * Porta por omissão 3100 para não colidir com `npm run ui` em 3000 no ambiente do developer.
+ * E2E for the operational UI in `ui/localhost-ui`.
+ * Default port is 3100 to avoid colliding with `npm run ui` on 3000 in the developer environment.
  */
 const e2ePort = process.env.E2E_UI_PORT ?? "3100";
 const baseURL = `http://127.0.0.1:${e2ePort}`;

@@ -48,14 +48,14 @@ export function buildDashboardAggregateFromData(params: {
 }): DashboardAggregate {
   const manifestsById = new Map(params.manifests.map((m) => [m.id, m]));
 
-  // Overall (scope = catálogo inteiro).
+  // Overall (scope = entire catalog).
   const overall: Counts = {
     attempted: params.progress.length,
     passed: params.progress.filter((p) => p.lastValidation?.finalDecision === "pass").length,
     totalInScope: params.manifests.length,
   };
 
-  // Score e completados: por submissões (melhor por desafio).
+  // Score and completed: from submissions (best per challenge).
   const best = bestScoresFromSubmissions({ profileId: params.profileId, submissions: params.submissions, manifestsById });
   const completedChallengeIds = [...best.keys()].sort((a, b) => a.localeCompare(b));
   const accumulatedScore = [...best.values()].reduce((a, v) => a + v.points, 0);
@@ -155,7 +155,7 @@ export function buildDashboardCohortViewFromData(params: {
     })
     .sort((a, b) => b.totalScore - a.totalScore || a.displayName.localeCompare(b.displayName));
 
-  // Coorte: totalInScope escala por cohortSize (para tornar a cobertura comparável).
+  // Cohort: totalInScope scales by cohortSize (to make coverage comparable).
   function cohortAggregateForChallengeSet(idSet: Set<string>): Counts {
     const totalInScope = idSet.size * cohortSize;
     let attempted = 0;

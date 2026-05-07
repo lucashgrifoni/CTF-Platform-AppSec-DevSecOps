@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "unsafe-nosql-filter-lab-v1",
-  "title": "Filtro de consulta NoSQL construído a partir do pedido",
-  "description": "Referência educativa para api-security-05: objecto de filtro (estilo document store) derivado directamente de parâmetros/corpo do cliente sem allowlist, permitindo operadores não intencionais. Apenas função pura em laboratório; não executa base de dados.",
+  "title": "NoSQL query filter built from the request",
+  "description": "Educational reference for api-security-05: filter object (document store-style) derived directly from client parameters/body without an allowlist, allowing unintended operators. Pure function in the lab only; does not access a database.",
   "linkedChallengeIds": ["api-security-05"]
 }

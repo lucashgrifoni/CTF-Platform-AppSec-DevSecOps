@@ -12,8 +12,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Criar templates",
-    "Evitar informação sensível"
+    "Create templates",
+    "Avoid sensitive information"
   ],
   "validationType": "static_analysis",
   "validator": {

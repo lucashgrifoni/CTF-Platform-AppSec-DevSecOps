@@ -64,7 +64,7 @@ async function evalForbiddenRegex(rule: Extract<PolicyRule, { type: "forbidden_r
           ruleId: rule.ruleId,
           category: rule.category,
           severity: rule.severity,
-          message: `Conteúdo proibido encontrado por regex: ${rule.pattern}`,
+          message: `Forbidden content matched by regex: ${rule.pattern}`,
           filePath: rel,
         }),
       );
@@ -89,7 +89,7 @@ async function evalTerraformOpenIngress(rule: Extract<PolicyRule, { type: "terra
           ruleId: rule.ruleId,
           category: rule.category,
           severity: rule.severity,
-          message: "IaC: range aberto (0.0.0.0/0 ou ::/0) encontrado em Terraform (.tf).",
+          message: "IaC: open range (0.0.0.0/0 or ::/0) found in Terraform (.tf).",
           filePath: rel,
         }),
       );
@@ -107,7 +107,7 @@ async function evalK8sSecurityContext(rule: Extract<PolicyRule, { type: "k8s_sec
     const lower = rel.toLowerCase();
     if (!lower.endsWith(".yaml") && !lower.endsWith(".yml")) continue;
     const raw = await fs.readFile(abs, "utf8").catch(() => "");
-    // Heurística educativa: exigir flags comuns de baseline no arquivo.
+    // Educational heuristic: require common baseline flags in the file.
     const hasRunAsNonRoot = /runAsNonRoot:\s*true/i.test(raw);
     const hasNoPrivEsc = /allowPrivilegeEscalation:\s*false/i.test(raw);
     const hasNotPriv = /privileged:\s*false/i.test(raw);
@@ -120,7 +120,7 @@ async function evalK8sSecurityContext(rule: Extract<PolicyRule, { type: "k8s_sec
           category: rule.category,
           severity: rule.severity,
           message:
-            "Kubernetes: baseline de securityContext ausente/incompleto (esperado: runAsNonRoot:true, allowPrivilegeEscalation:false, privileged:false).",
+            "Kubernetes: securityContext baseline missing/incomplete (expected: runAsNonRoot:true, allowPrivilegeEscalation:false, privileged:false).",
           filePath: rel,
         }),
       );
@@ -146,7 +146,7 @@ async function evalGithubActionsPermissions(rule: Extract<PolicyRule, { type: "g
           ruleId: rule.ruleId,
           category: rule.category,
           severity: rule.severity,
-          message: "CI/CD: permissões excessivas detectadas (write-all ou contents: write).",
+          message: "CI/CD: excessive permissions detected (write-all or contents: write).",
           filePath: rel,
         }),
       );

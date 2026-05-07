@@ -16,14 +16,14 @@ module.exports.validate = async function validate(workspacePath) {
   if (!readme.toLowerCase().includes("coupon")) {
     findings.push({
       code: "missing-coupon-abuse-guidance",
-      message: "Starter deve explicar abuso de coupon stacking e impacto em regra de negócio.",
+      message: "Starter must explain coupon stacking abuse and impact on a business rule.",
       severity: "medium",
     });
   }
   if (!readme.toLowerCase().includes("rule")) {
     findings.push({
       code: "missing-business-rule-guidance",
-      message: "Starter deve orientar regra de negócio para limitar combinação de descontos.",
+      message: "Starter must guide on a business rule to limit discount combinations.",
       severity: "medium",
     });
   }
@@ -31,7 +31,7 @@ module.exports.validate = async function validate(workspacePath) {
   return {
     ok: findings.length === 0,
     findings,
-    evidenceHints: findings.length ? ["Descreva limite de desconto e condição de bloqueio da regra de negócio."] : [],
+    evidenceHints: findings.length ? ["Describe the discount limit and the blocking condition for the business rule."] : [],
     details: { challengeId: "business-logic-02", check: "starter-readme-guidance" },
   };
 };

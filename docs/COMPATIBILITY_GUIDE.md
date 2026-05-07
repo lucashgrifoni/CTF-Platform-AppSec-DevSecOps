@@ -1,26 +1,26 @@
-# Compatibilidade (Linux, Ubuntu, Windows, WSL)
+# Compatibility (Linux, Ubuntu, Windows, WSL)
 
-## Estratégia
+## Strategy
 
-- **Runtime único:** Node.js (LTS recomendado) para `cli/`, `ui/`, `platform/`, `scoring/`, `shared/`.
-- **Sem dependências nativas obrigatórias** no núcleo — melhor suporte Windows sem compilação.
-- **Paths:** uso consistente de `path.join`; scripts npm invocam `node "node_modules/.../entry"` para evitar falhas com caracteres especiais no caminho do projeto no Windows.
+- **Single runtime:** Node.js (LTS recommended) for `cli/`, `ui/`, `platform/`, `scoring/`, `shared/`.
+- **No mandatory native dependencies** in the core — better Windows support without compilation.
+- **Paths:** consistent use of `path.join`; npm scripts invoke `node "node_modules/.../entry"` to avoid failures with special characters in the project path on Windows.
 
-## Linux e Ubuntu
+## Linux and Ubuntu
 
-Ambiente principal de CI recomendado. Use bash ou qualquer shell compatível com `npm`.
+Recommended primary CI environment. Use bash or any shell compatible with `npm`.
 
 ## Windows
 
-- PowerShell e cmd suportados para comandos listados no README.
-- **Git:** atenção a `core.autocrlf` em ficheiros de desafio sensíveis a quebras de linha.
+- PowerShell and cmd are supported for the commands listed in the README.
+- **Git:** watch out for `core.autocrlf` on challenge files that are sensitive to line endings.
 
 ## WSL
 
-- **Recomendado** quando um desafio futuro depender de ferramentas tipicamente Unix (make, gnu, etc.) que não estejam no projeto core.
-- O núcleo deve continuar **runnável nativamente** no Windows enquanto possível.
+- **Recommended** when a future challenge depends on typically Unix tooling (make, gnu, etc.) that is not in the core project.
+- The core should remain **runnable natively** on Windows whenever possible.
 
-## Verificação local
+## Local verification
 
 ```bash
 npm run typecheck
@@ -28,6 +28,6 @@ npm test
 npm run validate-catalog
 ```
 
-## Documentação relacionada
+## Related documentation
 
 - [LOCAL_EXECUTION_MODEL.md](./LOCAL_EXECUTION_MODEL.md)

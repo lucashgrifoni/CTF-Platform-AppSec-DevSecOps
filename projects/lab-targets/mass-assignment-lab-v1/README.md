@@ -1,12 +1,12 @@
 # mass-assignment-lab-v1
 
-Exemplo mínimo de **mass assignment**: o corpo do pedido é aplicado ao registo do utilizador **sem** allowlist nem schema que descarte campos inesperados.
+Minimal example of **mass assignment**: the request body is applied to the user record **without** allowlist or schema that discards fields unexpected.
 
-## Uso
+## Usage
 
-- Leitura de apoio ao desafio [`api-security-02`](../../challenges/api-security-02/).
-- A correção esperada está no `starter/` desse desafio.
+- Supporting reading for the challenge [`api-security-02`](../../challenges/api-security-02/).
+- The expected fix is in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/insecureProfileUpdate.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/insecureProfileUpdate.js` — intentionally weak pattern for lab discussion.

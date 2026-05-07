@@ -1,13 +1,13 @@
 # Roadmap Dependency Map
 
-**Estado (2026-03-30):** o backlog **PA-000…PA-020** está concluído; este mapa permanece como referência das dependências **históricas**.
+**Status (2026-03-30):** the **PA-000…PA-020** backlog is complete; this map remains as a reference for the **historical** dependencies.
 
 ## 1. Architectural prerequisites
-- `PA-000` é pré-requisito de alinhamento semântico para decisões subsequentes.
-- `PA-001` é pré-requisito para `PA-002` e recomendado antes de `PA-017`.
-- `PA-009` é pré-requisito para `PA-010` e `PA-011`.
-- `PA-006` é pré-requisito para `PA-007` e `PA-008`.
-- `PA-003` é pré-requisito de baixo risco para `PA-004`, que precede `PA-005`.
+- `PA-000` is a semantic-alignment prerequisite for subsequent decisions.
+- `PA-001` is a prerequisite for `PA-002` and recommended before `PA-017`.
+- `PA-009` is a prerequisite for `PA-010` and `PA-011`.
+- `PA-006` is a prerequisite for `PA-007` and `PA-008`.
+- `PA-003` is a low-risk prerequisite for `PA-004`, which precedes `PA-005`.
 
 ## 2. Dependency chains
 - **Leaderboard chain:** `PA-000 -> PA-001 -> PA-002 -> PA-015 -> PA-020`
@@ -18,20 +18,20 @@
 - **Extensibility chain:** `PA-010 -> PA-012`
 
 ## 3. Safe parallel execution
-- Podem rodar em paralelo:
-  - `PA-003` com `PA-006` (UI vs contratos CLI/workshop).
-  - `PA-001` com `PA-009` (discovery arquitetural distintos).
-  - `PA-013` com qualquer item code-heavy (docs sem impacto funcional).
-  - `PA-019` com itens não-documentais.
-- Paralelismo condicionado:
-  - `PA-015` só após `PA-002`.
-  - `PA-014` só após direção técnica definida em `PA-010`.
+- Can run in parallel:
+  - `PA-003` with `PA-006` (UI vs CLI/workshop contracts).
+  - `PA-001` with `PA-009` (distinct architectural discoveries).
+  - `PA-013` with any code-heavy item (docs without functional impact).
+  - `PA-019` with non-documentation items.
+- Conditional parallelism:
+  - `PA-015` only after `PA-002`.
+  - `PA-014` only after the technical direction is defined in `PA-010`.
 
 ## 4. Items that should not be combined
-- Não combinar `PA-005` com `PA-002` no mesmo slice (risco alto simultâneo UI+leaderboard).
-- Não combinar `PA-010` com `PA-017` (hardening runtime + novo guardrail arquitetural aumenta ruído de falha).
-- Não combinar `PA-016` com refactors estruturais de frontend (`PA-004/PA-005`) para evitar diagnóstico confuso.
-- Não combinar `PA-007/PA-008` com mudanças de comportamento de CLI; manter foco em typing/contrato.
+- Do not combine `PA-005` with `PA-002` in the same slice (high simultaneous UI+leaderboard risk).
+- Do not combine `PA-010` with `PA-017` (runtime hardening + new architectural guardrail increases failure noise).
+- Do not combine `PA-016` with structural frontend refactors (`PA-004/PA-005`) to avoid confused diagnosis.
+- Do not combine `PA-007/PA-008` with CLI behavior changes; keep the focus on typing/contract.
 
 ## 5. Wave-oriented map
 - **Wave 0:** `PA-000`, `PA-013`
@@ -41,6 +41,6 @@
 - **Wave 4:** `PA-016`, `PA-018`, `PA-019`
 
 ## 6. Critical path
-`PA-000 -> PA-001 -> PA-002 -> PA-020` e `PA-000 -> PA-003 -> PA-004 -> PA-005 -> PA-020`
+`PA-000 -> PA-001 -> PA-002 -> PA-020` and `PA-000 -> PA-003 -> PA-004 -> PA-005 -> PA-020`
 
-Sem esses caminhos concluídos, a evolução permanece com ambiguidade estrutural significativa.
+Without those paths completed, evolution still carries significant structural ambiguity.

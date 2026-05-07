@@ -1,7 +1,7 @@
 {
   "id": "cicd-security-07",
   "projectId": "cicd-security",
-  "title": "Branch protections e required checks",
+  "title": "Branch protections and required checks",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "medium",
@@ -12,8 +12,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Definir proteções mínimas",
-    "Evitar bypass por permissões"
+    "Define minimum protections",
+    "Avoid bypass via permissions"
   ],
   "validationType": "static_analysis",
   "validator": {

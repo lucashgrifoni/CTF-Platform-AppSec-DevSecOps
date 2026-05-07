@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "policies-as-code-gate-noop-lab-v1",
-  "title": "Policies-as-code só relatório (gate inerte)",
-  "description": "Referência educativa para cicd-security-11: pack de policies-as-code corre mas o resultado não bloqueia o pipeline. Mitigação: falhar CI em violações acordadas; separar modo audit vs enforce; revisão periódica das regras (âmbito educacional explícito).",
+  "title": "Policies-the-code so relatorio (gate inerte)",
+  "description": "Educational reference for cicd-security-11: pack of policies-the-code runs but the resultado not blocks the pipeline. Mitigation: failurer CI in violactions acordadas; separar modo audit vs enforce; review periodic of the rules (scope educacional explicit).",
   "linkedChallengeIds": ["cicd-security-11"]
 }

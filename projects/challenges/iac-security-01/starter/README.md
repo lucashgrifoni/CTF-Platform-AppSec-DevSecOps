@@ -1,13 +1,13 @@
-# S3/public bucket: bloquear acesso público
+# S3/public bucket: block public access
 
-Objetivo: **bloquear** **acesso** **público** (**blico**) a dados em object storage (ex.: **bucket** estilo S3): políticas, ACLs e controlos de conta que impeçam leitura/escrita anónima.
+Objective: **block** **public** **access** to data in object storage (e.g., S3-style **bucket**): policies, ACLs, and account controls that prevent anonymous reads/writes.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto relacionado: `projects/lab-targets/s3-bucket-public-access-weak-lab-v1/` (cenário de leitura; evidência e IaC continuam neste `starter/`).
+- Related project: `projects/lab-targets/s3-bucket-public-access-weak-lab-v1/` (read-only scenario; evidence and IaC continue in this `starter/`).
 
-## Evidência esperada
+## Expected evidence
 
-- Descrição objetiva do cenário e do risco.
-- Proposta de remediação concreta e verificável.
-- Como auditar que **public** access blocks (ou equivalente) estão activos e que nenhuma policy concede `Principal: *` indevidamente.
+- Objective description of the scenario and the risk.
+- Concrete and verifiable remediation proposal.
+- How to audit that **public** access blocks (or equivalent) are active and that no policy improperly grants `Principal: *`.

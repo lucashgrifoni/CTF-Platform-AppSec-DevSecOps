@@ -62,12 +62,12 @@ export function buildLeaderboardViewFromSubmissions(params: {
     const score = calculateScore({ manifest: m, result: b.validationResult, evidence: b });
     if (!score.ok) continue;
 
-    // “Melhor por desafio” para não duplicar score no total.
+    // "Best per challenge" so the score is not double-counted in the total.
     const best = p._bestByChallenge.get(b.challengeId);
     const better = !best || score.totalPoints > best.points || (score.totalPoints === best.points && b.createdAt < best.submittedAt);
     if (!better) continue;
 
-    // Se substituiu, remove contribuição anterior.
+    // If it was replaced, remove the previous contribution.
     if (best) {
       const prevPoints = best.points;
       p.totalScore -= prevPoints;
@@ -94,7 +94,7 @@ export function buildLeaderboardViewFromSubmissions(params: {
     p.completedChallenges = [...p._bestByChallenge.entries()]
       .map(([challengeId, v]) => ({ challengeId, bestPoints: v.points, bestSubmittedAt: v.submittedAt }))
       .sort((a, b) => b.bestPoints - a.bestPoints || a.challengeId.localeCompare(b.challengeId));
-    // Remove interno
+    // Remove internal field
     // @ts-expect-error internal field
     delete p._bestByChallenge;
     entries.push(p);

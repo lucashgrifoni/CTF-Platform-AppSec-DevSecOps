@@ -1,15 +1,15 @@
 # Roadmap theme boundaries (vs V6 lab-target slices)
 
-**Data:** 2026-03-30  
-**Purpose:** impedir que temas de **médio/longo prazo** sejam misturados com fatias **V6** (lab targets incrementais).
+**Date:** 2026-03-30  
+**Purpose:** prevent **medium/long-term** themes from being mixed with **V6** slices (incremental lab targets).
 
 ## 1. Rules
 
 | Rule | Detail |
 |------|--------|
-| **V6 slice** | Um par (ou lote explicitamente delimitado) **challenge ↔ lab target** + docs de rastreio + `ci:check`. |
-| **Not in V6 slice** | Políticas no manifest, sandbox OS, workshop avançado, CY3-003 sem critérios, refactors largos de UI. |
-| **Planning-only in V6** | Actualizar `ROADMAP.md` / continuation / este ficheiro — **sem** implementar o tema grande. |
+| **V6 slice** | One pair (or explicitly bounded batch) of **challenge ↔ lab target** + tracking docs + `ci:check`. |
+| **Not in V6 slice** | Policies in the manifest, OS sandbox, advanced workshop, CY3-003 without criteria, large UI refactors. |
+| **Planning-only in V6** | Update `ROADMAP.md` / continuation / this file — **without** implementing the large theme. |
 
 ## 2. Themes
 
@@ -17,36 +17,36 @@
 
 | Question | Answer |
 |----------|--------|
-| Why not V6? | Exige modelo de referência no manifest, possivelmente runtime e ADR; não é “pasta lab target”. |
-| Before code | ADR ou nota de desenho; contrato de referência estável; exemplos em 1–2 desafios piloto. |
-| Vehicle | Ciclo dedicado (ex. “V7 políticas”) ou fatia estreita com ADR prévio. |
+| Why not V6? | Requires a reference model in the manifest, possibly a runtime and an ADR; it is not a "lab target folder". |
+| Before code | ADR or design note; stable reference contract; examples in 1–2 pilot challenges. |
+| Vehicle | Dedicated cycle (e.g., "V7 policies") or narrow slice with a prior ADR. |
 
 ### 2.2 Executable tests + documented sandbox / OS isolation
 
 | Question | Answer |
 |----------|--------|
-| Why not V6? | Sandbox por SO é decisão de **ameaça + engenharia**; lab targets V6 são código de leitura **sem** promessa de isolamento forte. |
-| Before code | Threat model local; doc “garantias / não-garantias” alinhada a `SECURITY-MODEL`; critérios de aceitação por SO. |
-| Vehicle | Ciclo próprio; não misturar com `mass-assignment-lab-v1`-style slices. |
+| Why not V6? | Per-OS sandbox is a **threat + engineering** decision; V6 lab targets are read-only code **without** a strong isolation promise. |
+| Before code | Local threat model; "guarantees / non-guarantees" doc aligned with `SECURITY-MODEL`; per-OS acceptance criteria. |
+| Vehicle | Its own cycle; do not mix with `mass-assignment-lab-v1`-style slices. |
 
 ### 2.3 Advanced workshop mode (checkpoints)
 
 | Question | Answer |
 |----------|--------|
-| Why not V6? | Orquestração UX + estado; risco de duplicar lógica do core se mal cortado. |
-| Before code | Critérios de UX; mapa de dados workshop existente; prova de que reutiliza `workshop*Application`. |
-| Vehicle | Ciclo “workshop” separado; possivelmente após mais lab targets ou CY3-003. |
+| Why not V6? | UX orchestration + state; risk of duplicating core logic if poorly cut. |
+| Before code | UX criteria; map of existing workshop data; proof that it reuses `workshop*Application`. |
+| Vehicle | Separate "workshop" cycle; possibly after more lab targets or CY3-003. |
 
 ### 2.4 CY3-003 — localhost UX review
 
 | Question | Answer |
 |----------|--------|
-| Why not V6? | Não é lab target; é critério de produto UI. |
-| Before code | Checklist explícito (rotas, a11y, regressões hash). |
-| Vehicle | Documento de critérios + fatias UI pequenas; ver `NEXT_CYCLE_DECISION.md`. |
+| Why not V6? | It is not a lab target; it is a UI product criterion. |
+| Before code | Explicit checklist (routes, a11y, hash regressions). |
+| Vehicle | Criteria document + small UI slices; see `NEXT_CYCLE_DECISION.md`. |
 
 ## 3. Cross-reference
 
-- `docs/ROADMAP.md` — checkboxes médio/longo prazo.  
-- `docs/NEXT_ENGINEERING_CYCLE_PLAN_V6.md` — out of scope explícito.  
-- `docs/NEXT_CONTINUATION_POINT.md` — próximo passo operacional.
+- `docs/ROADMAP.md` — medium/long-term checkboxes.  
+- `docs/NEXT_ENGINEERING_CYCLE_PLAN_V6.md` — explicit out of scope.  
+- `docs/NEXT_CONTINUATION_POINT.md` — next operational step.

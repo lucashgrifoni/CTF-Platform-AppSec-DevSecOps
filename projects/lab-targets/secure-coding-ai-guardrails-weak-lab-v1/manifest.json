@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "secure-coding-ai-guardrails-weak-lab-v1",
-  "title": "Secure coding com IA: guardrails (referência fraca)",
-  "description": "Código gerado por IA aceite sem guardrails. Mitigação: aplicar guardrails com SAST e policy gates.",
+  "title": "Secure coding with IA: guardrails (weak reference)",
+  "description": "Code generated per IA accepted without guardrails. Mitigation: apply guardrails with SAST and policy gates.",
   "linkedChallengeIds": [
     "ai-security-05"
   ]

@@ -1,7 +1,7 @@
 {
   "id": "observability-02",
   "projectId": "logging-monitoring-and-detection",
-  "title": "Audit logging: eventos críticos",
+  "title": "Audit logging: critical events",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "critical",
@@ -12,8 +12,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Escolher eventos",
-    "Garantir integridade mínima"
+    "Choose events",
+    "Ensure minimum integrity"
   ],
   "validationType": "static_analysis",
   "validator": {

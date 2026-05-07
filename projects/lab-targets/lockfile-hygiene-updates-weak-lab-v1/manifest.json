@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "lockfile-hygiene-updates-weak-lab-v1",
-  "title": "Lockfile hygiene e updates seguros (referência fraca)",
-  "description": "Sem lockfile committed ou desatualizado; updates seguros não enforced. Mitigação: commit lockfile e política de updates seguros.",
+  "title": "Lockfile hygiene and secure updates (weak reference)",
+  "description": "Without committed lockfile or outdated; secure updates not enforced. Mitigation: commit lockfile and policy of secure updates.",
   "linkedChallengeIds": [
     "supply-chain-01"
   ]

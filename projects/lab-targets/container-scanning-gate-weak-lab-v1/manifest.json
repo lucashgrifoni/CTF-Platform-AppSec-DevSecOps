@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "container-scanning-gate-weak-lab-v1",
-  "title": "Container scanning gate (referência fraca)",
-  "description": "Sem gate de scanning de vulnerabilidades no CI. Mitigação: adicionar scanning gate que bloqueia em CVEs críticos.",
+  "title": "Container scanning gate (weak reference)",
+  "description": "Without gate of scanning of vulnerabireaddes in the CI. Mitigation: add scanning gate that blocks in CVEs criticall.",
   "linkedChallengeIds": [
     "k8s-container-09"
   ]

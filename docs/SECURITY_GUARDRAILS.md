@@ -1,29 +1,29 @@
-# Guardrails de segurança e ética (lab-only)
+# Security and ethics guardrails (lab-only)
 
-## Natureza do projecto
+## Nature of the project
 
-Este repositório existe **apenas** para educação defensiva em ambiente **controlado** no computador do participante ou em sala de formação explícita.
+This repository exists **only** for defensive education in a **controlled** environment on the participant's computer or in an explicit training room.
 
-## Uso permitido
+## Permitted use
 
-- Correr CLI e UI **localmente**.
-- Analisar vulnerabilidades **fictícias** ou intencionais nos materiais fornecidos.
-- Documentar remediação e evidência no modelo do laboratório.
+- Run the CLI and UI **locally**.
+- Analyze **fictional** or intentional vulnerabilities in the materials provided.
+- Document remediation and evidence in the lab's model.
 
-## Uso proibido / inaceitável
+## Forbidden / unacceptable use
 
-- **Não** utilize scripts, validadores ou “exploits” deste repo contra **sistemas reais** sem autorização explícita e legal.
-- **Não** empacote este projecto como ferramenta genérica de ataque.
-- **Não** introduza no repositório: credenciais reais, dados pessoais, endpoints de produção, ou instruções passo-a-passo para comprometer terceiros.
+- **Do not** use scripts, validators, or "exploits" from this repo against **real systems** without explicit and lawful authorization.
+- **Do not** package this project as a generic offensive tool.
+- **Do not** introduce into the repository: real credentials, personal data, production endpoints, or step-by-step instructions to compromise third parties.
 
-## Reaprovecimento do código
+## Reuse of the code
 
-Maintainters e forks devem preservar o carácter **educativo** e **local-first**. Transformar o projecto num veículo de misuse viola o espírito do license e deste documento; tal uso **não** é suportado.
+Maintainers and forks must preserve the **educational** and **local-first** character. Turning the project into a vehicle for misuse violates the spirit of the license and of this document; such use is **not** supported.
 
-## Divulgação responsável
+## Responsible disclosure
 
-Vulnerabilidades **acidentais** na plataforma (não nos desafios intencionais) devem ser reportadas de forma responsável; ver [SECURITY.md](../SECURITY.md).
+**Accidental** vulnerabilities in the platform itself (not in the intentional challenges) should be reported responsibly; see [SECURITY.md](../SECURITY.md).
 
-## Relação com a lei
+## Relationship with the law
 
-Cumpra sempre as leis e políticas da sua organização. O laboratório não legaliza testes não autorizados fora do âmbito acordado.
+Always comply with the laws and policies of your organization. The lab does not legalize unauthorized testing outside the agreed scope.

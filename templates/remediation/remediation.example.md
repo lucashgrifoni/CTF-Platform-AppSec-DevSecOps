@@ -1,11 +1,11 @@
-## Remediação esperada (lab)
+## Expected remediation (lab)
 
-1. Identifique o componente exacto (ficheiro fictício) responsável pelo comportamento inseguro.
-2. Aplique a mudança mínima que remove a classe de erro **no modelo de ameaça do cenário**.
-3. Preserve compatibilidade com os requisitos do enunciado (ex.: não desligar validação globalmente sem substituto).
-4. Corra `validate` até `pass`.
+1. Identify the exact component (fictional file) responsible for the insecure behavior.
+2. Apply the minimal change that removes the error class **within the scenario's threat model**.
+3. Preserve compatibility with the requirements of the brief (e.g., do not disable validation globally without a replacement).
+4. Run `validate` until `pass`.
 
-## O que não fazer
+## What not to do
 
-- Não introduzir segredos reais.
-- Não desactivar controlos de segurança reais em ambiente corporativo com base neste exercício.
+- Do not introduce real secrets.
+- Do not disable real security controls in a corporate environment based on this exercise.

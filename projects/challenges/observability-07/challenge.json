@@ -12,8 +12,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Alertar ações sensíveis",
-    "Definir severidade e contexto"
+    "Alert on sensitive actions",
+    "Define severity and context"
   ],
   "validationType": "static_analysis",
   "validator": {

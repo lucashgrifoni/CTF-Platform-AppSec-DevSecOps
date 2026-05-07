@@ -1,12 +1,12 @@
 /**
- * Laboratório — montagem de SQL por concatenação (anti-pattern).
- * Não executa queries. Ver desafio web-monolith-07.
+ * Lab — SQL assembly via concatenation (anti-pattern).
+ * Does not run queries. See challenge web-monolith-07.
  *
- * @param {string} userIdFromRequest valor vindo do pedido (laboratório)
+ * @param {string} userIdFromRequest value coming from the request (lab)
  * @returns {{ sql: string }}
  */
 function buildUserLookupSqlRaw(userIdFromRequest) {
-  // Intencional: sem placeholders; entrada interpolada na string literal.
+  // Intentional: no placeholders; input is interpolated into the string literal.
   const sql = `SELECT * FROM users WHERE id = '${userIdFromRequest}'`;
   return { sql };
 }

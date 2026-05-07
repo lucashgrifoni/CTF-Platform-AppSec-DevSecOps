@@ -1,14 +1,14 @@
 # idempotency-key-ignored-lab-v1
 
-Exemplo mínimo de **falta de idempotência**: cada pedido mutável é tratado como **único**, mesmo quando o cliente reenvia o mesmo **Idempotency-Key** (rede instável, duplo clique, retries automáticos).
+Minimal example of **missing idempotency**: each mutable request is treated as **unique**, same when the client resends the same **Idempotency-Key** (network unstable, double click, retries automatic).
 
-Este módulo **não** mantém cache de chaves processadas; apenas modela a decisão fraca para discussão em laboratório.
+This module **not** keeps cache of keys processed; only models the decision weak for lab discussion.
 
-## Uso
+## Usage
 
-- Leitura de apoio ao desafio [`api-security-07`](../../challenges/api-security-07/).
-- A correção esperada está no `starter/` desse desafio.
+- Supporting reading for the challenge [`api-security-07`](../../challenges/api-security-07/).
+- The expected fix is in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakIdempotency.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakIdempotency.js` — intentionally weak pattern for lab discussion.

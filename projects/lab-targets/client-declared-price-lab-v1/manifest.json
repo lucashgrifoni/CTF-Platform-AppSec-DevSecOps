@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "client-declared-price-lab-v1",
-  "title": "Checkout com preço declarado pelo cliente (price tampering)",
-  "description": "Referência educativa para business-logic-05: o total do carrinho soma valores enviados no pedido em vez de recalcular a partir de um catálogo ou tabela de preços no servidor — permitindo price tampering. A mitigação é validação server-side: ignorar preço do cliente e derivar preço autoritativo no servidor.",
+  "title": "Checkout with price declared by the client (price tampering)",
+  "description": "Educational reference for business-logic-05: the cart total sums the values sent in the request instead of recalculating from a catalog or price table on the server — allowing price tampering. The mitigation is server-side validation: ignore the client price and derive an authoritative price on the server.",
   "linkedChallengeIds": ["business-logic-05"]
 }

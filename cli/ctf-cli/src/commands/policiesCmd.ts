@@ -6,12 +6,12 @@ import { runPolicyPack } from "@appsec/platform-core";
 import { createWriter } from "../output";
 
 export function registerPolicies(parent: Command) {
-  const pol = parent.command("policies").description("Pacotes de política (validação de ficheiro + regras no workspace)");
+  const pol = parent.command("policies").description("Policy packs (file validation + rules over the workspace)");
 
   pol.command("run")
-    .description("Executa pack de políticas educacionais (lab-only) sobre um workspace")
-    .option("--pack <dir>", "Directório com .json de política")
-    .requiredOption("--workspace <dir>", "Workspace do desafio a analisar")
+    .description("Run an educational policy pack (lab-only) against a workspace")
+    .option("--pack <dir>", "Directory containing policy .json files")
+    .requiredOption("--workspace <dir>", "Challenge workspace to analyze")
     .action(async function (this: Command) {
       const w = createWriter(this);
       const opts = this.opts<{ pack?: string; workspace: string }>();

@@ -9,7 +9,7 @@ function validateSubmission({ bundle }) {
   if (!hasAny(bundle.evidence, ["encoding", "xss", "template", "output"])) {
     findings.push({
       code: "missing-evidence-topic",
-      message: "Evidência deve mencionar output encoding/template safety e risco de XSS.",
+      message: "Evidence must mention output encoding/template safety and the risk of XSS.",
       severity: "medium",
     });
   }
@@ -17,7 +17,7 @@ function validateSubmission({ bundle }) {
   if (!hasAny(bundle.remediationProposal, ["escape", "context", "encode"])) {
     findings.push({
       code: "remediation-not-aligned",
-      message: "Remediação deve citar escape/encoding por contexto de saída.",
+      message: "Remediation must mention escape/encoding by output context.",
       severity: "high",
     });
   }

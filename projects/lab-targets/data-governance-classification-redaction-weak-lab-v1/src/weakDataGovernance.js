@@ -1,7 +1,7 @@
 'use strict';
-// Weak: data governance — no classificação or redaction before AI
+// Weak: data governance — in the classification or redaction before AI
 const dataGovernanceConfig = {
-  dataClassificacaoEnabled: false,
+  dataClassificationEnabled: false,
   redactionEnabled: false,
   piiDetection: false,
   sensitiveDataLabels: [],
@@ -12,7 +12,7 @@ const dataGovernanceConfig = {
 };
 
 function prepareDataForAi(rawData) {
-  // Weak: no classification or redaction applied
+  // Weak: in the classification or redaction applied
   return rawData;
 }
 

@@ -9,15 +9,15 @@ function validateSubmission({ bundle }) {
   if (!hasAny(bundle.evidence, ["bola", "object level", "object-level", "id enumeration", "order-2"])) {
     findings.push({
       code: "missing-evidence-topic",
-      message: "Evidência deve mencionar BOLA e/ou demonstração de acesso indevido por orderId.",
+      message: "Evidence must mention BOLA and/or demonstration of unauthorized access via orderId.",
       severity: "medium",
     });
   }
 
-  if (!hasAny(bundle.rootCauseExplanation, ["ownership", "autoriza", "order.userid", "userId", "sem check"])) {
+  if (!hasAny(bundle.rootCauseExplanation, ["ownership", "authoriz", "order.userid", "userId", "no check"])) {
     findings.push({
       code: "root-cause-not-aligned",
-      message: "Causa raiz deve explicar a falta de check de ownership (autorização por objeto).",
+      message: "Root cause must explain the missing ownership check (object-level authorization).",
       severity: "high",
     });
   }
@@ -25,7 +25,7 @@ function validateSubmission({ bundle }) {
   if (!hasAny(bundle.remediationProposal, ["check", "ownership", "authorization", "deny", "server-side"])) {
     findings.push({
       code: "remediation-not-aligned",
-      message: "Remediação deve propor validação server-side de ownership (deny-by-default).",
+      message: "Remediation must propose server-side ownership validation (deny-by-default).",
       severity: "high",
     });
   }
@@ -33,7 +33,7 @@ function validateSubmission({ bundle }) {
   if (!hasAny(bundle.hardeningProposal, ["test", "regression", "logging", "rate", "alert"])) {
     findings.push({
       code: "hardening-not-aligned",
-      message: "Hardening deve mencionar testes anti-regressão e/ou monitoração/alerta de abuso.",
+      message: "Hardening must mention anti-regression tests and/or abuse monitoring/alerting.",
       severity: "low",
     });
   }

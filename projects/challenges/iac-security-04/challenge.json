@@ -12,8 +12,8 @@
     "identity"
   ],
   "learningObjectives": [
-    "Reduzir permissões",
-    "Aplicar escopo mínimo"
+    "Reduce permissions",
+    "Apply minimum scope"
   ],
   "validationType": "static_analysis",
   "validator": {

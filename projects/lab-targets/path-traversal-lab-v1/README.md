@@ -1,12 +1,12 @@
 # path-traversal-lab-v1
 
-Código de **laboratório** que ilustra um anti-padrão de path traversal (uso de input do utilizador após `path.resolve` sem verificação de prefixo).
+**Lab** code illustrating the path traversal anti-pattern (use of user input after `path.resolve` without prefix verification).
 
-## Uso
+## Usage
 
-- Leitura de referência ao resolver o desafio [`fix-path-traversal-01`](../../challenges/fix-path-traversal-01/).
-- Não expor em rede pública; não reutilizar como base de produto.
+- Reference reading when solving the [`fix-path-traversal-01`](../../challenges/fix-path-traversal-01/) challenge.
+- Do not expose on the public network; do not reuse as a product base.
 
-## Ficheiros
+## Files
 
-- `src/readUserFile.js` — exemplo mínimo do padrão vulnerável (para comparação com a correção no pacote do desafio).
+- `src/readUserFile.js` — minimal example of the vulnerable pattern (for comparison with the fix in the challenge package).

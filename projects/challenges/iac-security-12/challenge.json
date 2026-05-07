@@ -1,7 +1,7 @@
 {
   "id": "iac-security-12",
   "projectId": "iac-security",
-  "title": "Breakglass: acesso emergencial seguro",
+  "title": "Breakglass: secure emergency access",
   "category": "iam",
   "difficulty": "advanced",
   "severity": "critical",
@@ -12,8 +12,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Definir breakglass",
-    "Auditar uso e expiração"
+    "Define breakglass",
+    "Audit usage and expiration"
   ],
   "validationType": "static_analysis",
   "validator": {

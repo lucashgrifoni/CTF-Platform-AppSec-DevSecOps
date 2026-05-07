@@ -1,7 +1,7 @@
 {
   "id": "api-security-10",
   "projectId": "api-security-fundamentals",
-  "title": "Logging seguro de requests/responses",
+  "title": "Secure logging of requests/responses",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "high",
@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Evitar log de PII/secrets",
-    "Aplicar redaction"
+    "Avoid logging PII/secrets",
+    "Apply redaction"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -1,7 +1,7 @@
 {
   "id": "web-monolith-10",
   "projectId": "web-monolith-security",
-  "title": "Headers de segurança e hardening baseline",
+  "title": "Security headers and hardening baseline",
   "category": "appsec",
   "difficulty": "easy",
   "severity": "low",
@@ -12,8 +12,8 @@
     "secure-coding"
   ],
   "learningObjectives": [
-    "Aplicar headers relevantes",
-    "Evitar configurações inseguras"
+    "Apply relevant headers",
+    "Avoid insecure configurations"
   ],
   "validationType": "static_analysis",
   "validator": {

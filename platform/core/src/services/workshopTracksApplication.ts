@@ -31,7 +31,7 @@ export async function workshopTrackCreate(params: {
   const stateDir = getStateDir();
   const state = await loadState(stateDir);
   if (state.tracks.some((t) => t.trackId === params.trackId)) {
-    throw new Error(`Workshop trackId já existe: ${params.trackId}`);
+    throw new Error(`Workshop trackId already exists: ${params.trackId}`);
   }
   const createdAt = nowIso();
   const track = WorkshopTrackSchema.parse({
@@ -57,7 +57,7 @@ export async function workshopTrackActivate(params: { trackId: string }): Promis
   const stateDir = getStateDir();
   const state = await loadState(stateDir);
   const track = state.tracks.find((t) => t.trackId === params.trackId);
-  if (!track) throw new Error(`Track não encontrado: ${params.trackId}`);
+  if (!track) throw new Error(`Track not found: ${params.trackId}`);
   await saveState(stateDir, WorkshopTracksStateSchema.parse({ ...state, activeTrackId: params.trackId }));
   return track;
 }

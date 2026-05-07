@@ -1,13 +1,13 @@
 /**
- * Localhost UI — design system leve (tokens + componentes).
- * Paleta base: Paleta_Cores_CTF_Plataform.png (#001C24, #FE9402, #FD5602, #ED0106, #7A3427, #D17A7A).
+ * Localhost UI - lightweight design system (tokens + components).
+ * Base palette: Paleta_Cores_CTF_Plataform.png (#001C24, #FE9402, #FD5602, #ED0106, #7A3427, #D17A7A).
  */
 
 /* -------------------------------------------------------------------------- */
 /* Tokens                                                                     */
 /* -------------------------------------------------------------------------- */
 :root {
-  /* —— Paleta de referência (não usar todas ao mesmo tempo nas mesmas superfícies) —— */
+  /* —— Reference palette (do not use all of them at the same time on the same surfaces) —— */
   --palette-ink: #001c24;
   --palette-accent: #fe9402;
   --palette-accent-hot: #fd5602;
@@ -15,7 +15,7 @@
   --palette-earth: #7a3427;
   --palette-rose: #d17a7a;
 
-  /* —— Fundo & superfícies (produto técnico, contido) —— */
+  /* —— Background & surfaces (technical product, restrained) —— */
   --color-bg: #eef2f4;
   --color-bg-subtle: #e4e9ec;
   --color-surface: #ffffff;
@@ -23,13 +23,13 @@
   --color-surface-dark: #072028;
   --color-surface-dark-elevated: #0a2d38;
 
-  /* —— Texto —— */
+  /* —— Text —— */
   --color-text: #0f1a1f;
   --color-text-muted: #4a5a62;
   --color-text-inverse: #f4f8f9;
   --color-text-inverse-muted: #b8c9cf;
 
-  /* —— Semântica —— */
+  /* —— Semantics —— */
   --color-accent: var(--palette-accent);
   --color-accent-hover: var(--palette-accent-hot);
   --color-accent-subtle: color-mix(in srgb, var(--palette-accent) 14%, transparent);
@@ -41,12 +41,12 @@
   --color-success-subtle: #e6f4f1;
   --color-info-subtle: color-mix(in srgb, var(--palette-ink) 8%, var(--color-surface));
 
-  /* —— Bordas & foco —— */
+  /* —— Borders & focus —— */
   --color-border: #cfd8dc;
   --color-border-strong: #9eaeba;
   --color-focus-ring: var(--palette-accent);
 
-  /* —— Sombras —— */
+  /* —— Shadows —— */
   --shadow-sm: 0 1px 2px rgba(0, 28, 36, 0.06);
   --shadow-md: 0 4px 14px rgba(0, 28, 36, 0.08);
   --shadow-lg: 0 12px 40px rgba(0, 28, 36, 0.12);
@@ -56,7 +56,7 @@
   --radius-md: 10px;
   --radius-lg: 14px;
 
-  /* —— Espaçamento (escala 4px) —— */
+  /* —— Spacing (4px scale) —— */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -65,7 +65,7 @@
   --space-6: 24px;
   --space-8: 32px;
 
-  /* —— Tipografia —— */
+  /* —— Typography —— */
   --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --text-xs: 0.75rem;
@@ -76,7 +76,7 @@
   --leading-tight: 1.25;
   --leading-normal: 1.45;
 
-  /* —— Transições (moderação) —— */
+  /* —— Transitions (restrained) —— */
   --transition-fast: 120ms ease;
   --transition-color: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
 }
@@ -89,7 +89,7 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/* Reset leve                                                                 */
+/* Lightweight reset                                                          */
 /* -------------------------------------------------------------------------- */
 *,
 *::before,
@@ -98,7 +98,7 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/* Utilitários                                                                */
+/* Utilities                                                                  */
 /* -------------------------------------------------------------------------- */
 .sr-only {
   position: absolute;
@@ -261,7 +261,7 @@ a:focus-visible {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Tipografia utilitária                                                       */
+/* Utility typography                                                          */
 /* -------------------------------------------------------------------------- */
 .muted {
   color: var(--color-text-muted);
@@ -369,7 +369,7 @@ a:focus-visible {
   margin-top: var(--space-3);
 }
 
-/* Project cards (dark premium alinhado à paleta) */
+/* Project cards (dark premium aligned with the palette) */
 .card.project-card {
   background: linear-gradient(165deg, var(--color-surface-dark-elevated) 0%, var(--color-surface-dark) 55%, #050f14 100%);
   color: var(--color-text-inverse);
@@ -696,7 +696,7 @@ fieldset.filters-fieldset {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Tabelas                                                                     */
+/* Tables                                                                      */
 /* -------------------------------------------------------------------------- */
 .data-table-wrap {
   overflow-x: auto;
@@ -808,7 +808,7 @@ table.data-table {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Métricas (dashboard)                                                        */
+/* Metrics (dashboard)                                                         */
 /* -------------------------------------------------------------------------- */
 .metrics {
   display: grid;
@@ -972,7 +972,7 @@ pre.mono.error {
   border-radius: 2px;
 }
 
-/* CTA em linha (sem <button> dentro de cartões de lista) */
+/* Inline CTA (no <button> inside list cards) */
 a.btn-link {
   display: inline-flex;
   align-items: center;
@@ -1001,7 +1001,7 @@ a.btn-link:focus-visible {
   outline-offset: 2px;
 }
 
-/* Legacy .error em parágrafos */
+/* Legacy .error in paragraphs */
 .error {
   color: #9a0508;
   white-space: pre-wrap;
@@ -1047,7 +1047,7 @@ a.btn-link:focus-visible {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Responsividade: tabs em viewports estreitos                                  */
+/* Responsiveness: tabs on narrow viewports                                    */
 /* -------------------------------------------------------------------------- */
 @media (max-width: 768px) {
   .tabs {

@@ -1,7 +1,7 @@
 {
   "id": "cicd-security-03",
   "projectId": "cicd-security",
-  "title": "Dependency scanning gate (educacional)",
+  "title": "Dependency scanning gate (educational)",
   "category": "devsecops",
   "difficulty": "medium",
   "severity": "medium",
@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Interpretar findings",
-    "Definir gate proporcional"
+    "Interpret findings",
+    "Define a proportional gate"
   ],
   "validationType": "static_analysis",
   "validator": {

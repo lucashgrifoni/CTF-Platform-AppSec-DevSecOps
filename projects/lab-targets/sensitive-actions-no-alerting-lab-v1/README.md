@@ -1,12 +1,12 @@
 # sensitive-actions-no-alerting-lab-v1
 
-Cenário **lab-only**: **sensitive** **actions** (delete em massa, export de dados) sem **alerting** — equipa de segurança não é notificada.
+Scenario **lab-only**: **sensitive** **actions** (mass delete, export of data) without **alerting** — team of security not is notified.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`observability-07`](../../challenges/observability-07/).
-- A **remediação** e o texto de entrega ficam no `starter/` desse desafio.
+- Supporting reading for challenge [`observability-07`](../../challenges/observability-07/).
+- The **remediation** and the delivery text stay in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakSensitiveActionsAlerting.js` — baseline intencionalmente fraco para discussão.
+- `src/weakSensitiveActionsAlerting.js` — baseline intentionally weak for discussion.

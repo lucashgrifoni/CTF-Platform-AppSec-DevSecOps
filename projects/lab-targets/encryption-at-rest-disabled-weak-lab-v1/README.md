@@ -1,12 +1,12 @@
 # encryption-at-rest-disabled-weak-lab-v1
 
-Cenário de laboratório: **encryption** **at** **rest** tratada como opcional em vez de **obrigatoriedade** — blocos de escrita sem SSE e sem chave gerida.
+Scenario of lab: **encryption** **at** **rest** treated as optional instead of **mandatory requirement** — blocks of write without SSE and without key managed.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`iac-security-03`](../../challenges/iac-security-03/).
-- A análise e a **remediação** continuam no `starter/` desse desafio.
+- Supporting reading for challenge [`iac-security-03`](../../challenges/iac-security-03/).
+- The analysis and the **remediation** continue in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakEncryptionAtRest.js` — padrão intencionalmente fraco para discussão (mitigar com **hardening**, **validate** em CI e políticas **deny**).
+- `src/weakEncryptionAtRest.js` — pattern intentionally weak for discussion (mitigar with **hardening**, **validate** in CI and policies **deny**).

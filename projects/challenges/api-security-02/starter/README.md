@@ -1,19 +1,19 @@
 # Mass assignment / schema validation
 
-Challenge focado em proteger APIs contra escrita de campos inesperados.
+Challenge focused on protecting APIs against writes to unexpected fields.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto alvo relacionado: `projects/lab-targets/mass-assignment-lab-v1/` (cenário de leitura; o trabalho principal permanece no `starter/`).
+- Related target project: `projects/lab-targets/mass-assignment-lab-v1/` (read-only scenario; the main work remains in `starter/`).
 
-## Objetivo
+## Objective
 
-- Reconhecer risco de mass assignment.
-- Aplicar validação de schema com allowlist.
-- Garantir deny-by-default para propriedades não autorizadas.
+- Recognize the mass assignment risk.
+- Apply schema validation with an allowlist.
+- Ensure deny-by-default for unauthorized properties.
 
-## Evidência esperada
+## Expected evidence
 
-- Explicação do vetor (payload com campos extras).
-- Remediação server-side por schema.
-- Estratégia de hardening com testes de contrato da API.
+- Explanation of the vector (payload with extra fields).
+- Server-side remediation by schema.
+- Hardening strategy with API contract tests.

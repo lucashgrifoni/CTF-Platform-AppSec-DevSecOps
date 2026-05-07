@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "cors-origin-echo-lab-v1",
-  "title": "CORS sem allowlist — eco do Origin",
-  "description": "Referência educativa para api-security-08: valor de Access-Control-Allow-Origin derivado directamente do cabeçalho Origin do pedido, sem validação contra lista fixa. Função pura em laboratório; não inicia servidor HTTP.",
+  "title": "CORS without allowlist — eco of the Origin",
+  "description": "Educational reference for api-security-08: value of Access-Control-Allow-Origin derived directly of the header Origin of the order, without validation against lista fixed. Pure function in the lab; not inicia server HTTP.",
   "linkedChallengeIds": ["api-security-08"]
 }

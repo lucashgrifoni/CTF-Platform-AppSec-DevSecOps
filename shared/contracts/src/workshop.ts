@@ -19,18 +19,18 @@ export const WorkshopSessionSchema = z.object({
 export type WorkshopSession = z.infer<typeof WorkshopSessionSchema>;
 
 /**
- * Sessão de workshop sequencial por projecto (checkpoints).
- * Rastreia a posição actual do participante dentro de um projecto lógico
- * (ex.: api-security-fundamentals), challenge a challenge, sem fork do core.
+ * Sequential workshop session per project (checkpoints).
+ * Tracks the participant's current position inside a logical project
+ * (e.g. api-security-fundamentals), challenge by challenge, without forking the core.
  */
 export const WorkshopProjectSessionSchema = z.object({
   contractVersion: z.literal(CONTRACT_SCHEMA_VERSION),
   sessionId: z.string().min(8).max(120),
   profileId: z.string().min(1).max(96),
   projectId: ProjectIdSchema,
-  /** IDs dos desafios do projecto, em ordem de progressão. */
+  /** IDs of the project's challenges, in progression order. */
   checkpoints: z.array(ChallengeIdSchema).min(1),
-  /** Índice (0-based) do checkpoint actual. */
+  /** Current checkpoint index (0-based). */
   currentIndex: z.number().int().min(0),
   startedAt: z.string().min(1),
   updatedAt: z.string().min(1),

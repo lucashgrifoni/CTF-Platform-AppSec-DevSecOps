@@ -1,25 +1,25 @@
-# Especificação do Challenge Package (Fix-it)
+# Challenge Package Specification (Fix-it)
 
-Na fundação, cada desafio é um “lab package” com estrutura previsível.
+At the foundation level, each challenge is a "lab package" with a predictable structure.
 
-## Estrutura
+## Structure
 
-Um challenge package vive em:
+A challenge package lives at:
 
 - `projects/challenges/<challengeId>/`
 
-e contém:
+and contains:
 
-- `challenge.json` (manifest do desafio)
-- `starter/` (arquivos iniciais para o workspace do participante)
+- `challenge.json` (the challenge manifest)
+- `starter/` (initial files for the participant's workspace)
 - `validator/`
-  - `validator.js` (validador lab-only, sem endpoints externos)
+  - `validator.js` (lab-only validator, no external endpoints)
 - `docs/`
-  - `README.md` (orientação de remediação e evidências)
+  - `README.md` (remediation and evidence guidance)
 
 ## Manifest: `challenge.json`
 
-Campos obrigatórios:
+Required fields:
 - `id`: `challengeId`
 - `projectId`
 - `title`
@@ -27,41 +27,40 @@ Campos obrigatórios:
 - `severity`: `low | medium | high | critical`
 - `tags`: string[]
 - `validator`:
-  - `entry`: caminho relativo dentro de `validator/`
+  - `entry`: relative path inside `validator/`
 
-## Validador lab-only: `validator/validator.js`
+## Lab-only validator: `validator/validator.js`
 
-Contrato do módulo:
+Module contract:
 
 export (CommonJS):
 - `validate(workspacePath: string): { ok: boolean, findings: string[], details?: any }`
 
-O `validate` não deve:
-- chamar redes externas
-- depender de domínios/protocolos externos
-- executar código do participante (na fundação)
+`validate` must not:
+- call external networks
+- depend on external domains/protocols
+- run participant code (at the foundation level)
 
-## Validador de submissão (opcional): `validator/submissionValidator.js`
+## Submission validator (optional): `validator/submissionValidator.js`
 
-Contrato do módulo (CommonJS):
+Module contract (CommonJS):
 
 - `validateSubmission({ bundle, manifest, workspacePath? }) -> { ok, findings, evidenceHints? }`
 
-Objetivo: checks **challenge-specific** sobre o conteúdo do evidence bundle (cobertura, alinhamento, adequação, critérios).
+Goal: **challenge-specific** checks against the contents of the evidence bundle (coverage, alignment, suitability, criteria).
 
-## Testes lab-only executáveis (opcional): `lab-tests/run.js`
+## Executable lab-only tests (optional): `lab-tests/run.js`
 
-Contrato do módulo (CommonJS):
+Module contract (CommonJS):
 
 - `runLabTests({ workspacePath, bundle, manifest }) -> { ok, findings }`
 
-Objetivo: validar comportamento do fix/hardening no workspace de forma local e segura.
+Goal: validate the behavior of the fix/hardening in the workspace locally and safely.
 
-Ver também: `docs/LAB_TESTS.md`.
+See also: `docs/LAB_TESTS.md`.
 
 ## Workspace
 
-Quando o participante inicia um desafio:
-- o `starter/` é copiado para `state/workspaces/<challengeId>/`
-- o validador inspeciona os arquivos nesse workspace
-
+When the participant starts a challenge:
+- `starter/` is copied to `state/workspaces/<challengeId>/`
+- the validator inspects the files in that workspace

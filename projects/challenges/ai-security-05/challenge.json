@@ -1,7 +1,7 @@
 {
   "id": "ai-security-05",
   "projectId": "ai-assisted-security-review-and-remediation",
-  "title": "Secure coding com IA: guardrails",
+  "title": "Secure coding with AI: guardrails",
   "category": "appsec",
   "difficulty": "medium",
   "severity": "high",
@@ -12,8 +12,8 @@
     "appsec"
   ],
   "learningObjectives": [
-    "Evitar padrões inseguros",
-    "Aplicar checklist/linters"
+    "Avoid insecure patterns",
+    "Apply checklist/linters"
   ],
   "validationType": "static_analysis",
   "validator": {

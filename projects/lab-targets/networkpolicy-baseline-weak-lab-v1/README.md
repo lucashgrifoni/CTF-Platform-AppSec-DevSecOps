@@ -1,6 +1,6 @@
 # networkpolicy-baseline-weak-lab-v1
 
-Weak NetworkPolicy: no baseline isolation, all traffic allowed by default.
+Weak NetworkPolicy: in the baseline isolation, all traffic allowed by default.
 
 ## What is weak
 - No NetworkPolicy defined — all ingress/egress allowed

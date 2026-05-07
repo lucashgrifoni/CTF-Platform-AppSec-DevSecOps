@@ -12,8 +12,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Definir resposta",
-    "Mitigar blast radius"
+    "Define response",
+    "Mitigate blast radius"
   ],
   "validationType": "static_analysis",
   "validator": {

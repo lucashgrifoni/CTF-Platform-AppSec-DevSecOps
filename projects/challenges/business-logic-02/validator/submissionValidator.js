@@ -9,14 +9,14 @@ function validateSubmission({ bundle }) {
   if (!hasAny(bundle.evidence, ["coupon", "stack", "discount", "business logic"])) {
     findings.push({
       code: "missing-evidence-topic",
-      message: "Evidência deve mencionar abuso de coupon stacking e impacto de desconto.",
+      message: "Evidence must mention coupon stacking abuse and the discount impact.",
       severity: "medium",
     });
   }
   if (!hasAny(bundle.remediationProposal, ["rule", "limit", "deny", "validation"])) {
     findings.push({
       code: "remediation-not-aligned",
-      message: "Remediação deve incluir regra de limite e validação deny-by-default.",
+      message: "Remediation must include a limit rule and deny-by-default validation.",
       severity: "high",
     });
   }

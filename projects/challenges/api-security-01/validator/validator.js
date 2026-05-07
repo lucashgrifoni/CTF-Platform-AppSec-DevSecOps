@@ -10,9 +10,9 @@ function validate(workspacePath) {
     return {
       ok: false,
       findings: [
-        { code: "missing-file", message: `Arquivo ausente no workspace: ${target}`, severity: "high" },
+        { code: "missing-file", message: `File missing in workspace: ${target}`, severity: "high" },
       ],
-      evidenceHints: ["Inicie o challenge para copiar o starter para o workspace."],
+      evidenceHints: ["Start the challenge to copy the starter into the workspace."],
     };
   }
 
@@ -23,7 +23,7 @@ function validate(workspacePath) {
   if (hasInsecureToggle) {
     findings.push({
       code: "insecure-toggle",
-      message: "Toggle inseguro ALLOW_INSECURE_BOLA ainda está ativo (true). Remova ou desative.",
+      message: "Insecure toggle ALLOW_INSECURE_BOLA is still active (true). Remove or disable it.",
       severity: "high",
     });
   }
@@ -31,7 +31,7 @@ function validate(workspacePath) {
   if (!hasOwnershipCheck) {
     findings.push({
       code: "missing-ownership-check",
-      message: "Esperado check de ownership (ex.: order.userId === userId) antes de retornar o pedido.",
+      message: "Expected an ownership check (e.g., order.userId === userId) before returning the order.",
       severity: "high",
     });
   }
@@ -40,8 +40,8 @@ function validate(workspacePath) {
     ok: findings.length === 0,
     findings,
     evidenceHints: [
-      "BOLA é ausência de autorização no nível do objeto (ownership).",
-      "Evite bypass/toggles inseguros de debug em paths de autorização.",
+      "BOLA is the absence of authorization at the object level (ownership).",
+      "Avoid insecure debug toggles/bypasses in authorization paths.",
     ],
   };
 }

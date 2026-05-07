@@ -1,6 +1,6 @@
 /**
- * Laboratório — mapa de permissions de workflow CI demasiado permissivo.
- * Não usar em produção. Ver desafio cicd-security-01.
+ * Lab — map of permissions of workflow CI too permissive.
+ * Do not use in production. See challenge cicd-security-01.
  *
  * @returns {Record<string, string>}
  */

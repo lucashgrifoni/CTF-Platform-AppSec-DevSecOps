@@ -1,12 +1,12 @@
 /**
- * Laboratório — destino de redirect a partir de parâmetro sem validação.
- * Não define Location nem responde ao cliente. Ver desafio web-monolith-08.
+ * Lab — destination of redirect from parameter without validation.
+ * Do not define Location or responde to the client. See challenge web-monolith-08.
  *
- * @param {string | undefined} nextUrl valor do parâmetro (ex.: query `next`)
+ * @param {string | undefined} nextUrl value of the parameter (e.g., query `next`)
  * @returns {{ redirectTo: string | undefined }}
  */
 function resolveRedirectTarget(nextUrl) {
-  // Intencional: sem allowlist de host, sem bloqueio de esquemas perigosos, sem path relativo seguro.
+  // Intentional: without allowlist of host, without block of esquebut dangerouss, without path relactive secure.
   return { redirectTo: nextUrl };
 }
 

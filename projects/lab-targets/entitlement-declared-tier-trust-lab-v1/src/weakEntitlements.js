@@ -1,6 +1,6 @@
 /**
- * Laboratório — access tiers derivados de valor declarado pelo cliente (escalada de entitlement).
- * Não usar em produção. Ver desafio business-logic-09.
+ * Lab — access tiers deriveds of value declared by the client (escalation of entitlement).
+ * Do not use in production. See challenge business-logic-09.
  *
  * @param {{ serverResolvedTier?: string, clientDeclaredAccessTier?: string }} userLike
  * @returns {string}

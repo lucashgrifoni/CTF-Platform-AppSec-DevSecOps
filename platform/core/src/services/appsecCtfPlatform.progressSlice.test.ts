@@ -14,7 +14,7 @@ import {
 } from "./appsecCtfPlatform";
 
 describe("appsecCtfPlatform progress slice", () => {
-  it("preserva persistência e projeção de progresso por perfil", async () => {
+  it("preserves persistence and progress projection per profile", async () => {
     const prevHome = process.env.APPSEC_CTF_HOME;
     const tempHome = await fs.mkdtemp(path.join(os.tmpdir(), "appsec-ctf-progress-"));
     process.env.APPSEC_CTF_HOME = tempHome;

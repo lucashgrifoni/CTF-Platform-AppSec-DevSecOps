@@ -1,5 +1,5 @@
 /**
- * View module: vistas por rota (HTML estático + dados escapados).
+ * View module: per-route views (static HTML + escaped data).
  */
 (function exposeViews(globalScope) {
   function createViews(deps) {
@@ -16,7 +16,7 @@
       if (s === "high") return badge(s, "warn");
       if (s === "medium") return badge(s, "earth");
       if (s === "low") return badge(s, "accent");
-      return badge(sev || "—", "rose");
+      return badge(sev || "-", "rose");
     }
 
     function statusBadge(st) {
@@ -24,7 +24,7 @@
       if (s === "published") return badge(s, "ok");
       if (s === "draft") return badge(s, "warn");
       if (s === "deprecated") return badge(s, "danger");
-      return badge(st || "—", "neutral");
+      return badge(st || "-", "neutral");
     }
 
     function pageHead(title, lead) {
@@ -34,59 +34,59 @@
     async function renderHome() {
       const data = await api("/api/overview");
       const profile = data.activeProfile
-        ? `<div class="alert alert--info"><p class="alert__title">Perfil ativo</p><p><strong>${esc(data.activeProfile.displayName)}</strong> <span class="mono">(${esc(data.activeProfile.profileId)})</span></p></div>`
-        : `<div class="alert alert--warning"><p class="alert__title">Sem perfil ativo</p><p>Defina com a CLI: <span class="mono">npm run ctf -- profile set "Nome"</span>. Sem perfil, dashboard e workshop ficam limitados.</p></div>`;
+        ? `<div class="alert alert--info"><p class="alert__title">Active profile</p><p><strong>${esc(data.activeProfile.displayName)}</strong> <span class="mono">(${esc(data.activeProfile.profileId)})</span></p></div>`
+        : `<div class="alert alert--warning"><p class="alert__title">No active profile</p><p>Set one with the CLI: <span class="mono">npm run ctf -- profile set "Name"</span>. Without a profile, dashboard and workshop are limited.</p></div>`;
 
-      const metrics = `<div class="metrics" role="group" aria-label="Resumo do catálogo">
-  <div class="metric"><div class="metric__label">Projetos</div><div class="metric__value">${esc(String(data.projectsCount))}</div></div>
+      const metrics = `<div class="metrics" role="group" aria-label="Catalog summary">
+  <div class="metric"><div class="metric__label">Projects</div><div class="metric__value">${esc(String(data.projectsCount))}</div></div>
   <div class="metric"><div class="metric__label">Challenges</div><div class="metric__value">${esc(String(data.challengesCount))}</div></div>
-  <div class="metric"><div class="metric__label">Leaderboard</div><div class="metric__value">${esc(String(data.leaderboardEntries))}</div><div class="metric__hint">entradas locais</div></div>
+  <div class="metric"><div class="metric__label">Leaderboard</div><div class="metric__value">${esc(String(data.leaderboardEntries))}</div><div class="metric__hint">local entries</div></div>
 </div>`;
 
       const progress =
         data.progress &&
-        `<div class="metrics" role="group" aria-label="Progresso do perfil">
-  <div class="metric"><div class="metric__label">Progresso (perfil)</div><div class="metric__value">${esc(String(data.progress.passed))}<span class="muted" style="font-size:1rem;font-weight:500"> / ${esc(String(data.progress.started))}</span></div><div class="metric__hint">aprovados · iniciados</div></div>
+        `<div class="metrics" role="group" aria-label="Profile progress">
+  <div class="metric"><div class="metric__label">Progress (profile)</div><div class="metric__value">${esc(String(data.progress.passed))}<span class="muted" style="font-size:1rem;font-weight:500"> / ${esc(String(data.progress.started))}</span></div><div class="metric__hint">passed · started</div></div>
 </div>`;
 
       const dashSnippet =
         data.dashboard &&
-        `<div class="metrics" role="group" aria-label="Indicadores do perfil">
-  <div class="metric"><div class="metric__label">Score acumulado</div><div class="metric__value">${esc(String(data.dashboard.accumulatedScore))}</div></div>
-  <div class="metric"><div class="metric__label">Taxa de sucesso</div><div class="metric__value">${esc((data.dashboard.validationSuccessRate * 100).toFixed(1))}<span class="muted" style="font-size:1rem;font-weight:500">%</span></div></div>
+        `<div class="metrics" role="group" aria-label="Profile indicators">
+  <div class="metric"><div class="metric__label">Accumulated score</div><div class="metric__value">${esc(String(data.dashboard.accumulatedScore))}</div></div>
+  <div class="metric"><div class="metric__label">Success rate</div><div class="metric__value">${esc((data.dashboard.validationSuccessRate * 100).toFixed(1))}<span class="muted" style="font-size:1rem;font-weight:500">%</span></div></div>
 </div>`;
 
-      const quick = `<div class="quick-actions" role="navigation" aria-label="Atalhos">
-  <a class="tab" href="#/projects">Catálogo de projetos</a>
-  <a class="tab" href="#/challenges">Catálogo de desafios</a>
-  <a class="tab" href="#/submission">Validação de bundle</a>
+      const quick = `<div class="quick-actions" role="navigation" aria-label="Shortcuts">
+  <a class="tab" href="#/projects">Project catalog</a>
+  <a class="tab" href="#/challenges">Challenge catalog</a>
+  <a class="tab" href="#/submission">Bundle validation</a>
   <a class="tab" href="#/dashboard">Dashboard</a>
   <a class="tab" href="#/workshop">Workshop</a>
   <a class="tab" href="#/health">Health / Setup</a>
 </div>`;
 
-      return `${pageHead("Início", "Visão geral do laboratório local: catálogo, progresso e atalhos para operação.")}
+      return `${pageHead("Home", "Local lab overview: catalog, progress and operational shortcuts.")}
 <div class="grid grid--stack">
-  ${card("Estado do ambiente", `${profile}${metrics}${progress || ""}${dashSnippet || ""}${quick}`, { className: "card--emphasis" })}
-  ${card("Operação", `<p class="muted">Esta UI é um painel fino sobre os mesmos serviços da CLI. Use as abas superiores para navegar; mutações POST podem exigir token local (<span class="mono">APPSEC_CTF_UI_TOKEN</span> + <span class="mono">localStorage.appsecUiToken</span>).</p>`, { className: "card--muted" })}
+  ${card("Environment status", `${profile}${metrics}${progress || ""}${dashSnippet || ""}${quick}`, { className: "card--emphasis" })}
+  ${card("Operation", `<p class="muted">This UI is a thin panel over the same services as the CLI. Use the top tabs to navigate; POST mutations may require a local token (<span class="mono">APPSEC_CTF_UI_TOKEN</span> + <span class="mono">localStorage.appsecUiToken</span>).</p>`, { className: "card--muted" })}
 </div>`;
     }
 
     async function renderHealth() {
       const data = await api("/api/system/health");
       const overall = data.ok
-        ? `<div class="alert alert--success" role="status"><p class="alert__title">Sistema operacional</p><p>Modo <span class="mono">${esc(data.mode)}</span> · localhost-only: ${String(data.localhostOnly)}</p></div>`
-        : `<div class="alert alert--danger" role="alert"><p class="alert__title">Atenção</p><p>Um ou mais checks falharam. Corrija antes de depender de validações ou scoring.</p></div>`;
+        ? `<div class="alert alert--success" role="status"><p class="alert__title">System operational</p><p>Mode <span class="mono">${esc(data.mode)}</span> · localhost-only: ${String(data.localhostOnly)}</p></div>`
+        : `<div class="alert alert--danger" role="alert"><p class="alert__title">Attention</p><p>One or more checks failed. Fix them before relying on validations or scoring.</p></div>`;
 
       const profileLine = data.activeProfile
-        ? `<p><strong>Perfil (doctor):</strong> ${esc(data.activeProfile.displayName)} <span class="mono">(${esc(data.activeProfile.profileId)})</span></p>`
-        : `<p class="muted">Sem perfil ativo segundo o doctor (alinhado ao estado local).</p>`;
+        ? `<p><strong>Profile (doctor):</strong> ${esc(data.activeProfile.displayName)} <span class="mono">(${esc(data.activeProfile.profileId)})</span></p>`
+        : `<p class="muted">No active profile per doctor (aligned with the local state).</p>`;
 
       const checks = (data.checks || [])
         .map((c) => {
           const ok = Boolean(c.ok);
           return `<li class="check-item check-item--${ok ? "ok" : "fail"}" role="listitem">
-  <span class="check-item__icon" aria-hidden="true">${ok ? "✓" : "✕"}</span>
+  <span class="check-item__icon" aria-hidden="true">${ok ? "OK" : "X"}</span>
   <div class="check-item__body">
     <div class="check-item__id">${esc(c.id)}</div>
     <p class="check-item__detail">${esc(c.detail)}</p>
@@ -95,9 +95,9 @@
         })
         .join("");
 
-      return `${pageHead("System Health / Setup", "Diagnóstico local do laboratório: perfil, doctor e checks de prontidão.")}
+      return `${pageHead("System Health / Setup", "Local lab diagnostic: profile, doctor and readiness checks.")}
 <div class="grid grid--stack">
-  ${card("Resumo", `${overall}${profileLine}`, { className: "card--emphasis" })}
+  ${card("Summary", `${overall}${profileLine}`, { className: "card--emphasis" })}
   ${card("Checks", `<ul class="check-list" role="list">${checks}</ul>`, { titleTag: "h3" })}
 </div>`;
     }
@@ -122,7 +122,7 @@
       const chCount = esc(String(Array.isArray(p.challengeIds) ? p.challengeIds.length : 0));
       return `<section class="card project-card">
   <div class="project-card__header">
-    <div class="project-card__logo-shell" role="img" aria-label="Identidade visual do projeto ${label}">
+    <div class="project-card__logo-shell" role="img" aria-label="Visual identity of project ${label}">
       <span class="project-card__glyph">${glyph}</span>
     </div>
     <h3 class="project-card__title">${label}</h3>
@@ -140,42 +140,42 @@
       const body =
         data.projects && data.projects.length
           ? `<div class="grid grid--projects">${data.projects.map((p) => projectCard(p)).join("")}</div>`
-          : `<div class="alert alert--info" role="status"><p class="alert__title">Vazio</p><p>Nenhum projeto no catálogo local.</p></div>`;
-      return `${pageHead("Catálogo de projetos", "Pacotes de treino AppSec / DevSecOps e respectivos desafios.")}${body}`;
+          : `<div class="alert alert--info" role="status"><p class="alert__title">Empty</p><p>No projects in the local catalog.</p></div>`;
+      return `${pageHead("Project catalog", "AppSec / DevSecOps training packs and their challenges.")}${body}`;
     }
 
     async function renderChallengeDetails(params) {
       const id = params.id || "";
       if (!id) {
-        return `${pageHead("Detalhe do desafio", "Selecione um desafio a partir do catálogo.")}${card("Sem identificador", `<p class="muted">Abra via catálogo ou use <span class="mono">#/challenge?id=&lt;challengeId&gt;</span>.</p>`)}`;
+        return `${pageHead("Challenge detail", "Select a challenge from the catalog.")}${card("No identifier", `<p class="muted">Open via the catalog or use <span class="mono">#/challenge?id=&lt;challengeId&gt;</span>.</p>`)}`;
       }
       const detail = await api(`/api/challenges/${encodeURIComponent(id)}`);
       const c = detail.challenge;
-      const badges = `<div class="challenge-card__badges" aria-label="Classificação">${severityBadge(c.severity)} ${badge(String(c.difficulty || ""), "earth")} ${statusBadge(c.status)} ${badge(String(c.category || ""), "rose")}</div>`;
+      const badges = `<div class="challenge-card__badges" aria-label="Classification">${severityBadge(c.severity)} ${badge(String(c.difficulty || ""), "earth")} ${statusBadge(c.status)} ${badge(String(c.category || ""), "rose")}</div>`;
 
       const metaCard = card(
-        "Contexto",
+        "Context",
         `${badges}
 <p><strong>${esc(c.title)}</strong></p>
 <p><span class="muted">ID</span> <span class="mono">${esc(c.id)}</span></p>
-<p><span class="muted">Projeto</span> <span class="mono">${esc(c.projectId)}</span></p>
-<p><span class="muted">Validação</span> ${esc(c.validationType)} · <span class="muted">Tags</span> ${esc((c.technicalTags || []).join(", "))}</p>`,
+<p><span class="muted">Project</span> <span class="mono">${esc(c.projectId)}</span></p>
+<p><span class="muted">Validation</span> ${esc(c.validationType)} · <span class="muted">Tags</span> ${esc((c.technicalTags || []).join(", "))}</p>`,
         { className: "card--emphasis" },
       );
 
       const objectivesFixed = card(
-        "Objetivos de aprendizagem",
-        `<ul class="detail-list">${(c.learningObjectives || []).map((o) => `<li>${esc(o)}</li>`).join("") || "<li class='muted'>Sem objetivos listados.</li>"}</ul>`,
+        "Learning objectives",
+        `<ul class="detail-list">${(c.learningObjectives || []).map((o) => `<li>${esc(o)}</li>`).join("") || "<li class='muted'>No objectives listed.</li>"}</ul>`,
       );
 
-      const cta = `<div class="challenge-card__actions"><a class="btn-link" href="#/submission">Validar evidence bundle</a> <a class="link-inline" href="#/challenges">Voltar ao catálogo</a></div>`;
+      const cta = `<div class="challenge-card__actions"><a class="btn-link" href="#/submission">Validate evidence bundle</a> <a class="link-inline" href="#/challenges">Back to catalog</a></div>`;
 
-      return `${pageHead(c.title, "Metadados, objetivos e ações para este desafio no laboratório local.")}
+      return `${pageHead(c.title, "Metadata, objectives and actions for this challenge in the local lab.")}
 <div class="grid grid--challenge-detail">
   ${metaCard}
   ${objectivesFixed}
 </div>
-${card("Submissão / evidências", `<p class="muted">No laboratório, a validação opera sobre um bundle JSON local. Use a aba <strong>Submission</strong> ou o botão abaixo.</p>${cta}`, { className: "card--muted" })}`;
+${card("Submission / evidence", `<p class="muted">In the lab, validation operates over a local JSON bundle. Use the <strong>Submission</strong> tab or the button below.</p>${cta}`, { className: "card--muted" })}`;
     }
 
     async function renderLeaderboard() {
@@ -186,21 +186,21 @@ ${card("Submissão / evidências", `<p class="muted">No laboratório, a validaç
           const rank = idx + 1;
           const top = rank <= 3 ? " leaderboard__row--top" : "";
           return `<li class="leaderboard__row${top}">
-  <div class="leaderboard__rank" aria-label="Posição ${rank}">#${rank}</div>
+  <div class="leaderboard__rank" aria-label="Position ${rank}">#${rank}</div>
   <div class="leaderboard__name">${esc(e.displayName)}</div>
-  <div class="metric__hint leaderboard__stats" style="margin:0;text-align:inherit">${esc(String(e.totalScore))} pts · ${esc(String(e.completedChallenges.length))} completados · sucesso ${esc((e.validationSuccessRate * 100).toFixed(1))}%</div>
+  <div class="metric__hint leaderboard__stats" style="margin:0;text-align:inherit">${esc(String(e.totalScore))} pts · ${esc(String(e.completedChallenges.length))} completed · success ${esc((e.validationSuccessRate * 100).toFixed(1))}%</div>
 </li>`;
         })
         .join("");
 
       const panel =
         entries.length === 0
-          ? `<div class="leaderboard__empty muted">Sem entradas no leaderboard local.</div>`
-          : `<ol class="leaderboard__list" aria-label="Ranking local">${rows}</ol>`;
+          ? `<div class="leaderboard__empty muted">No entries in the local leaderboard.</div>`
+          : `<ol class="leaderboard__list" aria-label="Local ranking">${rows}</ol>`;
 
-      return `${pageHead("Leaderboard local", "Read-model de ranking e progresso agregado (mesmo contrato documentado para a API).")}
+      return `${pageHead("Local leaderboard", "Read-model of ranking and aggregated progress (same contract documented for the API).")}
 <section class="leaderboard card card--flush">
-  <div class="leaderboard__meta"><span class="muted">Gerado em</span> <span class="mono">${esc(data.generatedAt)}</span></div>
+  <div class="leaderboard__meta"><span class="muted">Generated at</span> <span class="mono">${esc(data.generatedAt)}</span></div>
   ${panel}
 </section>`;
     }
@@ -218,14 +218,14 @@ ${card("Submissão / evidências", `<p class="muted">No laboratório, a validaç
          <div class="challenge-card__badges">${severityBadge(c.severity)} ${badge(String(c.difficulty || ""), "earth")} ${statusBadge(c.status)}</div>
          <p><span class="muted">${esc(c.projectId)}</span></p>
          <p class="muted">${esc((c.technicalTags || []).join(", "))}</p>
-         <div class="challenge-card__actions"><a class="btn-link" href="#/challenge?id=${encodeURIComponent(c.id)}">Abrir detalhes</a></div>`,
+         <div class="challenge-card__actions"><a class="btn-link" href="#/challenge?id=${encodeURIComponent(c.id)}">Open details</a></div>`,
             { className: "challenge-card" },
           ),
         )
         .join("");
       const body =
-        cards || card("Sem resultados", `<p class="muted">Nenhum challenge encontrado com estes filtros.</p>`, { className: "card--muted" });
-      return `${pageHead("Catálogo de desafios", "Filtre por projeto, severidade, dificuldade, estado e tags técnicas.")}${challengeFiltersUi(current)}<div class="grid">${body}</div>`;
+        cards || card("No results", `<p class="muted">No challenge found with these filters.</p>`, { className: "card--muted" });
+      return `${pageHead("Challenge catalog", "Filter by project, severity, difficulty, status and technical tags.")}${challengeFiltersUi(current)}<div class="grid">${body}</div>`;
     }
 
     async function renderDashboard() {
@@ -237,23 +237,23 @@ ${card("Submissão / evidências", `<p class="muted">No laboratório, a validaç
           .map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(String(v.attempted))}</td><td>${esc(String(v.passed))}</td><td>${esc(String(v.totalInScope))}</td></tr>`)
           .join("");
       const overall = d.overall
-        ? `<div class="metrics" role="group" aria-label="Resumo geral">
+        ? `<div class="metrics" role="group" aria-label="Overall summary">
   <div class="metric"><div class="metric__label">Passed / scope</div><div class="metric__value">${esc(String(d.overall.passed))}<span class="muted">/${esc(String(d.overall.totalInScope))}</span></div></div>
-  <div class="metric"><div class="metric__label">Tentativas</div><div class="metric__value">${esc(String(d.overall.attempted))}</div></div>
+  <div class="metric"><div class="metric__label">Attempts</div><div class="metric__value">${esc(String(d.overall.attempted))}</div></div>
 </div>`
         : "";
-      const completed = d.completedChallengesCount !== undefined ? `<p><strong>Challenges completados:</strong> ${esc(String(d.completedChallengesCount))}</p>` : "";
+      const completed = d.completedChallengesCount !== undefined ? `<p><strong>Completed challenges:</strong> ${esc(String(d.completedChallengesCount))}</p>` : "";
 
-      const topMetrics = `<div class="metrics" role="group" aria-label="Indicadores do dashboard">
-  <div class="metric"><div class="metric__label">Score acumulado</div><div class="metric__value">${esc(String(d.accumulatedScore))}</div></div>
-  <div class="metric"><div class="metric__label">Taxa de sucesso</div><div class="metric__value">${esc((d.validationSuccessRate * 100).toFixed(1))}<span class="muted" style="font-size:1rem">%</span></div></div>
+      const topMetrics = `<div class="metrics" role="group" aria-label="Dashboard indicators">
+  <div class="metric"><div class="metric__label">Accumulated score</div><div class="metric__value">${esc(String(d.accumulatedScore))}</div></div>
+  <div class="metric"><div class="metric__label">Success rate</div><div class="metric__value">${esc((d.validationSuccessRate * 100).toFixed(1))}<span class="muted" style="font-size:1rem">%</span></div></div>
 </div>`;
 
       const cohortHtml = cohort
         ? card(
             "Workshop cohort (local)",
             `<p><strong>Cohort size:</strong> ${esc(String(cohort.cohortSize))}</p>
-         <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Participante</th><th>Total</th><th>Completados</th><th>Success rate</th></tr></thead>
+         <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Participant</th><th>Total</th><th>Completed</th><th>Success rate</th></tr></thead>
          <tbody>${(cohort.participants || [])
            .map(
              (p) =>
@@ -263,20 +263,20 @@ ${card("Submissão / evidências", `<p class="muted">No laboratório, a validaç
           )
         : "";
 
-      return `${pageHead("Dashboard de progresso", "Métricas por projeto, severidade e dificuldade para o perfil ativo.")}
+      return `${pageHead("Progress dashboard", "Metrics by project, severity and difficulty for the active profile.")}
 <div class="grid grid--stack">
-  ${card("Resumo do perfil", `<p><strong>${esc(data.profile.displayName)}</strong> <span class="mono">(${esc(data.profile.profileId)})</span></p>${overall}${completed}${topMetrics}`, { className: "card--emphasis" })}
+  ${card("Profile summary", `<p><strong>${esc(data.profile.displayName)}</strong> <span class="mono">(${esc(data.profile.profileId)})</span></p>${overall}${completed}${topMetrics}`, { className: "card--emphasis" })}
   ${card(
-    "Por projeto",
-    `<div class="data-table-wrap"><table class="data-table"><thead><tr><th>Projeto</th><th>Tentativas</th><th>Passes</th><th>Scope</th></tr></thead><tbody>${rows(d.byProject)}</tbody></table></div>`,
+    "By project",
+    `<div class="data-table-wrap"><table class="data-table"><thead><tr><th>Project</th><th>Attempts</th><th>Passes</th><th>Scope</th></tr></thead><tbody>${rows(d.byProject)}</tbody></table></div>`,
   )}
   ${card(
-    "Por severidade",
-    `<div class="data-table-wrap"><table class="data-table"><thead><tr><th>Severidade</th><th>Tentativas</th><th>Passes</th><th>Scope</th></tr></thead><tbody>${rows(d.bySeverity)}</tbody></table></div>`,
+    "By severity",
+    `<div class="data-table-wrap"><table class="data-table"><thead><tr><th>Severity</th><th>Attempts</th><th>Passes</th><th>Scope</th></tr></thead><tbody>${rows(d.bySeverity)}</tbody></table></div>`,
   )}
   ${card(
-    "Por dificuldade",
-    `<div class="data-table-wrap"><table class="data-table"><thead><tr><th>Dificuldade</th><th>Tentativas</th><th>Passes</th><th>Scope</th></tr></thead><tbody>${rows(d.byDifficulty)}</tbody></table></div>`,
+    "By difficulty",
+    `<div class="data-table-wrap"><table class="data-table"><thead><tr><th>Difficulty</th><th>Attempts</th><th>Passes</th><th>Scope</th></tr></thead><tbody>${rows(d.byDifficulty)}</tbody></table></div>`,
   )}
   ${cohortHtml}
 </div>`;
@@ -287,11 +287,11 @@ ${card("Submissão / evidências", `<p class="muted">No laboratório, a validaç
       const status = await api("/api/workshop/status").catch(() => null);
       const header = status
         ? card(
-            "Track ativo / seleção",
-            `<p><span class="muted">Track</span> <span class="mono">${esc(status.activeTrack?.trackId || "(nenhum)")}</span> ${status.activeTrack ? `— ${esc(status.activeTrack.title)}` : ""}</p>
-         <p class="muted">Desafios selecionados: ${esc(String(status.selectedChallenges.length))}</p>
-         <details class="workshop-details"><summary>Lista de desafios</summary><ul class="detail-list">${status.selectedChallenges
-           .map((c) => `<li><span class="mono">${esc(c.id)}</span> — ${esc(c.title)} (${esc(c.severity)}/${esc(c.difficulty)})</li>`)
+            "Active track / selection",
+            `<p><span class="muted">Track</span> <span class="mono">${esc(status.activeTrack?.trackId || "(none)")}</span> ${status.activeTrack ? `- ${esc(status.activeTrack.title)}` : ""}</p>
+         <p class="muted">Selected challenges: ${esc(String(status.selectedChallenges.length))}</p>
+         <details class="workshop-details"><summary>Challenge list</summary><ul class="detail-list">${status.selectedChallenges
+           .map((c) => `<li><span class="mono">${esc(c.id)}</span> - ${esc(c.title)} (${esc(c.severity)}/${esc(c.difficulty)})</li>`)
            .join("")}</ul></details>`,
             { className: "card--emphasis" },
           )
@@ -299,11 +299,11 @@ ${card("Submissão / evidências", `<p class="muted">No laboratório, a validaç
 
       const exportCard = card(
         "Export",
-        `<p class="muted">Escreve um JSON local com track ativo, coorte e leaderboard.</p>
-     <label class="field-label" for="wsExportPath">Caminho de saída (outPath)</label>
+        `<p class="muted">Writes a local JSON with the active track, cohort and leaderboard.</p>
+     <label class="field-label" for="wsExportPath">Output path (outPath)</label>
      <input id="wsExportPath" name="wsExportPath" type="text" autocomplete="off" placeholder="C:\\temp\\workshop-export.json" />
      <div class="inline-actions" style="margin-top:var(--space-3)">
-       <button type="button" class="primary" id="wsExportBtn">Exportar</button>
+       <button type="button" class="primary" id="wsExportBtn">Export</button>
      </div>
      <pre id="wsExportOut" class="mono muted code-block" aria-live="polite"></pre>`,
       );
@@ -312,17 +312,17 @@ ${card("Submissão / evidências", `<p class="muted">No laboratório, a validaç
         data.sessions
           .map((s) =>
             card(
-              `Sessão · ${esc(s.challengeId)}`,
-              `<p><span class="muted">Passo</span> ${esc(s.currentStep)}</p><p><span class="muted">Tentativas</span> ${esc(String(s.attemptCount))}</p><p class="muted">Actualizado: ${esc(s.updatedAt)}</p>
+              `Session · ${esc(s.challengeId)}`,
+              `<p><span class="muted">Step</span> ${esc(s.currentStep)}</p><p><span class="muted">Attempts</span> ${esc(String(s.attemptCount))}</p><p class="muted">Updated: ${esc(s.updatedAt)}</p>
          <div class="inline-actions" style="margin-top:var(--space-3)">
            <button type="button" class="primary" data-start="${esc(s.challengeId)}">Start</button>
            <button type="button" class="secondary" data-validate="${esc(s.challengeId)}">Validate</button>
          </div>`,
             ),
           )
-          .join("") || card("Workshop", "<p class='muted'>Sem sessões ainda. Inicie desafios a partir desta vista quando o perfil estiver ativo.</p>", { className: "card--muted" });
+          .join("") || card("Workshop", "<p class='muted'>No sessions yet. Start challenges from this view once a profile is active.</p>", { className: "card--muted" });
 
-      return `${pageHead("Workshop", "Orquestração local de sessões: start, validate e export controlados.")}
+      return `${pageHead("Workshop", "Local session orchestration: controlled start, validate and export.")}
 <div class="grid grid--stack">${header}${exportCard}${sessionsHtml}</div>`;
     }
 

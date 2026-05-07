@@ -1,21 +1,21 @@
 /**
- * Laboratório — avanço de etapas sem state machine server-side correcta (step skipping).
- * Não usar em produção. Ver desafio business-logic-03.
+ * Lab — step advancement without correct server-side state machine (step skipping).
+ * Do not use in production. See challenge business-logic-03.
  */
 
-/** Ordem pedagógica do fluxo (não é aplicada de forma segura abaixo). */
+/** Pedagogical order of the flow (not enforced securely below). */
 const ORDER = ["draft", "review", "approved", "shipped"];
 
 /**
- * @param {{ id: string; step: string }} order estado persistido (ignorado na lógica insegura)
- * @param {string} requestedStep etapa pretendida (vinda do cliente)
+ * @param {{ id: string; step: string }} order persisted state (ignored in the insecure logic)
+ * @param {string} requestedStep intended step (from the client)
  * @returns {{ ok: boolean; order: { id: string; step: string } }}
  */
 function advanceOrderUnsafe(order, requestedStep) {
   if (!ORDER.includes(requestedStep)) {
     return { ok: false, order };
   }
-  // Falha intencional: não verifica se `requestedStep` é sucessora legal de `order.step`.
+  // Intentional failure: does not check whether `requestedStep` is legal successor of `order.step`.
   return { ok: true, order: { ...order, step: requestedStep } };
 }
 

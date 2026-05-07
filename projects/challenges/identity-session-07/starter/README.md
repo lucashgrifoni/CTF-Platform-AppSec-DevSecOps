@@ -1,13 +1,13 @@
-# Password policy e rate limits
+# Password policy and rate limits
 
-Objetivo: reforçar prática defensiva deste desafio de forma local e reproduzível.
+Objective: reinforce the defensive practice for this challenge locally and reproducibly.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto alvo relacionado: `projects/lab-targets/password-policy-login-unthrottled-lab-v1/` (cenário de leitura; o trabalho principal permanece no `starter/`).
+- Related target project: `projects/lab-targets/password-policy-login-unthrottled-lab-v1/` (read-only scenario; the main work remains in `starter/`).
 
-## Evidência esperada
+## Expected evidence
 
-- Descrição objetiva do cenário e do risco.
-- Proposta de remediação concreta e verificável.
-- Estratégia de hardening com teste de regressão.
+- Objective description of the scenario and the risk.
+- Concrete and verifiable remediation proposal.
+- Hardening strategy with regression test.

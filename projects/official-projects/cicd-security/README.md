@@ -1,3 +1,3 @@
 # CI/CD Security
 
-Pipelines seguros: permissões, secrets, artefatos, runners, gates, SAST/DAST, assinaturas e políticas.
+Secure pipelines: permissions, secrets, artifacts, runners, gates, SAST/DAST, signatures and policies.

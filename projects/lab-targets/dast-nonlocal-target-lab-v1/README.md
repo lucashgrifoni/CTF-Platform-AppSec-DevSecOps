@@ -1,12 +1,12 @@
 # dast-nonlocal-target-lab-v1
 
-Exemplo de configuração **DAST** que viola o âmbito **lab**-**only**: alvo fora do **ambiente** **local** controlado.
+Example of configuration **DAST** that violates the scope **lab-only**: target outside the **environment** **local** controlled.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`cicd-security-10`](../../challenges/cicd-security-10/).
-- O trabalho principal permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`cicd-security-10`](../../challenges/cicd-security-10/).
+- The main work stays in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakDastTarget.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakDastTarget.js` — intentionally weak pattern for lab discussion.

@@ -16,7 +16,7 @@ function runCli(args: string[]): { status: number | null; stdout: string; stderr
 }
 
 describe("ctf cli (smoke)", () => {
-  it("--help lista comandos principais", () => {
+  it("--help lists main commands", () => {
     const r = runCli(["--help"]);
     expect(r.status).toBe(0);
     expect(r.stdout).toContain("catalog");
@@ -31,16 +31,16 @@ describe("ctf cli (smoke)", () => {
     expect(j.version).toBeGreaterThanOrEqual(1);
   });
 
-  it("challenge start com id inexistente sai com código 1 e mensagem limpa sem stack trace", () => {
+  it("challenge start with non-existent id exits with code 1 and clean message without stack trace", () => {
     const r = runCli(["challenge", "start", "challenge-that-does-not-exist-xyz-smoke"]);
     expect(r.status).toBe(1);
     const output = r.stdout + r.stderr;
-    expect(output).toMatch(/não encontrado|not found|challenge-that-does-not-exist-xyz-smoke/i);
+    expect(output).toMatch(/not found|challenge-that-does-not-exist-xyz-smoke/i);
     expect(output).not.toMatch(/at Object\./);
     expect(output).not.toMatch(/at async /);
   });
 
-  it("challenge validate com id inexistente sai com código 1 sem stack trace", () => {
+  it("challenge validate with non-existent id exits with code 1 without stack trace", () => {
     const r = runCli(["challenge", "validate", "challenge-never-started-xyz-smoke"]);
     expect(r.status).toBe(1);
     const output = r.stdout + r.stderr;

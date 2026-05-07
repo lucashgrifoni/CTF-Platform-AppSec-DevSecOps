@@ -1,7 +1,7 @@
 {
   "id": "cicd-security-06",
   "projectId": "cicd-security",
-  "title": "SAST config: evitar noise, focar high",
+  "title": "SAST config: avoid noise, focus on high",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "low",
@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Configurar baseline",
-    "Reduzir falsos positivos"
+    "Configure baseline",
+    "Reduce false positives"
   ],
   "validationType": "static_analysis",
   "validator": {

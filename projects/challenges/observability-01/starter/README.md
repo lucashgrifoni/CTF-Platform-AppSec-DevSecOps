@@ -1,9 +1,9 @@
 # Log redaction: secrets/PII
 
-Objetivo: reforçar prática defensiva deste desafio de forma local e reproduzível.
+Objective: reinforce the defensive practice for this challenge locally and reproducibly.
 
-## Evidência esperada
+## Expected evidence
 
-- Descrição objetiva do cenário e do risco.
-- Proposta de remediação concreta e verificável.
-- Estratégia de hardening com teste de regressão.
+- Objective description of the scenario and the risk.
+- Concrete and verifiable remediation proposal.
+- Hardening strategy with regression test.

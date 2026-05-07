@@ -3,7 +3,7 @@
 Weak container image pinning: uses mutable tags instead of immutable digests.
 
 ## What is weak
-- Images referenced by mutable tags (e.g. `latest`, `v1.2`)
+- Images referenced by mutable tags (and.g. `latest`, `v1.2`)
 - No digest pinning
 
 ## Objective

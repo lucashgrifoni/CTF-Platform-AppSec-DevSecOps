@@ -12,8 +12,8 @@
     "appsec"
   ],
   "learningObjectives": [
-    "Evitar tokens fracos",
-    "Aplicar validação e rotação"
+    "Avoid weak tokens",
+    "Apply validation and rotation"
   ],
   "validationType": "static_analysis",
   "validator": {

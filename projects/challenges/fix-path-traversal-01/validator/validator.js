@@ -11,11 +11,11 @@ function validate(workspacePath) {
   } catch (e) {
     return {
       ok: false,
-      evidenceHints: ["Certifique-se de que o challenge foi iniciado (starter copiado)."],
+      evidenceHints: ["Make sure the challenge has been started (starter copied)."],
       findings: [
         {
           code: "missing-file",
-          message: `Arquivo ausente no workspace: ${targetPath}`,
+          message: `File missing in workspace: ${targetPath}`,
           severity: "high",
         },
       ],
@@ -28,11 +28,11 @@ function validate(workspacePath) {
   const hasStartsWith = raw.includes("startsWith(") || raw.includes(".startsWith(");
   const mentionsBaseDir = raw.includes("baseDir");
 
-  // O objetivo defensivo é garantir boundary: resolve + validação de prefixo.
+  // The defensive goal is to ensure boundary: resolve + prefix validation.
   if (hasPathJoin) {
     findings.push({
       code: "unsafe-path-join",
-      message: "A implementação ainda contém `path.join(` sem validação de boundary do diretório base.",
+      message: "The implementation still contains `path.join(` without base directory boundary validation.",
       severity: "high",
     });
   }
@@ -40,7 +40,7 @@ function validate(workspacePath) {
   if (!hasPathResolve) {
     findings.push({
       code: "missing-path-resolve",
-      message: "Esperado uso de `path.resolve(` para obter o caminho canônico resolvido.",
+      message: "Expected use of `path.resolve(` to obtain the canonical resolved path.",
       severity: "medium",
     });
   }
@@ -48,7 +48,7 @@ function validate(workspacePath) {
   if (!hasStartsWith) {
     findings.push({
       code: "missing-boundary-check",
-      message: "Esperado check de boundary como `startsWith(baseDir)` no caminho resolvido.",
+      message: "Expected a boundary check such as `startsWith(baseDir)` on the resolved path.",
       severity: "medium",
     });
   }
@@ -56,7 +56,7 @@ function validate(workspacePath) {
   if (!mentionsBaseDir) {
     findings.push({
       code: "missing-base-dir",
-      message: "Esperado que a lógica use explicitamente o diretório base (`baseDir`).",
+      message: "Expected the logic to explicitly use the base directory (`baseDir`).",
       severity: "low",
     });
   }
@@ -66,8 +66,8 @@ function validate(workspacePath) {
   return {
     ok,
     evidenceHints: [
-      "Remova `path.join(` inseguro e implemente resolução canônica (path.resolve).",
-      "Inclua validação de boundary do caminho resolvido contra baseDir.",
+      "Remove unsafe `path.join(` and implement canonical resolution (path.resolve).",
+      "Include boundary validation of the resolved path against baseDir.",
     ],
     findings,
   };

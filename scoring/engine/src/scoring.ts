@@ -73,7 +73,7 @@ export function calculateScore(params: {
       bonuses: [],
       breakdown: { basePoints: 0, bonuses: [], deductions: [] },
       explanation: [
-        "Pontuação = 0 porque finalDecision != pass.",
+        "Score = 0 because finalDecision != pass.",
         `finalDecision=${result.finalDecision}`,
       ],
       completeness,
@@ -88,9 +88,9 @@ export function calculateScore(params: {
   const deductions: ScoreResult["deductions"] = [];
   const explanation: string[] = [];
 
-  explanation.push(`Base = weight(severity=${manifest.severity}) * multiplier(difficulty=${manifest.difficulty}) = ${basePointsRaw} → ${basePoints}`);
+  explanation.push(`Base = weight(severity=${manifest.severity}) * multiplier(difficulty=${manifest.difficulty}) = ${basePointsRaw} -> ${basePoints}`);
 
-  // Bónus por completude (educacional): só quando evidence existe.
+  // Completeness bonus (educational): only when evidence exists.
   if (evidence) {
     const bonusFull = 10;
     const bonusPartial = 4;
@@ -101,7 +101,7 @@ export function calculateScore(params: {
       completeness.hardening;
     const b = qualityBonus({
       code: "bonus-completeness",
-      reason: full ? "Evidence completo (evidence/rootCause/remediation/hardening)" : "Evidence parcial",
+      reason: full ? "Complete evidence (evidence/rootCause/remediation/hardening)" : "Partial evidence",
       points: full ? bonusFull : bonusPartial,
       enabled: completeness.evidenceNarrative || completeness.rootCause || completeness.remediation || completeness.hardening,
     });
@@ -110,7 +110,7 @@ export function calculateScore(params: {
       explanation.push(`${b.code}: +${b.points} (${b.reason})`);
     }
 
-    // Bónus por qualidade (heurístico, transparente): keywords mínimas.
+    // Quality bonus (heuristic, transparent): minimum keywords.
     const evidenceText = evidence.evidence ?? "";
     const rootCauseText = evidence.rootCauseExplanation ?? "";
     const remediationText = evidence.remediationProposal ?? "";
@@ -118,7 +118,7 @@ export function calculateScore(params: {
 
     const q1 = qualityBonus({
       code: "bonus-root-cause-specificity",
-      reason: "Causa raiz menciona elementos técnicos (ex.: baseDir + join/resolve + boundary)",
+      reason: "Root cause mentions technical elements (e.g. baseDir + join/resolve + boundary)",
       points: 6,
       enabled: hasKeywords(rootCauseText, ["base"]) && (rootCauseText.toLowerCase().includes("join") || rootCauseText.toLowerCase().includes("resolve")),
     });
@@ -129,7 +129,7 @@ export function calculateScore(params: {
 
     const q2 = qualityBonus({
       code: "bonus-remediation-quality",
-      reason: "Remediação propõe validação canônica + boundary (ex.: resolve + startsWith/prefix)",
+      reason: "Remediation proposes canonical validation + boundary (e.g. resolve + startsWith/prefix)",
       points: 6,
       enabled:
         remediationText.toLowerCase().includes("resolve") &&
@@ -142,7 +142,7 @@ export function calculateScore(params: {
 
     const q3 = qualityBonus({
       code: "bonus-hardening-quality",
-      reason: "Hardening menciona testes/guardrails (ex.: regression test, policy, lint)",
+      reason: "Hardening mentions tests/guardrails (e.g. regression test, policy, lint)",
       points: 4,
       enabled: hasKeywords(hardeningText, ["test"]) || hardeningText.toLowerCase().includes("policy") || hardeningText.toLowerCase().includes("guard"),
     });
@@ -151,7 +151,7 @@ export function calculateScore(params: {
       explanation.push(`${q3.code}: +${q3.points} (${q3.reason})`);
     }
 
-    // Deduções transparentes por ausência de campos (quando evidence foi fornecido).
+    // Transparent deductions for missing fields (when evidence was provided).
     const missing = [
       ["missing-evidence", completeness.evidenceNarrative],
       ["missing-root-cause", completeness.rootCause],
@@ -160,35 +160,35 @@ export function calculateScore(params: {
     ] as const;
     for (const [code, present] of missing) {
       if (!present) {
-        deductions.push({ code, reason: "Campo obrigatório de submissão está vazio (educacional)", points: -5 });
-        explanation.push(`${code}: -5 (campo vazio)`);
+        deductions.push({ code, reason: "Required submission field is empty (educational)", points: -5 });
+        explanation.push(`${code}: -5 (empty field)`);
       }
     }
     if (!completeness.attachmentsPresent) {
-      deductions.push({ code: "no-attachments", reason: "Sem anexos (opcional) — pequena dedução para incentivar evidência", points: -2 });
-      explanation.push("no-attachments: -2 (sem anexos)");
+      deductions.push({ code: "no-attachments", reason: "No attachments (optional) - small deduction to encourage evidence", points: -2 });
+      explanation.push("no-attachments: -2 (no attachments)");
     }
     if (!evidenceText || evidenceText.trim().length < 80) {
-      deductions.push({ code: "evidence-too-short", reason: "Evidência curta demais", points: -3 });
+      deductions.push({ code: "evidence-too-short", reason: "Evidence too short", points: -3 });
       explanation.push("evidence-too-short: -3");
     }
   } else {
-    explanation.push("Sem evidence bundle: sem bónus de completude/qualidade (apenas base).");
+    explanation.push("No evidence bundle: no completeness/quality bonus (base only).");
   }
 
-  // Fatores de policy/test (quando aplicável): se o ValidationResult indicar falha de policy/test, aplica deduções.
-  // Nota: em validação em camadas, finalDecision tende a falhar; ainda assim deixamos a regra explícita.
+  // Policy/test factors (when applicable): if the ValidationResult signals policy/test failure, apply deductions.
+  // Note: in layered validation, finalDecision tends to fail; we still keep the rule explicit.
   if (result.policy?.phaseStatus === "failed") {
-    deductions.push({ code: "policy-failed", reason: "Policy validation falhou", points: -20 });
+    deductions.push({ code: "policy-failed", reason: "Policy validation failed", points: -20 });
     explanation.push("policy-failed: -20");
   }
   if (result.executableTest?.phaseStatus === "failed") {
-    deductions.push({ code: "lab-tests-failed", reason: "Lab-only tests falharam", points: -20 });
+    deductions.push({ code: "lab-tests-failed", reason: "Lab-only tests failed", points: -20 });
     explanation.push("lab-tests-failed: -20");
   }
 
   const totalBonus = bonuses.reduce((a, b) => a + b.points, 0);
-  const totalDeduction = deductions.reduce((a, d) => a + d.points, 0); // negativo ou zero
+  const totalDeduction = deductions.reduce((a, d) => a + d.points, 0); // negative or zero
   const totalPoints = Math.max(0, Math.round(basePoints + totalBonus + totalDeduction));
 
   const pointsByCategory: Record<string, number> = { [manifest.category]: totalPoints };

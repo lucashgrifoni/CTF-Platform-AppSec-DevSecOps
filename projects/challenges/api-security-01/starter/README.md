@@ -1,37 +1,37 @@
-# BOLA (Broken Object Level Authorization) — Fix-it
+# BOLA: Object-level authorization (Fix-it)
 
-## Cenário (lab-only, educativo)
+## Scenario (lab-only, educational)
 
-Você tem uma função de “API” local que retorna pedidos por `orderId`. Hoje, qualquer usuário pode buscar **qualquer** pedido se souber o ID.
+You have a local "API" function that returns orders by `orderId`. Today, any user can fetch **any** order if they know the ID.
 
-Isso demonstra **BOLA**: ausência de checagem de autorização no nível do objeto.
+This demonstrates **BOLA**: lack of authorization check at the object level.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto alvo relacionado: `projects/lab-targets/api-bola-lab-v1/` (cenário de leitura; o fix é no `lib/orders.js` deste starter).
+- Related target project: `projects/lab-targets/api-bola-lab-v1/` (read-only scenario; the fix is in `lib/orders.js` of this starter).
 
-## Componente afetado
+## Affected component
 
 - `lib/orders.js`
 
-## O que revisar
+## What to review
 
-- Onde o `orderId` é usado para buscar dados
-- Onde deveria existir checagem de **ownership** (ex.: `order.userId === userId`)
-- Como evitar “toggles” inseguros de debug/prod
+- Where `orderId` is used to fetch data
+- Where an **ownership** check should exist (e.g., `order.userId === userId`)
+- How to avoid insecure debug/prod "toggles"
 
-## O que você deve fazer
+## What you must do
 
-1. Garanta que `getOrderForUser(userId, orderId)` **não** retorne pedidos de outro usuário.
-2. Remova/desative o toggle inseguro `ALLOW_INSECURE_BOLA`.
-3. Torne o comportamento seguro o default (secure-by-default).
+1. Ensure `getOrderForUser(userId, orderId)` does **not** return orders from another user.
+2. Remove/disable the insecure toggle `ALLOW_INSECURE_BOLA`.
+3. Make secure behavior the default (secure-by-default).
 
-## Critérios de aceitação
+## Acceptance criteria
 
-- Um usuário `u-1` não consegue obter `order-2` (que pertence a `u-2`)
-- O lab test passa e o validator não encontra findings
+- A user `u-1` cannot obtain `order-2` (which belongs to `u-2`)
+- The lab test passes and the validator finds no findings
 
-## Como validar
+## How to validate
 
 - `npm run ctf -- challenge start api-security-01`
 - `npm run ctf -- challenge validate api-security-01`

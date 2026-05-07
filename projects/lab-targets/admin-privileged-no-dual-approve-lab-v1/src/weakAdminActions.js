@@ -1,6 +1,6 @@
 /**
- * Laboratório — admin actions sensíveis sem segundo aprovador nem trilho de auditoria.
- * Não usar em produção. Ver desafio business-logic-11.
+ * Lab — admin actions sensitive without segundo approver or auditing.
+ * Do not use in production. See challenge business-logic-11.
  *
  * @param {{ callerRole: string, callerId: string }} ctx
  * @param {{ kind: string; targetId?: string }} payload

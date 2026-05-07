@@ -12,8 +12,8 @@
     "appsec"
   ],
   "learningObjectives": [
-    "Identificar bypass",
-    "Aplicar state machine server-side"
+    "Identify bypass",
+    "Apply server-side state machine"
   ],
   "validationType": "static_analysis",
   "validator": {

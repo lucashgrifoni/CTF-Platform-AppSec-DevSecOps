@@ -1,12 +1,12 @@
 # web-output-encoding-lab-v1
 
-Exemplo mínimo de **saída HTML** sem encoding por contexto (risco de XSS quando o input reflecte na página).
+Minimal example of **output HTML** without context-aware encoding (XSS risk when input reflects on the page).
 
-## Uso
+## Usage
 
-- Leitura de apoio ao desafio [`web-monolith-02`](../../challenges/web-monolith-02/).
-- Comparar com a correção no `starter/` do desafio.
+- Supporting reading for the challenge [`web-monolith-02`](../../challenges/web-monolith-02/).
+- Compare with the fix in `starter/` of the challenge.
 
-## Ficheiros
+## Files
 
-- `src/vulnerableTemplate.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/vulnerableTemplate.js` — intentionally weak pattern for lab discussion.

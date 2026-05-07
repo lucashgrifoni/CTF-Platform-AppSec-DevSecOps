@@ -1,30 +1,30 @@
-# Guia do participante
+# Participant guide
 
-## Preparação
+## Preparation
 
-1. Siga [QUICKSTART.md](../QUICKSTART.md).
-2. Defina um perfil local (`profile-set-name`) — usado só **na sua máquina**.
+1. Follow [QUICKSTART.md](../QUICKSTART.md).
+2. Set a local profile (`profile-set-name`) — used only **on your machine**.
 
-O catálogo actual inclui **120** desafios `published` (ver `projects/catalog/master-challenge-matrix.json`). Nem todos têm pasta opcional em `projects/lab-targets/`; a maior parte usa só o pacote em `projects/challenges/<id>/`.
+The current catalog includes **120** `published` challenges (see `projects/catalog/master-challenge-matrix.json`). Not all of them have an optional folder under `projects/lab-targets/`; most use only the package in `projects/challenges/<id>/`.
 
-## Fluxo típico
+## Typical flow
 
-1. `bootstrap` — inicializa estado e cache do catálogo.
-2. `list` — escolha um desafio.
-3. `start <challengeId>` — copia o **starter** para o workspace em `~/.appsec-ctf/workspaces/<profileId>/<challengeId>/`.
-4. Edite os ficheiros no workspace para **remendar** / **endurecer** conforme a descrição do desafio (conteúdo defensivo).
-5. `validate <challengeId>` — corre validadores **lab-only**; veja findings no terminal.
-6. Quando existir fluxo completo: `submit` com evidence bundle válido.
+1. `bootstrap` — initializes state and the catalog cache.
+2. `list` — pick a challenge.
+3. `start <challengeId>` — copies the **starter** to the workspace at `~/.appsec-ctf/workspaces/<profileId>/<challengeId>/`.
+4. Edit the workspace files to **patch** / **harden** as described in the challenge brief (defensive content).
+5. `validate <challengeId>` — runs **lab-only** validators; review the findings in the terminal.
+6. When the full flow is available: `submit` with a valid evidence bundle.
 
 ## UI
 
-Opcional: `npm run ui` e use **apenas** `http://127.0.0.1:<porta>`. A UI delega na mesma lógica que a CLI.
+Optional: `npm run ui` and use **only** `http://127.0.0.1:<port>`. The UI delegates to the same logic as the CLI.
 
-## Dicas
+## Tips
 
-- Leia o `README` dentro do pacote do desafio em `projects/challenges/<id>/`.
-- Não introduza segredos reais; use sempre dados fictícios.
+- Read the `README` inside the challenge package at `projects/challenges/<id>/`.
+- Do not introduce real secrets; always use fictional data.
 
-## Pontuação
+## Scoring
 
-Resumo: [SCORING_MODEL.md](./SCORING_MODEL.md). Leaderboard local: [LEADERBOARD_GUIDE.md](./LEADERBOARD_GUIDE.md).
+Summary: [SCORING_MODEL.md](./SCORING_MODEL.md). Local leaderboard: [LEADERBOARD_GUIDE.md](./LEADERBOARD_GUIDE.md).

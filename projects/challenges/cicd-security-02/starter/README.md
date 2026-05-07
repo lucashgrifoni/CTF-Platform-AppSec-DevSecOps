@@ -1,32 +1,32 @@
-# CI/CD: secrets leakage + permissions hardening (Fix-it)
+# CI secrets leakage + permissions hardening (Fix-it)
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto relacionado: `projects/lab-targets/ci-workflow-secret-echo-lab-v1/` (anti-padrões em JS; o exercício continua no `starter/.github/workflows/ci.yml`).
+- Related project: `projects/lab-targets/ci-workflow-secret-echo-lab-v1/` (anti-patterns in JS; the exercise continues in `starter/.github/workflows/ci.yml`).
 
-## Cenário (lab-only, educativo)
+## Scenario (lab-only, educational)
 
-Este repositório simula um workflow de GitHub Actions com dois problemas comuns:
+This repository simulates a GitHub Actions workflow with two common problems:
 
-- **Permissões excessivas** (ex.: `permissions: write-all`)
-- **Possível vazamento de secrets em logs** (ex.: interpolar `secrets.*` em `echo`)
+- **Excessive permissions** (e.g., `permissions: write-all`)
+- **Possible secret leakage in logs** (e.g., interpolating `secrets.*` into `echo`)
 
-## Componentes afetados
+## Affected components
 
 - `.github/workflows/ci.yml`
 
-## O que revisar
+## What to review
 
-- Bloco `permissions` (deve ser least privilege)
-- Passos que fazem `echo`/logging de variáveis sensíveis
+- The `permissions` block (must be least privilege)
+- Steps that `echo`/log sensitive variables
 
-## O que você deve fazer
+## What you must do
 
-1. Remover `permissions: write-all` e reduzir permissões (ex.: `contents: read`)
-2. Remover qualquer `echo`/logging que exponha `secrets.*`
+1. Remove `permissions: write-all` and reduce permissions (e.g., `contents: read`)
+2. Remove any `echo`/logging that exposes `secrets.*`
 
-## Critérios de aceitação
+## Acceptance criteria
 
-- Workflow não contém `write-all` nem `contents: write`
-- Workflow não contém `secrets.` em comandos de echo/log
+- Workflow does not contain `write-all` or `contents: write`
+- Workflow does not contain `secrets.` in echo/log commands
 

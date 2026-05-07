@@ -1,12 +1,12 @@
 # detection-as-code-workflow-weak-lab-v1
 
-Cenário **lab-only**: regras de **detection** geridas manualmente sem **code** de **workflow** — sem versionamento, testes nem CI/CD para as regras.
+Scenario **lab-only**: rules of **detection** managed manually without **code** of **workflow** — without versioning, tests or CI/CD for the rules.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`observability-12`](../../challenges/observability-12/).
-- A **remediação** e o texto de entrega ficam no `starter/` desse desafio.
+- Supporting reading for challenge [`observability-12`](../../challenges/observability-12/).
+- The **remediation** and the delivery text stay in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakDetectionAsCode.js` — baseline intencionalmente fraco para discussão.
+- `src/weakDetectionAsCode.js` — baseline intentionally weak for discussion.

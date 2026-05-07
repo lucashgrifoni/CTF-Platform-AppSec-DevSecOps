@@ -21,7 +21,7 @@ function passResult(challengeId: string): ValidationResult {
 }
 
 describe("dashboard builders", () => {
-  it("calcula completados e score acumulado por submissões (best per challenge)", () => {
+  it("computes completed and accumulated score from submissions (best per challenge)", () => {
     const m: ChallengeManifest = {
       id: "fix-path-traversal-01",
       projectId: "foundations",
@@ -72,7 +72,7 @@ describe("dashboard builders", () => {
     expect(out.accumulatedScore).toBeGreaterThan(0);
   });
 
-  it("gera visão de coorte com size e ranking por totalScore", () => {
+  it("generates cohort view with size and ranking by totalScore", () => {
     const m: ChallengeManifest = {
       id: "fix-path-traversal-01",
       projectId: "foundations",
@@ -109,7 +109,7 @@ describe("dashboard builders", () => {
     expect(cohort.participants.length).toBe(2);
   });
 
-  it("ordena coorte por displayName quando score empata", () => {
+  it("sorts cohort by displayName when score ties", () => {
     const m: ChallengeManifest = {
       id: "fix-path-traversal-01",
       projectId: "foundations",
@@ -146,7 +146,7 @@ describe("dashboard builders", () => {
     expect(cohort.participants.map((p) => p.displayName)).toEqual(["Ana", "Bruno"]);
   });
 
-  it("mantém agregações estáveis sem profiles/manifests/progress", () => {
+  it("keeps aggregations stable without profiles/manifests/progress", () => {
     const cohort = buildDashboardCohortViewFromData({
       profiles: [],
       projects: [],
@@ -163,7 +163,7 @@ describe("dashboard builders", () => {
     expect(cohort.byTechnicalTag).toEqual({});
   });
 
-  it("ignora submissões de challenges ausentes no catálogo para score/completed", () => {
+  it("ignores submissions for challenges missing from the catalog for score/completed", () => {
     const known: ChallengeManifest = {
       id: "fix-path-traversal-01",
       projectId: "foundations",
@@ -186,14 +186,14 @@ describe("dashboard builders", () => {
         {
           contractVersion: 1,
           submissionId: "ghost-1",
-          challengeId: "desafio-inexistente",
+          challengeId: "nonexistent-challenge",
           participant: { profileId: "p1", displayName: "A" },
           createdAt: new Date(0).toISOString(),
           evidence: "e".repeat(200),
           rootCauseExplanation: "r".repeat(200),
           remediationProposal: "m".repeat(200),
           hardeningProposal: "h".repeat(200),
-          validationResult: passResult("desafio-inexistente"),
+          validationResult: passResult("nonexistent-challenge"),
           attachments: [],
           references: [],
           validationResultHash: "x".repeat(64),

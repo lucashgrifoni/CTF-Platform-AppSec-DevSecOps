@@ -1,43 +1,43 @@
-# Guia do instrutor
+# Instructor guide
 
-## Objectivo
+## Goal
 
-Conduzir uma sessão **local** com foco em análise defensiva, evidência e remediação, usando a CLI como referência operacional.
+Lead a **local** session focused on defensive analysis, evidence, and remediation, using the CLI as the operational reference.
 
-## Antes da sessão
+## Before the session
 
-1. Peça aos participantes Node LTS + clone do repo + `npm install`.
-2. Confirmem `npm run validate-catalog` e `npm run ctf -- bootstrap`.
-3. Definam perfis com nomes acordados (sem dados sensíveis).
+1. Ask participants for Node LTS + a clone of the repo + `npm install`.
+2. Confirm `npm run validate-catalog` and `npm run ctf -- bootstrap`.
+3. Have them set profiles with agreed names (no sensitive data).
 
-## Durante a sessão
+## During the session
 
-- **Workshop:** use o fluxo descrito em [WORKSHOP_GUIDE.md](./WORKSHOP_GUIDE.md) — passos `plan → workspace → validate → submit` sem duplicar lógica do core.
-- **Tracks (novo):** crie e ative um track para selecionar subconjuntos por filtros (project/difficulty/severity/tags/status) e monitorar a coorte local.
+- **Workshop:** use the flow described in [WORKSHOP_GUIDE.md](./WORKSHOP_GUIDE.md) — steps `plan → workspace → validate → submit` without duplicating core logic.
+- **Tracks (new):** create and activate a track to select subsets by filters (project/difficulty/severity/tags/status) and to monitor the local cohort.
 
 ```bash
-npm run ctf -- workshop tracks create --id ws-foundations --title "Fundamentos" --project foundations --severity high
+npm run ctf -- workshop tracks create --id ws-foundations --title "Foundations" --project foundations --severity high
 npm run ctf -- workshop tracks activate ws-foundations
 npm run ctf -- workshop status-cohort
 npm run ctf -- dashboard cohort
 ```
 
-- **Export (novo):** exporte resultados locais (track + coorte + leaderboard) para partilha consciente.
+- **Export (new):** export local results (track + cohort + leaderboard) for conscious sharing.
 
 ```bash
 npm run ctf -- workshop export --out ./workshop-export.json
 ```
-- **Encoraje:** root cause, evidência citável, remediação mínima necessária.
-- **Proíba** uso dos materiais contra sistemas não autorizados (ver [SECURITY_GUARDRAILS.md](./SECURITY_GUARDRAILS.md)).
+- **Encourage:** root cause, citable evidence, the minimum necessary remediation.
+- **Forbid** using these materials against unauthorized systems (see [SECURITY_GUARDRAILS.md](./SECURITY_GUARDRAILS.md)).
 
-## Materiais por desafio
+## Per-challenge materials
 
-Cada pacote vive em `projects/challenges/<id>/`: documentação em `docs/` ou README do starter; validadores não devem depender da Internet.
+Each package lives in `projects/challenges/<id>/`: documentation in `docs/` or the starter README; validators must not depend on the Internet.
 
-## Após a sessão
+## After the session
 
-- Opcional: recolher exports do leaderboard (ficheiro JSON local de cada máquina) para discussão — sem centralização obrigatória no núcleo actual.
+- Optional: collect leaderboard exports (local JSON file from each machine) for discussion — without mandatory centralization in the current core.
 
-## Limitações actuais
+## Current limitations
 
-Dashboard rico e políticas globais ainda são incrementais; consulte [ROADMAP.md](./ROADMAP.md).
+A rich dashboard and global policies are still incremental; see [ROADMAP.md](./ROADMAP.md).

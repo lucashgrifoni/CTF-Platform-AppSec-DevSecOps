@@ -225,12 +225,12 @@ ${projectCompletions}
 export function registerCompletions(parent: Command) {
   parent
     .command("completions")
-    .description("Gera script de autocompletion para bash/zsh/fish")
-    .argument("[shell]", "Shell alvo: bash | zsh | fish", "bash")
+    .description("Generate an autocompletion script for bash/zsh/fish")
+    .argument("[shell]", "Target shell: bash | zsh | fish", "bash")
     .addHelpText(
       "after",
       `
-Exemplos de instalação:
+Installation examples:
   bash:  eval "$(ctf completions bash)"
   zsh:   eval "$(ctf completions zsh)"
   fish:  ctf completions fish > ~/.config/fish/completions/ctf.fish
@@ -247,7 +247,7 @@ Exemplos de instalação:
       } else if (normalised === "fish") {
         process.stdout.write(generateFishCompletion(challengeIds, projectIds));
       } else {
-        console.error(`Shell não suportado: "${shell}". Valores aceites: bash, zsh, fish`);
+        console.error(`Unsupported shell: "${shell}". Accepted values: bash, zsh, fish`);
         process.exit(1);
       }
     });

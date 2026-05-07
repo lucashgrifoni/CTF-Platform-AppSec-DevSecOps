@@ -13,8 +13,8 @@
     "supply-chain"
   ],
   "learningObjectives": [
-    "Reconhecer risco de vazamento de secrets em CI logs",
-    "Aplicar permissões mínimas em GitHub Actions (principle of least privilege)"
+    "Recognize the risk of secrets leaking into CI logs",
+    "Apply minimum permissions in GitHub Actions (principle of least privilege)"
   ],
   "validationType": "static_analysis",
   "validator": {

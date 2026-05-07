@@ -1,70 +1,70 @@
-# Modelo de pontuação
+# Scoring model
 
-## Princípio
+## Principle
 
-- A **validação** produz um `ValidationResult` (`finalDecision`, fases, `feedback`).
-- O **scoring** (`scoring/engine`) consome `ValidationResult` + `ChallengeManifest` e, quando disponível, o `EvidenceBundle`.
-- As regras de scoring são **explícitas e determinísticas**; não escondem outcomes de validação.
-- **Não** duplicar regras de validação dentro do scoring (o scoring usa sinais já normalizados).
+- **Validation** produces a `ValidationResult` (`finalDecision`, phases, `feedback`).
+- **Scoring** (`scoring/engine`) consumes `ValidationResult` + `ChallengeManifest` and, when available, the `EvidenceBundle`.
+- Scoring rules are **explicit and deterministic**; they do not hide validation outcomes.
+- **Do not** duplicate validation rules inside scoring (scoring uses already-normalized signals).
 
-## Comportamento actual (implementado)
+## Current behavior (implemented)
 
-### 1) Gate de validação
+### 1) Validation gate
 
-- Se `ValidationResult.finalDecision !== "pass"`: **0** pontos.
+- If `ValidationResult.finalDecision !== "pass"`: **0** points.
 
 ### 2) Base (severity × difficulty)
 
-Pesos de severidade:
+Severity weights:
 
 - `critical`: 100
 - `high`: 70
 - `medium`: 40
 - `low`: 20
 
-Multiplicadores de dificuldade:
+Difficulty multipliers:
 
 - `easy`: 1
 - `medium`: 1.5
 - `advanced`: 2
 
-Fórmula:
+Formula:
 
 \[
 \text{basePoints} = \mathrm{round}(\text{severityWeight} \times \text{difficultyMultiplier})
 \]
 
-### 3) Evidence completeness e qualidade (transparente)
+### 3) Evidence completeness and quality (transparent)
 
-Quando existe `EvidenceBundle`, o scoring aplica:
+When an `EvidenceBundle` exists, scoring applies:
 
-- **Bónus de completude**:
-  - +10 se evidence/rootCause/remediation/hardening estão preenchidos
-  - +4 se há evidence parcial
-- **Bónus heurísticos (explicáveis)**:
+- **Completeness bonuses**:
+  - +10 if evidence/rootCause/remediation/hardening are filled in
+  - +4 if there is partial evidence
+- **Heuristic bonuses (explainable)**:
   - +6 root-cause specificity
   - +6 remediation quality (resolve + boundary)
   - +4 hardening quality (test/guardrails/policy)
-- **Deduções**:
-  - -5 por campo vazio (evidence/rootCause/remediation/hardening)
-  - -2 sem anexos (opcional, incentivo)
-  - -3 evidência demasiado curta
+- **Deductions**:
+  - -5 per empty field (evidence/rootCause/remediation/hardening)
+  - -2 with no attachments (optional, incentive)
+  - -3 evidence too short
 
-### 4) Policy e lab-tests (quando aplicável)
+### 4) Policy and lab-tests (when applicable)
 
-Se o `ValidationResult` indicar falha de política/testes:
+If the `ValidationResult` indicates a policy/test failure:
 
-- -20 por `policy.phaseStatus === "failed"`
-- -20 por `executableTest.phaseStatus === "failed"`
+- -20 for `policy.phaseStatus === "failed"`
+- -20 for `executableTest.phaseStatus === "failed"`
 
-Nota: na validação em camadas, uma falha nessas fases normalmente implica `finalDecision="fail"` (logo 0); ainda assim a regra é explícita para transparência.
+Note: in the layered validation, a failure in those phases usually implies `finalDecision="fail"` (hence 0); the rule is still made explicit for transparency.
 
-Consulte o código em `scoring/engine/src/scoring.ts` para a fórmula exacta; esta documentação não substitui o código.
+See the code in `scoring/engine/src/scoring.ts` for the exact formula; this documentation does not replace the code.
 
-## Evolução possível
+## Possible evolution
 
-- Critérios adicionais baseados em **findings** parciais ou tempo — só se forem derivados de campos já presentes no `ValidationResult`, mantendo uma única fonte de verdade na validação.
+- Additional criteria based on partial **findings** or time — only if they are derived from fields already present in the `ValidationResult`, keeping a single source of truth in validation.
 
-## Submissão e leaderboard
+## Submission and leaderboard
 
-Submissões com evidence podem actualizar o leaderboard após validação bem-sucedida, conforme lógica em `platform/core`. Ver [LEADERBOARD_GUIDE.md](./LEADERBOARD_GUIDE.md).
+Submissions with evidence may update the leaderboard after a successful validation, according to the logic in `platform/core`. See [LEADERBOARD_GUIDE.md](./LEADERBOARD_GUIDE.md).

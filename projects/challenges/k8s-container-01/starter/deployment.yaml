@@ -16,7 +16,7 @@ spec:
         - name: app
           image: alpine:3.20
           command: ["sh", "-c", "sleep 3600"]
-          # Inseguro (educacional): faltam controles básicos de securityContext.
+          # Insecure (educational): missing basic securityContext controls.
           securityContext:
             privileged: true
 

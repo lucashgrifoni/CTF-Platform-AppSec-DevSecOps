@@ -1,14 +1,14 @@
 # sql-string-concat-lab-v1
 
-Exemplo mínimo de **SQL injection por construção de string**: o identificador (ou filtro) do pedido é **incorporado directamente** na consulta **sem** parametrização nem escaping adequado.
+Minimal example of **SQL injection via string building**: the identifier (or filter) from the request is **embedded directly** into the query **without** proper parameterization or escaping.
 
-Este código **não** contacta qualquer base de dados; apenas devolve a string SQL para discussão em laboratório.
+This code **does not** contact any database; it only returns the SQL string for lab discussion.
 
-## Uso
+## Usage
 
-- Leitura de apoio ao desafio [`web-monolith-07`](../../challenges/web-monolith-07/).
-- A correção esperada está no `starter/` desse desafio.
+- Supporting reading for the [`web-monolith-07`](../../challenges/web-monolith-07/) challenge.
+- The expected fix is in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/unsafeSqlString.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/unsafeSqlString.js` — intentionally weak pattern for lab discussion.

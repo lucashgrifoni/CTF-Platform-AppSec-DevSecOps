@@ -1,5 +1,5 @@
 # Starter
 
-Arquivos iniciais copiados para o workspace do participante ao rodar `start`.
+Initial files copied to the participant's workspace when running `start`.
 
-Descreva aqui o objetivo defensivo e o que deve ser corrigido (sem explorar sistemas reais).
+Describe here the defensive objective and what should be fixed (without exploiting real systems).

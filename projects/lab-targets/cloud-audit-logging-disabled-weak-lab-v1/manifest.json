@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "cloud-audit-logging-disabled-weak-lab-v1",
-  "title": "Cloud sem audit logging essencial (referência fraca)",
-  "description": "Referência educativa para iac-security-06: baseline onde trilhas de auditoria e logging de gestão estão desligados. Mitigação: habilitar audit logs, reter e proteger logs, validar cobertura e hardening de acesso.",
+  "title": "Cloud without audit logging essencial (weak reference)",
+  "description": "Educational reference for iac-security-06: baseline where trilhas of auditing and logging of gare are deslinked. Mitigation: habilitar audit logs, reter and proteger logs, validate coverage and hardening of access.",
   "linkedChallengeIds": ["iac-security-06"]
 }

@@ -12,8 +12,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Aplicar readonly FS",
-    "Reduzir persistência"
+    "Apply readonly FS",
+    "Reduce persistence"
   ],
   "validationType": "static_analysis",
   "validator": {

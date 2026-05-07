@@ -1,19 +1,19 @@
-# Dependency scanning gate (educacional)
+# Dependency scanning gate (educational)
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto relacionado: `projects/lab-targets/dependency-scan-gate-always-pass-lab-v1/` (cenário de leitura; critérios de **gate** continuam a ser documentados aqui).
+- Related project: `projects/lab-targets/dependency-scan-gate-always-pass-lab-v1/` (read-only scenario; **gate** criteria continue to be documented here).
 
-Challenge focado em critérios de gate de segurança para **dependency** scan no CI.
+Challenge focused on security gate criteria for **dependency** scanning in CI.
 
-## Objetivo
+## Objective
 
-- Avaliar risco de findings de dependency scan.
-- Definir threshold proporcional para bloqueio de pipeline.
-- Registrar exceções com rastreabilidade.
+- Evaluate the risk of dependency scan findings.
+- Define a proportional threshold to block the pipeline.
+- Record exceptions with traceability.
 
-## Evidência esperada
+## Expected evidence
 
-- Explicação de risco por severidade/CVE.
-- Regra de gate clara (quando bloquear e quando permitir com justificativa).
-- Proposta de hardening para reduzir bypass manual.
+- Risk explanation by severity/CVE.
+- Clear gate rule (when to block and when to allow with justification).
+- Hardening proposal to reduce manual bypass.

@@ -7,12 +7,12 @@ import { createWriter } from "../output";
 import { msg } from "../messages/index.js";
 
 export function registerProgress(parent: Command) {
-  const pr = parent.command("progress").description("Progresso persistido localmente");
+  const pr = parent.command("progress").description("Locally persisted progress");
 
   pr.command("show")
-    .description("Lista ProgressState do perfil activo")
-    .option("--challenge <id>", "Filtrar por desafio")
-    .option("--project <id>", "Filtrar por projecto (via catálogo)")
+    .description("List ProgressState for the active profile")
+    .option("--challenge <id>", "Filter by challenge")
+    .option("--project <id>", "Filter by project (via catalog)")
     .action(async function (this: Command) {
       const w = createWriter(this);
       const profile = await requireActiveProfile(this);

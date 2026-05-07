@@ -12,8 +12,8 @@
     "ci-cd"
   ],
   "learningObjectives": [
-    "Verificar assinaturas",
-    "Bloquear artefatos não confiáveis"
+    "Verify signatures",
+    "Block untrusted artifacts"
   ],
   "validationType": "static_analysis",
   "validator": {

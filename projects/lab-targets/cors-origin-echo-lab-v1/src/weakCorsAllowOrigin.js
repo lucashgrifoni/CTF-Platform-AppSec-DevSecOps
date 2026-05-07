@@ -1,12 +1,12 @@
 /**
- * Laboratório — define Allow-Origin por eco do pedido, sem allowlist.
- * Ver desafio api-security-08.
+ * Lab — define Allow-Origin per eco of the order, without allowlist.
+ * See challenge api-security-08.
  *
- * @param {string | undefined} requestOrigin valor do cabeçalho Origin
- * @returns {string} valor a enviar em Access-Control-Allow-Origin
+ * @param {string | undefined} requestOrigin value of the header Origin
+ * @returns {string} value the sendsr in Access-Control-Allow-Origin
  */
 function resolveAllowOrigin(requestOrigin) {
-  // Intencional: sem match contra conjunto fixo; * se ausente; caso contrário eco total.
+  // Intentional: without match against set fixed; * if missing; case contrary eco total.
   if (requestOrigin === undefined || requestOrigin === '') {
     return '*';
   }

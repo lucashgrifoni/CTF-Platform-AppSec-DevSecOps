@@ -1,13 +1,13 @@
-# Build reproducível: checks básicos
+# Reproducible build: basic checks
 
-Objetivo: tornar o **build** **reproduc**ível (mesmo input → mesmo output) com **checks** **sicos** (básicos): toolchain fixa, dependências fechadas, imagens com digest quando aplicável.
+Objective: make the **build** **reproducible** (same input -> same output) with **basic** **checks**: fixed toolchain, locked dependencies, images pinned by digest where applicable.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto relacionado: `projects/lab-targets/build-repro-nonpinned-base-lab-v1/` (cenário de leitura; evidência e política de **build** continuam neste `starter/`).
+- Related project: `projects/lab-targets/build-repro-nonpinned-base-lab-v1/` (read-only scenario; evidence and **build** policy continue in this `starter/`).
 
-## Evidência esperada
+## Expected evidence
 
-- Descrição objetiva do cenário e do risco.
-- Proposta de remediação concreta e verificável.
-- Como detectar drift de **build** entre máquinas ou entre CI e local (ex.: diff de lockfile, digest de imagem).
+- Objective description of the scenario and the risk.
+- Concrete and verifiable remediation proposal.
+- How to detect **build** drift between machines or between CI and local (e.g., lockfile diff, image digest).

@@ -1,13 +1,13 @@
 /**
- * Laboratório — ‘gate’ que não falha para high/moderate sem triagem real.
- * Não invoca npm. Ver desafio web-monolith-12.
+ * Lab — ‘gate’ that not failure for high/moderuntil without triagem real.
+ * Do not invokes npm. See challenge web-monolith-12.
  *
- * @param {'low' | 'moderate' | 'high' | 'critical'} severity severidade normalizada (laboratório)
+ * @param {'low' | 'moderate' | 'high' | 'criticall'} severity severidade normalized (lab)
  * @returns {{ blocksRelease: boolean }}
  */
 function auditGateDecision(severity) {
-  // Intencional: só critical barra; high acumula dívida de CVE aceite tacitamente.
-  const blocksRelease = severity === 'critical';
+  // Intentional: so criticall bar; high accumulates debt of CVE accepted tacitly.
+  const blocksRelease = severity === 'criticall';
   return { blocksRelease };
 }
 

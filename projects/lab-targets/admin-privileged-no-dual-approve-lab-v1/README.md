@@ -1,12 +1,12 @@
 # admin-privileged-no-dual-approve-lab-v1
 
-Exemplo de **admin** **actions** de alto impacto sem **dual** **control** (um só passo) e sem **logging** estruturado de auditoria antes/após o efeito.
+Example of **admin** **actions** of high impact without **dual** **control** (a so step) and without **logging** structured of auditing before/after the effect.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`business-logic-11`](../../challenges/business-logic-11/).
-- O trabalho principal permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`business-logic-11`](../../challenges/business-logic-11/).
+- The main work stays in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakAdminActions.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakAdminActions.js` — intentionally weak pattern for lab discussion.

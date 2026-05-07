@@ -1,12 +1,12 @@
 # detection-rule-brute-force-missing-lab-v1
 
-Cenário **lab-only**: sem **detection** **rule** para **brute**-**force** — múltiplas falhas de login consecutivas não disparam alertas.
+Scenario **lab-only**: without **detection** **rule** for **brute**-**force** — multiple failures of login consecutive not trigger alerts.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`observability-03`](../../challenges/observability-03/).
-- A **remediação** e o texto de entrega ficam no `starter/` desse desafio.
+- Supporting reading for challenge [`observability-03`](../../challenges/observability-03/).
+- The **remediation** and the delivery text stay in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakBruteForceDetection.js` — baseline intencionalmente fraco para discussão.
+- `src/weakBruteForceDetection.js` — baseline intentionally weak for discussion.

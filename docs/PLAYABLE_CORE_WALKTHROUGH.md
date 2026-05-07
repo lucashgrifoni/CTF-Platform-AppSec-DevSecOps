@@ -1,12 +1,12 @@
 # Playable core (subset end-to-end)
 
-## Objetivo
+## Goal
 
-Provar o fluxo completo:
+Prove the full flow:
 
-catalog → challenge details → workspace → validação (challenge-specific) → evidence bundle → validação em camadas (submission) → scoring → leaderboard → dashboard
+catalog → challenge details → workspace → validation (challenge-specific) → evidence bundle → layered validation (submission) → scoring → leaderboard → dashboard
 
-## Challenges implementados (5)
+## Implemented challenges (5)
 
 - `fix-path-traversal-01` (Web Monolith Security)
 - `api-security-01` (API Security Fundamentals)
@@ -14,50 +14,50 @@ catalog → challenge details → workspace → validação (challenge-specific)
 - `iac-security-02` (IaC Security)
 - `k8s-container-01` (Kubernetes and Container Security)
 
-Cada um tem:
+Each one has:
 
 - `starter/` (lab-only)
-- `validator/validator.js` (validação do workspace)
-- `validator/submissionValidator.js` (validação challenge-specific do evidence bundle)
-- `policy/` (pack de policies por challenge)
-- `lab-tests/run.js` (testes executáveis locais)
-- `examples/submission.example.json` (exemplo de bundle — ajustar `profileId` se quiser submeter)
+- `validator/validator.js` (workspace validation)
+- `validator/submissionValidator.js` (challenge-specific validation of the evidence bundle)
+- `policy/` (per-challenge policy pack)
+- `lab-tests/run.js` (locally executable tests)
+- `examples/submission.example.json` (bundle example — adjust `profileId` if you want to submit)
 
-## Execução (CLI)
+## Execution (CLI)
 
-1) Bootstrap (cria state local, cache do catálogo e garante scaffolds):
+1) Bootstrap (creates local state, the catalog cache, and ensures scaffolds):
 
 ```bash
 npm run ctf -- bootstrap
 ```
 
-2) Criar/ativar perfil:
+2) Create/activate a profile:
 
 ```bash
 npm run ctf -- profile set "Alice"
 ```
 
-3) Ver catálogo e detalhes:
+3) Browse the catalog and details:
 
 ```bash
 npm run ctf -- catalog list --project web-monolith-security
 npm run ctf -- challenge show api-security-01
 ```
 
-4) Iniciar e validar um challenge:
+4) Start and validate a challenge:
 
 ```bash
 npm run ctf -- challenge start api-security-01
 npm run ctf -- challenge validate api-security-01
 ```
 
-5) Submeter evidence bundle (após implementar o fix no workspace):
+5) Submit an evidence bundle (after implementing the fix in the workspace):
 
 ```bash
-npm run ctf -- submit api-security-01 --evidence <CAMINHO_DO_BUNDLE.json>
+npm run ctf -- submit api-security-01 --evidence <BUNDLE_PATH.json>
 ```
 
-6) Consultar leaderboard e dashboard:
+6) View leaderboard and dashboard:
 
 ```bash
 npm run ctf -- leaderboard show
@@ -65,18 +65,17 @@ npm run ctf -- dashboard build
 npm run ctf -- dashboard cohort
 ```
 
-## Execução (UI)
+## Execution (UI)
 
-Inicie a UI local e navegue pelas abas:
+Start the local UI and navigate the tabs:
 
 - Challenge Catalog / Details
-- Workshop Overview (opcional)
+- Workshop Overview (optional)
 - Progress Dashboard
 - Local Leaderboard
 
-## Notas de manutenção
+## Maintenance notes
 
 - **Source of truth**: `projects/catalog/master-challenge-matrix.json`
-- **Policies**: `platform/core` tenta `projects/challenges/<id>/policy/` primeiro; fallback em `policies/packs/secure-config-baselines`
+- **Policies**: `platform/core` tries `projects/challenges/<id>/policy/` first; falls back to `policies/packs/secure-config-baselines`
 - **Lab tests**: `projects/challenges/<id>/lab-tests/run.js`
-

@@ -15,7 +15,7 @@ export const LeaderboardEntrySchema = z.object({
 
 export type LeaderboardEntry = z.infer<typeof LeaderboardEntrySchema>;
 
-/** Suporta entradas antigas com campo `score`. */
+/** Supports legacy entries with a `score` field. */
 export const LeaderboardEntryInputSchema = z.preprocess((raw) => {
   if (!raw || typeof raw !== "object") return raw;
   const o = { ...(raw as Record<string, unknown>) };
@@ -42,7 +42,7 @@ export const LeaderboardSchema = z.preprocess(
 
 export type Leaderboard = z.infer<typeof LeaderboardSchema>;
 
-// ---- Read-model agregado (determinístico; derivado de submissões) ----
+// ---- Aggregated read-model (deterministic; derived from submissions) ----
 
 export const LeaderboardChallengeCompletionSchema = z.object({
   challengeId: ChallengeIdSchema,

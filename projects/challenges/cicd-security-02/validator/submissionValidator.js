@@ -9,7 +9,7 @@ function validateSubmission({ bundle }) {
   if (!hasAny(bundle.evidence, ["workflow", "github actions", "ci", "logs", "secrets"])) {
     findings.push({
       code: "missing-evidence-topic",
-      message: "Evidência deve mencionar workflow/CI, logs e o risco de secrets.",
+      message: "Evidence must mention the workflow/CI, logs, and the risk of secrets.",
       severity: "medium",
     });
   }
@@ -17,7 +17,7 @@ function validateSubmission({ bundle }) {
   if (!hasAny(bundle.rootCauseExplanation, ["permissions", "write-all", "least privilege", "echo", "secrets"])) {
     findings.push({
       code: "root-cause-not-aligned",
-      message: "Causa raiz deve explicar permissões excessivas e/ou secrets em logs.",
+      message: "Root cause must explain excessive permissions and/or secrets in logs.",
       severity: "high",
     });
   }
@@ -25,7 +25,7 @@ function validateSubmission({ bundle }) {
   if (!hasAny(bundle.remediationProposal, ["contents: read", "permissions", "remove", "least privilege"])) {
     findings.push({
       code: "remediation-not-aligned",
-      message: "Remediação deve propor reduzir permissions e remover vazamento de secrets.",
+      message: "Remediation must propose reducing permissions and removing secret leakage.",
       severity: "high",
     });
   }
@@ -33,7 +33,7 @@ function validateSubmission({ bundle }) {
   if (!hasAny(bundle.hardeningProposal, ["policy", "gate", "review", "pre-commit", "scan"])) {
     findings.push({
       code: "hardening-not-aligned",
-      message: "Hardening deve mencionar policies/gates e revisão automatizada para workflows.",
+      message: "Hardening must mention policies/gates and automated review for workflows.",
       severity: "low",
     });
   }

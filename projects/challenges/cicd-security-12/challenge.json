@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Assinar releases",
-    "Gerar provenance verificável"
+    "Sign releases",
+    "Generate verifiable provenance"
   ],
   "validationType": "static_analysis",
   "validator": {

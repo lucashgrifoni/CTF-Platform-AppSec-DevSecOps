@@ -1,6 +1,6 @@
 # integrity-signature-verification-weak-lab-v1
 
-Weak artifact integrity and signature verification: no signing or verification in pipeline.
+Weak artifact integrity and signature verification: in the signing or verification in pipeline.
 
 ## What is weak
 - Artifacts downloaded without integrity checks

@@ -1,43 +1,42 @@
-# Quickstart Local-first
+# Local-first Quickstart
 
-## Instalar dependências
+## Install dependencies
 
 ```sh
 npm install
 ```
 
-## Subir a UI (localhost apenas)
+## Start the UI (localhost only)
 
 ```sh
 npm run ui
 ```
 
-A UI estará em `http://127.0.0.1:3000` por padrão.
+The UI will be available at `http://127.0.0.1:3000` by default.
 
-## Usar a CLI
+## Use the CLI
 
-Listar comandos:
+List commands:
 
 ```sh
 npm run ctf -- --help
 ```
 
-Bootstrap do laboratório:
+Bootstrap the lab:
 
 ```sh
 npm run ctf -- bootstrap
 ```
 
-Listar desafios:
+List challenges:
 
 ```sh
 npm run ctf -- list
 ```
 
-Iniciar e validar um desafio:
+Start and validate a challenge:
 
 ```sh
 npm run ctf -- start <challengeId>
 npm run ctf -- validate <challengeId>
 ```
-

@@ -10,12 +10,12 @@ function relPosix(repo: string, absolute: string): string {
 function readOrParseErrorMessage(e: unknown): string {
   if (e instanceof Error) return e.message;
   if (typeof e === "string") return e;
-  return "erro ao ler ou fazer parse de challenge.json";
+  return "error reading or parsing challenge.json";
 }
 
 /**
- * Valida cada `projects/challenges/<id>/challenge.json` com `ChallengeManifestInputSchema`
- * e confirma que `id` no ficheiro coincide com o id esperado (pasta / matriz).
+ * Validates each `projects/challenges/<id>/challenge.json` with `ChallengeManifestInputSchema`
+ * and confirms that `id` in the file matches the expected id (folder / matrix).
  */
 export function collectChallengeJsonZodErrors(
   challengeIds: readonly string[],
@@ -30,7 +30,7 @@ export function collectChallengeJsonZodErrors(
       raw = JSON.parse(fs.readFileSync(filePath, "utf8"));
     } catch (e: unknown) {
       const msg = readOrParseErrorMessage(e);
-      errors.push(`Desafio "${id}": challenge.json ilegível (${relPosix(repoRoot, filePath)}): ${msg}`);
+      errors.push(`Challenge "${id}": challenge.json unreadable (${relPosix(repoRoot, filePath)}): ${msg}`);
       continue;
     }
     const r = ChallengeManifestInputSchema.safeParse(raw);
@@ -40,13 +40,13 @@ export function collectChallengeJsonZodErrors(
         .map((i) => `${i.path.join(".") || "(root)"}: ${i.message}`)
         .join("; ");
       errors.push(
-        `Desafio "${id}": challenge.json não conforme com ChallengeManifest (${relPosix(repoRoot, filePath)}): ${detail}`,
+        `Challenge "${id}": challenge.json does not conform to ChallengeManifest (${relPosix(repoRoot, filePath)}): ${detail}`,
       );
       continue;
     }
     if (r.data.id !== id) {
       errors.push(
-        `Desafio "${id}": campo "id" em challenge.json ("${r.data.id}") difere do id do package/matrix.`,
+        `Challenge "${id}": "id" field in challenge.json ("${r.data.id}") differs from package/matrix id.`,
       );
     }
   }

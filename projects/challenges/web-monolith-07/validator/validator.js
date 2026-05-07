@@ -4,15 +4,15 @@ async function safeRead(filePath) { try { return await fs.readFile(filePath, "ut
 module.exports.validate = async function validate(workspacePath) {
   const readme = (await safeRead(path.join(workspacePath || "",  "README.md"))).toLowerCase();
   const findings = [];
-  if (!readme.includes("sql")) findings.push({ code: "missing-keyword-sql", message: "Starter deve mencionar 'sql' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("injection")) findings.push({ code: "missing-keyword-injection", message: "Starter deve mencionar 'injection' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("parametriza")) findings.push({ code: "missing-keyword-parametriza", message: "Starter deve mencionar 'parametriza' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("least")) findings.push({ code: "missing-keyword-least", message: "Starter deve mencionar 'least' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("privilege")) findings.push({ code: "missing-keyword-privilege", message: "Starter deve mencionar 'privilege' no contexto do desafio.", severity: "medium" });
+  if (!readme.includes("sql")) findings.push({ code: "missing-keyword-sql", message: "Starter must mention 'sql' in the challenge context.", severity: "medium" });
+  if (!readme.includes("injection")) findings.push({ code: "missing-keyword-injection", message: "Starter must mention 'injection' in the challenge context.", severity: "medium" });
+  if (!readme.includes("parameteriz")) findings.push({ code: "missing-keyword-parameteriz", message: "Starter must mention 'parameteriz' in the challenge context.", severity: "medium" });
+  if (!readme.includes("least")) findings.push({ code: "missing-keyword-least", message: "Starter must mention 'least' in the challenge context.", severity: "medium" });
+  if (!readme.includes("privilege")) findings.push({ code: "missing-keyword-privilege", message: "Starter must mention 'privilege' in the challenge context.", severity: "medium" });
   return {
     ok: findings.length === 0,
     findings,
-    evidenceHints: findings.length ? ["Atualize o starter README com contexto e mitigação do desafio."] : [],
+    evidenceHints: findings.length ? ["Update the starter README with the challenge context and mitigation."] : [],
     details: { challengeId: "web-monolith-07", check: "starter-readme-keywords" },
   };
 };

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "detection-ssrf-egress-anomalies-weak-lab-v1",
-  "title": "Detection: SSRF e egress anomalies ausente (referência fraca)",
-  "description": "Referência educativa para observability-09: sistema sem detecção de SSRF e egress anomalies — requests para IPs internos e destinos inesperados passam sem alerta. Mitigação: logar todos os egress, criar regra de detecção para destinos fora do allowlist, alertar em anomalies.",
+  "title": "Detection: SSRF and egress anomalies missing (weak reference)",
+  "description": "Educational reference for observability-09: system without SSRF and egress detection anomalies — requests to internal IPs and unexpected destinations pass without alert. Mitigation: log all egress, create the detection rule for destinations outside the allowlist, alert on anomalies.",
   "linkedChallengeIds": ["observability-09"]
 }

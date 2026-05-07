@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "sbom-generation-baseline-weak-lab-v1",
-  "title": "SBOM generation baseline (referência fraca)",
-  "description": "Sem geração de SBOM no pipeline CI. Mitigação: adicionar geração SBOM baseline em SPDX ou CycloneDX.",
+  "title": "SBOM generation baseline (weak reference)",
+  "description": "Without generation of SBOM in the pipeline CI. Mitigation: add generation SBOM baseline in SPDX or CycloneDX.",
   "linkedChallengeIds": [
     "supply-chain-03"
   ]

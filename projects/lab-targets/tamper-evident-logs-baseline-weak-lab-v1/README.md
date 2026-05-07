@@ -1,12 +1,12 @@
 # tamper-evident-logs-baseline-weak-lab-v1
 
-Cenário **lab-only**: **logs** sem protecção **tamper**-**evident** — ficheiros locais mutáveis sem **baseline** de integridade.
+Scenario **lab-only**: **logs** without protection **tamper**-**evident** — files locais mutable without **baseline** of integrity.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`observability-06`](../../challenges/observability-06/).
-- A **remediação** e o texto de entrega ficam no `starter/` desse desafio.
+- Supporting reading for challenge [`observability-06`](../../challenges/observability-06/).
+- The **remediation** and the delivery text stay in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakTamperEvidentLogs.js` — baseline intencionalmente fraco para discussão.
+- `src/weakTamperEvidentLogs.js` — baseline intentionally weak for discussion.

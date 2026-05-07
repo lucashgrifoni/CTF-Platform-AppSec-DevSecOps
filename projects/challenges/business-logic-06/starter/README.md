@@ -1,13 +1,13 @@
-# Fraud signals: logging e detecção
+# Fraud signals: logging and detection
 
-Objetivo: definir **fraud signals** acionáveis — **logging** estruturado (sem ruído excessivo nem PII desnecessária) e regras de **detecção** testáveis (velocidade, montante, geografia, etc.).
+Objective: define actionable **fraud signals** — structured **logging** (without excessive noise or unnecessary PII) and testable **detection** rules (velocity, amount, geography, etc.).
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto alvo relacionado: `projects/lab-targets/fraud-signals-unstructured-log-lab-v1/` (cenário de leitura; o trabalho principal permanece no `starter/`).
+- Related target project: `projects/lab-targets/fraud-signals-unstructured-log-lab-v1/` (read-only scenario; the main work remains in `starter/`).
 
-## Evidência esperada
+## Expected evidence
 
-- Catálogo de **signals** relevantes ao negócio e mapa para **logging** + alertas.
-- Desenho de **detecção** (regras, limiares, falsos positivos) e privacidade nos eventos.
-- Teste de regressão para formato de evento e cobertura mínima de regras.
+- Catalog of **signals** relevant to the business and a map to **logging** + alerts.
+- **Detection** design (rules, thresholds, false positives) and event privacy.
+- Regression test for the event format and minimum rule coverage.

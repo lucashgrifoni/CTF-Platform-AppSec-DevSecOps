@@ -1,14 +1,14 @@
 # api-raw-entity-response-lab-v1
 
-Exemplo mínimo de **excesso de dados na API**: a camada HTTP devolve o **mesmo objecto** que o serviço usa internamente (incluindo metadados, flags administrativas, hashes internos, etc.) em vez de um **view model** explícito.
+Minimal example of **excess data in the API**: the HTTP layer returns the **same object** the service uses internally (including metadata, administrative flags, internal hashes, etc.) instead of the explicit **view model**.
 
-Este módulo **não** serializa nem envia resposta; apenas prepara o payload para discussão em laboratório.
+This module **does not** serialize or send a response; it only prepares the payload for lab discussion.
 
-## Uso
+## Usage
 
-- Leitura de apoio ao desafio [`api-security-06`](../../challenges/api-security-06/).
-- A correção esperada está no `starter/` desse desafio.
+- Supporting reading for the [`api-security-06`](../../challenges/api-security-06/) challenge.
+- The expected fix is in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/rawEntityResponse.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/rawEntityResponse.js` — intentionally weak pattern for lab discussion.

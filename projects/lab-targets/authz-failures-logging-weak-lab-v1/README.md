@@ -1,12 +1,12 @@
 # authz-failures-logging-weak-lab-v1
 
-Cenário **lab-only**: **authz** **failures** sem **logging** **seguro** — tentativas de acesso não-autorizado sem registo nem alerta.
+Scenario **lab-only**: **authz** **failures** without **logging** **secure** — attempts of unauthorized access without logging or alert.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`observability-11`](../../challenges/observability-11/).
-- A **remediação** e o texto de entrega ficam no `starter/` desse desafio.
+- Supporting reading for challenge [`observability-11`](../../challenges/observability-11/).
+- The **remediation** and the delivery text stay in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakAuthzFailuresLogging.js` — baseline intencionalmente fraco para discussão.
+- `src/weakAuthzFailuresLogging.js` — baseline intentionally weak for discussion.

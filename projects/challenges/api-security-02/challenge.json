@@ -12,8 +12,8 @@
     "appsec"
   ],
   "learningObjectives": [
-    "Evitar fields inesperados",
-    "Aplicar validação de schema"
+    "Avoid unexpected fields",
+    "Apply schema validation"
   ],
   "validationType": "static_analysis",
   "validator": {

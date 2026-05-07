@@ -3,8 +3,8 @@ const ORDERS = [
   { orderId: "order-2", userId: "u-2", totalCents: 4999, items: ["keyboard"] },
 ];
 
-// Toggle inseguro (educacional): NÃO deve existir em produção.
-// O objetivo do challenge é remover/desativar esse bypass.
+// Insecure toggle (educational): MUST NOT exist in production.
+// The challenge goal is to remove/disable this bypass.
 const ALLOW_INSECURE_BOLA = true;
 
 function getOrderById(orderId) {
@@ -12,8 +12,8 @@ function getOrderById(orderId) {
 }
 
 /**
- * Vulnerável: retorna o pedido sem checar ownership quando o toggle está ativo.
- * Fix esperado: aplicar checagem server-side e remover o bypass.
+ * Vulnerable: returns the order without checking ownership when the toggle is on.
+ * Expected fix: apply server-side check and remove the bypass.
  */
 function getOrderForUser(userId, orderId) {
   const order = getOrderById(orderId);

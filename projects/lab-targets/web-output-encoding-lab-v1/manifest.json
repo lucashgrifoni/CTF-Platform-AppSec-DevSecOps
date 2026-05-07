@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "web-output-encoding-lab-v1",
-  "title": "Templates HTML com contexto de saída inseguro (laboratório)",
-  "description": "Código de referência com concatenação insegura para o desafio web-monolith-02. Apenas ambiente local controlado.",
+  "title": "Templates HTML with output context insecure (lab)",
+  "description": "Reference code with insecure concatenation for the challenge web-monolith-02. Controlled local environment only.",
   "linkedChallengeIds": ["web-monolith-02"]
 }

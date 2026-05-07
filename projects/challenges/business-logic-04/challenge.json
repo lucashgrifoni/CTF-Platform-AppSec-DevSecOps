@@ -1,7 +1,7 @@
 {
   "id": "business-logic-04",
   "projectId": "business-logic-security",
-  "title": "Limits: per-user quotas e burst",
+  "title": "Limits: per-user quotas and burst",
   "category": "other",
   "difficulty": "easy",
   "severity": "low",
@@ -12,8 +12,8 @@
     "observability"
   ],
   "learningObjectives": [
-    "Definir quotas",
-    "Instrumentar alertas"
+    "Define quotas",
+    "Instrument alerts"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "mass-assignment-lab-v1",
-  "title": "Actualização de perfil sem allowlist (mass assignment)",
-  "description": "Referência educativa para api-security-02: mescla intencionalmente insegura de campos do payload. Apenas ambiente local controlado.",
+  "title": "Profile update without allowlist (mass assignment)",
+  "description": "Educational reference for api-security-02: intentionally insecure merge of payload fields. Controlled local environment only.",
   "linkedChallengeIds": ["api-security-02"]
 }

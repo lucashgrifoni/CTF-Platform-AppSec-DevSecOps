@@ -1,9 +1,9 @@
-# Catálogo
+# Catalog
 
-Ficheiro: `master-challenge-matrix.json`
+File: `master-challenge-matrix.json`
 
-- `version` — inteiro ≥ 1
+- `version` — integer >= 1
 - `projects[]` — `id`, `title`, `challengeIds[]`
-- `challenges[]` — manifests alinhados a `shared/contracts`
+- `challenges[]` — manifests aligned with `shared/contracts`
 
-Validação mínima: `npm run validate-catalog`
+Minimal validation: `npm run validate-catalog`

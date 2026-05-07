@@ -1,7 +1,7 @@
 {
   "id": "api-security-07",
   "projectId": "api-security-fundamentals",
-  "title": "Idempotência e replay protection",
+  "title": "Idempotency and replay protection",
   "category": "appsec",
   "difficulty": "medium",
   "severity": "high",
@@ -12,8 +12,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Definir idempotency keys",
-    "Evitar double-spend/replays"
+    "Define idempotency keys",
+    "Avoid double-spend/replays"
   ],
   "validationType": "static_analysis",
   "validator": {

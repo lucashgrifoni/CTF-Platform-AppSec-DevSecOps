@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "order-total-invariant-bypass-lab-v1",
-  "title": "Encomenda: total do cliente sem reconciliação (invariante quebrada)",
-  "description": "Referência educativa para business-logic-10: o valor cobrado usa clientReportedTotal em vez de recalcular a partir de linhas e preços autoritativos no servidor — viola invariants de negócio e consistency. Mitigação: validação server-side, recompute determinístico, rejeitar divergência.",
+  "title": "Order: client-supplied total without reconciliation (broken invariant)",
+  "description": "Educational reference for business-logic-10: the value charged uses clientReportedTotal instead of recalculate from linhas and prices authoritatives in the server — violates invariants of negocio and consistency. Mitigation: validation server-side, recompute deterministic, reject divergence.",
   "linkedChallengeIds": ["business-logic-10"]
 }

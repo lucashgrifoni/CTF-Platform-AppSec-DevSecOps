@@ -10,14 +10,14 @@ function runLabTests({ workspacePath }) {
   } catch {
     return {
       ok: false,
-      findings: [{ code: "missing-module", message: `Não foi possível carregar ${modPath}.`, severity: "high" }],
+      findings: [{ code: "missing-module", message: `Could not load ${modPath}.`, severity: "high" }],
     };
   }
 
   if (typeof mod.getOrderForUser !== "function") {
     return {
       ok: false,
-      findings: [{ code: "missing-export", message: "Esperado export getOrderForUser(userId, orderId).", severity: "high" }],
+      findings: [{ code: "missing-export", message: "Expected export getOrderForUser(userId, orderId).", severity: "high" }],
     };
   }
 
@@ -25,11 +25,11 @@ function runLabTests({ workspacePath }) {
   const u1GetsOther = mod.getOrderForUser("u-1", "order-2");
 
   if (!u1GetsOwn || u1GetsOwn.userId !== "u-1") {
-    findings.push({ code: "own-order-failed", message: "Usuário u-1 deveria conseguir obter order-1.", severity: "high" });
+    findings.push({ code: "own-order-failed", message: "User u-1 should be able to fetch order-1.", severity: "high" });
   }
 
   if (u1GetsOther) {
-    findings.push({ code: "bola-still-present", message: "Usuário u-1 não deve obter order-2 (BOLA).", severity: "critical" });
+    findings.push({ code: "bola-still-present", message: "User u-1 must not be able to fetch order-2 (BOLA).", severity: "critical" });
   }
 
   return { ok: findings.length === 0, findings };

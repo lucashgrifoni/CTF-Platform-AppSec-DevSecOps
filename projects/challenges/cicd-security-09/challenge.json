@@ -1,7 +1,7 @@
 {
   "id": "cicd-security-09",
   "projectId": "cicd-security",
-  "title": "Build reproducível: checks básicos",
+  "title": "Reproducible build: basic checks",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "medium",
@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Introduzir reprodutibilidade",
-    "Detectar drift de build"
+    "Introduce reproducibility",
+    "Detect drift de build"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -1,12 +1,12 @@
 # order-total-invariant-bypass-lab-v1
 
-Exemplo de **business** com **invariants** de montante violadas: `finalizeOrderUnsafe` cobra `clientReportedTotal` sem **consistency** entre linhas e total — falta de **validation** server-side determinística.
+Example of **business** with **invariants** of montante violadas: `finalezeOrderUnsafe` cobra `clientReportedTotal` without **consistency** between linhas and total — missing of **validation** server-side deterministic.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`business-logic-10`](../../challenges/business-logic-10/).
-- O trabalho principal permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`business-logic-10`](../../challenges/business-logic-10/).
+- The main work stays in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakOrderTotals.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakOrderTotals.js` — intentionally weak pattern for lab discussion.

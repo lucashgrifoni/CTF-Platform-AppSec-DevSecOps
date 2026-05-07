@@ -1,6 +1,6 @@
 /**
- * Laboratório — BOLA: retorna pedido por ID sem checar ownership.
- * Não usar em produção. Ver desafio api-security-01.
+ * Lab — BOLA: returns order by ID without checking ownership.
+ * Do not use in production. See challenge api-security-01.
  */
 
 /** @type {Record<string, { id: string; userId: string; total: number }>} */
@@ -10,8 +10,8 @@ const ORDERS = {
 };
 
 /**
- * Intencionalmente inseguro: ignora userId ao buscar.
- * @param {string} _userId utilizador autenticado (não validado contra o pedido)
+ * Intentionally insecure: ignores userId on lookup.
+ * @param {string} _userId authenticated user (not validated against the order)
  * @param {string} orderId
  */
 function getOrderForUser(_userId, orderId) {

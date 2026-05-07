@@ -1,12 +1,12 @@
 /**
- * Laboratório — mutação de estado sem defesa CSRF.
- * Não usar em produção. Ver desafio web-monolith-05.
+ * Lab — mutation of state without defesa CSRF.
+ * Do not use in production. See challenge web-monolith-05.
  *
- * @param {Record<string, unknown>} body payload do pedido (laboratório)
+ * @param {Record<string, unknown>} body payload of the order (lab)
  * @returns {{ applied: true, action: unknown }}
  */
 function handleStateChangeWithoutCsrf(body) {
-  // Intencional: não exige token sincronizer, não valida Origin/Referer, não usa métodos seguros apenas.
+  // Intentional: not exige token sincronizer, does not validate Origin/Referer, not uses methods safe only.
   const action = body?.action;
   return { applied: true, action };
 }

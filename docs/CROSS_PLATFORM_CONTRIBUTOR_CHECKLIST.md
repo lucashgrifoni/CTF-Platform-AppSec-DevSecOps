@@ -1,43 +1,43 @@
-# Checklist operacional cross-platform (contribuidores)
+# Cross-platform contributor operational checklist
 
-Objetivo: reduzir atrito de contribuição em Windows, Linux e macOS com um fluxo mínimo único e verificável.
+Goal: reduce contribution friction on Windows, Linux, and macOS with a single, minimum, verifiable flow.
 
-## Pré-requisitos
+## Prerequisites
 
-- Node.js LTS instalado.
-- npm disponível no `PATH`.
-- Git configurado localmente.
-- Execução sempre a partir da raiz do repositório.
+- Node.js LTS installed.
+- npm available on the `PATH`.
+- Git configured locally.
+- Always run from the repository root.
 
-## Fluxo mínimo recomendado (todos os sistemas)
+## Recommended minimum flow (all systems)
 
-1. Instalar dependências:
+1. Install dependencies:
    - `npm install`
-2. Validar baseline de qualidade:
+2. Validate the quality baseline:
    - `npm run ci:check`
-3. Executar comandos focados durante desenvolvimento:
+3. Run focused commands during development:
    - `npm run typecheck`
    - `npm run test`
    - `npm run quality:check`
-4. Antes de abrir PR:
+4. Before opening a PR:
    - `npm run ci:check`
-   - atualizar docs impactadas e `CHANGELOG.md` quando aplicável.
+   - update affected docs and `CHANGELOG.md` when applicable.
 
-## Notas por sistema operacional
+## Per-OS notes
 
 ### Windows (PowerShell)
 
-- Evite combinar comandos com `&&` no terminal padrão quando isso causar erro de parsing.
-- Prefira executar comandos separadamente, ou use o atalho único:
+- Avoid combining commands with `&&` in the default terminal when that causes a parsing error.
+- Prefer running commands separately, or use the single shortcut:
   - `npm run ci:check`
 
 ### Linux/macOS (bash/zsh)
 
-- Comandos encadeados com `&&` funcionam normalmente.
-- Ainda assim, prefira `npm run ci:check` como verificação final canônica.
+- Chained commands with `&&` work normally.
+- Even so, prefer `npm run ci:check` as the canonical final check.
 
-## Critérios de pronto para contribuição
+## Ready-to-contribute criteria
 
-- `ci:check` verde localmente.
-- Nenhuma violação de boundary/arquitetura no `quality-check`.
-- Mudança pequena, focada e com documentação alinhada ao comportamento real.
+- `ci:check` green locally.
+- No boundary/architecture violations in `quality-check`.
+- Small, focused change with documentation aligned to actual behavior.

@@ -1,3 +1,3 @@
 # Kubernetes and Container Security
 
-Segurança em containers/K8s: images, RBAC, network policies, admission controls, runtime hardening.
+Container/K8s security: images, RBAC, network policies, admission controls, runtime hardening.

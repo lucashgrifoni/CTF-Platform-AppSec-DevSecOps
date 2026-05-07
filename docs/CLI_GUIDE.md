@@ -1,141 +1,141 @@
-# Guia da CLI
+# CLI guide
 
-## Papel
+## Role
 
-A CLI é o **núcleo operacional** do laboratório: a UI e outros clientes reutilizam os mesmos **serviços de aplicação** expostos por `@appsec/platform-core`. Os ficheiros em `cli/ctf-cli/src/commands/` **não** contêm regras de domínio — apenas parsing de argumentos, formatação e chamadas aos serviços.
+The CLI is the **operational core** of the lab: the UI and other clients reuse the same **application services** exposed by `@appsec/platform-core`. Files under `cli/ctf-cli/src/commands/` **do not** contain domain rules — only argument parsing, formatting, and calls to the services.
 
-## Invocação
+## Invocation
 
-Na raiz do monorepo (após `npm install`):
+At the monorepo root (after `npm install`):
 
 ```bash
-npm run ctf -- <comando> [subcomando] [opções]
+npm run ctf -- <command> [subcommand] [options]
 ```
 
-- **`--json`** (flag global): emite dados estruturados em JSON no stdout, adequado a scripts e CI.
-- **`--verbose`** (flag global): activa output detalhado para debugging. Equivalente a `CTF_DEBUG=1`.
-- **`APPSEC_CTF_HOME`**: directório de estado local (por omissão `~/.appsec-ctf`).
-- **`CTF_DEBUG=1`**: activa output de debugging (equivalente a `--verbose`).
-- **`CTF_LANG`**: língua da interface; `en` (padrão) ou `pt`. Detecta automaticamente via `LANG` do sistema se não definida.
-- **`NO_COLOR=1`**: desactiva cor na saída do CLI.
+- **`--json`** (global flag): emits structured JSON data on stdout, suitable for scripts and CI.
+- **`--verbose`** (global flag): enables detailed debugging output. Equivalent to `CTF_DEBUG=1`.
+- **`APPSEC_CTF_HOME`**: local state directory (defaults to `~/.appsec-ctf`).
+- **`CTF_DEBUG=1`**: enables debugging output (equivalent to `--verbose`).
+- **`CTF_LANG`**: interface language; `en` (default) or `pt`. Auto-detects via the system `LANG` if not set.
+- **`NO_COLOR=1`**: disables color in CLI output.
 
-## Comandos
+## Commands
 
-### Estado e diagnóstico
+### State and diagnostics
 
-| Comando                           | Descrição                                                              |
-| --------------------------------- | ---------------------------------------------------------------------- |
-| `bootstrap`                       | Cria/atualiza estado local e cache do master matrix.                   |
-| `doctor`                          | Health-check (Node 18+, pastas, integridade do matrix, cache vs repo). |
-| `health-check` / `health`         | Alias de `doctor`.                                                     |
-| `matrix validate [--file <path>]` | Validação determinística do ficheiro matrix (Zod + invariantes).       |
+| Command                           | Description                                                              |
+| --------------------------------- | ------------------------------------------------------------------------ |
+| `bootstrap`                       | Creates/updates local state and master matrix cache.                     |
+| `doctor`                          | Health check (Node 18+, folders, matrix integrity, cache vs repo).       |
+| `health-check` / `health`         | Alias for `doctor`.                                                      |
+| `matrix validate [--file <path>]` | Deterministic validation of the matrix file (Zod + invariants).          |
 
-### Catálogo e desafios
+### Catalog and challenges
 
-| Comando                                            | Descrição                                                                                                                                               |
+| Command                                            | Description                                                                                                                                             |
 | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `catalog list`                                     | Lista projectos e desafios. Filtros: `--project`, `--challenge`, `--severity`, `--difficulty`, `--status`, `--tag` (repetir; OR; **case-insensitive**). |
-| `catalog show <id>`                                | Detalhe de um **projecto** ou **desafio** por id.                                                                                                       |
-| `challenge show <challengeId>`                     | Metadados completos do desafio.                                                                                                                         |
-| `challenge start <challengeId>`                    | Copia `starter/` para o workspace do perfil.                                                                                                            |
-| `challenge validate <challengeId>`                 | Executa o validador do pacote; grava `lastValidation` no progresso. Mostra tentativa actual.                                                            |
-| `challenge submit <challengeId> --evidence <path>` | Evidence bundle + leaderboard (quando aplicável).                                                                                                       |
-| `challenge reset <challengeId>`                    | Reinicia workspace para o estado inicial do starter. `--keep-progress` preserva histórico de tentativas.                                                |
+| `catalog list`                                     | Lists projects and challenges. Filters: `--project`, `--challenge`, `--severity`, `--difficulty`, `--status`, `--tag` (repeat; OR; **case-insensitive**). |
+| `catalog show <id>`                                | Detail of a **project** or **challenge** by id.                                                                                                         |
+| `challenge show <challengeId>`                     | Full challenge metadata.                                                                                                                                |
+| `challenge start <challengeId>`                    | Copies `starter/` to the profile workspace.                                                                                                             |
+| `challenge validate <challengeId>`                 | Runs the package validator; writes `lastValidation` to progress. Shows current attempt.                                                                 |
+| `challenge submit <challengeId> --evidence <path>` | Evidence bundle + leaderboard (when applicable).                                                                                                        |
+| `challenge reset <challengeId>`                    | Resets the workspace to the starter's initial state. `--keep-progress` preserves attempt history.                                                       |
 
-### Submissão (sem persistir placar)
+### Submission (without persisting to the leaderboard)
 
-| Comando                                                        | Descrição                                                                                                                                                                                                                                                                      |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `submission init --challenge <id> --out <path>`                | **Geração assistida** de `EvidenceBundle` alinhado a `@appsec/contracts`: usa `lastValidation` do progresso (exige `challenge validate` prévio), preenche texto placeholder e `validationResultHash` coerente. Opções: `--submission-id`, `--created-at`, `--local-alias`.     |
-| `submission validate --bundle <path>`                          | Valida schema + `validationResultHash` determinístico.                                                                                                                                                                                                                         |
-| `submission score --bundle <path>`                             | Calcula `ScoreResult` sem gravar ficheiros.                                                                                                                                                                                                                                    |
-| `submission validate-full --bundle <path> [--workspace <dir>]` | Validação em **4 camadas**: (1) estrutural — schema JSON do bundle; (2) challenge — qualidade da evidência (root cause, remediation, referências técnicas); (3) policy — conformidade com policy packs associados ao desafio; (4) lab-tests — execução dos testes automáticos. |
+| Command                                                        | Description                                                                                                                                                                                                                                                                                  |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `submission init --challenge <id> --out <path>`                | **Assisted generation** of an `EvidenceBundle` aligned with `@appsec/contracts`: uses `lastValidation` from progress (requires a prior `challenge validate`), fills placeholder text and a coherent `validationResultHash`. Options: `--submission-id`, `--created-at`, `--local-alias`. |
+| `submission validate --bundle <path>`                          | Validates schema + deterministic `validationResultHash`.                                                                                                                                                                                                                                     |
+| `submission score --bundle <path>`                             | Computes `ScoreResult` without writing files.                                                                                                                                                                                                                                                |
+| `submission validate-full --bundle <path> [--workspace <dir>]` | **4-layer** validation: (1) structural — bundle JSON schema; (2) challenge — evidence quality (root cause, remediation, technical references); (3) policy — conformance with policy packs associated with the challenge; (4) lab tests — execution of the automated tests.                  |
 
-Fluxo mínimo (bundle assistido → submeter): `challenge start` → `challenge validate` → `submission init --challenge <id> --out evidence.json` → editar campos de texto/anexos no JSON → `submission validate` / `validate-full` → `challenge submit <id> --evidence evidence.json`. Ver também [QUICKSTART.md](../QUICKSTART.md).
+Minimal flow (assisted bundle → submit): `challenge start` → `challenge validate` → `submission init --challenge <id> --out evidence.json` → edit text/attachment fields in the JSON → `submission validate` / `validate-full` → `challenge submit <id> --evidence evidence.json`. See also [QUICKSTART.md](../QUICKSTART.md).
 
-### Placar e agregados
+### Leaderboard and aggregates
 
-| Comando            | Descrição                                                                            |
+| Command            | Description                                                                          |
 | ------------------ | ------------------------------------------------------------------------------------ |
-| `leaderboard show` | `LeaderboardView` derivado (source-of-truth de leitura), ordenado por `totalPoints`. |
-| `dashboard build`  | `DashboardAggregate` para o perfil activo.                                           |
-| `dashboard cohort` | Visão de coorte local (`DashboardCohortView`).                                       |
+| `leaderboard show` | Derived `LeaderboardView` (read source-of-truth), sorted by `totalPoints`.           |
+| `dashboard build`  | `DashboardAggregate` for the active profile.                                         |
+| `dashboard cohort` | Local cohort view (`DashboardCohortView`).                                           |
 
-### Workshop e progresso
+### Workshop and progress
 
-| Comando                                                      | Descrição                                                                                                                                                                                      |
-| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `workshop init <challengeId>`                                | Igual a `challenge start` (orquestração workshop).                                                                                                                                             |
-| `workshop status [challengeId]`                              | Vê `WorkshopSession` derivado do progresso.                                                                                                                                                    |
-| `workshop status-cohort`                                     | Resumo de coorte + desafios do track ativo.                                                                                                                                                    |
-| `workshop export --out <path>`                               | Exporta snapshot local (track/coorte/leaderboard). **O caminho deve estar dentro de `~/.appsec-ctf/exports/`** (restrição de segurança). Exemplo: `--out ~/.appsec-ctf/exports/workshop.json`. |
-| `workshop tracks list`                                       | Lista tracks locais.                                                                                                                                                                           |
-| `workshop tracks create --id <id> --title <title> [filtros]` | Cria track com filtros de catálogo e/ou challenge IDs explícitos.                                                                                                                              |
-| `workshop tracks activate <trackId>`                         | Define o track ativo.                                                                                                                                                                          |
-| `progress show`                                              | Lista progresso do perfil; filtros `--challenge`, `--project`.                                                                                                                                 |
+| Command                                                      | Description                                                                                                                                                                                            |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `workshop init <challengeId>`                                | Same as `challenge start` (workshop orchestration).                                                                                                                                                    |
+| `workshop status [challengeId]`                              | View `WorkshopSession` derived from progress.                                                                                                                                                          |
+| `workshop status-cohort`                                     | Cohort summary + active track challenges.                                                                                                                                                              |
+| `workshop export --out <path>`                               | Exports a local snapshot (track/cohort/leaderboard). **The path must be inside `~/.appsec-ctf/exports/`** (security restriction). Example: `--out ~/.appsec-ctf/exports/workshop.json`.                |
+| `workshop tracks list`                                       | Lists local tracks.                                                                                                                                                                                    |
+| `workshop tracks create --id <id> --title <title> [filters]` | Creates a track with catalog filters and/or explicit challenge IDs.                                                                                                                                    |
+| `workshop tracks activate <trackId>`                         | Sets the active track.                                                                                                                                                                                 |
+| `progress show`                                              | Lists profile progress; filters `--challenge`, `--project`.                                                                                                                                            |
 
-### Políticas, testes e templates
+### Policies, tests, and templates
 
-| Comando                                         | Descrição                                                                                                                               |
-| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `policies run --workspace <dir> [--pack <dir>]` | Executa policy pack no workspace local e devolve findings estruturados.                                                                 |
-| `tests run [args...]`                           | `vitest run` via `node` (sem shell); repasse: `npm run ctf -- tests run -- shared/contracts`.                                           |
-| `templates generate`                            | Gera pacote a partir de `templates/challenge-fix-it` (`--out`, `--challenge-id`, `--project-id`, `--title`, `--kind challenge-fix-it`). |
+| Command                                         | Description                                                                                                                                       |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `policies run --workspace <dir> [--pack <dir>]` | Runs the policy pack against the local workspace and returns structured findings.                                                                 |
+| `tests run [args...]`                           | `vitest run` via `node` (no shell); pass-through: `npm run ctf -- tests run -- shared/contracts`.                                                 |
+| `templates generate`                            | Generates a package from `templates/challenge-fix-it` (`--out`, `--challenge-id`, `--project-id`, `--title`, `--kind challenge-fix-it`).          |
 
-### Shell Completions
+### Shell completions
 
-| Comando              | Descrição                                                    |
+| Command              | Description                                                  |
 | -------------------- | ------------------------------------------------------------ |
-| `completions [shell]` | Gera script de autocompletion; `shell`: `bash`, `zsh`, `fish`. |
+| `completions [shell]` | Generates an autocompletion script; `shell`: `bash`, `zsh`, `fish`. |
 
-Instalação:
+Installation:
 ```bash
-# bash: adicionar ao ~/.bashrc
+# bash: add to ~/.bashrc
 eval "$(ctf completions bash)"
-# zsh: adicionar ao ~/.zshrc
+# zsh: add to ~/.zshrc
 eval "$(ctf completions zsh)"
 # fish
 ctf completions fish > ~/.config/fish/completions/ctf.fish
 ```
 
-### Perfil
+### Profile
 
-| Comando                     | Descrição                    |
+| Command                     | Description                  |
 | --------------------------- | ---------------------------- |
-| `profile set <displayName>` | Cria ou activa perfil local. |
+| `profile set <displayName>` | Creates or activates a local profile. |
 
-### Compatibilidade (legado)
+### Compatibility (legacy)
 
-`list`, `start`, `validate`, `submit`, `profile-set-name` mantêm comportamento anterior e avisam para usar os nomes novos.
+`list`, `start`, `validate`, `submit`, `profile-set-name` keep their previous behavior and warn to use the new names.
 
-### Legado
+### Legacy
 
-`list`, `start`, `validate`, `submit`, `profile-set-name` mantêm comportamento anterior e avisam para usar os nomes novos. Serão removidos na v4.0.
+`list`, `start`, `validate`, `submit`, `profile-set-name` keep the previous behavior and warn to use the new names. They will be removed in v4.0.
 
-## Estrutura do pacote CLI
+## CLI package structure
 
 ```
 cli/ctf-cli/
   README.md
   src/
-    main.ts              # entrada Commander
-    registerCli.ts       # registo de comandos
-    output.ts            # --json vs texto, --verbose/debug
-    format.ts            # chalk — cores, separadores, decisões
-    errors.ts            # DomainError (mensagens limpas sem stack trace)
-    commandUtils.ts      # filtros, argv helper
+    main.ts              # Commander entry point
+    registerCli.ts       # command registration
+    output.ts            # --json vs text, --verbose/debug
+    format.ts            # chalk — colors, separators, decisions
+    errors.ts            # DomainError (clean messages without stack trace)
+    commandUtils.ts      # filters, argv helper
     messages/
-      index.ts           # resolução de língua via CTF_LANG
-      en.ts              # mensagens em inglês (padrão)
-      pt.ts              # mensagens em português
-    commands/            # um módulo por área funcional
+      index.ts           # language resolution via CTF_LANG
+      en.ts              # English messages (default)
+      pt.ts              # Portuguese messages
+    commands/            # one module per functional area
 ```
 
-### Tags do Catálogo
+### Catalog tags
 
-Todas as `technicalTags` nos challenge.json e no master-challenge-matrix.json usam **kebab-case** (e.g. `api-security`, `secure-coding`). A filtragem é case-insensitive. O gate `scripts/validate-catalog.ts` rejeita tags fora da convenção.
+All `technicalTags` in challenge.json and master-challenge-matrix.json use **kebab-case** (e.g. `api-security`, `secure-coding`). Filtering is case-insensitive. The `scripts/validate-catalog.ts` gate rejects tags outside the convention.
 
-## Documentação relacionada
+## Related documentation
 
 - [QUICKSTART.md](../QUICKSTART.md)
 - [contracts/SCHEMAS.md](./contracts/SCHEMAS.md)

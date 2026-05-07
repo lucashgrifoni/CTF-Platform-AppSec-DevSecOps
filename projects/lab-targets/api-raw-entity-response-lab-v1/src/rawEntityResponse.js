@@ -1,12 +1,12 @@
 /**
- * Laboratório — payload de API = entidade interna sem filtrar campos.
- * Não envia resposta HTTP. Ver desafio api-security-06.
+ * Lab — payload of API = entidade internal without filtrar fields.
+ * Do does not send response HTTP. See challenge api-security-06.
  *
- * @param {Record<string, unknown>} userEntity registo “rich” (laboratório)
+ * @param {Record<string, unknown>} userEntity log “rich” (lab)
  * @returns {{ jsonBody: Record<string, unknown> }}
  */
 function buildUserDetailResponse(userEntity) {
-  // Intencional: sem pick() de campos seguros; cliente vê o mesmo que o repositório.
+  // Intentional: without pick() of fields safe; client ve the same that the repositorio.
   return { jsonBody: { ...userEntity } };
 }
 

@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Reduzir ruído",
-    "Priorizar alertas úteis"
+    "Reduce noise",
+    "Prioritize useful alerts"
   ],
   "validationType": "static_analysis",
   "validator": {

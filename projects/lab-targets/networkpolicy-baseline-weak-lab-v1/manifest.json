@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "networkpolicy-baseline-weak-lab-v1",
-  "title": "NetworkPolicy baseline (referência fraca)",
-  "description": "Sem NetworkPolicy definida. Mitigação: aplicar baseline de NetworkPolicy com default deny.",
+  "title": "NetworkPolicy baseline (weak reference)",
+  "description": "Without NetworkPolicy defined. Mitigation: apply baseline of NetworkPolicy with default deny.",
   "linkedChallengeIds": [
     "k8s-container-04"
   ]

@@ -1,7 +1,7 @@
 'use strict';
-// Weak: AI code review triage not explicável
+// Weak: AI code review triage not explainable
 const codeReviewConfig = {
-  explicitavelOutput: false,        // no rationale provided
+  explicitvelOutput: false,        // in the rationale provided
   confidenceScores: false,
   triageReasoning: null,
   evidenceAttached: false,
@@ -12,7 +12,7 @@ const codeReviewConfig = {
 };
 
 function triageFinding(finding) {
-  // Weak: returns verdict without explicável reasoning
+  // Weak: returns verdict without explainable reasoning
   return { verdict: 'fail', severity: 'high' };
 }
 

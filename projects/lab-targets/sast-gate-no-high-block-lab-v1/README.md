@@ -1,12 +1,12 @@
 # sast-gate-no-high-block-lab-v1
 
-Exemplo de **config** de **SAST** onde o gate **não** bloqueia em **high** — “resolve” **noise** à custa de risco, em vez de **focar** remediação onde importa.
+Example of **config** of **SAST** where the gate **not** blocks in **high** — “resolve” **noise** to the custa of risk, instead of **focar** remediation where importa.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`cicd-security-06`](../../challenges/cicd-security-06/).
-- O trabalho principal permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`cicd-security-06`](../../challenges/cicd-security-06/).
+- The main work stays in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakSastGate.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakSastGate.js` — intentionally weak pattern for lab discussion.

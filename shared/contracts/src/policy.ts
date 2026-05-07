@@ -7,15 +7,15 @@ export type PolicyCategory = z.infer<typeof PolicyCategorySchema>;
 export const PolicySeveritySchema = z.enum(["low", "medium", "high", "critical"]);
 export type PolicySeverity = z.infer<typeof PolicySeveritySchema>;
 
-/** Identificador estável e versionável de policy pack (ex.: `edu.cicd.basics`). */
+/** Stable, versionable policy pack identifier (e.g. `edu.cicd.basics`). */
 export const PolicyPackIdSchema = z.string().min(3).max(80);
 export type PolicyPackId = z.infer<typeof PolicyPackIdSchema>;
 
-/** Identificador estável de policy (ex.: `no-plain-secrets`). */
+/** Stable policy identifier (e.g. `no-plain-secrets`). */
 export const PolicyIdSchema = z.string().min(3).max(80);
 export type PolicyId = z.infer<typeof PolicyIdSchema>;
 
-/** Identificador estável de regra (ex.: `forbidden-regex-secrets`). */
+/** Stable rule identifier (e.g. `forbidden-regex-secrets`). */
 export const PolicyRuleIdSchema = z.string().min(3).max(120);
 export type PolicyRuleId = z.infer<typeof PolicyRuleIdSchema>;
 

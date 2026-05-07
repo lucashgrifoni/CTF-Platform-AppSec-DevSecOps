@@ -1,6 +1,6 @@
-# Template: validação
+# Template: validation
 
-Descreve passos de validação **adicionais** ao `validator.js` do pacote (checklist humana ou futura orquestração).
+Describes validation steps that are **additional** to the package's `validator.js` (human checklist or future orchestration).
 
-- `checklist.example.md` — para instrutores e maintainers documentarem critérios.
-- O runtime **actual** continua a carregar o entry em `validator/` conforme manifest.
+- `checklist.example.md` — for instructors and maintainers to document criteria.
+- The **current** runtime continues to load the entry in `validator/` as defined by the manifest.

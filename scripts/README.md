@@ -1,13 +1,13 @@
-# Scripts de automação local
+# Local automation scripts
 
-| Script | Descrição |
+| Script | Description |
 |--------|-----------|
-| `validate-catalog.ts` | Lê `projects/catalog/master-challenge-matrix.json`, valida integridade com `@appsec/contracts` (`checkMasterMatrixIntegrity`), pastas `projects/challenges/<id>` (`challengePackageDirs.ts`) e `challenge.json` com Zod (`challengeManifestGate.ts`). |
-| `challengePackageDirs.ts` | `collectMissingChallengePackageDirs` — pastas de package. |
-| `challengeManifestGate.ts` | `collectChallengeJsonZodErrors` — `ChallengeManifestInputSchema` + `id` alinhado à pasta. |
-| `quality-check.ts` | Estrutura do repo, matriz, packages de desafio, guardrails de imports, etc. |
+| `validate-catalog.ts` | Reads `projects/catalog/master-challenge-matrix.json`, validates integrity with `@appsec/contracts` (`checkMasterMatrixIntegrity`), `projects/challenges/<id>` folders (`challengePackageDirs.ts`) and `challenge.json` with Zod (`challengeManifestGate.ts`). |
+| `challengePackageDirs.ts` | `collectMissingChallengePackageDirs` — package folders. |
+| `challengeManifestGate.ts` | `collectChallengeJsonZodErrors` — `ChallengeManifestInputSchema` + `id` aligned with the folder. |
+| `quality-check.ts` | Repository structure, matrix, challenge packages, import guardrails, etc. |
 
-Uso:
+Usage:
 
 ```bash
 npm run validate-catalog

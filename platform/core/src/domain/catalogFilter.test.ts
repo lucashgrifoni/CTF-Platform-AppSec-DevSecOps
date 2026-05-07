@@ -34,12 +34,12 @@ const sample: ChallengeManifest[] = [
 ];
 
 describe("filterChallengeManifests", () => {
-  it("ordena por id e filtra por severidade", () => {
+  it("sorts by id and filters by severity", () => {
     const r = filterChallengeManifests(sample, { severity: "high" });
     expect(r.map((c) => c.id)).toEqual(["c-a-01"]);
   });
 
-  it("filtra tags com OR", () => {
+  it("filters tags with OR", () => {
     const r = filterChallengeManifests(sample, { technicalTagsAny: ["y"] });
     expect(r.map((c) => c.id)).toEqual(["c-b-01"]);
   });

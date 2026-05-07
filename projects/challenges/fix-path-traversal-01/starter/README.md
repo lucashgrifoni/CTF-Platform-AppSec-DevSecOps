@@ -1,23 +1,23 @@
-# Fix-it: Corrija Path Traversal
+# Fix Path Traversal (Fix-it)
 
-Objetivo defensivo:
+Defensive objective:
 
-- Evitar que entradas controladas pelo usuário façam o código acessar arquivos fora de um diretório base.
+- Prevent user-controlled inputs from making the code access files outside a base directory.
 
-O arquivo `lib/pathResolver.js` contém uma implementação vulnerável.
+The file `lib/pathResolver.js` contains a vulnerable implementation.
 
-## O que você deve fazer
+## What you must do
 
-1. Identifique por que `path.join(baseDir, userPath)` permite escapar do diretório base.
-2. Reescreva a função para resolver o caminho de forma segura (por exemplo, usando `path.resolve`).
-3. Garanta que o caminho resolvido ainda está dentro de `baseDir` antes de permitir acesso.
+1. Identify why `path.join(baseDir, userPath)` allows escaping the base directory.
+2. Rewrite the function to resolve the path safely (for example, using `path.resolve`).
+3. Ensure the resolved path is still inside `baseDir` before allowing access.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto alvo relacionado: `projects/lab-targets/path-traversal-lab-v1/` (cenário de leitura; não substitui o fix no `starter/`).
+- Related target project: `projects/lab-targets/path-traversal-lab-v1/` (read-only scenario; does not replace the fix in `starter/`).
 
-## Como validar
+## How to validate
 
-- Use a CLI para iniciar e validar o challenge.
-- A validação na fundação usa inspeção estática do código (lab-only).
+- Use the CLI to start and validate the challenge.
+- Validation in the foundation uses static code inspection (lab-only).
 

@@ -1,31 +1,31 @@
-# Versionamento e releases (fonte)
+# Versioning and releases (source)
 
-**Estado:** política para distribuição **do repositório como código-fonte** (lab-only).
+**Status:** policy for **distribution of the repository as source code** (lab-only).
 
-## Versão semântica do monorepo
+## Semantic versioning of the monorepo
 
-- O campo `version` em `package.json` segue [semver](https://semver.org/) para o **conjunto** do monorepo.
-- **`"private": true`** no `package.json` indica que **este pacote não é publicado no npm** como produto; consumidores clonam o repositório ou usam um arquivo de release de código-fonte.
-- **Tag Git** obrigatória para marcos auditáveis e alinhada com `CHANGELOG.md`. A bump de `version` em `package.json` acompanha a tag (não é feita apenas para alterações de documentação).
+- The `version` field in `package.json` follows [semver](https://semver.org/) for the **monorepo as a whole**.
+- **`"private": true`** in `package.json` indicates that **this package is not published to npm** as a product; consumers clone the repository or use a source-code release archive.
+- **Git tag** is required for auditable milestones and aligned with `CHANGELOG.md`. The `version` bump in `package.json` accompanies the tag (it is not done solely for documentation changes).
 
-## Marcos (referência)
+## Milestones (reference)
 
-- **3.1.1** (2026-04-28): patch de estabilização — security CI CTF-aware restaurado (Semgrep/CodeQL/Trivy/Snyk/Gitleaks com excludes para fixtures intencionais), `npm audit` limpo (postcss 8.5.12), CI estrito com `ci:full` e job dedicado a `gitpage/`, code-splitting do hero 3D, docs e links sanitizados — ver `CHANGELOG.md`.
-- **3.1.0** (2026-04-23): OSS scaffolding, CLI UX (chalk, boundaries, leaderboard filter), README badges, CI hardening (Snyk opcional), melhorias M08/M09/M14/M17/M19/M21 — ver `CHANGELOG.md`.
-- **3.0.2** → **3.0.1** → **3.0.0**: higiene (`path-to-regexp`, Vitest), CY6-004, 120 desafios publicados, lab-targets 100% ligados, policy packs executáveis, workshop sequencial por projecto — ver `CHANGELOG.md`.
-- **2.0.0**, **1.0.0**, **0.2.0**, **0.1.0**: marcos históricos registados em `CHANGELOG.md`.
+- **3.1.1** (2026-04-28): stabilization patch — CTF-aware security CI restored (Semgrep/CodeQL/Trivy/Snyk/Gitleaks with excludes for intentional fixtures), clean `npm audit` (postcss 8.5.12), strict CI with `ci:full` and a job dedicated to `gitpage/`, code-splitting of the 3D hero, sanitized docs and links — see `CHANGELOG.md`.
+- **3.1.0** (2026-04-23): OSS scaffolding, CLI UX (chalk, boundaries, leaderboard filter), README badges, CI hardening (optional Snyk), improvements M08/M09/M14/M17/M19/M21 — see `CHANGELOG.md`.
+- **3.0.2** → **3.0.1** → **3.0.0**: hygiene (`path-to-regexp`, Vitest), CY6-004, 120 published challenges, lab-targets 100% linked, executable policy packs, sequential per-project workshop — see `CHANGELOG.md`.
+- **2.0.0**, **1.0.0**, **0.2.0**, **0.1.0**: historical milestones recorded in `CHANGELOG.md`.
 
-## O que não está incluído
+## What is not included
 
-- Publicação npm pública do monorepo (permanece `private`).
-- Garantias de compatibilidade de API entre versões além da disciplina de contratos e `ci:check` descrita na documentação de contribuição.
+- Public npm publication of the monorepo (it remains `private`).
+- API compatibility guarantees between versions beyond the contract discipline and `ci:check` described in the contributing documentation.
 
-## Gates e políticas activas
+## Active gates and policies
 
-- **Checklist de release:** [`RELEASE_READINESS_CHECKLIST.md`](./RELEASE_READINESS_CHECKLIST.md) — gates automáticos (`ci:check`, `ci:full`, gitpage tests/build), conteúdo de catálogo, documentação, segurança/higiene e Git.
-- **Smoke manual da UI localhost:** [`RELEASE_SMOKE_POLICY.md`](./RELEASE_SMOKE_POLICY.md) — regra **MAJOR/MINOR/PATCH** para quando smoke manual é obrigatório, requerido com waiver, ou recomendado.
-- **Supervisão de dependências:** `npm audit` (raiz e `gitpage/`) como gate informativo; GitHub Dependabot + workflow `security-ci-cd.yml` para avisos e varredura SAST/SCA/secrets.
+- **Release checklist:** [`RELEASE_READINESS_CHECKLIST.md`](./RELEASE_READINESS_CHECKLIST.md) — automated gates (`ci:check`, `ci:full`, gitpage tests/build), catalog content, documentation, security/hygiene and Git.
+- **Manual smoke for the localhost UI:** [`RELEASE_SMOKE_POLICY.md`](./RELEASE_SMOKE_POLICY.md) — **MAJOR/MINOR/PATCH** rule for when manual smoke is required, required with a waiver, or recommended.
+- **Dependency oversight:** `npm audit` (root and `gitpage/`) as an informative gate; GitHub Dependabot + the `security-ci-cd.yml` workflow for advisories and SAST/SCA/secrets scanning.
 
-## Próximos marcos
+## Next milestones
 
-Os próximos marcos são descritos em [`ROADMAP.md`](./ROADMAP.md) como backlog pós v3.1.1. Cada marco que envolva mudança de comportamento, API pública ou contrato de dados deve ser tagueado com bump adequado em `package.json` e entrada correspondente em `CHANGELOG.md`.
+The next milestones are described in [`ROADMAP.md`](./ROADMAP.md) as a backlog after v3.1.1. Each milestone that involves a behavior change, public API, or data contract must be tagged with the appropriate bump in `package.json` and a corresponding entry in `CHANGELOG.md`.

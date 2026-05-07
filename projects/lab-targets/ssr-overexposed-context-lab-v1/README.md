@@ -1,14 +1,14 @@
 # ssr-overexposed-context-lab-v1
 
-Exemplo mínimo de **excesso de dados no contexto SSR**: a view recebe o **objecto de domínio completo** (ex.: registo de utilizador) em vez de um DTO mínimo com campos explicitamente seguros para apresentação.
+Minimal example of **excess data in the SSR context**: the view receives the **complete domain object** (e.g., user record) instead of a minimal DTO with fields explicitly safe for presentation.
 
-Este módulo **não** invoca motor de templates; apenas constrói o objecto de contexto para discussão em laboratório.
+This module **does not** invoke a template engine; it only builds the context object for lab discussion.
 
-## Uso
+## Usage
 
-- Leitura de apoio ao desafio [`web-monolith-11`](../../challenges/web-monolith-11/).
-- A correção esperada está no `starter/` desse desafio.
+- Supporting reading for the [`web-monolith-11`](../../challenges/web-monolith-11/) challenge.
+- The expected fix is in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/overexposedSsrContext.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/overexposedSsrContext.js` — intentionally weak pattern for lab discussion.

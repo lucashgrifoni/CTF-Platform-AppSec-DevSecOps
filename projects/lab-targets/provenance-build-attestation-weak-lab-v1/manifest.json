@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "provenance-build-attestation-weak-lab-v1",
-  "title": "Provenance: build attestation (referência fraca)",
-  "description": "Sem build attestation. Mitigação: gerar attestation SLSA ou in-toto.",
+  "title": "Provenance: build attestation (weak reference)",
+  "description": "Without build attestation. Mitigation: gerar attestation SLSA or in-toto.",
   "linkedChallengeIds": [
     "supply-chain-04"
   ]

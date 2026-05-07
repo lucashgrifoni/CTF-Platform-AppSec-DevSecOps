@@ -12,8 +12,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Criar testes de abuso",
-    "Automatizar checks mínimos"
+    "Create abuse tests",
+    "Automate minimum checks"
   ],
   "validationType": "static_analysis",
   "validator": {

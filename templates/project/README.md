@@ -1,17 +1,17 @@
-# Template: project (base vulnerável)
+# Template: project (vulnerable base)
 
-Um **project** agrupa até 12 desafios na visão do produto. Estrutura sugerida em `projects/`:
+A **project** groups up to 12 challenges in the product view. Suggested structure in `projects/`:
 
 ```text
 projects/
   catalog/master-challenge-matrix.json
-  challenges/<challengeId>/   # pacotes de desafio
+  challenges/<challengeId>/   # challenge packages
 ```
 
-Para **código alvo** adicional (aplicação fictícia), crie por exemplo:
+For additional **target code** (fictional application), create for example:
 
 ```text
-projects/bases/<projectId>/   # evolução futura — ainda não obrigatório no núcleo
+projects/bases/<projectId>/   # future evolution — not yet required in the core
 ```
 
-Documente no catálogo qual desafio referencia qual base quando essa camada existir.
+Document in the catalog which challenge references which base when this layer exists.

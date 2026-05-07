@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "ci-runner-weak-isolation-lab-v1",
-  "title": "CI: runner sem baseline de hardening (isolamento fraco)",
-  "description": "Referência educativa para cicd-security-05: política de execução que privilegia conveniência sobre isolamento (rede de host, privilégios elevados). Mitigação: runners dedicados/ephemeral, least privilege, sem --privileged salvo justificação, rede e filesystem restritos.",
+  "title": "CI: runner without baseline of hardening (isolation weak)",
+  "description": "Educational reference for cicd-security-05: policy of execution that privilegia convenience about isolation (network of host, privilegios elevados). Mitigation: runners dedicados/ephemeral, least privilege, without --privileged starget justification, network and filesystem restritos.",
   "linkedChallengeIds": ["cicd-security-05"]
 }

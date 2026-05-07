@@ -1,12 +1,12 @@
 # terraform-state-secrets-plaintext-weak-lab-v1
 
-Cenário **lab-only**: ficheiro de **Terraform** **state** com valores sensíveis persistidos — falta de **hygiene** para **secrets**.
+Scenario **lab-only**: file of **Terraform** **state** with values sensitive persisted — missing of **hygiene** for **secrets**.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`iac-security-08`](../../challenges/iac-security-08/).
-- A **remediação** e o texto de entrega ficam no `starter/` desse desafio.
+- Supporting reading for challenge [`iac-security-08`](../../challenges/iac-security-08/).
+- The **remediation** and the delivery text stay in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakTerraformStateHygiene.js` — baseline intencionalmente fraco para discussão.
+- `src/weakTerraformStateHygiene.js` — baseline intentionally weak for discussion.

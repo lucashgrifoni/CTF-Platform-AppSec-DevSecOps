@@ -1,7 +1,7 @@
 {
   "id": "business-logic-security",
   "title": "Business Logic Security",
-  "description": "Segurança de lógica de negócio: abuse cases, fraude, bypass de regras, limites, workflows, race conditions.",
+  "description": "Business logic security: abuse cases, fraud, rule bypass, limits, workflows, race conditions.",
   "challengeIds": [
     "business-logic-01",
     "business-logic-02",

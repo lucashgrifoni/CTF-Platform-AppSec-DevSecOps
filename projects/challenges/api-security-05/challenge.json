@@ -1,7 +1,7 @@
 {
   "id": "api-security-05",
   "projectId": "api-security-fundamentals",
-  "title": "Injection em parâmetros (NoSQL/SQL)",
+  "title": "Injection in parameters (NoSQL/SQL)",
   "category": "appsec",
   "difficulty": "medium",
   "severity": "critical",
@@ -12,8 +12,8 @@
     "appsec"
   ],
   "learningObjectives": [
-    "Identificar patterns de injection",
-    "Aplicar parametrização/escapes"
+    "Identify injection patterns",
+    "Apply parameterization/escaping"
   ],
   "validationType": "static_analysis",
   "validator": {

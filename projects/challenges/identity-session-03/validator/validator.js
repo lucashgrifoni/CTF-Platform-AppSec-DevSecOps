@@ -4,7 +4,7 @@ async function safeRead(filePath) { try { return await fs.readFile(filePath, "ut
 module.exports.validate = async function validate(workspacePath) {
   const readme = await safeRead(path.join(workspacePath || "",  "README.md"));
   const findings = [];
-  if (!readme.toLowerCase().includes("jwt")) findings.push({ code: "missing-jwt-guidance", message: "Starter deve mencionar JWT e riscos de validação insuficiente.", severity: "high" });
-  if (!readme.toLowerCase().includes("claims")) findings.push({ code: "missing-claims-guidance", message: "Starter deve cobrir validação de claims (iss/aud/exp).", severity: "critical" });
-  return { ok: findings.length === 0, findings, evidenceHints: findings.length ? ["Descreva validação de algoritmo e claims obrigatórias."] : [], details: { challengeId: "identity-session-03" } };
+  if (!readme.toLowerCase().includes("jwt")) findings.push({ code: "missing-jwt-guidance", message: "Starter must mention JWT and the risks of insufficient validation.", severity: "high" });
+  if (!readme.toLowerCase().includes("claims")) findings.push({ code: "missing-claims-guidance", message: "Starter must cover claims validation (iss/aud/exp).", severity: "critical" });
+  return { ok: findings.length === 0, findings, evidenceHints: findings.length ? ["Describe algorithm validation and required claims."] : [], details: { challengeId: "identity-session-03" } };
 };

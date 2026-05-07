@@ -8,14 +8,14 @@ function validateSubmission({ bundle }) {
   if (!hasAny(bundle.evidence, kws)) {
     findings.push({
       code: "missing-evidence-topic",
-      message: "Evidência deve mencionar elementos centrais do desafio.",
+      message: "Evidence must mention the core elements of the challenge.",
       severity: "medium",
     });
   }
   if (!hasAny(bundle.remediationProposal, ["remedia", "mitig", "validate", "hardening", "deny"])) {
     findings.push({
       code: "remediation-not-aligned",
-      message: "Remediação deve ser concreta e alinhada com mitigação defensiva.",
+      message: "Remediation must be concrete and aligned with defensive mitigation.",
       severity: "high",
     });
   }

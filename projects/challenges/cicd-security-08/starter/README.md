@@ -1,13 +1,13 @@
-# OIDC e tokens de curta duração
+# OIDC and short-lived tokens
 
-Objetivo: substituir segredos de longa duração no CI por **OIDC** (workload identity) e **tokens** de **curta** **duração**, com validação de emissor, **audience** e âmbito mínimo.
+Objective: replace long-lived secrets in CI with **OIDC** (workload identity) and **short-lived** **tokens**, with issuer, **audience**, and minimum-scope validation.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto relacionado: `projects/lab-targets/oidc-workflow-static-secret-lab-v1/` (cenário de leitura; evidência e desenho de **OIDC** continuam neste `starter/`).
+- Related project: `projects/lab-targets/oidc-workflow-static-secret-lab-v1/` (read-only scenario; evidence and **OIDC** design continue in this `starter/`).
 
-## Evidência esperada
+## Expected evidence
 
-- Descrição objetiva do cenário e do risco.
-- Proposta de remediação concreta e verificável.
-- Como demonstrar que o pipeline só obtém credenciais efémeras (sem PAT de conta de serviço de longa duração no repo).
+- Objective description of the scenario and the risk.
+- Concrete and verifiable remediation proposal.
+- How to demonstrate that the pipeline only obtains ephemeral credentials (no long-lived service-account PAT in the repo).

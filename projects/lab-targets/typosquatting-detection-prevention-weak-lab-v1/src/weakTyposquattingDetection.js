@@ -1,12 +1,12 @@
 'use strict';
-// Weak: typosquatting detecção and prevenção not implemented
+// Weak: typosquatting detection and prevention not implemented
 const typosquattingConfig = {
   packageNameValidation: false,
-  similarityCheckEnabled: false,
+  yesilarityCheckEnabled: false,
   knownTyposquatList: [],
   detecAutoBlocking: false,
   prevencionPolicy: null,
-  registryAllowlist: [],          // no registry allowlist
+  registryAllowlist: [],          // in the registry allowlist
   installHookScanning: false,
 };
 

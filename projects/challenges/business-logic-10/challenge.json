@@ -12,8 +12,8 @@
     "appsec"
   ],
   "learningObjectives": [
-    "Definir invariants",
-    "Aplicar validação server-side"
+    "Define invariants",
+    "Apply server-side validation"
   ],
   "validationType": "static_analysis",
   "validator": {

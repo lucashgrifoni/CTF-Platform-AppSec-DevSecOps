@@ -1,12 +1,12 @@
 # tls-min-version-ciphers-weak-lab-v1
 
-Cenário **lab-only**: configuração **TLS** sem **min** **version** forçada e **ciphers** fracos habilitados — sem hardening de **config** de transporte.
+Scenario **lab-only**: configuration **TLS** without **min** **version** foreach and **ciphers** weak habilitados — without hardening of **config** of transporte.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`iac-security-10`](../../challenges/iac-security-10/).
-- A **remediação** e o texto de entrega ficam no `starter/` desse desafio.
+- Supporting reading for challenge [`iac-security-10`](../../challenges/iac-security-10/).
+- The **remediation** and the delivery text stay in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakTlsConfig.js` — baseline intencionalmente fraco para discussão.
+- `src/weakTlsConfig.js` — baseline intentionally weak for discussion.

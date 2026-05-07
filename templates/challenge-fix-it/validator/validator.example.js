@@ -1,8 +1,8 @@
 /**
- * Exemplo de validador lab-only (CommonJS).
- * Copie para validator.js e implemente validate(workspacePath).
+ * Example lab-only validator (CommonJS).
+ * Copy to validator.js and implement validate(workspacePath).
  *
- * Contrato: export sync ou async
+ * Contract: sync or async export
  *   validate(workspacePath: string) => { ok, findings[], evidenceHints?, details? }
  */
 function validate(_workspacePath) {
@@ -11,11 +11,11 @@ function validate(_workspacePath) {
     findings: [
       {
         code: "not-implemented",
-        message: "Substitua este validador por regras determinísticas do seu desafio.",
+        message: "Replace this validator with deterministic rules for your challenge.",
         severity: "medium",
       },
     ],
-    evidenceHints: ["Implemente o validador conforme docs do challenge."],
+    evidenceHints: ["Implement the validator as described in the challenge docs."],
   };
 }
 

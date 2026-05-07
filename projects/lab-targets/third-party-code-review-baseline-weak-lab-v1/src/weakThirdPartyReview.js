@@ -3,7 +3,7 @@
 const thirdPartyReviewConfig = {
   reviewRequired: false,
   baselineCriteriaDefined: false,
-  partyAccountability: false,      // no party owner assigned
+  partyAccountability: false,      // in the party owner assigned
   codeReviewChecklist: null,
   approvalGate: false,
   vendorTrustScore: null,

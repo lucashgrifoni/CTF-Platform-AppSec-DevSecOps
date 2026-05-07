@@ -1,7 +1,7 @@
 {
   "id": "api-security-03",
   "projectId": "api-security-fundamentals",
-  "title": "Rate limiting e abuse throttling",
+  "title": "Rate limiting and abuse throttling",
   "category": "devsecops",
   "difficulty": "medium",
   "severity": "medium",
@@ -12,8 +12,8 @@
     "observability"
   ],
   "learningObjectives": [
-    "Definir limites seguros",
-    "Instrumentar métricas e bloqueios"
+    "Define safe limits",
+    "Instrument metrics and blocks"
   ],
   "validationType": "static_analysis",
   "validator": {

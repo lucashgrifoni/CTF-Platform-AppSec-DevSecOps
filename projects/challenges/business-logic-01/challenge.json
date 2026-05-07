@@ -12,8 +12,8 @@
     "secure-coding"
   ],
   "learningObjectives": [
-    "Modelar condição de corrida",
-    "Aplicar locking/idempotência"
+    "Model race condition",
+    "Apply locking/idempotency"
   ],
   "validationType": "static_analysis",
   "validator": {

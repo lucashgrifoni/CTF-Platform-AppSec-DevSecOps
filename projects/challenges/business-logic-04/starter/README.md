@@ -1,13 +1,13 @@
-# Limits: per-user quotas e burst
+# Limits: per-user quotas and burst
 
-Objetivo: definir **limits** justos **per user**, com **quotas** claras e política de **burst** (ex.: token bucket ou leaky bucket) verificada no servidor.
+Objective: define fair **limits** **per user**, with clear **quotas** and a **burst** policy (e.g., token bucket or leaky bucket) verified on the server.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto alvo relacionado: `projects/lab-targets/per-user-quota-burst-lab-v1/` (cenário de leitura; o trabalho principal permanece no `starter/`).
+- Related target project: `projects/lab-targets/per-user-quota-burst-lab-v1/` (read-only scenario; the main work remains in `starter/`).
 
-## Evidência esperada
+## Expected evidence
 
-- Cenário de abuso (quota bypass ou **burst** excessivo) e impacto.
-- **Per user** quotas com janela e métricas no servidor (sem confiar no cliente para a janela).
-- Proposta de remediação e teste de regressão.
+- Abuse scenario (quota bypass or excessive **burst**) and impact.
+- **Per user** quotas with window and metrics on the server (without trusting the client for the window).
+- Remediation proposal and regression test.

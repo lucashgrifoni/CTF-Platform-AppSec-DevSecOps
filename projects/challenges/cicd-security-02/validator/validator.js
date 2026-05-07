@@ -9,8 +9,8 @@ function validate(workspacePath) {
   } catch {
     return {
       ok: false,
-      findings: [{ code: "missing-file", message: `Arquivo ausente no workspace: ${target}`, severity: "high" }],
-      evidenceHints: ["Inicie o challenge para copiar o starter para o workspace."],
+      findings: [{ code: "missing-file", message: `File missing in workspace: ${target}`, severity: "high" }],
+      evidenceHints: ["Start the challenge to copy the starter into the workspace."],
     };
   }
 
@@ -18,7 +18,7 @@ function validate(workspacePath) {
   if (/permissions:\s*write-all/i.test(raw) || /contents:\s*write/i.test(raw)) {
     findings.push({
       code: "excessive-permissions",
-      message: "Permissões excessivas detectadas (write-all ou contents: write). Reduza para least privilege.",
+      message: "Excessive permissions detected (write-all or contents: write). Reduce to least privilege.",
       severity: "high",
     });
   }
@@ -26,7 +26,7 @@ function validate(workspacePath) {
   if (/secrets\./i.test(raw) && /echo/i.test(raw)) {
     findings.push({
       code: "secret-in-logs",
-      message: "Referência a secrets em comandos de log/echo detectada. Não exponha secrets em logs.",
+      message: "Reference to secrets in log/echo commands detected. Do not expose secrets in logs.",
       severity: "critical",
     });
   }
@@ -35,8 +35,8 @@ function validate(workspacePath) {
     ok: findings.length === 0,
     findings,
     evidenceHints: [
-      "Permissões devem ser mínimas (ex.: contents: read).",
-      "Nunca logue secrets (mesmo mascarados) em workflows.",
+      "Permissions must be minimal (e.g., contents: read).",
+      "Never log secrets (even masked) in workflows.",
     ],
   };
 }

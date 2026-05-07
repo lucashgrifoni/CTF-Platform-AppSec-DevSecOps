@@ -9,14 +9,14 @@ function validateSubmission({ bundle }) {
   if (!hasAny(bundle.evidence, ["session fixation", "session", "login"])) {
     findings.push({
       code: "missing-evidence-topic",
-      message: "Evidência deve mencionar cenário de session fixation.",
+      message: "Evidence must mention a session fixation scenario.",
       severity: "medium",
     });
   }
   if (!hasAny(bundle.remediationProposal, ["rotate", "session id", "regenerate"])) {
     findings.push({
       code: "remediation-not-aligned",
-      message: "Remediação deve citar rotação/regeneração de session id no login.",
+      message: "Remediation must cite session id rotation/regeneration at login.",
       severity: "high",
     });
   }

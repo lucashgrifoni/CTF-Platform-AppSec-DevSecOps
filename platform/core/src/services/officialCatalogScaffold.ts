@@ -18,17 +18,17 @@ async function exists(p: string): Promise<boolean> {
 function starterReadme(manifest: ChallengeManifest): string {
   return `# ${manifest.title}
 
-Este challenge está **scaffolded** (status=\`${manifest.status}\`) e ainda não possui implementação completa.
+This challenge is **scaffolded** (status=\`${manifest.status}\`) and does not yet have a complete implementation.
 
-## O que existe agora
+## What exists now
 
-- Starter minimalista para permitir \`ctf challenge start\`.
-- Validator placeholder que retorna um finding \`not-implemented\`.
+- Minimal starter to allow \`ctf challenge start\`.
+- Placeholder validator that returns a \`not-implemented\` finding.
 
-## Próximos passos (quando for implementado)
+## Next steps (when implemented)
 
-- Adicionar código do laboratório em \`starter/\`
-- Implementar \`validator/validator.js\` e/ou políticas/testes
+- Add the lab code under \`starter/\`
+- Implement \`validator/validator.js\` and/or policies/tests
 `;
 }
 
@@ -39,13 +39,13 @@ function validatorPlaceholder(manifest: ChallengeManifest): string {
     findings: [
       {
         code: "not-implemented",
-        message: "Challenge scaffolded: implementação ainda não disponível.",
+        message: "Challenge scaffolded: implementation not yet available.",
         severity: "${manifest.severity}",
       },
     ],
     evidenceHints: [
-      "Este challenge ainda é um placeholder (draft).",
-      "Quando implementado, este validator deverá produzir findings pedagógicos e determinísticos.",
+      "This challenge is still a placeholder (draft).",
+      "When implemented, this validator should produce pedagogical and deterministic findings.",
     ],
     details: {
       challengeId: "${manifest.id}",
@@ -119,7 +119,7 @@ export async function ensureOfficialCatalogScaffold(params: { matrix: MasterChal
   }
   // Challenge packages (starter + validator placeholder)
   for (const c of matrix.challenges) {
-    // Para published já pode existir um package real; aqui só garantimos mínimos faltantes.
+    // For published, a real package may already exist; here we only ensure missing minimums.
     await ensureChallengePackage(c);
   }
 }

@@ -1,20 +1,20 @@
-# Modelo de severidade
+# Severity model
 
-## Valores no contrato
+## Contract values
 
-`severity` por desafio (metadado de impacto **no contexto do lab**):
+`severity` per challenge (impact metadata **in the lab context**):
 
-| Valor | Uso pedagógico |
+| Value | Pedagogical use |
 |-------|----------------|
-| `critical` | Falha com impacto elevado no modelo de ameaça do cenário fictício. |
-| `high` | Impacto significativo; prioridade de correcção alta. |
-| `medium` | Impacto moderado ou condicional. |
-| `low` | Endurecimento, hygiene, ou impacto limitado. |
+| `critical` | Failure with high impact in the threat model of the fictional scenario. |
+| `high` | Significant impact; high remediation priority. |
+| `medium` | Moderate or conditional impact. |
+| `low` | Hardening, hygiene, or limited impact. |
 
-## Relação com scoring
+## Relationship with scoring
 
-O motor de pontos usa `severity` (e `difficulty`) **após** o `ValidationReport` indicar sucesso. Não confundir severidade declarada com o resultado da validação.
+The points engine uses `severity` (and `difficulty`) **after** the `ValidationReport` indicates success. Do not confuse declared severity with the validation result.
 
-## Distribuição global do catálogo
+## Global catalog distribution
 
-A matriz canónica em [`projects/catalog/master-challenge-matrix.json`](../projects/catalog/master-challenge-matrix.json) fixa a distribuição por severidade e dificuldade. Distribuição efectiva actual: 20 critical, 40 high, 40 medium, 20 low (120/120 desafios publicados).
+The canonical matrix in [`projects/catalog/master-challenge-matrix.json`](../projects/catalog/master-challenge-matrix.json) fixes the distribution by severity and difficulty. Current effective distribution: 20 critical, 40 high, 40 medium, 20 low (120/120 published challenges).

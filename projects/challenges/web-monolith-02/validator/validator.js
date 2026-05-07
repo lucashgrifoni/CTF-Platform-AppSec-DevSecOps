@@ -16,7 +16,7 @@ module.exports.validate = async function validate(workspacePath) {
   if (!target.toLowerCase().includes("encoding")) {
     findings.push({
       code: "missing-context-output-encoding",
-      message: "README do starter deve orientar encoding por contexto para reduzir XSS/reflected injection.",
+      message: "Starter README must guide context-aware encoding to reduce XSS/reflected injection.",
       severity: "medium",
     });
   }
@@ -24,7 +24,7 @@ module.exports.validate = async function validate(workspacePath) {
   if (!target.toLowerCase().includes("template")) {
     findings.push({
       code: "missing-template-safety-guidance",
-      message: "README do starter deve mencionar práticas seguras de templating (escape por default).",
+      message: "Starter README must mention safe templating practices (escape by default).",
       severity: "low",
     });
   }
@@ -33,7 +33,7 @@ module.exports.validate = async function validate(workspacePath) {
     ok: findings.length === 0,
     findings,
     evidenceHints: findings.length
-      ? ["Descreva qual contexto de saída exige encoding e qual mecanismo de escape deve ser aplicado."]
+      ? ["Describe which output context requires encoding and which escape mechanism should be applied."]
       : [],
     details: {
       challengeId: "web-monolith-02",

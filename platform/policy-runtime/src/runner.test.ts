@@ -11,7 +11,7 @@ async function mkTmpDir(prefix: string) {
 }
 
 describe("policy-runtime", () => {
-  it("detecta secrets em texto e permissões excessivas (heurístico)", async () => {
+  it("detects secrets in text and excessive permissions (heuristic)", async () => {
     const ws = await mkTmpDir("appsec-ctf-ws-");
     const packDir = path.join(process.cwd(), "policies", "packs", "cicd-secrets-and-permissions");
 

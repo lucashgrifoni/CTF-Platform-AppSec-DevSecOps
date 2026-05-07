@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Reduzir exposição",
-    "Aplicar subnets privadas"
+    "Reduce exposure",
+    "Apply private subnets"
   ],
   "validationType": "static_analysis",
   "validator": {

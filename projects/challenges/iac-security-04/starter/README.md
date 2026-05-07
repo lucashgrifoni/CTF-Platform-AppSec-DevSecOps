@@ -1,13 +1,13 @@
 # IAM policy: wildcard actions
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto relacionado: `projects/lab-targets/iam-wildcard-actions-weak-lab-v1/` (policy com `Action: *`; a **remediação** e a análise ficam neste pacote).
+- Related project: `projects/lab-targets/iam-wildcard-actions-weak-lab-v1/` (policy with `Action: *`; the **remediation** and analysis stay in this package).
 
-Objetivo: reforçar prática defensiva deste desafio de forma local e reproduzível.
+Objective: reinforce the defensive practice for this challenge locally and reproducibly.
 
-## Evidência esperada
+## Expected evidence
 
-- Descrição objetiva do cenário e do risco (risco de **IAM** **policy** com **wildcard** em **actions**).
-- Proposta de **remediação** concreta e verificável (**mitigação**: lista explícita de permissões; **validate** em CI).
-- Estratégia de **hardening** com teste de regressão; políticas **deny** para `Action: *` / `Resource: *` onde aplicável.
+- Objective description of the scenario and the risk (risk of **IAM** **policy** with **wildcard** in **actions**).
+- Concrete and verifiable **remediation** proposal (**mitigation**: explicit list of permissions; **validate** in CI).
+- **Hardening** strategy with regression test; **deny** policies for `Action: *` / `Resource: *` where applicable.

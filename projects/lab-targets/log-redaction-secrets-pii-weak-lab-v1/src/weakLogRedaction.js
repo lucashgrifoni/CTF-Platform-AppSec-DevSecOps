@@ -1,5 +1,5 @@
 /**
- * Lab-only: logger sem redaction de secrets e PII (educational).
+ * Lab-only: logger without redaction of secrets and PII (educational).
  * Contrast with observability-01: apply automatic redaction, field allowlist, non-exposure tests.
  */
 

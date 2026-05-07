@@ -12,8 +12,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Identificar ingress aberto (0.0.0.0/0) em Terraform",
-    "Aplicar restrição de rede (least privilege) e justificar"
+    "Identify open ingress (0.0.0.0/0) in Terraform",
+    "Apply network restriction (least privilege) and justify it"
   ],
   "validationType": "static_analysis",
   "validator": {

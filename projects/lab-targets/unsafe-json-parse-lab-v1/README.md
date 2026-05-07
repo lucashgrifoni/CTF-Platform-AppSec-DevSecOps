@@ -1,14 +1,14 @@
 # unsafe-json-parse-lab-v1
 
-Exemplo mínimo de **deserialização frágil** em ecossistema JavaScript: o corpo do pedido é convertido com `JSON.parse` **sem** validação estrutural (schema), **sem** rejeição de chaves inesperadas e **sem** normalização de tipos antes de ser usado pela aplicação.
+Minimal example of **fragile deserialization** in the JavaScript ecosystem: the request body is converted with `JSON.parse` **without** validation structural (schema), **without** rejection of keys unexpected and **without** normalization of types before being used by the application.
 
-Este código **não** executa eval nem carrega formatos binários; foca o anti-pattern típico de confiar no resultado do parse.
+This code **not** runs eval or carrega formatos binarios; foca the anti-pattern typical of trust in the resultado of the parse.
 
-## Uso
+## Usage
 
-- Leitura de apoio ao desafio [`web-monolith-09`](../../challenges/web-monolith-09/).
-- A correção esperada está no `starter/` desse desafio.
+- Supporting reading for the challenge [`web-monolith-09`](../../challenges/web-monolith-09/).
+- The expected fix is in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/unsafeJsonParse.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/unsafeJsonParse.js` — intentionally weak pattern for lab discussion.

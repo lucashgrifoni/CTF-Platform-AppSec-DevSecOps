@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Aplicar baseline",
-    "Documentar gaps e mitigação"
+    "Apply baseline",
+    "Document gaps and mitigation"
   ],
   "validationType": "static_analysis",
   "validator": {

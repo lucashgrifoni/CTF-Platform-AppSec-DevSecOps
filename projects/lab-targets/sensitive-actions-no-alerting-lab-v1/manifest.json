@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "sensitive-actions-no-alerting-lab-v1",
-  "title": "Sensitive actions: sem alerting (referência fraca)",
-  "description": "Referência educativa para observability-07: acções sensíveis (delete em massa, export de dados, mudança de role) sem alerting — equipa de segurança não é notificada em tempo real. Mitigação: mapear acções sensíveis, configurar alertas imediatos com contexto de actor/resource.",
+  "title": "Sensitive actions: without alerting (weak reference)",
+  "description": "Educational reference for observability-07: sensitive actions (mass delete, data export, role change) without alerting — the security team is not notified in real time. Mitigation: map sensitive actions, configure immediate alerts with actor/resource context.",
   "linkedChallengeIds": ["observability-07"]
 }

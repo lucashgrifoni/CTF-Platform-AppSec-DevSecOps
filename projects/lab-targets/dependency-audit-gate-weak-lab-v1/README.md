@@ -1,14 +1,14 @@
 # dependency-audit-gate-weak-lab-v1
 
-Exemplo mínimo de **triagem fraca** em cadeia de fornecimento: uma função de decisão **rebaixa ou ignora** severidades que deveriam bloquear o pipeline até haver patch validado.
+Minimal example of **triagem weak** in cadeia of supply: a function of decision **rebaixa or ignores** severidades that deveriam block the pipeline until haver patch validdo.
 
-Este módulo **não** executa `npm audit` nem modifica dependências reais; apenas modela o anti-pattern para discussão em laboratório.
+This module **not** runs `npm audit` or modifies dependencies real; only models the anti-pattern for lab discussion.
 
-## Uso
+## Usage
 
-- Leitura de apoio ao desafio [`web-monolith-12`](../../challenges/web-monolith-12/).
-- A correção esperada está no `starter/` desse desafio.
+- Supporting reading for the challenge [`web-monolith-12`](../../challenges/web-monolith-12/).
+- The expected fix is in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakAuditPolicy.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakAuditPolicy.js` — intentionally weak pattern for lab discussion.

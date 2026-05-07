@@ -12,8 +12,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Identificar superfícies de XSS",
-    "Adicionar mitigação e teste de regressão"
+    "Identify XSS surfaces",
+    "Add mitigation and regression test"
   ],
   "validationType": "static_analysis",
   "validator": {

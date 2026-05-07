@@ -1,12 +1,12 @@
 # logout-no-server-revoke-lab-v1
 
-Exemplo de **logout incompleto**: o fluxo simula apenas **limpeza do lado do cliente** (cookies de sessão / access token visível). O **refresh token** continua registado como emitido no armazenamento do servidor — **sem** revogação — o que permite **sessões zumbi** se o refresh tiver sido exfiltrado.
+Example of **incomplete logout**: the flow simulates only **cleanup from the client side** (cookies of the session / access token visible). The **refresh token** remains logged as issued in the storage of the server — **without** revocation — which allows **sessions zombie** if the refresh has been exfiltrated.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`identity-session-04`](../../challenges/identity-session-04/).
-- A solução esperada articula-se no `starter/` desse desafio.
+- Supporting reading for challenge [`identity-session-04`](../../challenges/identity-session-04/).
+- The solution expected articula-if in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakLogout.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakLogout.js` — intentionally weak pattern for lab discussion.

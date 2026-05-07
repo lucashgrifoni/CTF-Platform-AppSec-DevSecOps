@@ -1,17 +1,17 @@
 # Workflow bypass: step skipping
 
-Objetivo: impedir bypass de etapas obrigatórias do fluxo de negócio (**workflow**).
+Objective: prevent bypass of mandatory steps in the business **workflow**.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto alvo relacionado: `projects/lab-targets/workflow-step-skip-lab-v1/` (cenário de leitura; o trabalho principal permanece no `starter/`).
+- Related target project: `projects/lab-targets/workflow-step-skip-lab-v1/` (read-only scenario; the main work remains in `starter/`).
 
-## Abordagem esperada
+## Expected approach
 
-- Modelar o fluxo como **state machine server-side** (transições só com pré-condições verificadas no servidor).
+- Model the flow as a **server-side state machine** (transitions only with preconditions verified on the server).
 
-## Evidência esperada
+## Expected evidence
 
-- Reprodução de step skipping no **workflow**.
-- Controles server-side por pré-condição de etapa alinhados à **state machine**.
-- Teste de regressão do fluxo completo.
+- Reproduction of step skipping in the **workflow**.
+- Server-side controls per step precondition aligned with the **state machine**.
+- Regression test of the complete flow.

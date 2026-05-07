@@ -1,7 +1,7 @@
 {
   "id": "cicd-security-10",
   "projectId": "cicd-security",
-  "title": "DAST em ambiente local (lab-only)",
+  "title": "DAST in a local environment (lab-only)",
   "category": "devsecops",
   "difficulty": "medium",
   "severity": "high",
@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Rodar DAST local",
-    "Interpretar resultados e priorizar"
+    "Run DAST locally",
+    "Interpret results and prioritize"
   ],
   "validationType": "static_analysis",
   "validator": {

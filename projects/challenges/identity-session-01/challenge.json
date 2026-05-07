@@ -1,7 +1,7 @@
 {
   "id": "identity-session-01",
   "projectId": "identity-and-session-basics",
-  "title": "Cookies: flags e escopo",
+  "title": "Cookies: flags and scope",
   "category": "iam",
   "difficulty": "easy",
   "severity": "medium",
@@ -12,8 +12,8 @@
     "secure-coding"
   ],
   "learningObjectives": [
-    "Aplicar HttpOnly/SameSite/Secure",
-    "Evitar escopo excessivo"
+    "Apply HttpOnly/SameSite/Secure",
+    "Avoid excessive scope"
   ],
   "validationType": "static_analysis",
   "validator": {

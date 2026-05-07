@@ -39,13 +39,13 @@ type WorkshopTrackCreateOptions = {
 };
 
 export function registerWorkshop(parent: Command) {
-  const ws = parent.command("workshop").description("Modo workshop (orquestração sobre o mesmo estado que a UI)");
+  const ws = parent.command("workshop").description("Workshop mode (orchestration over the same state as the UI)");
 
-  const tracks = ws.command("tracks").description("Tracks (subconjuntos de desafios) para orquestração");
+  const tracks = ws.command("tracks").description("Tracks (subsets of challenges) for orchestration");
 
   tracks
     .command("list")
-    .description("Lista tracks locais")
+    .description("List local tracks")
     .action(async function (this: Command) {
       const w = createWriter(this);
       const list = await workshopTrackList();
@@ -57,16 +57,16 @@ export function registerWorkshop(parent: Command) {
 
   tracks
     .command("create")
-    .description("Cria um track por filtros (project/severity/difficulty/tag/status) e/ou ids explícitos")
-    .requiredOption("--id <trackId>", "ID do track")
-    .requiredOption("--title <title>", "Título")
-    .option("--project <id>", "Filtrar por projectId")
-    .option("--severity <s>", "Filtrar por severidade")
-    .option("--difficulty <d>", "Filtrar por dificuldade")
-    .option("--status <st>", "Filtrar por estado")
-    .option("--tag <t>", "Tag técnica (repetir)", collectOption, [] as string[])
-    .option("--challenge <id>", "ChallengeId explícito (repetir)", collectOption, [] as string[])
-    .option("--notes <text>", "Notas (opcional)")
+    .description("Create a track via filters (project/severity/difficulty/tag/status) and/or explicit ids")
+    .requiredOption("--id <trackId>", "Track ID")
+    .requiredOption("--title <title>", "Title")
+    .option("--project <id>", "Filter by projectId")
+    .option("--severity <s>", "Filter by severity")
+    .option("--difficulty <d>", "Filter by difficulty")
+    .option("--status <st>", "Filter by status")
+    .option("--tag <t>", "Technical tag (repeat)", collectOption, [] as string[])
+    .option("--challenge <id>", "Explicit challengeId (repeat)", collectOption, [] as string[])
+    .option("--notes <text>", "Notes (optional)")
     .action(async function (this: Command) {
       const w = createWriter(this);
       const o = this.opts<WorkshopTrackCreateOptions>();
@@ -110,8 +110,8 @@ export function registerWorkshop(parent: Command) {
 
   tracks
     .command("activate")
-    .description("Ativa um track")
-    .argument("<trackId>", "ID do track")
+    .description("Activate a track")
+    .argument("<trackId>", "Track ID")
     .action(async function (this: Command, trackId: string) {
       const w = createWriter(this);
       let t: Awaited<ReturnType<typeof workshopTrackActivate>>;
@@ -126,8 +126,8 @@ export function registerWorkshop(parent: Command) {
     });
 
   ws.command("init")
-    .description("Inicia workshop: prepara workspace (equivalente a challenge start)")
-    .argument("<challengeId>", "ID do desafio")
+    .description("Start a workshop: prepare workspace (equivalent to challenge start)")
+    .argument("<challengeId>", "Challenge ID")
     .action(async function (this: Command, challengeId: string) {
       const w = createWriter(this);
       const profile = await getActiveProfile();
@@ -144,8 +144,8 @@ export function registerWorkshop(parent: Command) {
     });
 
   ws.command("status")
-    .description("Estado workshop (ProgressState → WorkshopSession)")
-    .argument("[challengeId]", "Opcional: limitar a um desafio")
+    .description("Workshop state (ProgressState → WorkshopSession)")
+    .argument("[challengeId]", "Optional: limit to a single challenge")
     .action(async function (this: Command, challengeId?: string) {
       const w = createWriter(this);
       const profile = await getActiveProfile();
@@ -164,7 +164,7 @@ export function registerWorkshop(parent: Command) {
     });
 
   ws.command("status-cohort")
-    .description("Resumo de coorte + desafios selecionados (usa track ativo se existir)")
+    .description("Cohort summary + selected challenges (uses active track if any)")
     .action(async function (this: Command) {
       const w = createWriter(this);
       const st = await workshopStatus();
@@ -174,18 +174,18 @@ export function registerWorkshop(parent: Command) {
       if (participants.length) {
         for (const p of participants.slice(0, 20)) {
           w.line(
-            `- ${fmt.id(p.displayName)}: ${fmt.points(p.totalScore)} pts | completados ${p.completedChallengesCount} | sucesso ${(p.validationSuccessRate * 100).toFixed(1)}%`,
+            `- ${fmt.id(p.displayName)}: ${fmt.points(p.totalScore)} pts | completed ${p.completedChallengesCount} | success ${(p.validationSuccessRate * 100).toFixed(1)}%`,
           );
         }
       }
     });
 
   ws.command("export")
-    .description("Exporta resultados locais do workshop (coorte + leaderboard + track ativo)")
-    .requiredOption("--out <path>", "Ficheiro JSON de saída (deve estar dentro de ~/.appsec-ctf/exports/)")
+    .description("Export local workshop results (cohort + leaderboard + active track)")
+    .requiredOption("--out <path>", "Output JSON file (must be inside ~/.appsec-ctf/exports/)")
     .addHelpText(
       "after",
-      `\nRESTRIÇÃO DE SEGURANÇA:\n  O caminho de saída deve estar dentro de ~/.appsec-ctf/exports/\n  (ou do directório definido em APPSEC_CTF_HOME/exports/)\n\nEXEMPLOS:\n  ctf workshop export --out ~/.appsec-ctf/exports/workshop.json\n  ctf workshop export --out ~/.appsec-ctf/exports/session-$(date +%Y%m%d).json\n`,
+      `\nSECURITY RESTRICTION:\n  The output path must be inside ~/.appsec-ctf/exports/\n  (or the directory defined by APPSEC_CTF_HOME/exports/)\n\nEXAMPLES:\n  ctf workshop export --out ~/.appsec-ctf/exports/workshop.json\n  ctf workshop export --out ~/.appsec-ctf/exports/session-$(date +%Y%m%d).json\n`,
     )
     .action(async function (this: Command) {
       const w = createWriter(this);
@@ -203,12 +203,12 @@ export function registerWorkshop(parent: Command) {
     });
 
   // ---------------------------------------------------------------------------
-  // Workshop sequencial por projecto (checkpoints)
+  // Sequential per-project workshop (checkpoints)
   // ---------------------------------------------------------------------------
 
   ws.command("start")
-    .description("Inicia workshop sequencial por projecto (checkpoint 1 de N)")
-    .argument("<projectId>", "ID do projecto lógico (ex.: api-security-fundamentals)")
+    .description("Start a sequential per-project workshop (checkpoint 1 of N)")
+    .argument("<projectId>", "Logical project ID (e.g. api-security-fundamentals)")
     .action(async function (this: Command, projectId: string) {
       const w = createWriter(this);
       const profile = await getActiveProfile();
@@ -229,8 +229,8 @@ export function registerWorkshop(parent: Command) {
     });
 
   ws.command("next")
-    .description("Avança para o próximo checkpoint do workshop de projecto activo (projectId opcional: usa a sessão activa)")
-    .argument("[projectId]", "ID do projecto lógico (opcional)")
+    .description("Advance to the next checkpoint of the active project workshop (projectId optional: uses the active session)")
+    .argument("[projectId]", "Logical project ID (optional)")
     .action(async function (this: Command, projectId?: string) {
       const w = createWriter(this);
       const profile = await getActiveProfile();
@@ -270,8 +270,8 @@ export function registerWorkshop(parent: Command) {
     });
 
   ws.command("project-status")
-    .description("Estado do workshop sequencial por projecto")
-    .argument("[projectId]", "ID do projecto (opcional — lista todos se omitido)")
+    .description("State of the sequential per-project workshop")
+    .argument("[projectId]", "Project ID (optional — lists all when omitted)")
     .action(async function (this: Command, projectId?: string) {
       const w = createWriter(this);
       const profile = await getActiveProfile();

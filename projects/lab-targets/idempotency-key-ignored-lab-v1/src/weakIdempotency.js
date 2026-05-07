@@ -1,12 +1,12 @@
 /**
- * Laboratório — nunca reconhece reenvio com a mesma chave de idempotência.
- * Não armazena chaves. Ver desafio api-security-07.
+ * Lab — never recognizes a resubmit with the same idempotency key.
+ * Does not store keys. See challenge api-security-07.
  *
- * @param {string | undefined} idempotencyKey cabeçalho ou campo (laboratório)
+ * @param {string | undefined} idempotencyKey header or field (lab)
  * @returns {{ treatAsDuplicate: boolean; keySeen: boolean }}
  */
 function classifyIdempotentRequest(idempotencyKey) {
-  // Intencional: sem lookup em store; replay e double-submit executam o efeito outra vez.
+  // Intentional: without lookup in store; replay and double-submit run the effect again.
   void idempotencyKey;
   return { treatAsDuplicate: false, keySeen: false };
 }

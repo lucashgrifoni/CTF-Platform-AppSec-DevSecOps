@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Versionar regras",
-    "Aplicar reviews e gates"
+    "Version rules",
+    "Apply reviews and gates"
   ],
   "validationType": "static_analysis",
   "validator": {

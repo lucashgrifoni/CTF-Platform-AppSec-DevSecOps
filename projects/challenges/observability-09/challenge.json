@@ -1,7 +1,7 @@
 {
   "id": "observability-09",
   "projectId": "logging-monitoring-and-detection",
-  "title": "Detection: SSRF e egress anomalies",
+  "title": "Detection: SSRF and egress anomalies",
   "category": "devsecops",
   "difficulty": "advanced",
   "severity": "high",
@@ -12,8 +12,8 @@
     "appsec"
   ],
   "learningObjectives": [
-    "Definir métricas de egress",
-    "Criar regra de detecção"
+    "Define egress metrics",
+    "Create a detection rule"
   ],
   "validationType": "static_analysis",
   "validator": {

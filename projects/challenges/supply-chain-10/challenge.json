@@ -1,7 +1,7 @@
 {
   "id": "supply-chain-10",
   "projectId": "software-supply-chain-security",
-  "title": "Package scripts: risco e mitigação",
+  "title": "Package scripts: risk and mitigation",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "high",
@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Identificar scripts perigosos",
-    "Aplicar políticas e sandbox"
+    "Identify dangerous scripts",
+    "Apply policies and sandbox"
   ],
   "validationType": "static_analysis",
   "validator": {

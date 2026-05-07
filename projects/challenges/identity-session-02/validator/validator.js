@@ -16,7 +16,7 @@ module.exports.validate = async function validate(workspacePath) {
   if (!readme.toLowerCase().includes("session fixation")) {
     findings.push({
       code: "missing-session-fixation-guidance",
-      message: "Starter deve explicar o risco de session fixation após autenticação.",
+      message: "Starter must explain the risk of session fixation after authentication.",
       severity: "high",
     });
   }
@@ -24,7 +24,7 @@ module.exports.validate = async function validate(workspacePath) {
   if (!readme.toLowerCase().includes("rotate")) {
     findings.push({
       code: "missing-session-rotation-guidance",
-      message: "Starter deve orientar rotação de session id no login.",
+      message: "Starter must guide on session id rotation at login.",
       severity: "high",
     });
   }
@@ -32,7 +32,7 @@ module.exports.validate = async function validate(workspacePath) {
   return {
     ok: findings.length === 0,
     findings,
-    evidenceHints: findings.length ? ["Documente como a sessão antiga deixa de ser válida após autenticação."] : [],
+    evidenceHints: findings.length ? ["Document how the old session becomes invalid after authentication."] : [],
     details: { challengeId: "identity-session-02", check: "starter-readme-guidance" },
   };
 };

@@ -1,12 +1,12 @@
 # auth-audit-leaks-pii-lab-v1
 
-Exemplo de **audit trail perigoso**: cada entrada inclui **identificadores directos** e, em falhas de login, a **tentativa de password** em claro. Isto viola minimização de PII, agrava **vazamento por logs** e gera **ruído operacional** (falsos positivos em SIEM se mal correlacionado).
+Example of a **dangerous audit trail**: each entry includes **direct identifiers** and, on login failures, the **password attempt** in clear. This violates PII minimization, aggravates **log leakage**, and generates **operational noise** (false positives in SIEM if poorly correlated).
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`identity-session-10`](../../challenges/identity-session-10/).
-- O trabalho principal permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`identity-session-10`](../../challenges/identity-session-10/).
+- The main work stays in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakAuthAuditLog.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakAuthAuditLog.js` — intentionally weak pattern for lab discussion.

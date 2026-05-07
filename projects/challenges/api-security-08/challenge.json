@@ -1,7 +1,7 @@
 {
   "id": "api-security-08",
   "projectId": "api-security-fundamentals",
-  "title": "CORS seguro e origins allowlist",
+  "title": "Secure CORS and origins allowlist",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "low",
@@ -12,8 +12,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Evitar CORS wildcard",
-    "Aplicar allowlist consistente"
+    "Avoid CORS wildcard",
+    "Apply consistent allowlist"
   ],
   "validationType": "static_analysis",
   "validator": {

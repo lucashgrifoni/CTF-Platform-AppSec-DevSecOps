@@ -12,8 +12,8 @@
     "ci-cd"
   ],
   "learningObjectives": [
-    "Interpretar CVEs",
-    "Definir gate proporcional"
+    "Interpret CVEs",
+    "Define a proportional gate"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "incident-timeline-audit-correlation-weak-lab-v1",
-  "title": "Incident timeline: audit correlation ausente (referência fraca)",
-  "description": "Referência educativa para observability-10: logs de incidente sem correlation de eventos de audit — impossível reconstruir timeline completa de um ataque. Mitigação: centralizar logs com correlation IDs, manter audit trail com timestamps normalizados, automatizar timeline reconstruction.",
+  "title": "Incident timeline: missing audit correlation (weak reference)",
+  "description": "Educational reference for observability-10: incident logs without correlation of audit events — impossible to reconstruct the complete timeline of an attack. Mitigation: centralize logs with correlation IDs, maintain an audit trail with normalized timestamps, automate timeline reconstruction.",
   "linkedChallengeIds": ["observability-10"]
 }

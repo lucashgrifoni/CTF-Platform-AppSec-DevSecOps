@@ -1,13 +1,13 @@
-# SAST config: evitar noise, focar high
+# SAST config: avoid noise, focus on high
 
-Objetivo: afinar **config** de **SAST** no CI para **evitar** **noise** (falsos positivos documentados, excludes justificados) e **focar** acção em findings **high** (e críticos) com gate reproduzível.
+Objective: tune the **SAST** **config** in CI to **avoid** **noise** (documented false positives, justified excludes) and to **focus** action on **high** (and critical) findings with a reproducible gate.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto relacionado: `projects/lab-targets/sast-gate-no-high-block-lab-v1/` (cenário de leitura; evidência e política de **SAST** continuam neste `starter/`).
+- Related project: `projects/lab-targets/sast-gate-no-high-block-lab-v1/` (read-only scenario; evidence and **SAST** policy continue in this `starter/`).
 
-## Evidência esperada
+## Expected evidence
 
-- Descrição objetiva do cenário e do risco.
-- Proposta de remediação concreta e verificável.
-- **Config** revisada (baseline, regras, severidades) com teste de regressão no pipeline.
+- Objective description of the scenario and the risk.
+- Concrete and verifiable remediation proposal.
+- Revised **config** (baseline, rules, severities) with regression test in the pipeline.

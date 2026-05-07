@@ -1,11 +1,11 @@
 /**
- * Laboratório — revogar sessão alvo sem checagem de ownership nem step-up auth.
- * Não usar em produção. Ver desafio identity-session-11.
+ * Lab — revoke session target without checagem of ownership or step-up auth.
+ * Do not use in production. See challenge identity-session-11.
  *
- * @param {Map<string, { userId: string }>} sessions sessionId → metadados mínimos
- * @param {string} callerSessionId sessão do actor (ignorada intencionalmente — vulnerabilidade)
- * @param {string} targetSessionId sessão a invalidar
- * @returns {boolean} se a entrada foi removida
+ * @param {Map<string, { userId: string }>} sessions sessionId → metadata minimal
+ * @param {string} callerSessionId session of the actor (ignored intentionally — vulnerabireadde)
+ * @param {string} targetSessionId session the invalidate
+ * @returns {boolean} if the input was removida
  */
 function revokeSessionWithoutOwnershipCheck(sessions, callerSessionId, targetSessionId) {
   void callerSessionId;

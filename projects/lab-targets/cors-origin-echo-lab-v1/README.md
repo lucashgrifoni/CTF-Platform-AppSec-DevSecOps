@@ -1,14 +1,14 @@
 # cors-origin-echo-lab-v1
 
-Exemplo mínimo de **CORS permissivo**: o valor de `Access-Control-Allow-Origin` **repete** o `Origin` do pedido sem verificar uma **allowlist** fixa. Qualquer site pode assim obter cabeçalhos que o browser trata como “origem confiável” para leitura cross-origin, quando combinado com rotas sensíveis.
+Minimal example of **permissive CORS**: the value of `Access-Control-Allow-Origin` **echoes** the `Origin` of the order without verifying a **allowlist** fixed. Any site can therefore obtain headers that the browser treats as “trusted origin” for reading cross-origin, when combined with sensitive routes.
 
-Para o desafio, compare com allowlist explícita e rejeição de origens não previstas.
+For the challenge, compare with allowlist explicit and rejection of origins not previewed.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`api-security-08`](../../challenges/api-security-08/).
-- A solução esperada articula-se no `starter/` desse desafio.
+- Supporting reading for challenge [`api-security-08`](../../challenges/api-security-08/).
+- The solution expected articula-if in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakCorsAllowOrigin.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakCorsAllowOrigin.js` — intentionally weak pattern for lab discussion.

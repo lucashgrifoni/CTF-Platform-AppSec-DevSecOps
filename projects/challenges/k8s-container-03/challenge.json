@@ -12,8 +12,8 @@
     "identity"
   ],
   "learningObjectives": [
-    "Reduzir verbs/resources",
-    "Evitar cluster-admin"
+    "Reduce verbs/resources",
+    "Avoid cluster-admin"
   ],
   "validationType": "static_analysis",
   "validator": {

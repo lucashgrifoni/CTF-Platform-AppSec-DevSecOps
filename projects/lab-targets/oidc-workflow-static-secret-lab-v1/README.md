@@ -1,12 +1,12 @@
 # oidc-workflow-static-secret-lab-v1
 
-Exemplo em que o workflow **não** usa **OIDC** para obter **tokens** de **curta** **duração**, e sim um segredo estático partilhado — maior blast radius e vazamento prolongado.
+Example where the workflow **does not** use **OIDC** to obtain **short**-**lived** **tokens**, but instead uses a shared static secret — larger blast radius and prolonged leakage.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`cicd-security-08`](../../challenges/cicd-security-08/).
-- O trabalho principal permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`cicd-security-08`](../../challenges/cicd-security-08/).
+- The main work stays in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakCloudCredentials.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakCloudCredentials.js` — intentionally weak pattern for lab discussion.

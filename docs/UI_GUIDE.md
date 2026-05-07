@@ -1,41 +1,41 @@
-# Guia da UI
+# UI Guide
 
-## Âmbito
+## Scope
 
-- Servidor em `ui/localhost-ui/src/server.ts`.
-- Escuta **127.0.0.1** e porta `PORT` (default `3000`).
-- Assets estáticos em `ui/localhost-ui/src/public/`.
-- Roteamento local no browser por hash (`#/...`) para facilitar startup sem bundler.
+- Server in `ui/localhost-ui/src/server.ts`.
+- Listens on **127.0.0.1** and the `PORT` (default `3000`).
+- Static assets in `ui/localhost-ui/src/public/`.
+- In-browser routing via hash (`#/...`) to make startup easy without a bundler.
 
-## Design system (tokens e componentes)
+## Design system (tokens and components)
 
-- **Documentação:** `docs/UI_LOCALHOST_DESIGN_SYSTEM.md` (cores da paleta oficial, espaçamento, padrões de botão/cartão/alerts).
-- **Implementação:** `ui/localhost-ui/src/public/styles.css` — custom properties em `:root` e classes reutilizáveis; sem framework CSS adicional.
+- **Documentation:** `docs/UI_LOCALHOST_DESIGN_SYSTEM.md` (official palette colors, spacing, button/card/alert patterns).
+- **Implementation:** `ui/localhost-ui/src/public/styles.css` — custom properties under `:root` and reusable classes; no additional CSS framework.
 
-## Testes E2E (Playwright)
+## E2E tests (Playwright)
 
-- **Comando:** `npm run test:e2e` — sobe a UI em `127.0.0.1:3100` (via `webServer` do Playwright) e executa `e2e/ui-localhost.spec.ts`.
-- **Instalação do Chromium (uma vez por máquina/CI):** `npm run test:e2e:install`.
-- **Modo UI interactivo:** `npm run test:e2e:ui`.
-- **CORS:** o servidor aceita `Origin` correspondente à porta efectiva (`PORT`); necessário para o browser falar com a API na mesma origem em portas ≠ 3000.
-- **Validação / relatório:** `docs/UI_REFINEMENT_VALIDATION.md`.
+- **Command:** `npm run test:e2e` — starts the UI on `127.0.0.1:3100` (via Playwright's `webServer`) and runs `e2e/ui-localhost.spec.ts`.
+- **Chromium installation (one-off per machine/CI):** `npm run test:e2e:install`.
+- **Interactive UI mode:** `npm run test:e2e:ui`.
+- **CORS:** the server accepts the `Origin` matching the effective port (`PORT`); required for the browser to talk to the API on the same origin on ports ≠ 3000.
+- **Validation / report:** `docs/UI_REFINEMENT_VALIDATION.md`.
 
-## Princípio
+## Principle
 
-Cada acção da UI deve mapear para a **mesma** camada de aplicação que a CLI (`@appsec/platform-core`), sem lógica de validação ou pontuação duplicada no cliente.
+Every UI action must map to the **same** application layer as the CLI (`@appsec/platform-core`), with no validation or scoring logic duplicated on the client.
 
-## Modularização incremental (estado atual)
+## Incremental modularization (current state)
 
-- `ui/localhost-ui/src/public/apiClient.js` concentra chamadas HTTP e token de mutação local.
-- `ui/localhost-ui/src/public/router.js` concentra parse/validação de rota hash (`#/...`).
-- `ui/localhost-ui/src/public/formWiring.js` concentra HTML e event handlers de filtros do catálogo e do formulário de submissão (`createFormWiring` → `appsecFormWiring`).
-- `ui/localhost-ui/src/public/workshopWiring.js` concentra handlers de start/validate/export do workshop (`createWorkshopWiring` → `appsecWorkshopWiring`).
-- `ui/localhost-ui/src/public/views.js` concentra views extraídas por domínio (atual: `home`, `health`, `projects`, `challenges`, `challenge details`, `dashboard`, `leaderboard`, `workshop`).
-- `ui/localhost-ui/src/public/app.js` permanece como orquestrador de rotas/renderização e wiring (workshop actions, tabs, título).
-- Objetivo: reduzir acoplamento sem alterar comportamento público da UI.
-- QoL / acessibilidade leve (skip link, foco visível, `aria-busy` / `aria-current`, título por rota): ver `docs/PA018_UI_QOL_ACCESSIBILITY.md`.
+- `ui/localhost-ui/src/public/apiClient.js` centralizes HTTP calls and the local mutation token.
+- `ui/localhost-ui/src/public/router.js` centralizes parsing/validation of the hash route (`#/...`).
+- `ui/localhost-ui/src/public/formWiring.js` centralizes the HTML and event handlers for the catalog filters and the submission form (`createFormWiring` → `appsecFormWiring`).
+- `ui/localhost-ui/src/public/workshopWiring.js` centralizes the start/validate/export handlers for the workshop (`createWorkshopWiring` → `appsecWorkshopWiring`).
+- `ui/localhost-ui/src/public/views.js` centralizes views extracted by domain (currently: `home`, `health`, `projects`, `challenges`, `challenge details`, `dashboard`, `leaderboard`, `workshop`).
+- `ui/localhost-ui/src/public/app.js` remains the orchestrator for routing/rendering and wiring (workshop actions, tabs, title).
+- Goal: reduce coupling without changing the public behavior of the UI.
+- Light QoL / accessibility (skip link, visible focus, `aria-busy` / `aria-current`, per-route title): see `docs/PA018_UI_QOL_ACCESSIBILITY.md`.
 
-## Views da v1
+## v1 views
 
 - Home / Overview
 - Projects Catalog
@@ -47,17 +47,17 @@ Cada acção da UI deve mapear para a **mesma** camada de aplicação que a CLI 
 - Workshop Overview
 - System Health / Setup Status
 
-## Filtros suportados no catálogo de challenges
+## Supported filters in the challenge catalog
 
 - `project`
 - `severity`
 - `difficulty`
-- `tag` (technical profile tags; pode repetir)
+- `tag` (technical profile tags; can repeat)
 - `status`
 
-## API local (camada fina)
+## Local API (thin layer)
 
-Consulte `ui/localhost-ui/src/server.ts` para lista actual. Endpoints principais:
+See `ui/localhost-ui/src/server.ts` for the current list. Main endpoints:
 
 - `GET /api/overview`
 - `GET /api/catalog/projects`
@@ -77,30 +77,30 @@ Consulte `ui/localhost-ui/src/server.ts` para lista actual. Endpoints principais
 - `POST /api/submission/score`
 - `GET /api/system/health`
 
-### Nota de contrato para leaderboard
+### Contract note for the leaderboard
 
-- `GET /api/leaderboard` devolve o **read-model canônico de leitura** (`LeaderboardView` derivado).
-- `GET /api/overview` usa contagens rápidas para resumo; não substitui o contrato canônico de ranking.
-- Decisão formal: `docs/DECISIONS.md` (ADR-010).
+- `GET /api/leaderboard` returns the **canonical read-model for reads** (derived `LeaderboardView`).
+- `GET /api/overview` uses quick counts for a summary; it does not replace the canonical ranking contract.
+- Formal decision: `docs/DECISIONS.md` (ADR-010).
 
-## Startup local
+## Local startup
 
 ```bash
 npm run ui
 ```
 
-Abra `http://127.0.0.1:3000`.
+Open `http://127.0.0.1:3000`.
 
-## Segurança operacional
+## Operational security
 
-- Não exponha a UI à Internet pública.
-- O bind é explícito em loopback (`127.0.0.1`) para evitar exposição acidental.
-- Endpoints mutáveis (`POST`) aceitam hardening opcional com `APPSEC_CTF_UI_TOKEN`; quando definido, o cliente deve enviar `x-appsec-ui-token`.
-- O frontend envia automaticamente `x-appsec-ui-token` se `localStorage.appsecUiToken` existir.
-- Em ambientes partilhados, pare o processo após o laboratório.
+- Do not expose the UI to the public Internet.
+- The bind is explicitly on loopback (`127.0.0.1`) to avoid accidental exposure.
+- Mutating endpoints (`POST`) accept optional hardening with `APPSEC_CTF_UI_TOKEN`; when set, the client must send `x-appsec-ui-token`.
+- The frontend automatically sends `x-appsec-ui-token` if `localStorage.appsecUiToken` exists.
+- In shared environments, stop the process after the lab.
 
-## Notas cross-platform
+## Cross-platform notes
 
-- Funciona em Linux/macOS/Windows com Node 18+.
-- Caminhos com espaços são suportados porque a UI usa APIs Node/Express e não comandos shell para lógica de domínio.
-- Quando precisar de caminhos locais (ex.: validação de bundle), use caminho absoluto para reduzir ambiguidades entre shells.
+- Works on Linux/macOS/Windows with Node 18+.
+- Paths with spaces are supported because the UI uses Node/Express APIs and not shell commands for domain logic.
+- When local paths are needed (e.g., bundle validation), use absolute paths to reduce ambiguity between shells.

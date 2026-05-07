@@ -1,6 +1,6 @@
 /**
- * Laboratório — débito com check-then-act não atómico (risco de double spend sob concorrência).
- * Não usar em produção. Ver desafio business-logic-01.
+ * Lab — debit with check-then-act not atomic (risk of double spend under concurrency).
+ * Do not use in production. See challenge business-logic-01.
  *
  * @param {{ balanceCents: number }} account
  * @param {number} amountCents

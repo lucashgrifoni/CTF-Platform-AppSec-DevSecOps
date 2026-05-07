@@ -49,7 +49,7 @@ export async function workshopStatus(): Promise<{
 }
 
 // ---------------------------------------------------------------------------
-// Workshop por projecto — progressão checkpoint a checkpoint
+// Per-project workshop - checkpoint-by-checkpoint progression
 // ---------------------------------------------------------------------------
 
 type ProjectSessionsStore = {
@@ -73,9 +73,9 @@ function nowIso(): string {
 }
 
 /**
- * Inicia uma sessão de workshop por projecto.
- * Os checkpoints são os challengeIds do projecto, em ordem lexicográfica.
- * Se já existir uma sessão activa para o projecto, ela é reiniciada no checkpoint 0.
+ * Starts a per-project workshop session.
+ * Checkpoints are the project's challengeIds, in lexicographic order.
+ * If an active session for the project already exists, it is reset to checkpoint 0.
  */
 export async function workshopProjectStart(params: {
   profileId: string;
@@ -83,11 +83,11 @@ export async function workshopProjectStart(params: {
 }): Promise<{ session: WorkshopProjectSession; currentChallengeId: string }> {
   const result = await queryCatalogShow(params.projectId);
   if (!result || result.kind !== "project") {
-    throw new Error(`Projecto não encontrado no catálogo: ${params.projectId}`);
+    throw new Error(`Project not found in catalog: ${params.projectId}`);
   }
   const checkpoints = result.challenges.map((c) => c.id).sort((a, b) => a.localeCompare(b));
   if (!checkpoints.length) {
-    throw new Error(`Projecto ${params.projectId} não tem desafios publicados.`);
+    throw new Error(`Project ${params.projectId} has no published challenges.`);
   }
 
   const stateDir = getStateDir();
@@ -117,8 +117,8 @@ export async function workshopProjectStart(params: {
 }
 
 /**
- * Avança para o próximo checkpoint do projecto.
- * Retorna o novo challengeId activo ou null se todos os checkpoints estiverem concluídos.
+ * Advances to the next project checkpoint.
+ * Returns the new active challengeId or null if all checkpoints are completed.
  */
 export async function workshopProjectNext(params: {
   profileId: string;
@@ -129,7 +129,7 @@ export async function workshopProjectNext(params: {
   const sessionId = `${params.profileId}::project::${params.projectId}`;
   const idx = store.sessions.findIndex((s) => s.sessionId === sessionId);
   if (idx < 0) {
-    throw new Error(`Sessão de projecto não encontrada para ${params.projectId}. Use "workshop start ${params.projectId}" primeiro.`);
+    throw new Error(`Project session not found for ${params.projectId}. Use "workshop start ${params.projectId}" first.`);
   }
 
   const current = store.sessions[idx]!;
@@ -148,7 +148,7 @@ export async function workshopProjectNext(params: {
 }
 
 /**
- * Retorna o estado actual da sessão de projecto para um perfil.
+ * Returns the current project session state for a profile.
  */
 export async function workshopProjectStatus(params: {
   profileId: string;
@@ -165,7 +165,7 @@ export async function workshopProjectStatus(params: {
 }
 
 /**
- * Lista todas as sessões de projecto activas para um perfil.
+ * Lists all active project sessions for a profile.
  */
 export async function workshopProjectList(params: {
   profileId: string;
@@ -185,13 +185,13 @@ export async function workshopExport(params: { outPath: string }): Promise<Works
   const normalized = path.resolve(requested);
   const normalizedRoot = path.resolve(exportRoot);
   if (!(normalized === normalizedRoot || normalized.startsWith(normalizedRoot + path.sep))) {
-    throw new Error(`outPath fora da área permitida. Use caminho dentro de: ${normalizedRoot}`);
+    throw new Error(`outPath outside allowed area. Use a path inside: ${normalizedRoot}`);
   }
 
   const { track } = await workshopTrackGetActive();
   const cohortDashboard = await buildDashboardCohortView({ stateDir });
   const leaderboard = await buildLocalLeaderboardView({ stateDir });
-  // Para transparência/traceabilidade, incluímos contagens de submissões (sem replicar dados por defeito).
+  // For transparency/traceability, we include submission counts (without replicating data by default).
   const submissions = await readValidatedSubmissions(stateDir);
 
   const exported: WorkshopExport = WorkshopExportSchema.parse({

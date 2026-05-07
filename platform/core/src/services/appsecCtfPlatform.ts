@@ -62,8 +62,8 @@ export async function bootstrapLab(): Promise<BootstrapResult> {
 
   const masterMatrix = await readMasterCatalogMatrix();
 
-  // Garante que todos os challenges do catálogo oficial são startáveis localmente,
-  // sem fingir implementação: packages "draft" ficam scaffolded com validator placeholder.
+  // Ensures all challenges in the official catalog are startable locally,
+  // without faking implementation: "draft" packages are scaffolded with a placeholder validator.
   await ensureOfficialCatalogScaffold({ matrix: masterMatrix });
 
   await jsonFileStore.writeJsonAtomic(catalogCachePath(stateDir), masterMatrix);

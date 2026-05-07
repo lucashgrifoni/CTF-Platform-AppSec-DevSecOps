@@ -56,7 +56,7 @@ function bundle(params: { profileId: string; displayName: string; challengeId: s
 }
 
 describe("leaderboard aggregation", () => {
-  it("agrega por participante e usa melhor score por desafio", () => {
+  it("aggregates per participant and uses best score per challenge", () => {
     const m1 = manifest("chal-01", "p1", "high", "easy", ["t1"]);
     const m2 = manifest("chal-02", "p1", "low", "easy", ["t2"]);
     const subs = [
@@ -67,7 +67,7 @@ describe("leaderboard aggregation", () => {
     const view = buildLeaderboardViewFromSubmissions({ submissions: subs, manifests: [m1, m2], catalogVersion: 1 });
     expect(view.entries.length).toBe(2);
     expect(view.entries[0].totalScore).toBeGreaterThanOrEqual(view.entries[1].totalScore);
-    // u1 tem 2 submissions mas 1 desafio completado
+    // u1 has 2 submissions but 1 completed challenge
     const u1 = view.entries.find((e) => e.profileId === "u1")!;
     expect(u1.submissionsCount).toBe(2);
     expect(u1.completedChallenges.length).toBe(1);

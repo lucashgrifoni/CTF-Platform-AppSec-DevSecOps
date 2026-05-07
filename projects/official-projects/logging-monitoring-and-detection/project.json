@@ -1,7 +1,7 @@
 {
   "id": "logging-monitoring-and-detection",
   "title": "Logging, Monitoring and Detection",
-  "description": "Observabilidade e detecção: logs estruturados, auditoria, alertas, correlação, redução de false positives.",
+  "description": "Observability and detection: structured logs, auditing, alerts, correlation, false positive reduction.",
   "challengeIds": [
     "observability-01",
     "observability-02",

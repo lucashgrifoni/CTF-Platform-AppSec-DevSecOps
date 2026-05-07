@@ -4,7 +4,7 @@ on:
   push:
     branches: [ "main" ]
 
-# Inseguro (educacional): permissões excessivas.
+# Insecure (educational): excessive permissions.
 permissions: write-all
 
 jobs:
@@ -15,7 +15,7 @@ jobs:
       - name: Build
         run: |
           echo "Starting build..."
-          # Inseguro (educacional): não logue secrets.
+          # Insecure (educational): do not log secrets.
           echo "TOKEN=${{ secrets.GITHUB_TOKEN }}"
           echo "Done."
 

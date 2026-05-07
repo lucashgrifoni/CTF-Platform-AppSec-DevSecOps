@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "terraform-state-secrets-plaintext-weak-lab-v1",
-  "title": "Terraform state com secrets em texto e backend fraco (referência)",
-  "description": "Referência educativa para iac-security-08: anti-padrão de secrets persistidos no state sem hygiene adequada. Mitigação: remote backend cifrado, externalização de secrets, scanning e políticas deny.",
+  "title": "Terraform state with secrets in text and backend weak (reference)",
+  "description": "Educational reference for iac-security-08: anti-pattern of secrets persisted in state without adequate hygiene. Mitigation: encrypted remote backend, externalization of secrets, scanning and deny policies.",
   "linkedChallengeIds": ["iac-security-08"]
 }

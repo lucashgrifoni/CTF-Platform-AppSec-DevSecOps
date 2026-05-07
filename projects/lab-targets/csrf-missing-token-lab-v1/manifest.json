@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "csrf-missing-token-lab-v1",
-  "title": "Acção mutável sem token nem verificação de origem (CSRF)",
-  "description": "Referência educativa para web-monolith-05: processamento de alteração de estado sem CSRF token, SameSite implícito ou checagem Origin/Referer. Apenas ambiente local controlado.",
+  "title": "Action mutable without token or verification of origin (CSRF)",
+  "description": "Educational reference for web-monolith-05: processing of change of state without CSRF token, SameSite implicit or checagem Origin/Referer. Controlled local environment only.",
   "linkedChallengeIds": ["web-monolith-05"]
 }

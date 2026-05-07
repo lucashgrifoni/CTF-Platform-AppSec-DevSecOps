@@ -1,16 +1,16 @@
 /**
- * Laboratório — quotas per-user sem janela server-side nem burst controlado.
- * Não usar em produção. Ver desafio business-logic-04.
+ * Lab — quotas per-user without window server-side or burst controlled.
+ * Do not use in production. See challenge business-logic-04.
  */
 
-/** Limite por chave (user + janela fornecida pelo cliente). */
+/** Limit per key (user + window fornecida by the client). */
 const MAX_UNITS_PER_WINDOW = 100;
 
 /**
- * @param {Record<string, number>} usage contadores por chave composta
+ * @param {Record<string, number>} usage counteres per key composta
  * @param {string} userId
- * @param {string} clientWindowId janela temporal declarada pelo cliente (não confiável)
- * @param {number} units unidades a consumir neste pedido (burst sem tecto por tick)
+ * @param {string} clientWindowId window time declared by the client (not trusted)
+ * @param {number} units units the consumir in this order (burst without tecto per tick)
  * @returns {{ ok: boolean; used?: number }}
  */
 function tryConsumeUnitsUnsafe(usage, userId, clientWindowId, units) {

@@ -13,7 +13,7 @@ import {
   type LabTestRunResult,
 } from "@appsec/contracts";
 
-/** Timeout padrão para execução isolada de lab-tests (ms). */
+/** Default timeout for isolated lab-tests execution (ms). */
 export const LAB_TESTS_DEFAULT_TIMEOUT_MS = 30_000;
 
 type LegacyLabTestModule = {
@@ -68,8 +68,8 @@ function toRunResultFromLegacy(params: {
 }
 
 /**
- * Executa lab-tests no mesmo processo Node (comportamento original).
- * Usado quando `isolated` é false (padrão de compatibilidade retroativa).
+ * Runs lab-tests in the same Node process (original behavior).
+ * Used when `isolated` is false (backwards-compatibility default).
  */
 async function runInProcess(params: {
   manifest: ChallengeManifest;
@@ -84,9 +84,9 @@ async function runInProcess(params: {
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     mod = require(entry) as any;
   } catch {
-    return { kind: "skipped", reason: "lab-tests/run.js ausente no package" };
+    return { kind: "skipped", reason: "lab-tests/run.js missing in package" };
   }
-  if (!mod?.runLabTests) return { kind: "skipped", reason: "lab-tests/run.js não exporta runLabTests()" };
+  if (!mod?.runLabTests) return { kind: "skipped", reason: "lab-tests/run.js does not export runLabTests()" };
 
   const executedAt = nowIso();
   const out = await mod.runLabTests({
@@ -113,17 +113,17 @@ async function runInProcess(params: {
 }
 
 /**
- * Executa lab-tests num processo filho isolado.
+ * Runs lab-tests in an isolated child process.
  *
- * Isolamento garantido:
- * - Processo filho separado (crash no teste não derruba o processo pai)
- * - Variáveis de ambiente limpas (apenas WORKSPACE_PATH + NODE_PATH herdado)
- * - stdin fechado (sem leitura de teclado)
- * - Timeout forçado com SIGKILL
- * - stdout limitado a 512 KB para prevenir OOM
+ * Isolation guaranteed:
+ * - Separate child process (a test crash does not bring down the parent)
+ * - Clean environment variables (only WORKSPACE_PATH + inherited NODE_PATH)
+ * - stdin closed (no keyboard reads)
+ * - Hard timeout via SIGKILL
+ * - stdout capped at 512 KB to prevent OOM
  *
- * O processo filho carrega `run.js`, chama `runLabTests`, serializa o resultado
- * para stdout como JSON e termina com exit code 0.
+ * The child process loads `run.js`, calls `runLabTests`, serializes the result
+ * to stdout as JSON and exits with code 0.
  */
 async function runIsolated(params: {
   manifest: ChallengeManifest;
@@ -135,8 +135,8 @@ async function runIsolated(params: {
 }): Promise<{ kind: "ok"; result: LabTestRunResult } | { kind: "skipped"; reason: string }> {
   const entry = path.join(params.challengePackagePath, "lab-tests", "run.js");
 
-  // Grava um script bootstrap temporário para que o processo filho possa receber
-  // params via ficheiro JSON (evita argumentos de linha de comando com dados sensíveis).
+  // Write a temporary bootstrap script so the child process can receive
+  // params via a JSON file (avoids passing sensitive data through command-line arguments).
   const tmpBase = path.join(tmpdir(), `lab-tests-${randomBytes(8).toString("hex")}`);
   const paramsFile = `${tmpBase}-params.json`;
   const scriptFile = `${tmpBase}-runner.js`;
@@ -154,7 +154,7 @@ const fs = require("node:fs");
 const data = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 const mod = require(data.entry);
 if (!mod || typeof mod.runLabTests !== "function") {
-  process.stdout.write(JSON.stringify({ skipped: true, reason: "lab-tests/run.js não exporta runLabTests()" }));
+  process.stdout.write(JSON.stringify({ skipped: true, reason: "lab-tests/run.js does not export runLabTests()" }));
   process.exit(0);
 }
 Promise.resolve(mod.runLabTests({ workspacePath: data.workspacePath, bundle: data.bundle, manifest: data.manifest }))
@@ -178,7 +178,7 @@ Promise.resolve(mod.runLabTests({ workspacePath: data.workspacePath, bundle: dat
       const child = spawn(process.execPath, [scriptFile, paramsFile], {
         stdio: ["ignore", "pipe", "ignore"],
         env: {
-          // Ambiente limpo — apenas variáveis necessárias para a execução Node
+          // Clean environment - only variables needed for Node execution
           PATH: process.env["PATH"] ?? "",
           HOME: process.env["HOME"] ?? process.env["USERPROFILE"] ?? "",
           WORKSPACE_PATH: params.workspacePath,
@@ -196,13 +196,13 @@ Promise.resolve(mod.runLabTests({ workspacePath: data.workspacePath, bundle: dat
 
       const timer = setTimeout(() => {
         child.kill("SIGKILL");
-        reject(new Error(`lab-tests timeout após ${params.timeoutMs}ms`));
+        reject(new Error(`lab-tests timeout after ${params.timeoutMs}ms`));
       }, params.timeoutMs);
 
       child.on("close", (code) => {
         clearTimeout(timer);
         if (code !== 0 && code !== null) {
-          // Processo terminou com erro — tentar ler o JSON de saída mesmo assim
+          // Process exited with error - still try to read the output JSON
           const raw = Buffer.concat(chunks).toString("utf8").trim();
           if (raw) {
             try {
@@ -233,7 +233,7 @@ Promise.resolve(mod.runLabTests({ workspacePath: data.workspacePath, bundle: dat
     };
 
     if (parsed.skipped) {
-      return { kind: "skipped", reason: parsed.reason ?? "lab-tests/run.js ausente ou sem export" };
+      return { kind: "skipped", reason: parsed.reason ?? "lab-tests/run.js missing or without export" };
     }
 
     if (parsed.error) {
@@ -275,17 +275,17 @@ Promise.resolve(mod.runLabTests({ workspacePath: data.workspacePath, bundle: dat
       }),
     };
   } finally {
-    // Cleanup de ficheiros temporários — ignora erros de remoção
+    // Cleanup of temporary files - ignore removal errors
     await Promise.allSettled([unlink(paramsFile), unlink(scriptFile)]);
   }
 }
 
 /**
- * Executa lab-tests para um desafio.
+ * Runs lab-tests for a challenge.
  *
- * @param params.isolated - Quando `true`, executa em processo filho isolado com timeout e env limpo.
- *   Padrão: `false` (compatibilidade retroativa — mesmo processo Node).
- * @param params.timeoutMs - Timeout para modo isolado (ms). Padrão: `LAB_TESTS_DEFAULT_TIMEOUT_MS` (30s).
+ * @param params.isolated - When `true`, runs in an isolated child process with timeout and clean env.
+ *   Default: `false` (backwards compatibility - same Node process).
+ * @param params.timeoutMs - Timeout for isolated mode (ms). Default: `LAB_TESTS_DEFAULT_TIMEOUT_MS` (30s).
  */
 export async function runChallengeLabTests(params: {
   manifest: ChallengeManifest;
@@ -293,9 +293,9 @@ export async function runChallengeLabTests(params: {
   workspacePath: string;
   bundle?: EvidenceBundle;
   runnerId?: string;
-  /** Quando true, executa em processo filho isolado. Padrão: false. */
+  /** When true, runs in an isolated child process. Default: false. */
   isolated?: boolean;
-  /** Timeout em ms para modo isolado. Padrão: 30 000 ms. */
+  /** Timeout in ms for isolated mode. Default: 30 000 ms. */
   timeoutMs?: number;
 }): Promise<{ kind: "ok"; result: LabTestRunResult } | { kind: "skipped"; reason: string }> {
   const runnerId = params.runnerId ?? "lab-tests-runtime:v1";

@@ -1,7 +1,7 @@
 {
   "id": "identity-session-07",
   "projectId": "identity-and-session-basics",
-  "title": "Password policy e rate limits",
+  "title": "Password policy and rate limits",
   "category": "iam",
   "difficulty": "easy",
   "severity": "medium",
@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Aplicar rate limiting",
-    "Evitar cred stuffing"
+    "Apply rate limiting",
+    "Avoid credential stuffing"
   ],
   "validationType": "static_analysis",
   "validator": {

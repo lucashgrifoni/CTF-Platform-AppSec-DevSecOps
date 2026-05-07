@@ -8,17 +8,17 @@ import { fmt } from "../format.js";
 import { msg } from "../messages/index.js";
 
 export function registerCatalog(parent: Command) {
-  const catalog = parent.command("catalog").description("Catálogo (master matrix em cache local)");
+  const catalog = parent.command("catalog").description("Catalog (locally cached master matrix)");
 
   catalog
     .command("list")
-    .description("Lista projectos e desafios (filtros opcionais)")
-    .option("--project <id>", "Filtrar por projectId")
-    .option("--challenge <id>", "Filtrar por challengeId")
-    .option("--severity <s>", "Filtrar por severidade")
-    .option("--difficulty <d>", "Filtrar por dificuldade")
-    .option("--status <st>", "Filtrar por estado (draft|published|deprecated)")
-    .option("--tag <t>", "Filtrar por tag técnica; case-insensitive (repetir para OR)", collectOption, [] as string[])
+    .description("List projects and challenges (optional filters)")
+    .option("--project <id>", "Filter by projectId")
+    .option("--challenge <id>", "Filter by challengeId")
+    .option("--severity <s>", "Filter by severity")
+    .option("--difficulty <d>", "Filter by difficulty")
+    .option("--status <st>", "Filter by status (draft|published|deprecated)")
+    .option("--tag <t>", "Filter by technical tag; case-insensitive (repeat for OR)", collectOption, [] as string[])
     .action(async function (this: Command) {
       const w = createWriter(this);
       const opts = this.opts<{
@@ -46,8 +46,8 @@ export function registerCatalog(parent: Command) {
 
   catalog
     .command("show")
-    .description("Mostra um projecto ou desafio por id")
-    .argument("<id>", "ID de projecto ou desafio")
+    .description("Show a project or challenge by id")
+    .argument("<id>", "Project or challenge ID")
     .action(async function (this: Command, id: string) {
       const w = createWriter(this);
       const res = await queryCatalogShow(id);

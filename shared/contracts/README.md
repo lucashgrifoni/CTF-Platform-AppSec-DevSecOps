@@ -1,5 +1,5 @@
 # `@appsec/contracts`
 
-Contratos compartilhados (Zod + tipos inferidos) entre core, scoring, leaderboard, CLI e UI.
+Shared contracts (Zod + inferred types) between core, scoring, leaderboard, CLI and UI.
 
-Regra: sem IO, sem lógica de framework. Alterações exigem revisão de compatibilidade com JSON já persistido localmente.
+Rule: no IO, no framework logic. Changes require a compatibility review against JSON already persisted locally.

@@ -1,27 +1,27 @@
-# Kubernetes: securityContext baseline (Fix-it)
+# Kubernetes securityContext baseline (Fix-it)
 
-## Cenário (lab-only, educativo)
+## Scenario (lab-only, educational)
 
-Um manifest Kubernetes de Deployment foi criado sem um `securityContext` mínimo.
+A Kubernetes Deployment manifest was created without a minimum `securityContext`.
 
-## Componente afetado
+## Affected component
 
 - `deployment.yaml`
 
-## O que revisar
+## What to review
 
-- `securityContext` do container (ou pod)
+- The container (or pod) `securityContext`
 - `runAsNonRoot`, `allowPrivilegeEscalation`, `privileged`
 
-## O que você deve fazer
+## What you must do
 
-Adicione um baseline seguro no YAML:
+Add a secure baseline to the YAML:
 
 - `runAsNonRoot: true`
 - `allowPrivilegeEscalation: false`
 - `privileged: false`
 
-## Critérios de aceitação
+## Acceptance criteria
 
-- O YAML contém as flags acima (baseline educativo)
+- The YAML contains the flags above (educational baseline)
 

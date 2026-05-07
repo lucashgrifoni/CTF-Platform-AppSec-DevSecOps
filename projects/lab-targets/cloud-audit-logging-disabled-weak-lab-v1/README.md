@@ -1,12 +1,12 @@
 # cloud-audit-logging-disabled-weak-lab-v1
 
-Baseline **cloud** com **logging** de **audit** desactivado — sem **logs** de API/gestão para investigação.
+Baseline **cloud** with **logging** of **audit** desactivedo — without **logs** of API/gare for investigation.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`iac-security-06`](../../challenges/iac-security-06/).
-- Para **habilitar** e documentar a correcção, use o `starter/` desse desafio.
+- Supporting reading for challenge [`iac-security-06`](../../challenges/iac-security-06/).
+- For **habilitar** and documentar the fix, use the `starter/` of this challenge.
 
-## Ficheiros
+## Files
 
-- `src/weakCloudAuditLogging.js` — configuração intencionalmente fraca para laboratório.
+- `src/weakCloudAuditLogging.js` — configuration intentionally weak for lab.

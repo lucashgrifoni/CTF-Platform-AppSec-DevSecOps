@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "k8s-secrets-env-var-weak-lab-v1",
-  "title": "Secrets em K8s: evitar env var (referência fraca)",
-  "description": "Secrets injetados como env vars em texto claro. Mitigação: migrar para volume mounts e ativar encriptação etcd.",
+  "title": "Secrets in K8s: evitar env var (weak reference)",
+  "description": "Secrets injetados as env vars in text clear. Mitigation: migrar for volume mounts and activer encryption etcd.",
   "linkedChallengeIds": [
     "k8s-container-07"
   ]

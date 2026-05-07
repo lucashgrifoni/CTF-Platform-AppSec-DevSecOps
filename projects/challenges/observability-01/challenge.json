@@ -12,8 +12,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Aplicar redaction",
-    "Evitar vazamento em logs"
+    "Apply redaction",
+    "Avoid leakage in logs"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -8,11 +8,11 @@ function runLabTests({ workspacePath }) {
   try {
     raw = fs.readFileSync(target, "utf8");
   } catch {
-    return { ok: false, findings: [{ code: "missing-file", message: `Não foi possível ler ${target}.`, severity: "high" }] };
+    return { ok: false, findings: [{ code: "missing-file", message: `Could not read ${target}.`, severity: "high" }] };
   }
 
   if (raw.includes("0.0.0.0/0") || raw.includes("::/0")) {
-    findings.push({ code: "lab-open-ingress", message: "Ainda existe ingress aberto (0.0.0.0/0 ou ::/0).", severity: "high" });
+    findings.push({ code: "lab-open-ingress", message: "Open ingress is still present (0.0.0.0/0 or ::/0).", severity: "high" });
   }
 
   return { ok: findings.length === 0, findings };

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "breakglass-no-expiry-weak-lab-v1",
-  "title": "Breakglass: acesso emergencial sem expiração (referência fraca)",
-  "description": "Referência educativa para iac-security-12: conta breakglass sem TTL, sem auditoria de uso e sem controle de expiração. Mitigação: definir TTL curto, exigir aprovação dupla, auditar todo acesso emergencial e revogar automaticamente.",
+  "title": "Breakglass: access emergency without expirestion (weak reference)",
+  "description": "Educational reference for iac-security-12: breakglass account without TTL, without audit of uso and without controle of expirestion. Mitigation: definir TTL short, exigir approval double, auditar every access emergency and revoke automatically.",
   "linkedChallengeIds": ["iac-security-12"]
 }

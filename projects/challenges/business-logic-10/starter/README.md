@@ -1,13 +1,13 @@
 # Business invariants: consistency validation
 
-Objetivo: garantir **invariants** de **business** (ex.: totais coerentes com linhas e preços) com **consistency** verificável no servidor e **validation** que rejeita payloads divergentes.
+Objective: ensure **business** **invariants** (e.g., totals consistent with line items and prices) with verifiable **consistency** on the server and **validation** that rejects divergent payloads.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto alvo relacionado: `projects/lab-targets/order-total-invariant-bypass-lab-v1/` (cenário de leitura; o trabalho principal permanece no `starter/`).
+- Related target project: `projects/lab-targets/order-total-invariant-bypass-lab-v1/` (read-only scenario; the main work remains in `starter/`).
 
-## Evidência esperada
+## Expected evidence
 
-- Invariantes explícitos (ex.: soma das linhas = total cobrável; saldos após transferência).
-- Política de **validation** server-side e testes que cobrem totais manipulados pelo cliente.
-- Estratégia de hardening com teste de regressão para violações de consistência.
+- Explicit invariants (e.g., sum of lines = chargeable total; balances after transfer).
+- Server-side **validation** policy and tests that cover client-manipulated totals.
+- Hardening strategy with regression test for consistency violations.

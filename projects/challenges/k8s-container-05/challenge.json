@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Evitar privileged",
-    "Bloquear host namespaces/paths"
+    "Avoid privileged",
+    "Block host namespaces/paths"
   ],
   "validationType": "static_analysis",
   "validator": {

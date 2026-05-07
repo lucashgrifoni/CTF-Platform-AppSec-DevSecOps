@@ -1,13 +1,13 @@
 # Private networking baseline
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto relacionado: `projects/lab-targets/private-networking-missing-baseline-weak-lab-v1/` (sem **baseline** de **private** **networking**; a **remediação** fica neste pacote).
+- Related project: `projects/lab-targets/private-networking-missing-baseline-weak-lab-v1/` (without a **private** **networking** **baseline**; the **remediation** stays in this package).
 
-Objetivo: reforçar prática defensiva deste desafio de forma local e reproduzível.
+Objective: reinforce the defensive practice for this challenge locally and reproducibly.
 
-## Evidência esperada
+## Expected evidence
 
-- Descrição objetiva do cenário e do risco (**private** **networking**; **baseline** documentada).
-- Proposta de **remediação** concreta e verificável (**mitigação**; **validate** topologia em CI).
-- Estratégia de **hardening** com teste de regressão; regras **deny** para tráfego ou recursos fora do **baseline**.
+- Objective description of the scenario and the risk (**private** **networking**; documented **baseline**).
+- Concrete and verifiable **remediation** proposal (**mitigation**; **validate** topology in CI).
+- **Hardening** strategy with regression test; **deny** rules for traffic or resources outside the **baseline**.

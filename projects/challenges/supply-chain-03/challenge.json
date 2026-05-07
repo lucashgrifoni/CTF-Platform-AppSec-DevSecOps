@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Gerar SBOM",
-    "Publicar/armazenar corretamente"
+    "Generate SBOM",
+    "Publish/store correctly"
   ],
   "validationType": "static_analysis",
   "validator": {

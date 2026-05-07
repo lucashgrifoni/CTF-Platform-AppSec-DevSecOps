@@ -1,5 +1,5 @@
 /**
- * Event wiring para acções da vista Workshop (localhost UI).
+ * Event wiring for actions in the Workshop view (localhost UI).
  */
 (function exposeWorkshopWiring(globalScope) {
   function createWorkshopWiring(deps) {
@@ -25,7 +25,7 @@
       if (btn) {
         btn.onclick = async () => {
           const out = document.getElementById("wsExportOut");
-          out.textContent = "A exportar...";
+          out.textContent = "Exporting...";
           out.className = "mono muted";
           try {
             const outPath = document.getElementById("wsExportPath").value.trim();

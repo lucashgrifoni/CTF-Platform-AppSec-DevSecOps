@@ -1,39 +1,38 @@
-# Modelo de Segurança (Lab-only)
+# Security Model (Lab-only)
 
-Este projeto é educacional e **defensivo** por design.
+This project is educational and **defensive** by design.
 
-## Regras de segurança na fundação
+## Foundational security rules
 
-- **Sem domínios reais**: a UI roda somente em `localhost`.
-- **Sem endpoints de produção**: validações são locais.
-- **Sem “instruções ofensivas”**: challenges focam em remediação/hardening e entendimento de causa raiz.
-- **Validação safe-by-default**:
-  - validação estrutural e contratos explícitos por schema;
-  - execução dinâmica com timeout e falha contextualizada por fase;
-  - falha operacional em plugin/validator resulta em `fail` rastreável, não em erro opaco.
+- **No real domains**: the UI runs only on `localhost`.
+- **No production endpoints**: validations are local.
+- **No "offensive instructions"**: challenges focus on remediation/hardening and root-cause understanding.
+- **Safe-by-default validation**:
+  - structural validation and explicit contracts via schema;
+  - dynamic execution with timeout and contextual per-phase failure;
+  - operational failures in plugin/validator result in a traceable `fail`, not an opaque error.
 
-## Execução dinâmica: garantias e limites
+## Dynamic execution: guarantees and limits
 
-### Garantias atuais
-- timeouts em fases dinâmicas críticas de validação;
-- códigos de erro/finding explícitos para load/execução inválida;
-- feedback por fase (`challenge_specific`, `policy`, `executable_test`).
+### Current guarantees
+- timeouts in critical dynamic validation phases;
+- explicit error/finding codes for invalid load/execution;
+- per-phase feedback (`challenge_specific`, `policy`, `executable_test`).
 
-### Limites atuais (não-garantias)
-- não há sandbox de processo/SO nesta fase;
-- partes do runtime ainda executam no mesmo processo Node;
-- bridge legado de lab-tests permanece por compatibilidade.
+### Current limits (non-guarantees)
+- there is no process/OS sandbox at this stage;
+- parts of the runtime still execute in the same Node process;
+- legacy lab-tests bridge remains for compatibility.
 
-Consulte o detalhe operacional em `docs/PA011_VALIDATOR_PLUGIN_SECURITY_MODEL.md`.
+See operational details in `docs/PA011_VALIDATOR_PLUGIN_SECURITY_MODEL.md`.
 
-## Evidências
+## Evidence
 
-O modelo de evidence bundle é determinístico:
-- o bundle referencia `validationReportHash`
-- inclui digest dos artefatos anexados
-- não depende de serviços externos
+The evidence bundle model is deterministic:
+- the bundle references `validationReportHash`
+- it includes a digest of the attached artifacts
+- it does not depend on external services
 
-## Escopo
+## Scope
 
-O objetivo é ajudar o participante a identificar falhas intencionais e propor correções verificáveis.
-
+The goal is to help the participant identify intentional flaws and propose verifiable fixes.

@@ -1,25 +1,25 @@
-# Guia do maintainer — adicionar desafios ponta-a-ponta
+# Maintainer guide — adding challenges end-to-end
 
-## 1. Copiar templates
+## 1. Copy templates
 
-Use `templates/challenge/` como base (ou `templates/challenge-fix-it/` legado) e coloque o resultado em:
+Use `templates/challenge/` as a base (or the legacy `templates/challenge-fix-it/`) and place the result at:
 
 ```text
 projects/challenges/<challengeId>/
-  challenge.json          # manifest alinhado ao schema do catálogo
-  starter/                # cópia inicial para o workspace
-  validator/              # ex.: validator.js (contrato no CHALLENGE-PACKAGE-SPEC)
-  docs/                   # orientação defensiva
+  challenge.json          # manifest aligned with the catalog schema
+  starter/                # initial copy for the workspace
+  validator/              # e.g., validator.js (contract in CHALLENGE-PACKAGE-SPEC)
+  docs/                   # defensive guidance
 ```
 
-## 2. Registar no catálogo
+## 2. Register in the catalog
 
-Edite `projects/catalog/master-challenge-matrix.json`:
+Edit `projects/catalog/master-challenge-matrix.json`:
 
-- Adicione o `challengeId` no `projectId` correcto em `projects[].challengeIds`.
-- Adicione o bloco do desafio em `challenges[]` com `id`, `title`, `difficulty`, `severity`, `tags`, `validator.entry`.
+- Add the `challengeId` to the correct `projectId` in `projects[].challengeIds`.
+- Add the challenge block in `challenges[]` with `id`, `title`, `difficulty`, `severity`, `tags`, `validator.entry`.
 
-## 3. Validar localmente
+## 3. Validate locally
 
 ```bash
 npm run validate-catalog
@@ -29,25 +29,25 @@ npm run ctf -- start <challengeId>
 npm run ctf -- validate <challengeId>
 ```
 
-Corrija o starter validador até `pass` com uma solução de referência **no seu workspace**, não commite a solução no `starter/` (apenas o estado vulnerável inicial).
+Iterate on the validator starter until `pass` with a reference solution **in your workspace**; do not commit the solution into `starter/` (only the initial vulnerable state).
 
-## 4. Testes
+## 4. Tests
 
-- Preferir teste unitário do validador ou integração mínima em `platform/validation-runtime` quando o desafio for canónico.
-- `npm run test` e `npm run typecheck` devem passar.
+- Prefer a unit test of the validator or a minimal integration test in `platform/validation-runtime` when the challenge is canonical.
+- `npm run test` and `npm run typecheck` must pass.
 
-## 5. Documentação
+## 5. Documentation
 
-- Actualize [CHANGELOG.md](../CHANGELOG.md) se o catálogo ou UX mudar.
-- Se alterar o contrato do validador, actualize [05-challenges/CHALLENGE-PACKAGE-SPEC.md](./05-challenges/CHALLENGE-PACKAGE-SPEC.md).
+- Update [CHANGELOG.md](../CHANGELOG.md) if the catalog or UX changes.
+- If you change the validator contract, update [05-challenges/CHALLENGE-PACKAGE-SPEC.md](./05-challenges/CHALLENGE-PACKAGE-SPEC.md).
 
-## 6. Políticas e testes reutilizáveis
+## 6. Reusable policies and tests
 
-- Políticas transversais executáveis: packs em `policies/packs/` (ex.: `secure-config-baselines`).
-- `templates/policy/` é apenas apoio de scaffolding/documentação, não é a fonte operacional do runtime.
-- Testes reutilizáveis: `templates/test/`.
+- Cross-cutting executable policies: packs in `policies/packs/` (e.g., `secure-config-baselines`).
+- `templates/policy/` is only scaffolding/documentation support, not the runtime's operational source.
+- Reusable tests: `templates/test/`.
 
-## Checklist de segurança
+## Security checklist
 
-- Sem segredos, sem domínios de produção, sem instruções ofensivas.
-- Validador **lab-only**, determinístico, sem chamadas de rede por defeito.
+- No secrets, no production domains, no offensive instructions.
+- Validator must be **lab-only**, deterministic, with no network calls by default.

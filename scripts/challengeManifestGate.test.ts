@@ -9,7 +9,7 @@ import { collectChallengeJsonZodErrors } from "./challengeManifestGate";
 const minimalValidManifest = (id: string) => ({
   id,
   projectId: "web-monolith-security",
-  title: "Título mínimo de teste",
+  title: "Minimal test title",
   category: "appsec",
   difficulty: "easy",
   severity: "low",
@@ -21,7 +21,7 @@ const minimalValidManifest = (id: string) => ({
 });
 
 describe("collectChallengeJsonZodErrors", () => {
-  it("aceita challenge.json válido com id alinhado à pasta", () => {
+  it("accepts a valid challenge.json with id aligned with the folder", () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ctf-chal-manifest-"));
     const id = "test-gate-valid-01";
     const pkg = path.join(tmp, "projects", "challenges", id);
@@ -30,7 +30,7 @@ describe("collectChallengeJsonZodErrors", () => {
     expect(collectChallengeJsonZodErrors([id], tmp)).toEqual([]);
   });
 
-  it("reporta JSON inválido", () => {
+  it("reports invalid JSON", () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ctf-chal-manifest-"));
     const id = "test-gate-badjson-01";
     const pkg = path.join(tmp, "projects", "challenges", id);
@@ -38,10 +38,10 @@ describe("collectChallengeJsonZodErrors", () => {
     fs.writeFileSync(path.join(pkg, "challenge.json"), "{", "utf8");
     const errs = collectChallengeJsonZodErrors([id], tmp);
     expect(errs).toHaveLength(1);
-    expect(errs[0]).toContain("ilegível");
+    expect(errs[0]).toContain("unreadable");
   });
 
-  it("reporta falha Zod (manifest incompleto)", () => {
+  it("reports Zod failure (incomplete manifest)", () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ctf-chal-manifest-"));
     const id = "test-gate-zodfail-01";
     const pkg = path.join(tmp, "projects", "challenges", id);
@@ -49,10 +49,10 @@ describe("collectChallengeJsonZodErrors", () => {
     fs.writeFileSync(path.join(pkg, "challenge.json"), JSON.stringify({ id }), "utf8");
     const errs = collectChallengeJsonZodErrors([id], tmp);
     expect(errs).toHaveLength(1);
-    expect(errs[0]).toContain("não conforme");
+    expect(errs[0]).toContain("does not conform");
   });
 
-  it("reporta id no ficheiro diferente do id do package", () => {
+  it("reports id in the file differing from package id", () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ctf-chal-manifest-"));
     const id = "test-gate-mismatch-01";
     const pkg = path.join(tmp, "projects", "challenges", id);
@@ -61,6 +61,6 @@ describe("collectChallengeJsonZodErrors", () => {
     fs.writeFileSync(path.join(pkg, "challenge.json"), JSON.stringify(wrong, null, 2), "utf8");
     const errs = collectChallengeJsonZodErrors([id], tmp);
     expect(errs).toHaveLength(1);
-    expect(errs[0]).toContain("difere");
+    expect(errs[0]).toContain("differs");
   });
 });

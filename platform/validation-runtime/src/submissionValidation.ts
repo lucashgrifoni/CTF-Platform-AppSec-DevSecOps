@@ -25,11 +25,11 @@ const PHASE_TIMEOUT_MS = 30_000;
 export type SubmissionValidationContext = {
   manifest: ChallengeManifest;
   bundle: EvidenceBundle;
-  /** Opcional: workspace local do desafio (para policies e lab tests). */
+  /** Optional: local challenge workspace (for policies and lab tests). */
   workspacePath?: string;
-  /** Caminho do package do desafio (para pluggable validators/tests). */
+  /** Path to the challenge package (for pluggable validators/tests). */
   challengePackagePath: string;
-  /** Diretório de policies (JSON) a aplicar (opcional). */
+  /** Directory of policies (JSON) to apply (optional). */
   policyPackDir?: string;
 };
 
@@ -119,7 +119,7 @@ export async function structuralValidateEvidenceBundle(raw: unknown): Promise<Su
     const findings: ValidationFinding[] = [
       failFinding(
         "validationResultHash-invalid",
-        "validationResultHash não coincide com o hash determinístico de validationResult.",
+        "validationResultHash does not match the deterministic hash of validationResult.",
         "high",
       ),
     ];
@@ -167,23 +167,23 @@ function genericChallengeSpecificChecks(ctx: SubmissionValidationContext): Submi
   const findings: ValidationFinding[] = [];
 
   if (ctx.bundle.challengeId !== ctx.manifest.id) {
-    findings.push(failFinding("challenge-id-mismatch", "bundle.challengeId não corresponde ao manifest.", "high"));
+    findings.push(failFinding("challenge-id-mismatch", "bundle.challengeId does not match the manifest.", "high"));
   }
   if (ctx.bundle.validationResult.finalDecision !== "pass") {
     findings.push(
       failFinding(
         "validation-not-pass",
-        "A submissão referencia um validationResult que não está em 'pass'. Complete o desafio e valide novamente.",
+        "The submission references a validationResult that is not in 'pass'. Complete the challenge and validate again.",
         "high",
       ),
     );
   }
 
   const minLen = (s: unknown) => (typeof s === "string" ? s.trim().length : 0);
-  if (minLen(ctx.bundle.evidence) < 80) findings.push(failFinding("evidence-too-short", "Evidência muito curta.", "medium"));
-  if (minLen(ctx.bundle.rootCauseExplanation) < 80) findings.push(failFinding("root-cause-too-short", "Causa raiz muito curta.", "medium"));
-  if (minLen(ctx.bundle.remediationProposal) < 80) findings.push(failFinding("remediation-too-short", "Remediação muito curta.", "medium"));
-  if (minLen(ctx.bundle.hardeningProposal) < 80) findings.push(failFinding("hardening-too-short", "Hardening muito curto.", "medium"));
+  if (minLen(ctx.bundle.evidence) < 80) findings.push(failFinding("evidence-too-short", "Evidence too short.", "medium"));
+  if (minLen(ctx.bundle.rootCauseExplanation) < 80) findings.push(failFinding("root-cause-too-short", "Root cause too short.", "medium"));
+  if (minLen(ctx.bundle.remediationProposal) < 80) findings.push(failFinding("remediation-too-short", "Remediation too short.", "medium"));
+  if (minLen(ctx.bundle.hardeningProposal) < 80) findings.push(failFinding("hardening-too-short", "Hardening too short.", "medium"));
 
   const ok = findings.length === 0;
   return {
@@ -223,7 +223,7 @@ export async function runChallengeSpecificSubmissionValidation(ctx: SubmissionVa
     const findings = [
       failFinding(
         "challenge-specific-execution-failed",
-        e instanceof Error ? e.message : "Falha ao executar submission validator.",
+        e instanceof Error ? e.message : "Failed to execute submission validator.",
         "high",
       ),
     ];
@@ -271,7 +271,7 @@ export async function runPolicyValidation(ctx: SubmissionValidationContext): Pro
     );
   } catch (e: unknown) {
     const findings = [
-      failFinding("policy-execution-failed", e instanceof Error ? e.message : "Falha ao executar policy runtime.", "high"),
+      failFinding("policy-execution-failed", e instanceof Error ? e.message : "Failed to execute policy runtime.", "high"),
     ];
     return {
       phaseStatus: "failed",
@@ -313,7 +313,7 @@ export async function runExecutableLabTests(ctx: SubmissionValidationContext): P
     );
   } catch (e: unknown) {
     const findings = [
-      failFinding("lab-tests-execution-failed", e instanceof Error ? e.message : "Falha ao executar lab-tests runtime.", "high"),
+      failFinding("lab-tests-execution-failed", e instanceof Error ? e.message : "Failed to execute lab-tests runtime.", "high"),
     ];
     return {
       phaseStatus: "failed",
@@ -357,7 +357,7 @@ export async function validateSubmissionAllLayers(params: {
   const structural = await structuralValidateEvidenceBundle(params.rawBundle);
   const structuralBlock = toBlock(structural);
 
-  // Se estrutural falhou, não prossegue (fail-fast determinístico).
+  // If structural failed, do not proceed (deterministic fail-fast).
   if (structural.phaseStatus === "failed") {
     const out: ValidationResult = {
       contractVersion: CONTRACT_SCHEMA_VERSION,
@@ -374,7 +374,7 @@ export async function validateSubmissionAllLayers(params: {
     return ValidationResultSchema.parse(out);
   }
 
-  // A partir daqui, bundle é válido.
+  // From here on, the bundle is valid.
   const bundle = EvidenceBundleSchema.parse(params.rawBundle);
   const ctx: SubmissionValidationContext = {
     manifest: params.manifest,

@@ -1,12 +1,12 @@
 # request-log-no-redaction-lab-v1
 
-Exemplo mínimo de **logging inseguro**: o objecto do pedido (incluindo campos de autenticação e corpo) é **serializado integralmente** para fins de observabilidade, **sem** política de redacção.
+Minimal example of **insecure logging**: the object of the order (including authentication fields and body) is **serialized in full** for purposes of observability, **without** redaction policy.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`api-security-10`](../../challenges/api-security-10/).
-- A solução esperada articula-se no `starter/` desse desafio.
+- Supporting reading for challenge [`api-security-10`](../../challenges/api-security-10/).
+- The solution expected articula-if in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/unsafeRequestLog.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/unsafeRequestLog.js` — intentionally weak pattern for lab discussion.

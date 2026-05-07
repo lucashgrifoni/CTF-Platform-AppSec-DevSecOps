@@ -1,12 +1,12 @@
 # detection-ssrf-egress-anomalies-weak-lab-v1
 
-Cenário **lab-only**: sem **detection** de **ssrf** e **egress** **anomalies** — requests para IPs internos e destinos inesperados passam sem alerta.
+Scenario **lab-only**: without **detection** of **ssrf** and **egress** **anomalies** — requests to internal IPs and unexpected destinations pass without alert.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`observability-09`](../../challenges/observability-09/).
-- A **remediação** e o texto de entrega ficam no `starter/` desse desafio.
+- Supporting reading for challenge [`observability-09`](../../challenges/observability-09/).
+- The **remediation** and the delivery text stay in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakSsrfEgressDetection.js` — baseline intencionalmente fraco para discussão.
+- `src/weakSsrfEgressDetection.js` — baseline intentionally weak for discussion.

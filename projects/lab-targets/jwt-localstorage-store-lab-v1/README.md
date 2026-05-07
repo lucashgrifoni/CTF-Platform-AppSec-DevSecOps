@@ -1,12 +1,12 @@
 # jwt-localstorage-store-lab-v1
 
-Exemplo de **storage inseguro** para JWT: o access token é escrito num mapa que **simula** `localStorage` (mesma semântica de exposição a scripts). Em produção isto facilita **exfiltração via XSS**; alternativas discutidas no desafio incluem cookie **httpOnly**, **BFF**, ou memória de curta duração.
+Example of **storage insecure** for JWT: the access token is written num map that **yesula** `localStorage` (same semantic of exposure the scripts). In production this easyita **exfiltration via XSS**; alternactives discutidas in the challenge incluem cookie **httpOnly**, **BFF**, or memoria of short duration.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`identity-session-09`](../../challenges/identity-session-09/).
-- O trabalho principal permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`identity-session-09`](../../challenges/identity-session-09/).
+- The main work stays in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakJwtStorage.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakJwtStorage.js` — intentionally weak pattern for lab discussion.

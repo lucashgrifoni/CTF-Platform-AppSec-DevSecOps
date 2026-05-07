@@ -12,8 +12,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Aplicar política de licenças",
-    "Evitar bloqueios desnecessários"
+    "Apply license policy",
+    "Avoid unnecessary blocks"
   ],
   "validationType": "static_analysis",
   "validator": {

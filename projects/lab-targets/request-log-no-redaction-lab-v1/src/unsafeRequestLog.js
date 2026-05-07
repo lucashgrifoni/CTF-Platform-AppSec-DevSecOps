@@ -1,12 +1,12 @@
 /**
- * Laboratório — converte snapshot de pedido em string de log sem redacção.
- * Ver desafio api-security-10.
+ * Lab — converts a request snapshot into the log string without redaction.
+ * See challenge api-security-10.
  *
  * @param {{ headers?: Record<string, string>; body?: unknown }} requestLike
  * @returns {string}
  */
 function serializeRequestForLog(requestLike) {
-  // Intencional: eco total — Authorization, cookies, PII no corpo, etc.
+  // Intentional: full echo — Authorization, cookies, PII in the body, etc.
   return JSON.stringify(requestLike);
 }
 

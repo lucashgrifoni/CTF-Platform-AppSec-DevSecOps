@@ -31,13 +31,13 @@ const minimalMatrix = {
 } as const;
 
 describe("collectLabTargetConsistencyIssues", () => {
-  it("falha se projects/lab-targets não existe mas há labTargetProjectId", () => {
+  it("fails if projects/lab-targets does not exist but there is a labTargetProjectId", () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ctf-lab-target-"));
     const issues = collectLabTargetConsistencyIssues(minimalMatrix as never, tmp);
     expect(issues.some((i) => i.code === "lab-targets-dir-missing")).toBe(true);
   });
 
-  it("OK com manifest coerente", () => {
+  it("OK with a consistent manifest", () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ctf-lab-target-"));
     const root = path.join(tmp, "projects", "lab-targets", "path-traversal-lab-v1");
     fs.mkdirSync(root, { recursive: true });
@@ -55,7 +55,7 @@ describe("collectLabTargetConsistencyIssues", () => {
     expect(issues).toEqual([]);
   });
 
-  it("falha se manifest não lista o desafio", () => {
+  it("fails if manifest does not list the challenge", () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ctf-lab-target-"));
     const root = path.join(tmp, "projects", "lab-targets", "path-traversal-lab-v1");
     fs.mkdirSync(root, { recursive: true });

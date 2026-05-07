@@ -1,12 +1,12 @@
 /**
- * Laboratório — destino de "fetch" a partir de URL não validada (risco SSRF conceptual).
- * Não executa I/O de rede. Ver desafio web-monolith-04.
+ * Lab — destination of "fetch" from URL does not validateda (risk SSRF conceptual).
+ * Do does not perform I/The of rede. See challenge web-monolith-04.
  *
- * @param {string} userSuppliedUrl URL ou string fornecida pelo utilizador (laboratório)
- * @returns {{ url: string }} objecto que um cliente HTTP ingénuo usaria tal qual
+ * @param {string} userSuppliedUrl URL or string fornecida by the user (lab)
+ * @returns {{ url: string }} object quand the client HTTP ingenuo usesria tal qual
  */
 function buildUnsafeFetchTarget(userSuppliedUrl) {
-  // Intencional: sem allowlist de host, sem rejeitar RFC1918/link-local/metadata, sem parse defensivo.
+  // Intentional: without allowlist of host, without reject RFC1918/link-local/metadata, without parse defensive.
   return { url: userSuppliedUrl };
 }
 

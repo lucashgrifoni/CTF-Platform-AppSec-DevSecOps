@@ -1,13 +1,13 @@
-# Admin actions: dual control e logging
+# Admin actions: dual control and logging
 
-Objetivo: reduzir risco de **admin** **actions** críticas com **dual** **control** (maker-checker ou aprovação independente) e **logging** de auditoria imutável, correlacionável e revisto.
+Objective: reduce risk of critical **admin** **actions** with **dual** **control** (maker-checker or independent approval) and immutable, correlatable, and reviewed audit **logging**.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto alvo relacionado: `projects/lab-targets/admin-privileged-no-dual-approve-lab-v1/` (cenário de leitura; o trabalho principal permanece no `starter/`).
+- Related target project: `projects/lab-targets/admin-privileged-no-dual-approve-lab-v1/` (read-only scenario; the main work remains in `starter/`).
 
-## Evidência esperada
+## Expected evidence
 
-- Inventário de operações privilegiadas e modelo de aprovação em dois passos.
-- Política de **logging** (quem, o quê, quando, antes/depois) e retenção.
-- Testes ou checks que impedem efeito imediato sem trilho de auditoria e sem **control** de segundo factor humano quando aplicável.
+- Inventory of privileged operations and a two-step approval model.
+- **Logging** policy (who, what, when, before/after) and retention.
+- Tests or checks that prevent immediate effect without an audit trail and without a second-factor human **control** where applicable.

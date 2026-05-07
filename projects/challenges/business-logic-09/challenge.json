@@ -12,8 +12,8 @@
     "appsec"
   ],
   "learningObjectives": [
-    "Implementar entitlements",
-    "Evitar escalation por missing checks"
+    "Implement entitlements",
+    "Avoid escalation due to missing checks"
   ],
   "validationType": "static_analysis",
   "validator": {

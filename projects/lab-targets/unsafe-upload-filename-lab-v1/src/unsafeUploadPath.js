@@ -1,12 +1,12 @@
 /**
- * Laboratório — planeamento de caminho de upload a partir do nome do cliente.
- * Não executa I/O. Ver desafio web-monolith-06.
+ * Lab — planning of path of upload from the name from the client.
+ * Do does not perform I/The. See challenge web-monolith-06.
  *
- * @param {string} userChosenFilename nome reportado pelo cliente (laboratório)
+ * @param {string} userChosenFilename name reported by the client (lab)
  * @returns {{ storagePath: string }}
  */
 function planUploadStorage(userChosenFilename) {
-  // Intencional: sem basename(), sem rejeitar "..", sem MIME vs extensão, sem limite de tamanho aqui.
+  // Intentional: without basename(), in the ".." reject, in the MIME vs extension check, in the size limit here.
   return { storagePath: `uploads/${userChosenFilename}` };
 }
 

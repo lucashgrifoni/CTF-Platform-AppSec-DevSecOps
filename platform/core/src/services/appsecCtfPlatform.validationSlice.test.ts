@@ -14,7 +14,7 @@ import {
 } from "./appsecCtfPlatform";
 
 describe("appsecCtfPlatform validation slice", () => {
-  it("preserva orquestração de validateChallenge e atualização de progresso", async () => {
+  it("preserves validateChallenge orchestration and progress update", async () => {
     const prevHome = process.env.APPSEC_CTF_HOME;
     const tempHome = await fs.mkdtemp(path.join(os.tmpdir(), "appsec-ctf-validation-slice-"));
     process.env.APPSEC_CTF_HOME = tempHome;

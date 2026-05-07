@@ -20,7 +20,7 @@ function deprecated(canonical: string): string {
   return msg.DEPRECATED(canonical, REMOVAL_VERSION);
 }
 
-/** Comandos legados (retrocompatibilidade); todos delegam aos mesmos serviços que os comandos novos. */
+/** Legacy commands (backward compatibility); all delegate to the same services as the new commands. */
 export function registerLegacyAliases(program: Command) {
   program
     .command("list")
@@ -30,7 +30,7 @@ export function registerLegacyAliases(program: Command) {
       w.line(deprecated("ctf catalog list"));
       const res = await queryCatalogList(catalogFilterFromOptions({}));
       w.emitJson({ projects: res.projects, challenges: res.challenges });
-      w.line(`Projetos: ${res.projects.length} | Desafios: ${res.challenges.length}`);
+      w.line(`Projects: ${res.projects.length} | Challenges: ${res.challenges.length}`);
       for (const p of res.projects) w.line(`- ${p.id}: ${p.title}`);
       for (const c of res.challenges) w.line(`  * ${c.id} [${c.difficulty}/${c.severity}] ${c.title}`);
     });
@@ -38,38 +38,38 @@ export function registerLegacyAliases(program: Command) {
   program
     .command("profile-set-name")
     .description("Alias: ctf profile set")
-    .argument("<displayName>", "Nome exibido")
+    .argument("<displayName>", "Display name")
     .action(async function (this: Command, displayName: string) {
       const w = createWriter(this);
       w.line(deprecated("ctf profile set"));
       const profile = await createOrActivateProfile({ displayName });
       w.emitJson({ profile });
-      w.line(`Perfil ativo: ${profile.displayName} (${profile.profileId})`);
+      w.line(`Active profile: ${profile.displayName} (${profile.profileId})`);
     });
 
   program
     .command("start")
     .description("Alias: ctf challenge start")
-    .argument("<challengeId>", "ID do challenge")
+    .argument("<challengeId>", "Challenge ID")
     .action(async function (this: Command, challengeId: string) {
       const w = createWriter(this);
       w.line(deprecated("ctf challenge start"));
       const profile = await getActiveProfile();
-      if (!profile) return cliExitFail(this, "Nenhum perfil ativo. Rode: ctf profile set <nome>");
+      if (!profile) return cliExitFail(this, "No active profile. Run: ctf profile set <name>");
       const res = await startChallenge({ profileId: profile.profileId, challengeId });
       w.emitJson({ workspacePath: res.workspacePath });
-      w.line(`Workspace preparado: ${res.workspacePath}`);
+      w.line(`Workspace ready: ${res.workspacePath}`);
     });
 
   program
     .command("validate")
     .description("Alias: ctf challenge validate")
-    .argument("<challengeId>", "ID do challenge")
+    .argument("<challengeId>", "Challenge ID")
     .action(async function (this: Command, challengeId: string) {
       const w = createWriter(this);
       w.line(deprecated("ctf challenge validate"));
       const profile = await getActiveProfile();
-      if (!profile) return cliExitFail(this, "Nenhum perfil ativo.");
+      if (!profile) return cliExitFail(this, "No active profile.");
       const res = await validateChallenge({ profileId: profile.profileId, challengeId });
       w.emitJson({ report: res.report, points: res.points });
       w.line(`Validation: ${res.report.finalDecision} | points=${res.points}`);
@@ -83,18 +83,18 @@ export function registerLegacyAliases(program: Command) {
   program
     .command("submit")
     .description("Alias: ctf challenge submit")
-    .argument("<challengeId>", "ID do challenge")
-    .requiredOption("--evidence <path>", "Caminho do evidence bundle JSON")
+    .argument("<challengeId>", "Challenge ID")
+    .requiredOption("--evidence <path>", "Path to the evidence bundle JSON")
     .action(async function (this: Command, challengeId: string) {
       const w = createWriter(this);
       w.line(deprecated("ctf challenge submit"));
       const profile = await getActiveProfile();
-      if (!profile) return cliExitFail(this, "Nenhum perfil ativo.");
+      if (!profile) return cliExitFail(this, "No active profile.");
       const evidencePath = (this.opts() as { evidence: string }).evidence;
       try {
         await fs.stat(evidencePath);
       } catch {
-        return cliExitFail(this, `Evidence bundle não encontrado: ${evidencePath}`);
+        return cliExitFail(this, `Evidence bundle not found: ${evidencePath}`);
       }
       const res = await submitEvidence({
         profileId: profile.profileId,
@@ -102,6 +102,6 @@ export function registerLegacyAliases(program: Command) {
         evidenceBundlePath: evidencePath,
       });
       w.emitJson({ points: res.points });
-      w.line(`Submission registrada. points=${res.points}`);
+      w.line(`Submission recorded. points=${res.points}`);
     });
 }

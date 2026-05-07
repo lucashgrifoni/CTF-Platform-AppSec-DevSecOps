@@ -1,13 +1,13 @@
-# DAST em ambiente local (lab-only)
+# DAST in a local environment (lab-only)
 
-Objetivo: correr **DAST** apenas contra um **ambiente** **local** de laboratório (**lab**-**only**), com alvo explícito e isolado — sem apontar scanners a sistemas partilhados ou produção.
+Objective: run **DAST** only against a **local** lab **environment** (**lab**-**only**), with an explicit and isolated target — without pointing scanners at shared systems or production.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto relacionado: `projects/lab-targets/dast-nonlocal-target-lab-v1/` (cenário de leitura; evidência e política de **DAST** continuam neste `starter/`).
+- Related project: `projects/lab-targets/dast-nonlocal-target-lab-v1/` (read-only scenario; evidence and **DAST** policy continue in this `starter/`).
 
-## Evidência esperada
+## Expected evidence
 
-- Descrição objetiva do cenário e do risco.
-- Proposta de remediação concreta e verificável.
-- Como provar que o scan está limitado ao **local** (ex.: `127.0.0.1` / container de lab) e que o fluxo é **lab**-**only**.
+- Objective description of the scenario and the risk.
+- Concrete and verifiable remediation proposal.
+- How to prove that the scan is limited to **local** (e.g., `127.0.0.1` / lab container) and that the flow is **lab**-**only**.

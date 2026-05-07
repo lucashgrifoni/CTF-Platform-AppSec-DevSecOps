@@ -1,7 +1,7 @@
-# Checklist de validação (exemplo)
+# Validation checklist (example)
 
-- [ ] Matriz e manifest referenciam o mesmo `challengeId`
-- [ ] Starter não contém solução completa commitada
-- [ ] Validador não usa rede
-- [ ] Documentação não instrui ataque a sistemas reais
-- [ ] `npm run validate-catalog` passa após registo
+- [ ] Matrix and manifest reference the same `challengeId`
+- [ ] Starter does not contain a complete solution committed
+- [ ] Validator does not use the network
+- [ ] Documentation does not instruct attacks against real systems
+- [ ] `npm run validate-catalog` passes after registration

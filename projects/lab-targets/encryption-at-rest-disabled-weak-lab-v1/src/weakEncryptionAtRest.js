@@ -1,6 +1,6 @@
 /**
- * Lab-only: intentionally weak — treats encryption at rest as optional (educational).
- * Compare with iac-security-03 starter goals (obrigatoriedade + defaults seguros).
+ * Lab-only: intentionally weak — treats encryption at rest the optional (educational).
+ * Compare with iac-security-03 starter goals (mandatory requirement + defaults safe).
  */
 
 module.exports = {

@@ -4,14 +4,14 @@ async function safeRead(filePath) { try { return await fs.readFile(filePath, "ut
 module.exports.validate = async function validate(workspacePath) {
   const readme = (await safeRead(path.join(workspacePath || "",  "README.md"))).toLowerCase();
   const findings = [];
-  if (!readme.includes("audit")) findings.push({ code: "missing-keyword-audit", message: "Starter deve mencionar 'audit' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("logging")) findings.push({ code: "missing-keyword-logging", message: "Starter deve mencionar 'logging' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("eventos")) findings.push({ code: "missing-keyword-eventos", message: "Starter deve mencionar 'eventos' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("ticos")) findings.push({ code: "missing-keyword-ticos", message: "Starter deve mencionar 'ticos' no contexto do desafio.", severity: "medium" });
+  if (!readme.includes("audit")) findings.push({ code: "missing-keyword-audit", message: "Starter must mention 'audit' in the challenge context.", severity: "medium" });
+  if (!readme.includes("logging")) findings.push({ code: "missing-keyword-logging", message: "Starter must mention 'logging' in the challenge context.", severity: "medium" });
+  if (!readme.includes("event")) findings.push({ code: "missing-keyword-event", message: "Starter must mention 'event' in the challenge context.", severity: "medium" });
+  if (!readme.includes("critic")) findings.push({ code: "missing-keyword-critic", message: "Starter must mention 'critic' in the challenge context.", severity: "medium" });
   return {
     ok: findings.length === 0,
     findings,
-    evidenceHints: findings.length ? ["Atualize o starter README com contexto e mitigação do desafio."] : [],
+    evidenceHints: findings.length ? ["Update the starter README with the challenge context and mitigation."] : [],
     details: { challengeId: "observability-02", check: "starter-readme-keywords" },
   };
 };

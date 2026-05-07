@@ -1,14 +1,14 @@
 # ssrf-unsafe-fetch-lab-v1
 
-Exemplo mínimo de **superfície SSRF**: o destino de um pedido HTTP é derivado **directamente** de input do utilizador **sem** allowlist de hosts, **sem** bloqueio de IPs internos/metadata e **sem** validação DNS reforçada.
+Minimal example of an **SSRF surface**: the destination of the HTTP request is derived **directly** from user input **without** a host allowlist, **without** blocking internal IPs/metadata, and **without** rebound DNS validation.
 
-Este código **não** efectua pedidos de rede; serve apenas para discussão de desenho inseguro.
+This code **does not** make network requests; it only serves as discussion material for an insecure design.
 
-## Uso
+## Usage
 
-- Leitura de apoio ao desafio [`web-monolith-04`](../../challenges/web-monolith-04/).
-- A correção esperada está no `starter/` desse desafio.
+- Supporting reading for the [`web-monolith-04`](../../challenges/web-monolith-04/) challenge.
+- The expected fix is in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/unsafeFetchTarget.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/unsafeFetchTarget.js` — intentionally weak pattern for lab discussion.

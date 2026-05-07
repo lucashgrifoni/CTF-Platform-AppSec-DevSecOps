@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "session-cookie-flags-lab-v1",
-  "title": "Set-Cookie sem flags de sessão seguras",
-  "description": "Referência educativa para identity-session-01: cookie de sessão sem HttpOnly / Secure / SameSite apropriados. Apenas ambiente local controlado.",
+  "title": "Set-Cookie without flags of the session safe",
+  "description": "Educational reference for identity-session-01: cookie of the session without HttpOnly / Secure / SameSite aowndos. Controlled local environment only.",
   "linkedChallengeIds": ["identity-session-01"]
 }

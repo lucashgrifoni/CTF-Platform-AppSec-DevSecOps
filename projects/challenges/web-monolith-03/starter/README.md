@@ -1,13 +1,13 @@
 # Reflected XSS hardening baseline
 
-Objetivo: mitigar reflected XSS com validação e encoding de saída.
+Objective: mitigate reflected XSS with input validation and output encoding.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto alvo relacionado: `projects/lab-targets/reflected-xss-lab-v1/` (cenário de leitura; o trabalho principal permanece no `starter/`).
+- Related target project: `projects/lab-targets/reflected-xss-lab-v1/` (read-only scenario; the main work remains in `starter/`).
 
-## Evidência esperada
+## Expected evidence
 
-- Descrição do payload refletido.
-- Mitigação aplicada com escape/encoding.
-- Teste de regressão para prevenir retorno do bug.
+- Description of the reflected payload.
+- Mitigation applied with escape/encoding.
+- Regression test to prevent the bug from coming back.

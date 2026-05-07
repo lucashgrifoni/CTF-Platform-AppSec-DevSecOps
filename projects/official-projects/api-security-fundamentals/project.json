@@ -1,7 +1,7 @@
 {
   "id": "api-security-fundamentals",
   "title": "API Security Fundamentals",
-  "description": "Fundamentos de segurança de APIs: authn/authz, validação, rate limiting, idempotência, schema, OWASP API Top 10.",
+  "description": "API security fundamentals: authn/authz, validation, rate limiting, idempotency, schema, OWASP API Top 10.",
   "challengeIds": [
     "api-security-01",
     "api-security-02",

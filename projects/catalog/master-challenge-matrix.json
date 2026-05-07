@@ -6,7 +6,7 @@
     {
       "id": "web-monolith-security",
       "title": "Web Monolith Security",
-      "description": "Segurança em aplicações web monolíticas: input handling, authz, SSRF, SSR, XSS, hardening e testes.",
+      "description": "Security in monolithic web applications: input handling, authz, SSRF, SSR, XSS, hardening, and tests.",
       "challengeIds": [
         "fix-path-traversal-01",
         "web-monolith-02",
@@ -25,7 +25,7 @@
     {
       "id": "api-security-fundamentals",
       "title": "API Security Fundamentals",
-      "description": "Fundamentos de segurança de APIs: authn/authz, validação, rate limiting, idempotência, schema, OWASP API Top 10.",
+      "description": "API security fundamentals: authn/authz, validation, rate limiting, idempotency, schema, OWASP API Top 10.",
       "challengeIds": [
         "api-security-01",
         "api-security-02",
@@ -44,7 +44,7 @@
     {
       "id": "identity-and-session-basics",
       "title": "Identity and Session Basics",
-      "description": "Identidade, sessão e autenticação: cookies, JWT, CSRF, session fixation, MFA, logout, tokens e refresh.",
+      "description": "Identity, session, and authentication: cookies, JWT, CSRF, session fixation, MFA, logout, tokens, and refresh.",
       "challengeIds": [
         "identity-session-01",
         "identity-session-02",
@@ -63,7 +63,7 @@
     {
       "id": "business-logic-security",
       "title": "Business Logic Security",
-      "description": "Segurança de lógica de negócio: abuse cases, fraude, bypass de regras, limites, workflows, race conditions.",
+      "description": "Business logic security: abuse cases, fraud, rule bypass, limits, workflows, race conditions.",
       "challengeIds": [
         "business-logic-01",
         "business-logic-02",
@@ -82,7 +82,7 @@
     {
       "id": "cicd-security",
       "title": "CI/CD Security",
-      "description": "Pipelines seguros: permissões, secrets, artefatos, runners, gates, SAST/DAST, assinaturas e políticas.",
+      "description": "Secure pipelines: permissions, secrets, artifacts, runners, gates, SAST/DAST, signatures, and policies.",
       "challengeIds": [
         "cicd-security-01",
         "cicd-security-02",
@@ -101,7 +101,7 @@
     {
       "id": "iac-security",
       "title": "IaC Security",
-      "description": "Infra como código segura: Terraform, cloud policies, least privilege, networking, encryption, drift e guardrails.",
+      "description": "Secure infrastructure as code: Terraform, cloud policies, least privilege, networking, encryption, drift, and guardrails.",
       "challengeIds": [
         "iac-security-01",
         "iac-security-02",
@@ -120,7 +120,7 @@
     {
       "id": "logging-monitoring-and-detection",
       "title": "Logging, Monitoring and Detection",
-      "description": "Observabilidade e detecção: logs estruturados, auditoria, alertas, correlação, redução de false positives.",
+      "description": "Observability and detection: structured logs, audit, alerts, correlation, reducing false positives.",
       "challengeIds": [
         "observability-01",
         "observability-02",
@@ -139,7 +139,7 @@
     {
       "id": "kubernetes-and-container-security",
       "title": "Kubernetes and Container Security",
-      "description": "Segurança em containers/K8s: images, RBAC, network policies, admission controls, runtime hardening.",
+      "description": "Container/K8s security: images, RBAC, network policies, admission controls, runtime hardening.",
       "challengeIds": [
         "k8s-container-01",
         "k8s-container-02",
@@ -158,7 +158,7 @@
     {
       "id": "software-supply-chain-security",
       "title": "Software Supply Chain Security",
-      "description": "Supply chain: dependências, lockfiles, SBOM, assinatura, provenance, registries, typosquatting e trust.",
+      "description": "Supply chain: dependencies, lockfiles, SBOM, signing, provenance, registries, typosquatting, and trust.",
       "challengeIds": [
         "supply-chain-01",
         "supply-chain-02",
@@ -177,7 +177,7 @@
     {
       "id": "ai-assisted-security-review-and-remediation",
       "title": "AI-Assisted Security Review and Remediation",
-      "description": "Revisão e remediação assistida por IA: governança, prompt hygiene, validação, SDLC e riscos de automação.",
+      "description": "AI-assisted review and remediation: governance, prompt hygiene, validation, SDLC, and automation risks.",
       "challengeIds": [
         "ai-security-01",
         "ai-security-02",
@@ -198,7 +198,7 @@
     {
       "id": "fix-path-traversal-01",
       "projectId": "web-monolith-security",
-      "title": "Corrija Path Traversal (Fix-it)",
+      "title": "Fix Path Traversal (Fix-it)",
       "category": "appsec",
       "difficulty": "easy",
       "severity": "high",
@@ -211,8 +211,8 @@
         "web"
       ],
       "learningObjectives": [
-        "Explicar path traversal em cenário local fictício",
-        "Aplicar boundary check após path.resolve no código de laboratório"
+        "Explain path traversal in a fictional local scenario",
+        "Apply a boundary check after path.resolve in the lab code"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -224,7 +224,7 @@
     {
       "id": "web-monolith-02",
       "projectId": "web-monolith-security",
-      "title": "Output encoding e templating baseline",
+      "title": "Output encoding and templating baseline",
       "category": "appsec",
       "difficulty": "easy",
       "severity": "medium",
@@ -235,8 +235,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Entender o vetor e a mitigação",
-        "Aplicar encoding/sanitização conforme contexto"
+        "Understand the vector and the mitigation",
+        "Apply encoding/sanitization according to context"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -258,8 +258,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Identificar superfícies de XSS",
-        "Adicionar mitigação e teste de regressão"
+        "Identify XSS surfaces",
+        "Add mitigation and regression test"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -270,7 +270,7 @@
     {
       "id": "web-monolith-04",
       "projectId": "web-monolith-security",
-      "title": "SSRF allowlist e DNS hardening",
+      "title": "SSRF allowlist and DNS hardening",
       "category": "appsec",
       "difficulty": "medium",
       "severity": "critical",
@@ -281,8 +281,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Modelar SSRF em cenário local",
-        "Implementar allowlist e validações robustas"
+        "Model SSRF in a local scenario",
+        "Implement allowlist and robust validations"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -293,7 +293,7 @@
     {
       "id": "web-monolith-05",
       "projectId": "web-monolith-security",
-      "title": "CSRF proteção em fluxo crítico",
+      "title": "CSRF protection in a critical flow",
       "category": "appsec",
       "difficulty": "medium",
       "severity": "medium",
@@ -304,8 +304,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Explicar CSRF",
-        "Aplicar token/headers e validar origem"
+        "Explain CSRF",
+        "Apply token/headers and validate origin"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -316,7 +316,7 @@
     {
       "id": "web-monolith-06",
       "projectId": "web-monolith-security",
-      "title": "File upload: validação e armazenamento seguro",
+      "title": "File upload: validation and secure storage",
       "category": "appsec",
       "difficulty": "medium",
       "severity": "high",
@@ -327,8 +327,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Aplicar validação de tipo/tamanho",
-        "Evitar execução e path traversal indireto"
+        "Apply type/size validation",
+        "Avoid execution and indirect path traversal"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -339,7 +339,7 @@
     {
       "id": "web-monolith-07",
       "projectId": "web-monolith-security",
-      "title": "SQL injection: parametrização e least privilege",
+      "title": "SQL injection: parameterization and least privilege",
       "category": "appsec",
       "difficulty": "medium",
       "severity": "medium",
@@ -350,8 +350,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Identificar concatenação perigosa",
-        "Aplicar queries parametrizadas"
+        "Identify dangerous concatenation",
+        "Apply parameterized queries"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -362,7 +362,7 @@
     {
       "id": "web-monolith-08",
       "projectId": "web-monolith-security",
-      "title": "Open redirect e validação de URL",
+      "title": "Open redirect and URL validation",
       "category": "appsec",
       "difficulty": "easy",
       "severity": "low",
@@ -373,8 +373,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Explicar impacto",
-        "Aplicar allowlist e canonicalização"
+        "Explain impact",
+        "Apply allowlist and canonicalization"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -385,7 +385,7 @@
     {
       "id": "web-monolith-09",
       "projectId": "web-monolith-security",
-      "title": "Deserialização insegura / type confusion",
+      "title": "Insecure deserialization / type confusion",
       "category": "appsec",
       "difficulty": "advanced",
       "severity": "high",
@@ -396,8 +396,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Reconhecer padrões inseguros",
-        "Aplicar formatos seguros e validação"
+        "Recognize insecure patterns",
+        "Apply safe formats and validation"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -408,7 +408,7 @@
     {
       "id": "web-monolith-10",
       "projectId": "web-monolith-security",
-      "title": "Headers de segurança e hardening baseline",
+      "title": "Security headers and hardening baseline",
       "category": "appsec",
       "difficulty": "easy",
       "severity": "low",
@@ -419,8 +419,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Aplicar headers relevantes",
-        "Evitar configurações inseguras"
+        "Apply relevant headers",
+        "Avoid insecure configurations"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -431,7 +431,7 @@
     {
       "id": "web-monolith-11",
       "projectId": "web-monolith-security",
-      "title": "SSR/templating: proteção contra data leakage",
+      "title": "SSR/templating: protection against data leakage",
       "category": "appsec",
       "difficulty": "advanced",
       "severity": "medium",
@@ -442,8 +442,8 @@
         "observability"
       ],
       "learningObjectives": [
-        "Evitar leakage em SSR",
-        "Instrumentar logging seguro"
+        "Avoid leakage in SSR",
+        "Instrument secure logging"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -454,7 +454,7 @@
     {
       "id": "web-monolith-12",
       "projectId": "web-monolith-security",
-      "title": "Dependência vulnerável: triage e patch",
+      "title": "Vulnerable dependency: triage and patch",
       "category": "devsecops",
       "difficulty": "advanced",
       "severity": "critical",
@@ -465,8 +465,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Identificar dependência vulnerável",
-        "Aplicar fix e validar sem breaking changes"
+        "Identify vulnerable dependency",
+        "Apply fix and validate without breaking changes"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -489,8 +489,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Explicar BOLA (Broken Object Level Authorization) em uma API",
-        "Aplicar verificação de ownership antes de retornar objetos"
+        "Explain BOLA (Broken Object Level Authorization) in an API",
+        "Apply ownership verification before returning objects"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -513,8 +513,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Evitar fields inesperados",
-        "Aplicar validação de schema"
+        "Avoid unexpected fields",
+        "Apply schema validation"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -525,7 +525,7 @@
     {
       "id": "api-security-03",
       "projectId": "api-security-fundamentals",
-      "title": "Rate limiting e abuse throttling",
+      "title": "Rate limiting and abuse throttling",
       "category": "devsecops",
       "difficulty": "medium",
       "severity": "medium",
@@ -536,8 +536,8 @@
         "observability"
       ],
       "learningObjectives": [
-        "Definir limites seguros",
-        "Instrumentar métricas e bloqueios"
+        "Define safe limits",
+        "Instrument metrics and blocking"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -559,8 +559,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Evitar tokens fracos",
-        "Aplicar validação e rotação"
+        "Avoid weak tokens",
+        "Apply validation and rotation"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -571,7 +571,7 @@
     {
       "id": "api-security-05",
       "projectId": "api-security-fundamentals",
-      "title": "Injection em parâmetros (NoSQL/SQL)",
+      "title": "Parameter injection (NoSQL/SQL)",
       "category": "appsec",
       "difficulty": "medium",
       "severity": "critical",
@@ -582,8 +582,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Identificar patterns de injection",
-        "Aplicar parametrização/escapes"
+        "Identify injection patterns",
+        "Apply parameterization/escapes"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -605,8 +605,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Reduzir campos expostos",
-        "Aplicar DTO/view models"
+        "Reduce exposed fields",
+        "Apply DTO/view models"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -617,7 +617,7 @@
     {
       "id": "api-security-07",
       "projectId": "api-security-fundamentals",
-      "title": "Idempotência e replay protection",
+      "title": "Idempotency and replay protection",
       "category": "appsec",
       "difficulty": "medium",
       "severity": "high",
@@ -628,8 +628,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Definir idempotency keys",
-        "Evitar double-spend/replays"
+        "Define idempotency keys",
+        "Avoid double-spend/replays"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -640,7 +640,7 @@
     {
       "id": "api-security-08",
       "projectId": "api-security-fundamentals",
-      "title": "CORS seguro e origins allowlist",
+      "title": "Safe CORS and origins allowlist",
       "category": "devsecops",
       "difficulty": "easy",
       "severity": "low",
@@ -651,8 +651,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Evitar CORS wildcard",
-        "Aplicar allowlist consistente"
+        "Avoid CORS wildcard",
+        "Apply a consistent allowlist"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -663,7 +663,7 @@
     {
       "id": "api-security-09",
       "projectId": "api-security-fundamentals",
-      "title": "API schema drift e contrato (OpenAPI)",
+      "title": "API schema drift and contract (OpenAPI)",
       "category": "devsecops",
       "difficulty": "advanced",
       "severity": "medium",
@@ -674,8 +674,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Detectar drift",
-        "Aplicar contract-first"
+        "Detect drift",
+        "Apply contract-first"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -686,7 +686,7 @@
     {
       "id": "api-security-10",
       "projectId": "api-security-fundamentals",
-      "title": "Logging seguro de requests/responses",
+      "title": "Safe logging of requests/responses",
       "category": "devsecops",
       "difficulty": "easy",
       "severity": "high",
@@ -697,8 +697,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Evitar log de PII/secrets",
-        "Aplicar redaction"
+        "Avoid logging PII/secrets",
+        "Apply redaction"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -709,7 +709,7 @@
     {
       "id": "api-security-11",
       "projectId": "api-security-fundamentals",
-      "title": "Security headers para APIs (cache/no-store)",
+      "title": "Security headers for APIs (cache/no-store)",
       "category": "appsec",
       "difficulty": "advanced",
       "severity": "medium",
@@ -720,8 +720,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Aplicar no-store quando apropriado",
-        "Evitar cache de dados sensíveis"
+        "Apply no-store when appropriate",
+        "Avoid caching sensitive data"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -743,8 +743,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Modelar policies",
-        "Aplicar guardrails automatizados"
+        "Model policies",
+        "Apply automated guardrails"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -755,7 +755,7 @@
     {
       "id": "identity-session-01",
       "projectId": "identity-and-session-basics",
-      "title": "Cookies: flags e escopo",
+      "title": "Cookies: flags and scope",
       "category": "iam",
       "difficulty": "easy",
       "severity": "medium",
@@ -766,8 +766,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Aplicar HttpOnly/SameSite/Secure",
-        "Evitar escopo excessivo"
+        "Apply HttpOnly/SameSite/Secure",
+        "Avoid excessive scope"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -778,7 +778,7 @@
     {
       "id": "identity-session-02",
       "projectId": "identity-and-session-basics",
-      "title": "Session fixation: renovação de sessão",
+      "title": "Session fixation: session renewal",
       "category": "iam",
       "difficulty": "medium",
       "severity": "high",
@@ -789,8 +789,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Identificar fixation",
-        "Aplicar rotate session id no login"
+        "Identify fixation",
+        "Apply rotate session id on login"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -801,7 +801,7 @@
     {
       "id": "identity-session-03",
       "projectId": "identity-and-session-basics",
-      "title": "JWT: validação de alg e claims",
+      "title": "JWT: alg and claims validation",
       "category": "iam",
       "difficulty": "medium",
       "severity": "critical",
@@ -812,8 +812,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Validar alg/iss/aud/exp",
-        "Evitar confusão de chaves"
+        "Validate alg/iss/aud/exp",
+        "Avoid key confusion"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -824,7 +824,7 @@
     {
       "id": "identity-session-04",
       "projectId": "identity-and-session-basics",
-      "title": "Logout e revogação (refresh tokens)",
+      "title": "Logout and revocation (refresh tokens)",
       "category": "iam",
       "difficulty": "easy",
       "severity": "low",
@@ -835,8 +835,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Definir revogação",
-        "Evitar sessões zumbi"
+        "Define revocation",
+        "Avoid zombie sessions"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -847,7 +847,7 @@
     {
       "id": "identity-session-05",
       "projectId": "identity-and-session-basics",
-      "title": "CSRF + sessão: double submit vs tokens",
+      "title": "CSRF + session: double submit vs tokens",
       "category": "iam",
       "difficulty": "easy",
       "severity": "medium",
@@ -858,8 +858,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Escolher estratégia",
-        "Aplicar validação robusta"
+        "Choose a strategy",
+        "Apply robust validation"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -870,7 +870,7 @@
     {
       "id": "identity-session-06",
       "projectId": "identity-and-session-basics",
-      "title": "MFA: enforcement e fallback seguro",
+      "title": "MFA: enforcement and safe fallback",
       "category": "iam",
       "difficulty": "medium",
       "severity": "high",
@@ -881,8 +881,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Definir enforcement",
-        "Evitar bypass por recovery fraco"
+        "Define enforcement",
+        "Avoid bypass through weak recovery"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -893,7 +893,7 @@
     {
       "id": "identity-session-07",
       "projectId": "identity-and-session-basics",
-      "title": "Password policy e rate limits",
+      "title": "Password policy and rate limits",
       "category": "iam",
       "difficulty": "easy",
       "severity": "medium",
@@ -904,8 +904,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Aplicar rate limiting",
-        "Evitar cred stuffing"
+        "Apply rate limiting",
+        "Avoid credential stuffing"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -927,8 +927,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Evitar open redirect em OAuth",
-        "Aplicar allowlist e state"
+        "Avoid open redirect in OAuth",
+        "Apply allowlist and state"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -939,7 +939,7 @@
     {
       "id": "identity-session-09",
       "projectId": "identity-and-session-basics",
-      "title": "JWT storage: evitar localStorage",
+      "title": "JWT storage: avoid localStorage",
       "category": "iam",
       "difficulty": "easy",
       "severity": "low",
@@ -950,8 +950,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Escolher storage seguro",
-        "Mitigar XSS/session theft"
+        "Choose secure storage",
+        "Mitigate XSS/session theft"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -962,7 +962,7 @@
     {
       "id": "identity-session-10",
       "projectId": "identity-and-session-basics",
-      "title": "Audit trail de autenticação",
+      "title": "Authentication audit trail",
       "category": "logging",
       "difficulty": "advanced",
       "severity": "medium",
@@ -973,8 +973,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Registrar eventos chave",
-        "Reduzir PII e false positives"
+        "Record key events",
+        "Reduce PII and false positives"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -996,8 +996,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Listar e revogar sessões",
-        "Proteger endpoints de gestão"
+        "List and revoke sessions",
+        "Protect management endpoints"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1019,8 +1019,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Evitar privilege escalation",
-        "Validar mapping e defaults"
+        "Avoid privilege escalation",
+        "Validate mapping and defaults"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1042,8 +1042,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Modelar condição de corrida",
-        "Aplicar locking/idempotência"
+        "Model race condition",
+        "Apply locking/idempotency"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1065,8 +1065,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Identificar abuso",
-        "Aplicar regras e validações"
+        "Identify abuse",
+        "Apply rules and validations"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1088,8 +1088,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Identificar bypass",
-        "Aplicar state machine server-side"
+        "Identify bypass",
+        "Apply server-side state machine"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1100,7 +1100,7 @@
     {
       "id": "business-logic-04",
       "projectId": "business-logic-security",
-      "title": "Limits: per-user quotas e burst",
+      "title": "Limits: per-user quotas and burst",
       "category": "other",
       "difficulty": "easy",
       "severity": "low",
@@ -1111,8 +1111,8 @@
         "observability"
       ],
       "learningObjectives": [
-        "Definir quotas",
-        "Instrumentar alertas"
+        "Define quotas",
+        "Instrument alerts"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1123,7 +1123,7 @@
     {
       "id": "business-logic-05",
       "projectId": "business-logic-security",
-      "title": "Price tampering: validação server-side",
+      "title": "Price tampering: server-side validation",
       "category": "other",
       "difficulty": "easy",
       "severity": "high",
@@ -1134,8 +1134,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Evitar confiança no cliente",
-        "Recalcular preço no servidor"
+        "Avoid trusting the client",
+        "Recalculate price on the server"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1146,7 +1146,7 @@
     {
       "id": "business-logic-06",
       "projectId": "business-logic-security",
-      "title": "Fraud signals: logging e detecção",
+      "title": "Fraud signals: logging and detection",
       "category": "devsecops",
       "difficulty": "advanced",
       "severity": "medium",
@@ -1157,8 +1157,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Definir sinais",
-        "Reduzir log noise e PII"
+        "Define signals",
+        "Reduce log noise and PII"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1169,7 +1169,7 @@
     {
       "id": "business-logic-07",
       "projectId": "business-logic-security",
-      "title": "Refund abuse: regras e auditoria",
+      "title": "Refund abuse: rules and auditing",
       "category": "other",
       "difficulty": "medium",
       "severity": "high",
@@ -1180,8 +1180,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Modelar abuso",
-        "Aplicar trilha de auditoria"
+        "Model abuse",
+        "Apply audit trail"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1203,8 +1203,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Evitar oversell",
-        "Aplicar transações/locking"
+        "Avoid oversell",
+        "Apply transactions/locking"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1226,8 +1226,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Implementar entitlements",
-        "Evitar escalation por missing checks"
+        "Implement entitlements",
+        "Avoid escalation through missing checks"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1249,8 +1249,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Definir invariants",
-        "Aplicar validação server-side"
+        "Define invariants",
+        "Apply server-side validation"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1261,7 +1261,7 @@
     {
       "id": "business-logic-11",
       "projectId": "business-logic-security",
-      "title": "Admin actions: dual control e logging",
+      "title": "Admin actions: dual control and logging",
       "category": "other",
       "difficulty": "advanced",
       "severity": "critical",
@@ -1272,8 +1272,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Reduzir risco de admin",
-        "Aplicar controles e auditoria"
+        "Reduce admin risk",
+        "Apply controls and auditing"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1295,8 +1295,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Criar testes de abuso",
-        "Automatizar checks mínimos"
+        "Create abuse tests",
+        "Automate minimal checks"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1318,8 +1318,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Reduzir permissões",
-        "Evitar token excessivo"
+        "Reduce permissions",
+        "Avoid excessive token"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1345,8 +1345,8 @@
         "supply-chain"
       ],
       "learningObjectives": [
-        "Reconhecer risco de vazamento de secrets em CI logs",
-        "Aplicar permissões mínimas em GitHub Actions (principle of least privilege)"
+        "Recognize the risk of secrets leaking in CI logs",
+        "Apply minimal permissions in GitHub Actions (principle of least privilege)"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1361,7 +1361,7 @@
     {
       "id": "cicd-security-03",
       "projectId": "cicd-security",
-      "title": "Dependency scanning gate (educacional)",
+      "title": "Dependency scanning gate (educational)",
       "category": "devsecops",
       "difficulty": "medium",
       "severity": "medium",
@@ -1372,8 +1372,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Interpretar findings",
-        "Definir gate proporcional"
+        "Interpret findings",
+        "Define a proportional gate"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1398,8 +1398,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Gerar/validar checksum",
-        "Evitar artifact swapping"
+        "Generate/validate checksum",
+        "Avoid artifact swapping"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1424,8 +1424,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Isolar runners",
-        "Reduzir risco de escape"
+        "Isolate runners",
+        "Reduce escape risk"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1439,7 +1439,7 @@
     {
       "id": "cicd-security-06",
       "projectId": "cicd-security",
-      "title": "SAST config: evitar noise, focar high",
+      "title": "SAST config: avoid noise, focus on high",
       "category": "devsecops",
       "difficulty": "easy",
       "severity": "low",
@@ -1450,8 +1450,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Configurar baseline",
-        "Reduzir falsos positivos"
+        "Configure baseline",
+        "Reduce false positives"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1465,7 +1465,7 @@
     {
       "id": "cicd-security-07",
       "projectId": "cicd-security",
-      "title": "Branch protections e required checks",
+      "title": "Branch protections and required checks",
       "category": "devsecops",
       "difficulty": "easy",
       "severity": "medium",
@@ -1476,8 +1476,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Definir proteções mínimas",
-        "Evitar bypass por permissões"
+        "Define minimal protections",
+        "Avoid bypass through permissions"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1491,7 +1491,7 @@
     {
       "id": "cicd-security-08",
       "projectId": "cicd-security",
-      "title": "OIDC e tokens de curta duração",
+      "title": "OIDC and short-lived tokens",
       "category": "devsecops",
       "difficulty": "advanced",
       "severity": "low",
@@ -1502,8 +1502,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Evitar tokens long-lived",
-        "Aplicar OIDC e audience"
+        "Avoid long-lived tokens",
+        "Apply OIDC and audience"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1517,7 +1517,7 @@
     {
       "id": "cicd-security-09",
       "projectId": "cicd-security",
-      "title": "Build reproducível: checks básicos",
+      "title": "Reproducible build: basic checks",
       "category": "devsecops",
       "difficulty": "easy",
       "severity": "medium",
@@ -1528,8 +1528,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Introduzir reprodutibilidade",
-        "Detectar drift de build"
+        "Introduce reproducibility",
+        "Detect build drift"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1543,7 +1543,7 @@
     {
       "id": "cicd-security-10",
       "projectId": "cicd-security",
-      "title": "DAST em ambiente local (lab-only)",
+      "title": "DAST in a local environment (lab-only)",
       "category": "devsecops",
       "difficulty": "medium",
       "severity": "high",
@@ -1554,8 +1554,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Rodar DAST local",
-        "Interpretar resultados e priorizar"
+        "Run DAST locally",
+        "Interpret results and prioritize"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1569,7 +1569,7 @@
     {
       "id": "cicd-security-11",
       "projectId": "cicd-security",
-      "title": "Policies-as-code pack (educacional)",
+      "title": "Policies-as-code pack (educational)",
       "category": "devsecops",
       "difficulty": "medium",
       "severity": "medium",
@@ -1580,8 +1580,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Criar policies mínimas",
-        "Executar localmente como gate"
+        "Create minimal policies",
+        "Run locally as a gate"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1606,8 +1606,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Assinar releases",
-        "Gerar provenance verificável"
+        "Sign releases",
+        "Generate verifiable provenance"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1621,7 +1621,7 @@
     {
       "id": "iac-security-01",
       "projectId": "iac-security",
-      "title": "S3/public bucket: bloquear acesso público",
+      "title": "S3/public bucket: block public access",
       "category": "devsecops",
       "difficulty": "easy",
       "severity": "low",
@@ -1632,8 +1632,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Identificar exposição",
-        "Aplicar configuração segura"
+        "Identify exposure",
+        "Apply secure configuration"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1658,8 +1658,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Identificar ingress aberto (0.0.0.0/0) em Terraform",
-        "Aplicar restrição de rede (least privilege) e justificar"
+        "Identify open ingress (0.0.0.0/0) in Terraform",
+        "Apply network restriction (least privilege) and justify"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1674,7 +1674,7 @@
     {
       "id": "iac-security-03",
       "projectId": "iac-security",
-      "title": "Encryption at rest: obrigatoriedade",
+      "title": "Encryption at rest: required",
       "category": "devsecops",
       "difficulty": "medium",
       "severity": "medium",
@@ -1685,8 +1685,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Configurar encryption",
-        "Evitar defaults inseguros"
+        "Configure encryption",
+        "Avoid insecure defaults"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1711,8 +1711,8 @@
         "identity"
       ],
       "learningObjectives": [
-        "Reduzir permissões",
-        "Aplicar escopo mínimo"
+        "Reduce permissions",
+        "Apply minimal scope"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1726,7 +1726,7 @@
     {
       "id": "iac-security-05",
       "projectId": "iac-security",
-      "title": "IaC drift detection (educacional)",
+      "title": "IaC drift detection (educational)",
       "category": "devsecops",
       "difficulty": "easy",
       "severity": "medium",
@@ -1737,8 +1737,8 @@
         "observability"
       ],
       "learningObjectives": [
-        "Detectar drift",
-        "Definir workflow de correção"
+        "Detect drift",
+        "Define a remediation workflow"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1752,7 +1752,7 @@
     {
       "id": "iac-security-06",
       "projectId": "iac-security",
-      "title": "Cloud logging: habilitar audit logs",
+      "title": "Cloud logging: enable audit logs",
       "category": "logging",
       "difficulty": "easy",
       "severity": "low",
@@ -1763,8 +1763,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Habilitar logs essenciais",
-        "Evitar PII em excesso"
+        "Enable essential logs",
+        "Avoid excessive PII"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1789,8 +1789,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Reduzir exposição",
-        "Aplicar subnets privadas"
+        "Reduce exposure",
+        "Apply private subnets"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1815,8 +1815,8 @@
         "supply-chain"
       ],
       "learningObjectives": [
-        "Evitar secrets em state",
-        "Aplicar data sources e vault patterns"
+        "Avoid secrets in state",
+        "Apply data sources and vault patterns"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1830,7 +1830,7 @@
     {
       "id": "iac-security-09",
       "projectId": "iac-security",
-      "title": "Policy-as-code para IaC (pack)",
+      "title": "Policy-as-code for IaC (pack)",
       "category": "devsecops",
       "difficulty": "advanced",
       "severity": "high",
@@ -1841,8 +1841,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Criar policies",
-        "Aplicar guardrails automatizados"
+        "Create policies",
+        "Apply automated guardrails"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1867,8 +1867,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Configurar TLS mínimo",
-        "Evitar ciphers fracos"
+        "Configure minimal TLS",
+        "Avoid weak ciphers"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1882,7 +1882,7 @@
     {
       "id": "iac-security-11",
       "projectId": "iac-security",
-      "title": "Secrets manager: rotação baseline",
+      "title": "Secrets manager: rotation baseline",
       "category": "secrets",
       "difficulty": "medium",
       "severity": "high",
@@ -1893,8 +1893,8 @@
         "identity"
       ],
       "learningObjectives": [
-        "Definir rotação",
-        "Evitar chaves long-lived"
+        "Define rotation",
+        "Avoid long-lived keys"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1908,7 +1908,7 @@
     {
       "id": "iac-security-12",
       "projectId": "iac-security",
-      "title": "Breakglass: acesso emergencial seguro",
+      "title": "Breakglass: secure emergency access",
       "category": "iam",
       "difficulty": "advanced",
       "severity": "critical",
@@ -1919,8 +1919,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Definir breakglass",
-        "Auditar uso e expiração"
+        "Define breakglass",
+        "Audit usage and expiration"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1945,8 +1945,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Aplicar redaction",
-        "Evitar vazamento em logs"
+        "Apply redaction",
+        "Avoid leaks in logs"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1957,7 +1957,7 @@
     {
       "id": "observability-02",
       "projectId": "logging-monitoring-and-detection",
-      "title": "Audit logging: eventos críticos",
+      "title": "Audit logging: critical events",
       "category": "devsecops",
       "difficulty": "easy",
       "severity": "critical",
@@ -1968,8 +1968,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Escolher eventos",
-        "Garantir integridade mínima"
+        "Choose events",
+        "Ensure minimum integrity"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1991,8 +1991,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Definir sinal",
-        "Minimizar falsos positivos"
+        "Define signal",
+        "Minimize false positives"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2014,8 +2014,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Reduzir ruído",
-        "Priorizar alertas úteis"
+        "Reduce noise",
+        "Prioritize useful alerts"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2037,8 +2037,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Adicionar correlation ids",
-        "Evitar dados sensíveis"
+        "Add correlation ids",
+        "Avoid sensitive data"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2060,8 +2060,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Evitar alterações silenciosas",
-        "Definir retenção e integridade"
+        "Avoid silent changes",
+        "Define retention and integrity"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2083,8 +2083,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Alertar ações sensíveis",
-        "Definir severidade e contexto"
+        "Alert on sensitive actions",
+        "Define severity and context"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2106,8 +2106,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Definir requisitos",
-        "Evitar oversharing"
+        "Define requirements",
+        "Avoid oversharing"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2118,7 +2118,7 @@
     {
       "id": "observability-09",
       "projectId": "logging-monitoring-and-detection",
-      "title": "Detection: SSRF e egress anomalies",
+      "title": "Detection: SSRF and egress anomalies",
       "category": "devsecops",
       "difficulty": "advanced",
       "severity": "high",
@@ -2129,8 +2129,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Definir métricas de egress",
-        "Criar regra de detecção"
+        "Define egress metrics",
+        "Create detection rule"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2152,8 +2152,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Correlacionar eventos",
-        "Gerar timeline explicável"
+        "Correlate events",
+        "Generate an explainable timeline"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2164,7 +2164,7 @@
     {
       "id": "observability-11",
       "projectId": "logging-monitoring-and-detection",
-      "title": "AuthZ failures: logging seguro",
+      "title": "AuthZ failures: safe logging",
       "category": "devsecops",
       "difficulty": "medium",
       "severity": "medium",
@@ -2175,8 +2175,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Logar failures úteis",
-        "Evitar PII e brute-force help"
+        "Log useful failures",
+        "Avoid PII and brute-force help"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2198,8 +2198,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Versionar regras",
-        "Aplicar reviews e gates"
+        "Version rules",
+        "Apply reviews and gates"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2221,8 +2221,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Aplicar securityContext básico (runAsNonRoot, no privilege escalation, not privileged)",
-        "Entender por que defaults inseguros aumentam risco"
+        "Apply basic securityContext (runAsNonRoot, no privilege escalation, not privileged)",
+        "Understand why insecure defaults increase risk"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2248,8 +2248,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Fixar por digest",
-        "Evitar mutable tags"
+        "Pin by digest",
+        "Avoid mutable tags"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2274,8 +2274,8 @@
         "identity"
       ],
       "learningObjectives": [
-        "Reduzir verbs/resources",
-        "Evitar cluster-admin"
+        "Reduce verbs/resources",
+        "Avoid cluster-admin"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2300,8 +2300,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Definir deny-by-default",
-        "Permitir só tráfego necessário"
+        "Define deny-by-default",
+        "Allow only necessary traffic"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2326,8 +2326,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Evitar privileged",
-        "Bloquear host namespaces/paths"
+        "Avoid privileged",
+        "Block host namespaces/paths"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2341,7 +2341,7 @@
     {
       "id": "k8s-container-06",
       "projectId": "kubernetes-and-container-security",
-      "title": "Admission controls: policies básicas",
+      "title": "Admission controls: basic policies",
       "category": "devsecops",
       "difficulty": "advanced",
       "severity": "high",
@@ -2352,8 +2352,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Definir regras",
-        "Aplicar enforcement mínimo"
+        "Define rules",
+        "Apply minimum enforcement"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2367,7 +2367,7 @@
     {
       "id": "k8s-container-07",
       "projectId": "kubernetes-and-container-security",
-      "title": "Secrets em K8s: evitar env var",
+      "title": "Secrets in K8s: avoid env var",
       "category": "devsecops",
       "difficulty": "easy",
       "severity": "medium",
@@ -2378,8 +2378,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Evitar exposição",
-        "Aplicar mount/rotation patterns"
+        "Avoid exposure",
+        "Apply mount/rotation patterns"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2404,8 +2404,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Aplicar readonly FS",
-        "Reduzir persistência"
+        "Apply readonly FS",
+        "Reduce persistence"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2430,8 +2430,8 @@
         "ci-cd"
       ],
       "learningObjectives": [
-        "Interpretar CVEs",
-        "Definir gate proporcional"
+        "Interpret CVEs",
+        "Define a proportional gate"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2456,8 +2456,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Desabilitar automount",
-        "Aplicar SA dedicada por workload"
+        "Disable automount",
+        "Apply a dedicated SA per workload"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2482,8 +2482,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Controlar egress",
-        "Mitigar SSRF via network policy"
+        "Control egress",
+        "Mitigate SSRF via network policy"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2508,8 +2508,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Aplicar baseline",
-        "Documentar gaps e mitigação"
+        "Apply baseline",
+        "Document gaps and mitigation"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2523,7 +2523,7 @@
     {
       "id": "supply-chain-01",
       "projectId": "software-supply-chain-security",
-      "title": "Lockfile hygiene e updates seguros",
+      "title": "Lockfile hygiene and safe updates",
       "category": "devsecops",
       "difficulty": "easy",
       "severity": "medium",
@@ -2534,8 +2534,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Entender lockfiles",
-        "Aplicar updates com validação"
+        "Understand lockfiles",
+        "Apply updates with validation"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2546,7 +2546,7 @@
     {
       "id": "supply-chain-02",
       "projectId": "software-supply-chain-security",
-      "title": "Typosquatting: detecção e prevenção",
+      "title": "Typosquatting: detection and prevention",
       "category": "devsecops",
       "difficulty": "easy",
       "severity": "high",
@@ -2557,8 +2557,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Reconhecer risco",
-        "Aplicar allowlists e tooling"
+        "Recognize the risk",
+        "Apply allowlists and tooling"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2580,8 +2580,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Gerar SBOM",
-        "Publicar/armazenar corretamente"
+        "Generate SBOM",
+        "Publish/store correctly"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2603,8 +2603,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Criar attestation",
-        "Verificar provenance"
+        "Create attestation",
+        "Verify provenance"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2615,7 +2615,7 @@
     {
       "id": "supply-chain-05",
       "projectId": "software-supply-chain-security",
-      "title": "Dependency confusion: mitigação",
+      "title": "Dependency confusion: mitigation",
       "category": "devsecops",
       "difficulty": "medium",
       "severity": "critical",
@@ -2626,8 +2626,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Modelar ataque",
-        "Aplicar registry scopes"
+        "Model the attack",
+        "Apply registry scopes"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2638,7 +2638,7 @@
     {
       "id": "supply-chain-06",
       "projectId": "software-supply-chain-security",
-      "title": "Review de dependências: policy pack",
+      "title": "Dependency review: policy pack",
       "category": "devsecops",
       "difficulty": "easy",
       "severity": "medium",
@@ -2649,8 +2649,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Definir políticas",
-        "Executar checks localmente"
+        "Define policies",
+        "Run checks locally"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2661,7 +2661,7 @@
     {
       "id": "supply-chain-07",
       "projectId": "software-supply-chain-security",
-      "title": "Private registry: config segura",
+      "title": "Private registry: secure config",
       "category": "devsecops",
       "difficulty": "medium",
       "severity": "high",
@@ -2672,8 +2672,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Configurar registry",
-        "Aplicar authn/z e audit logs"
+        "Configure registry",
+        "Apply authn/z and audit logs"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2695,8 +2695,8 @@
         "ci-cd"
       ],
       "learningObjectives": [
-        "Verificar assinaturas",
-        "Bloquear artefatos não confiáveis"
+        "Verify signatures",
+        "Block untrusted artifacts"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2718,8 +2718,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Aplicar política de licenças",
-        "Evitar bloqueios desnecessários"
+        "Apply license policy",
+        "Avoid unnecessary blocks"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2730,7 +2730,7 @@
     {
       "id": "supply-chain-10",
       "projectId": "software-supply-chain-security",
-      "title": "Package scripts: risco e mitigação",
+      "title": "Package scripts: risk and mitigation",
       "category": "devsecops",
       "difficulty": "easy",
       "severity": "high",
@@ -2741,8 +2741,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Identificar scripts perigosos",
-        "Aplicar políticas e sandbox"
+        "Identify dangerous scripts",
+        "Apply policies and sandbox"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2764,8 +2764,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Definir checklist",
-        "Aplicar revisão proporcional"
+        "Define checklist",
+        "Apply proportional review"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2787,8 +2787,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Definir resposta",
-        "Mitigar blast radius"
+        "Define response",
+        "Mitigate blast radius"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2799,7 +2799,7 @@
     {
       "id": "ai-security-01",
       "projectId": "ai-assisted-security-review-and-remediation",
-      "title": "Prompt hygiene: evitar leakage de secrets",
+      "title": "Prompt hygiene: avoid secret leakage",
       "category": "privacy",
       "difficulty": "easy",
       "severity": "medium",
@@ -2810,8 +2810,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Definir regras de prompt",
-        "Evitar dados sensíveis"
+        "Define prompt rules",
+        "Avoid sensitive data"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2822,7 +2822,7 @@
     {
       "id": "ai-security-02",
       "projectId": "ai-assisted-security-review-and-remediation",
-      "title": "AI code review: triage explicável",
+      "title": "AI code review: explainable triage",
       "category": "other",
       "difficulty": "easy",
       "severity": "high",
@@ -2833,8 +2833,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Avaliar sugestões",
-        "Manter rastreabilidade"
+        "Evaluate suggestions",
+        "Maintain traceability"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2845,7 +2845,7 @@
     {
       "id": "ai-security-03",
       "projectId": "ai-assisted-security-review-and-remediation",
-      "title": "Policy: uso de IA no SDLC",
+      "title": "Policy: AI use in the SDLC",
       "category": "devsecops",
       "difficulty": "medium",
       "severity": "medium",
@@ -2856,8 +2856,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Definir policy",
-        "Aplicar checks localmente"
+        "Define policy",
+        "Apply checks locally"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2879,8 +2879,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Modelar ameaças",
-        "Validar com revisão humana"
+        "Model threats",
+        "Validate with human review"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2891,7 +2891,7 @@
     {
       "id": "ai-security-05",
       "projectId": "ai-assisted-security-review-and-remediation",
-      "title": "Secure coding com IA: guardrails",
+      "title": "Secure coding with AI: guardrails",
       "category": "appsec",
       "difficulty": "medium",
       "severity": "high",
@@ -2902,8 +2902,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Evitar padrões inseguros",
-        "Aplicar checklist/linters"
+        "Avoid insecure patterns",
+        "Apply checklist/linters"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2914,7 +2914,7 @@
     {
       "id": "ai-security-06",
       "projectId": "ai-assisted-security-review-and-remediation",
-      "title": "Data governance: classificação e redaction",
+      "title": "Data governance: classification and redaction",
       "category": "privacy",
       "difficulty": "easy",
       "severity": "high",
@@ -2925,8 +2925,8 @@
         "observability"
       ],
       "learningObjectives": [
-        "Classificar dados",
-        "Aplicar redaction e minimização"
+        "Classify data",
+        "Apply redaction and minimization"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2937,7 +2937,7 @@
     {
       "id": "ai-security-07",
       "projectId": "ai-assisted-security-review-and-remediation",
-      "title": "Model output: injection e sanitização",
+      "title": "Model output: injection and sanitization",
       "category": "appsec",
       "difficulty": "advanced",
       "severity": "critical",
@@ -2948,8 +2948,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Modelar prompt injection",
-        "Aplicar mitigação e validação"
+        "Model prompt injection",
+        "Apply mitigation and validation"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2960,7 +2960,7 @@
     {
       "id": "ai-security-08",
       "projectId": "ai-assisted-security-review-and-remediation",
-      "title": "Human-in-the-loop: approvals e logs",
+      "title": "Human-in-the-loop: approvals and logs",
       "category": "other",
       "difficulty": "medium",
       "severity": "medium",
@@ -2971,8 +2971,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Definir approvals",
-        "Auditar decisões e mudanças"
+        "Define approvals",
+        "Audit decisions and changes"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2983,7 +2983,7 @@
     {
       "id": "ai-security-09",
       "projectId": "ai-assisted-security-review-and-remediation",
-      "title": "AI in CI/CD: riscos e gates",
+      "title": "AI in CI/CD: risks and gates",
       "category": "devsecops",
       "difficulty": "advanced",
       "severity": "high",
@@ -2994,8 +2994,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Definir gates",
-        "Evitar autopush inseguro"
+        "Define gates",
+        "Avoid insecure autopush"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3017,8 +3017,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Criar templates",
-        "Evitar informação sensível"
+        "Create templates",
+        "Avoid sensitive information"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3029,7 +3029,7 @@
     {
       "id": "ai-security-11",
       "projectId": "ai-assisted-security-review-and-remediation",
-      "title": "AI remediation QA: verificação determinística",
+      "title": "AI remediation QA: deterministic verification",
       "category": "appsec",
       "difficulty": "easy",
       "severity": "medium",
@@ -3040,8 +3040,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Verificar mudanças",
-        "Evitar regressões e fixes parciais"
+        "Verify changes",
+        "Avoid regressions and partial fixes"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3052,7 +3052,7 @@
     {
       "id": "ai-security-12",
       "projectId": "ai-assisted-security-review-and-remediation",
-      "title": "Governança: rastreabilidade e auditoria",
+      "title": "Governance: traceability and auditing",
       "category": "other",
       "difficulty": "advanced",
       "severity": "critical",
@@ -3063,8 +3063,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Rastrear uso de IA",
-        "Auditar decisões e dados"
+        "Track AI use",
+        "Audit decisions and data"
       ],
       "validationType": "static_analysis",
       "validator": {

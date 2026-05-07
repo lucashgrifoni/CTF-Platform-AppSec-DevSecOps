@@ -1,13 +1,13 @@
-# Policy-as-code para IaC (pack)
+# Policy-as-code for IaC (pack)
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto relacionado: `projects/lab-targets/iac-policy-pack-noop-weak-lab-v1/` (**policy**-as-**code** **para** **IaC** com **pack** sem bloqueio; a **remediação** fica neste pacote).
+- Related project: `projects/lab-targets/iac-policy-pack-noop-weak-lab-v1/` (**policy**-as-**code** **for** **IaC** with a **pack** that does not block; the **remediation** stays in this package).
 
-Objetivo: reforçar prática defensiva deste desafio de forma local e reproduzível.
+Objective: reinforce the defensive practice for this challenge locally and reproducibly.
 
-## Evidência esperada
+## Expected evidence
 
-- Descrição objetiva do cenário e do risco (**policy** **code** **para** **iac** **pack**).
-- Proposta de **remediação** concreta e verificável (**mitigação**; **validate** em CI/CD).
-- Estratégia de **hardening** com teste de regressão; regras **deny** ou falha de pipeline em violações críticas.
+- Objective description of the scenario and the risk (**policy** **code** **for** **iac** **pack**).
+- Concrete and verifiable **remediation** proposal (**mitigation**; **validate** in CI/CD).
+- **Hardening** strategy with regression test; **deny** rules or pipeline failure on critical violations.

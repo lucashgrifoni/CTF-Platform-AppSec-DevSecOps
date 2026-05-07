@@ -1,9 +1,9 @@
 import { z } from "zod";
 
 /**
- * ID estruturado: segmentos kebab-case, começa com letra, sem consecutivos.
- * Forma: prefixo-[segmentos]-… (mín. um hífen), 5–64 caracteres.
- * Ex.: `fix-path-traversal-01`, `proj-foo-bar-02`
+ * Structured ID: kebab-case segments, starts with a letter, no consecutive separators.
+ * Form: prefix-[segments]-... (min. one hyphen), 5-64 characters.
+ * E.g. `fix-path-traversal-01`, `proj-foo-bar-02`
  */
 export const ChallengeIdSchema = z
   .string()

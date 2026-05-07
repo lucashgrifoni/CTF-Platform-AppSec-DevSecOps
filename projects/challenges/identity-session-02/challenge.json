@@ -1,7 +1,7 @@
 {
   "id": "identity-session-02",
   "projectId": "identity-and-session-basics",
-  "title": "Session fixation: renovação de sessão",
+  "title": "Session fixation: session renewal",
   "category": "iam",
   "difficulty": "medium",
   "severity": "high",
@@ -12,8 +12,8 @@
     "appsec"
   ],
   "learningObjectives": [
-    "Identificar fixation",
-    "Aplicar rotate session id no login"
+    "Identify fixation",
+    "Apply rotate session id at login"
   ],
   "validationType": "static_analysis",
   "validator": {

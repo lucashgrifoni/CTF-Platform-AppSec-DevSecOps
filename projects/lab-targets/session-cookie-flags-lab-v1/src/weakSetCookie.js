@@ -1,13 +1,13 @@
 /**
- * Laboratório — cabeçalho Set-Cookie sem flags de protecção de sessão.
- * Não usar em produção. Ver desafio identity-session-01.
+ * Lab — header Set-Cookie without flags of protection of the session.
+ * Do not use in production. See challenge identity-session-01.
  *
- * @param {string} sessionToken valor opaco de sessão (laboratório)
- * @param {string} [path='/'] atributo Path do cookie
- * @returns {string} valor de cabeçalho Set-Cookie mínimo (HttpOnly/Secure/SameSite em falta)
+ * @param {string} sessionToken value opaco of the session (lab)
+ * @param {string} [path='/'] attribute Path of the cookie
+ * @returns {string} value of header Set-Cookie minimal (HttpOnly/Secure/SameSite in missing)
  */
 function buildWeakSessionCookieHeader(sessionToken, path = "/") {
-  // Intencional: faltam HttpOnly, Secure, SameSite (e possível escopo excessivo).
+  // Intentional: missingm HttpOnly, Secure, SameSite (and possible scope excessive).
   return `session=${encodeURIComponent(sessionToken)}; Path=${path}`;
 }
 

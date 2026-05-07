@@ -1,7 +1,7 @@
 {
   "id": "iac-security-03",
   "projectId": "iac-security",
-  "title": "Encryption at rest: obrigatoriedade",
+  "title": "Encryption at rest: required by policy",
   "category": "devsecops",
   "difficulty": "medium",
   "severity": "medium",
@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Configurar encryption",
-    "Evitar defaults inseguros"
+    "Configure encryption",
+    "Avoid insecure defaults"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -12,8 +12,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Evitar oversell",
-    "Aplicar transações/locking"
+    "Avoid oversell",
+    "Apply transactions/locking"
   ],
   "validationType": "static_analysis",
   "validator": {

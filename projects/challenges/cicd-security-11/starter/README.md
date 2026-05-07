@@ -1,13 +1,13 @@
-# Policies-as-code pack (educacional)
+# Policies-as-code pack (educational)
 
-Objetivo: manter um **pack** mínimo de **policies**-as-**code** (âmbito **educacional**) executável localmente e, quando fizer sentido, como gate de CI com enforcement explícito.
+Objective: maintain a minimal **policies**-as-**code** **pack** (**educational** scope) runnable locally and, when it makes sense, as a CI gate with explicit enforcement.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto relacionado: `projects/lab-targets/policies-as-code-gate-noop-lab-v1/` (cenário de leitura; evidência e regras **policies**-as-**code** continuam neste `starter/`).
+- Related project: `projects/lab-targets/policies-as-code-gate-noop-lab-v1/` (read-only scenario; evidence and **policies**-as-**code** rules continue in this `starter/`).
 
-## Evidência esperada
+## Expected evidence
 
-- Descrição objetiva do cenário e do risco.
-- Proposta de remediação concreta e verificável.
-- Critérios para passar de modo **educacional** (só relatório) a gate que falha o pipeline em violações definidas.
+- Objective description of the scenario and the risk.
+- Concrete and verifiable remediation proposal.
+- Criteria to move from **educational** mode (report only) to a gate that fails the pipeline on defined violations.

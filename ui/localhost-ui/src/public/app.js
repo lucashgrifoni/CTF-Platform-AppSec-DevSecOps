@@ -1,15 +1,15 @@
 const DOC_TITLE_BASE = "AppSec & DevSecOps CTF — Local UI";
 
 const ROUTE_DOC_TITLE = {
-  home: "Início",
-  projects: "Catálogo de projetos",
-  challenges: "Catálogo de desafios",
-  challenge: "Detalhe do desafio",
-  submission: "Validação de submissão",
-  dashboard: "Dashboard de progresso",
-  leaderboard: "Leaderboard local",
+  home: "Home",
+  projects: "Projects catalog",
+  challenges: "Challenges catalog",
+  challenge: "Challenge details",
+  submission: "Submission validation",
+  dashboard: "Progress dashboard",
+  leaderboard: "Local leaderboard",
   workshop: "Workshop",
-  health: "Estado do sistema",
+  health: "System status",
 };
 
 const tabs = [
@@ -36,7 +36,7 @@ const api =
   typeof globalThis.appsecApi === "function"
     ? globalThis.appsecApi
     : async () => {
-        throw new Error("API client não inicializado.");
+        throw new Error("API client not initialized.");
       };
 
 function currentHashPath() {
@@ -46,7 +46,7 @@ function currentHashPath() {
 function renderTabs() {
   const nav = $("tabs");
   const pathOnly = currentHashPath();
-  nav.setAttribute("aria-label", "Navegação principal");
+  nav.setAttribute("aria-label", "Main navigation");
   nav.innerHTML = tabs
     .map((t) => {
       const current = pathOnly === t.path;
@@ -58,7 +58,7 @@ function renderTabs() {
 
 /**
  * @param {string} title
- * @param {string} bodyHtml HTML já escapado ou estático produzido pelo renderizador
+ * @param {string} bodyHtml HTML pre-escaped or static produced by the renderer
  * @param {{ className?: string, titleTag?: "h2"|"h3", sectionAttrs?: string }=} options
  */
 function card(title, bodyHtml, options = {}) {
@@ -80,9 +80,9 @@ const formWiring =
   typeof globalThis.appsecFormWiring?.createFormWiring === "function"
     ? globalThis.appsecFormWiring.createFormWiring({ $, esc, api })
     : {
-        challengeFiltersUi: () => '<section class="card"><p class="muted">Filtros não inicializados.</p></section>',
+        challengeFiltersUi: () => '<section class="card"><p class="muted">Filters not initialized.</p></section>',
         wireChallengeFilters: () => {},
-        submissionForm: () => '<section class="card"><p class="muted">Submissão não inicializada.</p></section>',
+        submissionForm: () => '<section class="card"><p class="muted">Submission not initialized.</p></section>',
         wireSubmission: () => {},
       };
 
@@ -92,14 +92,14 @@ const viewsFactory =
   typeof globalThis.appsecViews?.createViews === "function"
     ? globalThis.appsecViews.createViews
     : () => ({
-        renderHome: async () => `<section class="card"><p class="muted">Views não inicializadas.</p></section>`,
-        renderHealth: async () => `<section class="card"><p class="muted">Views não inicializadas.</p></section>`,
-        renderProjects: async () => `<section class="card"><p class="muted">Views não inicializadas.</p></section>`,
-        renderChallengeDetails: async () => `<section class="card"><p class="muted">Views não inicializadas.</p></section>`,
-        renderLeaderboard: async () => `<section class="card"><p class="muted">Views não inicializadas.</p></section>`,
-        renderChallenges: async () => `<section class="card"><p class="muted">Views não inicializadas.</p></section>`,
-        renderDashboard: async () => `<section class="card"><p class="muted">Views não inicializadas.</p></section>`,
-        renderWorkshop: async () => `<section class="card"><p class="muted">Views não inicializadas.</p></section>`,
+        renderHome: async () => `<section class="card"><p class="muted">Views not initialized.</p></section>`,
+        renderHealth: async () => `<section class="card"><p class="muted">Views not initialized.</p></section>`,
+        renderProjects: async () => `<section class="card"><p class="muted">Views not initialized.</p></section>`,
+        renderChallengeDetails: async () => `<section class="card"><p class="muted">Views not initialized.</p></section>`,
+        renderLeaderboard: async () => `<section class="card"><p class="muted">Views not initialized.</p></section>`,
+        renderChallenges: async () => `<section class="card"><p class="muted">Views not initialized.</p></section>`,
+        renderDashboard: async () => `<section class="card"><p class="muted">Views not initialized.</p></section>`,
+        renderWorkshop: async () => `<section class="card"><p class="muted">Views not initialized.</p></section>`,
       });
 
 const views = viewsFactory({ api, esc, card, challengeFiltersUi });
@@ -115,12 +115,12 @@ const workshopWiring =
     : { wireWorkshopActions: () => {} };
 
 function viewError(e) {
-  return `<section class="card card--emphasis" role="alert"><h3 class="card__title">Erro ao carregar vista</h3><div class="card__body"><p class="error">${esc(e.message || e)}</p><p class="muted" style="margin-top:8px;">Verifique o estado do laboratório em <a class="link-inline" href="#/health">System Health</a> e tente novamente.</p></div></section>`;
+  return `<section class="card card--emphasis" role="alert"><h3 class="card__title">Failed to load view</h3><div class="card__body"><p class="error">${esc(e.message || e)}</p><p class="muted" style="margin-top:8px;">Check the lab status at <a class="link-inline" href="#/health">System Health</a> and try again.</p></div></section>`;
 }
 
 function setDocumentTitleForRoute(routeName, isKnown) {
   if (!isKnown) {
-    document.title = `Rota desconhecida · ${DOC_TITLE_BASE}`;
+    document.title = `Unknown route · ${DOC_TITLE_BASE}`;
     return;
   }
   const part = ROUTE_DOC_TITLE[routeName] || routeName;
@@ -143,14 +143,14 @@ async function render() {
     else if (route.name === "leaderboard") app.innerHTML = await views.renderLeaderboard();
     else if (route.name === "workshop") app.innerHTML = await views.renderWorkshop();
     else if (route.name === "health") app.innerHTML = await views.renderHealth();
-    else if (!router.isKnownRoute(route.name)) app.innerHTML = `<section class="card"><p class="muted">Rota desconhecida.</p></section>`;
+    else if (!router.isKnownRoute(route.name)) app.innerHTML = `<section class="card"><p class="muted">Unknown route.</p></section>`;
     if (route.name === "challenges") wireChallengeFilters();
     if (route.name === "submission") wireSubmission();
     if (route.name === "workshop") workshopWiring.wireWorkshopActions();
     setDocumentTitleForRoute(route.name, router.isKnownRoute(route.name));
   } catch (e) {
     app.innerHTML = viewError(e);
-    document.title = `Erro · ${DOC_TITLE_BASE}`;
+    document.title = `Error · ${DOC_TITLE_BASE}`;
   } finally {
     app.setAttribute("aria-busy", "false");
   }

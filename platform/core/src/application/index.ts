@@ -1,6 +1,6 @@
 /**
- * Application layer: casos de uso do laboratório expostos às interfaces (CLI, UI).
- * Handlers da CLI delegam sempre para estes serviços — regras de domínio fora da CLI.
+ * Application layer: lab use cases exposed to the interfaces (CLI, UI).
+ * CLI handlers always delegate to these services — domain rules live outside the CLI.
  */
 export * from "../services/appsecCtfPlatform";
 export * from "../services/catalogApplication";

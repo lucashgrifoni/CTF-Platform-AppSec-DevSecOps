@@ -1,8 +1,8 @@
 'use strict';
-// Weak: no guardrails for secure coding com AI
+// Weak: in the guardrails for secure coding with AI
 const secureCodingConfig = {
   aiCodeReviewEnabled: false,
-  guardrailsActive: false,         // no guardrails on AI suggestions
+  guardrailsActive: false,         // in the guardrails on AI suggestions
   sastOnAiOutput: false,
   insecurePatternDetection: false,
   policyGatesForAiCode: false,

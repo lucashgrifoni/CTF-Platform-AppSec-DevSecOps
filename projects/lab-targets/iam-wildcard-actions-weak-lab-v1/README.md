@@ -1,12 +1,12 @@
 # iam-wildcard-actions-weak-lab-v1
 
-Exemplo de **IAM** **policy** JSON com **actions** em **wildcard** (`*`), típico anti-padrão de least privilege.
+Example of **IAM** **policy** JSON with **actions** in **wildcard** (`*`), typical anti-pattern of least privilege.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`iac-security-04`](../../challenges/iac-security-04/).
-- A **remediação** e o texto de entrega ficam no `starter/` desse desafio.
+- Supporting reading for challenge [`iac-security-04`](../../challenges/iac-security-04/).
+- The **remediation** and the delivery text stay in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakIamPolicyWildcard.js` — política intencionalmente permissiva para discussão em laboratório.
+- `src/weakIamPolicyWildcard.js` — policy intentionally permissive for lab discussion.

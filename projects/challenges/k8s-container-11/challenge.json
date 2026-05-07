@@ -12,8 +12,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Controlar egress",
-    "Mitigar SSRF via network policy"
+    "Control egress",
+    "Mitigate SSRF via network policy"
   ],
   "validationType": "static_analysis",
   "validator": {

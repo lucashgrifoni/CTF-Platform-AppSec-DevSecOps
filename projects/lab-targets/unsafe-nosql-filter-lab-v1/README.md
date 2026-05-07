@@ -1,14 +1,14 @@
 # unsafe-nosql-filter-lab-v1
 
-Exemplo mínimo de **NoSQL injection por filtro**: o objecto passado ao motor de consulta **replica** as chaves e valores vindos do pedido **sem** validação de esquema nem lista branca de operadores.
+Minimal example of **NoSQL injection via filter**: the object passed to the query engine **replicates** keys and values coming from the request **without** schema validation or operator allowlist.
 
-Este módulo **não** contacta MongoDB nem outro backend; apenas constrói o filtro para discussão em laboratório.
+This module **does not** contact MongoDB or any other backend; it only builds the filter for lab discussion.
 
-## Uso
+## Usage
 
-- Leitura de apoio ao desafio [`api-security-05`](../../challenges/api-security-05/).
-- A correção esperada está no `starter/` desse desafio.
+- Supporting reading for the [`api-security-05`](../../challenges/api-security-05/) challenge.
+- The expected fix is in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/unsafeNosqlFilter.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/unsafeNosqlFilter.js` — intentionally weak pattern for lab discussion.

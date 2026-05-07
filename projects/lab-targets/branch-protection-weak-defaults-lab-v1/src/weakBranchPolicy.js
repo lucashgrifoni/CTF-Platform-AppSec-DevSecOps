@@ -1,6 +1,6 @@
 /**
- * Laboratório — política de branch permissiva (anti-pattern).
- * Não usar em produção. Ver desafio cicd-security-07.
+ * Lab — policy of branch permissive (anti-pattern).
+ * Do not use in production. See challenge cicd-security-07.
  *
  * @returns {{ requirePullRequest: boolean, requiredStatusChecks: string[], allowForcePush: boolean }}
  */

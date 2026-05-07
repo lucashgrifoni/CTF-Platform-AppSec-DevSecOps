@@ -1,13 +1,13 @@
-# JWT: validação de alg e claims
+# JWT: alg and claims validation
 
-Objetivo: validar JWT com algoritmo e claims obrigatórias.
+Objective: validate JWTs with the correct algorithm and required claims.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto alvo relacionado: `projects/lab-targets/jwt-payload-trust-lab-v1/` (cenário de leitura; o trabalho principal permanece no `starter/`).
+- Related target project: `projects/lab-targets/jwt-payload-trust-lab-v1/` (read-only scenario; the main work remains in `starter/`).
 
-## Evidência esperada
+## Expected evidence
 
-- Validação de assinatura/algoritmo.
-- Checagem de `iss`, `aud` e `exp`.
-- Hardening contra confusão de chave/alg.
+- Signature/algorithm validation.
+- Verification of `iss`, `aud`, and `exp`.
+- Hardening against key/alg confusion.

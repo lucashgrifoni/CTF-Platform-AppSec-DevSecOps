@@ -1,17 +1,17 @@
-# Breakglass: acesso emergencial seguro
+# Breakglass: secure emergency access
 
-Objetivo: definir um padrão de **breakglass** para **acesso** **emergencial** que seja auditável e **seguro** — com TTL curto e revogação automática.
+Objective: define a **breakglass** pattern for **emergency** **access** that is auditable and **secure** — with a short TTL and automatic revocation.
 
-## Cenário
+## Scenario
 
-A conta de **breakglass** não tem TTL configurado. O **acesso** **emergencial** não exige aprovação dupla nem gera auditoria obrigatória. Um uso indevido permanece não detectado e a credencial não é revogada automaticamente — padrão não **seguro** de controle de emergência.
+The **breakglass** account has no TTL configured. **Emergency** **access** does not require dual approval and does not generate mandatory auditing. Any misuse goes undetected and the credential is not automatically revoked — an unsafe pattern of emergency control.
 
-## Evidência esperada
+## Expected evidence
 
-- Descrição objetiva do cenário: ausência de TTL e auditoria no **breakglass** de **acesso** **emergencial**.
-- Proposta de remediação concreta: TTL máximo de 4h, aprovação dupla, alerta imediato ao time de segurança, revogação automática após uso — configuração **segura** de emergência.
-- Estratégia de hardening com teste de regressão (ex.: validar via IaC que `accessTtlHours <= 4` e `autoRevokeOnExpiry: true`).
+- Objective description of the scenario: lack of TTL and auditing in **breakglass** for **emergency** **access**.
+- Concrete remediation proposal: maximum TTL of 4h, dual approval, immediate alert to the security team, automatic revocation after use — a **secure** emergency configuration.
+- Hardening strategy with regression test (e.g., validate via IaC that `accessTtlHours <= 4` and `autoRevokeOnExpiry: true`).
 
-## Referência
+## Reference
 
 Lab target: [`breakglass-no-expiry-weak-lab-v1`](../../../lab-targets/breakglass-no-expiry-weak-lab-v1/).

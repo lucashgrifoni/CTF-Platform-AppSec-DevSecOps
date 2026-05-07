@@ -14,7 +14,7 @@ export const EvidenceAttachmentSchema = z
     if (!a.relativePath && !a.reference) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: "Anexo: indique relativePath ou reference (lab-only)",
+        message: "Attachment: provide relativePath or reference (lab-only)",
         path: ["relativePath"],
       });
     }
@@ -46,7 +46,7 @@ export type EvidenceBundleParseResult =
   | { success: true; data: EvidenceBundle }
   | { success: false; error: ZodError };
 
-/** Validação determinística do bundle (fonte única para CLI/UI). */
+/** Deterministic bundle validation (single source for CLI/UI). */
 export function validateEvidenceBundle(input: unknown): EvidenceBundleParseResult {
   const r = EvidenceBundleSchema.safeParse(input);
   if (r.success) return { success: true, data: r.data };

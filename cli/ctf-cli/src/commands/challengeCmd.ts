@@ -25,11 +25,11 @@ function printFeedbackItems(
 }
 
 export function registerChallenge(parent: Command) {
-  const ch = parent.command("challenge").description("Fluxo de desafio (workspace, validação, submissão)");
+  const ch = parent.command("challenge").description("Challenge flow (workspace, validation, submission)");
 
   ch.command("show")
-    .description("Detalhe de um desafio do catálogo")
-    .argument("<challengeId>", "ID do desafio")
+    .description("Show details of a challenge from the catalog")
+    .argument("<challengeId>", "Challenge ID")
     .action(async function (this: Command, challengeId: string) {
       const w = createWriter(this);
       const res = await queryChallengeShow(challengeId);
@@ -38,13 +38,13 @@ export function registerChallenge(parent: Command) {
       w.line(`${fmt.id(res.challenge.id)}  ${res.challenge.title}`);
       w.line(`  project: ${res.challenge.projectId}`);
       w.line(`  ${fmt.difficulty(res.challenge.difficulty)} / ${fmt.severity(res.challenge.severity)} | ${res.challenge.status}`);
-      w.line(`  tags: ${res.challenge.technicalTags.join(", ") || "(nenhuma)"}`);
+      w.line(`  tags: ${res.challenge.technicalTags.join(", ") || "(none)"}`);
       for (const o of res.challenge.learningObjectives) w.line(`  - ${o}`);
     });
 
   ch.command("start")
-    .description("Copia starter para o workspace local do perfil activo")
-    .argument("<challengeId>", "ID do desafio")
+    .description("Copy starter into the local workspace of the active profile")
+    .argument("<challengeId>", "Challenge ID")
     .action(async function (this: Command, challengeId: string) {
       const w = createWriter(this);
       const profile = await getActiveProfile();
@@ -65,8 +65,8 @@ export function registerChallenge(parent: Command) {
     });
 
   ch.command("validate")
-    .description("Executa validadores do pacote sobre o workspace (actualiza progresso)")
-    .argument("<challengeId>", "ID do desafio")
+    .description("Run package validators against the workspace (updates progress)")
+    .argument("<challengeId>", "Challenge ID")
     .action(async function (this: Command, challengeId: string) {
       const w = createWriter(this);
       const profile = await getActiveProfile();
@@ -93,10 +93,10 @@ export function registerChallenge(parent: Command) {
     });
 
   ch.command("submit")
-    .description("Regista evidence bundle JSON ( scoring + leaderboard quando aplicável )")
-    .argument("<challengeId>", "ID do desafio")
-    .requiredOption("--evidence <path>", "Caminho do evidence bundle JSON")
-    .option("--dry-run", "Simular submissão: calcular score sem gravar no leaderboard", false)
+    .description("Record an evidence bundle JSON (scoring + leaderboard when applicable)")
+    .argument("<challengeId>", "Challenge ID")
+    .requiredOption("--evidence <path>", "Path to the evidence bundle JSON")
+    .option("--dry-run", "Simulate submission: compute the score without writing to the leaderboard", false)
     .action(async function (this: Command, challengeId: string) {
       const w = createWriter(this);
       const profile = await getActiveProfile();
@@ -119,7 +119,7 @@ export function registerChallenge(parent: Command) {
         }
         if (!preview.ok) {
           w.emitJson({ ok: false, errors: preview.errors });
-          for (const e of preview.errors) w.line(fmt.fail(`erro: ${e}`));
+          for (const e of preview.errors) w.line(fmt.fail(`error: ${e}`));
           return cliExitFail(this, msg.BUNDLE_INVALID, 1);
         }
         w.emitJson({ ok: true, dryRun: true, points: preview.score.totalPoints });
@@ -153,9 +153,9 @@ export function registerChallenge(parent: Command) {
     });
 
   ch.command("reset")
-    .description("Reinicia workspace para o estado inicial do starter (apaga modificações)")
-    .argument("<challengeId>", "ID do desafio")
-    .option("--keep-progress", "Reiniciar workspace mas manter histórico de progresso")
+    .description("Reset workspace to the starter's initial state (discards modifications)")
+    .argument("<challengeId>", "Challenge ID")
+    .option("--keep-progress", "Reset the workspace but keep the progress history")
     .action(async function (this: Command, challengeId: string) {
       const w = createWriter(this);
       const profile = await getActiveProfile();

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "api-raw-entity-response-lab-v1",
-  "title": "Resposta JSON com entidade de domínio completa",
-  "description": "Referência educativa para api-security-06: o handler serializa o objecto de persistência ou DTO interno sem projeção nem lista branca de campos — excessive data exposure (OWASP API). Apenas função pura em laboratório; não envia HTTP.",
+  "title": "Response JSON with entidade of complete domain",
+  "description": "Educational reference for api-security-06: the handread serializes the object of persistsnce or DTO internal without projection or whitelist of fields — excessive data exposure (OWASP API). Only pure function in the lab; does not send HTTP.",
   "linkedChallengeIds": ["api-security-06"]
 }

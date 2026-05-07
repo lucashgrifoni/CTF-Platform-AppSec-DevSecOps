@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "license-policy-allow-deny-weak-lab-v1",
-  "title": "License policy: allow/deny (referência fraca)",
-  "description": "Sem política de licenças. Mitigação: definir license policy com allow e deny list.",
+  "title": "License policy: allow/deny (weak reference)",
+  "description": "Without policy of licencas. Mitigation: definir license policy with allow and deny list.",
   "linkedChallengeIds": [
     "supply-chain-09"
   ]

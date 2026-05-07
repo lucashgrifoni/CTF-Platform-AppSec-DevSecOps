@@ -1,7 +1,7 @@
 {
   "id": "ai-security-12",
   "projectId": "ai-assisted-security-review-and-remediation",
-  "title": "Governança: rastreabilidade e auditoria",
+  "title": "Governance: traceability and auditing",
   "category": "other",
   "difficulty": "advanced",
   "severity": "critical",
@@ -12,8 +12,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Rastrear uso de IA",
-    "Auditar decisões e dados"
+    "Track AI usage",
+    "Audit decisions and data"
   ],
   "validationType": "static_analysis",
   "validator": {

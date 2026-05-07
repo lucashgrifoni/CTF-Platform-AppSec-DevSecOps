@@ -22,7 +22,7 @@ async function copyDirRecursive(params: { src: string; dst: string }): Promise<v
 }
 
 describe("validation-runtime", () => {
-  it("detecta vulnerabilidade e aceita remediação no first challenge", async () => {
+  it("detects vulnerability and accepts remediation on the first challenge", async () => {
     const repoRoot = path.resolve(__dirname, "../../../");
     const challengeId = "fix-path-traversal-01";
 
@@ -36,7 +36,7 @@ describe("validation-runtime", () => {
     const manifest: ChallengeManifest = ChallengeManifestInputSchema.parse({
       id: challengeId,
       projectId: "web-monolith-security",
-      title: "Corrija Path Traversal (Fix-it)",
+      title: "Fix Path Traversal (Fix-it)",
       difficulty: "easy",
       severity: "high",
       tags: ["appsec"],
@@ -56,7 +56,7 @@ describe("validation-runtime", () => {
     expect(reportFixed.finalDecision).toBe("pass");
   });
 
-  it("não aprova quando plugin retorna ok=true com findings", async () => {
+  it("does not approve when plugin returns ok=true with findings", async () => {
     const workspaceRoot = await fs.mkdtemp(path.join(os.tmpdir(), "appsec-ctf-"));
     const workspacePath = path.join(workspaceRoot, "workspace");
     const challengePackagePath = path.join(workspaceRoot, "challenge");
@@ -83,7 +83,7 @@ describe("validation-runtime", () => {
     expect(report.challengeSpecific.findings.length).toBeGreaterThan(0);
   });
 
-  it("falha de forma explícita quando plugin retorna contrato inválido", async () => {
+  it("fails explicitly when plugin returns invalid contract", async () => {
     const workspaceRoot = await fs.mkdtemp(path.join(os.tmpdir(), "appsec-ctf-"));
     const workspacePath = path.join(workspaceRoot, "workspace");
     const challengePackagePath = path.join(workspaceRoot, "challenge");

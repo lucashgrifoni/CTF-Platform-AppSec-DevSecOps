@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "pod-security-privileged-hostpath-weak-lab-v1",
-  "title": "Pod security: privileged/hostPath (referência fraca)",
-  "description": "Pod com container privilegiado e volume hostPath montado. Mitigação: remover privileged e hostPath; aplicar Pod security standards.",
+  "title": "Pod security: privileged/hostPath (weak reference)",
+  "description": "Pod with container privilegiado and volume hostPath montado. Mitigation: remove privileged and hostPath; apply Pod security standards.",
   "linkedChallengeIds": [
     "k8s-container-05"
   ]

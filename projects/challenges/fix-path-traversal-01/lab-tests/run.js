@@ -13,7 +13,7 @@ function runLabTests({ workspacePath }) {
       findings: [
         {
           code: "missing-module",
-          message: `Não foi possível carregar ${target}. Inicie o challenge e valide no workspace correto.`,
+          message: `Could not load ${target}. Start the challenge and validate in the correct workspace.`,
           severity: "high",
         },
       ],
@@ -26,7 +26,7 @@ function runLabTests({ workspacePath }) {
       findings: [
         {
           code: "missing-export",
-          message: "Esperado export `resolvePath(baseDir, userPath)` no módulo.",
+          message: "Expected export `resolvePath(baseDir, userPath)` in the module.",
           severity: "high",
         },
       ],
@@ -49,7 +49,7 @@ function runLabTests({ workspacePath }) {
     if (!normalized.startsWith(baseNorm)) {
       findings.push({
         code: "lab-test-traversal-escape",
-        message: "Traversal ainda permite escapar do baseDir (esperado bloquear ou manter dentro do baseDir).",
+        message: "Traversal still allows escaping baseDir (expected to block or keep within baseDir).",
         severity: "high",
       });
     }

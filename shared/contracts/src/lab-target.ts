@@ -4,8 +4,8 @@ import { CONTRACT_SCHEMA_VERSION } from "./constants";
 import { ChallengeIdSchema } from "./ids";
 
 /**
- * ID de projecto alvo de laboratório (kebab-case, alinhado a `ChallengeIdSchema`).
- * Ex.: `path-traversal-lab-v1`
+ * Lab target project ID (kebab-case, aligned with `ChallengeIdSchema`).
+ * E.g. `path-traversal-lab-v1`
  */
 export const LabTargetProjectIdSchema = z
   .string()
@@ -16,8 +16,8 @@ export const LabTargetProjectIdSchema = z
 export type LabTargetProjectId = z.infer<typeof LabTargetProjectIdSchema>;
 
 /**
- * Manifesto sidecar em `projects/lab-targets/<id>/manifest.json`.
- * Ligação bidirecional: desafios declaram `labTargetProjectId`; o manifest lista `linkedChallengeIds`.
+ * Sidecar manifest at `projects/lab-targets/<id>/manifest.json`.
+ * Bidirectional link: challenges declare `labTargetProjectId`; the manifest lists `linkedChallengeIds`.
  */
 export const LabTargetManifestSchema = z
   .object({
@@ -31,7 +31,7 @@ export const LabTargetManifestSchema = z
     if (v.linkedChallengeIds.length > 64) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: "Máximo 64 linkedChallengeIds",
+        message: "Maximum 64 linkedChallengeIds",
         path: ["linkedChallengeIds"],
       });
     }

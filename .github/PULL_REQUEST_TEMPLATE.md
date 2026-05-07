@@ -1,72 +1,72 @@
 <!--
-Obrigado por contribuir para a AppSec & DevSecOps CTF Platform.
+Thanks for contributing to the AppSec & DevSecOps CTF Platform.
 
-Antes de abrir: confirme que leu CONTRIBUTING.md, CODE_OF_CONDUCT.md e SECURITY.md.
-Para vulnerabilidades, NÃO abra um PR público — siga as instruções em SECURITY.md.
+Before opening: confirm that you have read CONTRIBUTING.md, CODE_OF_CONDUCT.md, and SECURITY.md.
+For vulnerabilities, DO NOT open a public PR — follow the instructions in SECURITY.md.
 -->
 
-## Sumário
+## Summary
 
-<!-- 1–3 frases sobre o que este PR faz e porquê. -->
+<!-- 1–3 sentences about what this PR does and why. -->
 
-## Tipo de mudança
+## Type of change
 
-- [ ] Bug fix (sem quebrar contratos públicos)
-- [ ] Nova funcionalidade (sem quebrar contratos públicos)
-- [ ] Breaking change (requer entrada em CHANGELOG + migração documentada)
-- [ ] Refactor interno (sem impacto externo observável)
-- [ ] Documentação / conteúdo de desafio
+- [ ] Bug fix (no breaking of public contracts)
+- [ ] New feature (no breaking of public contracts)
+- [ ] Breaking change (requires CHANGELOG entry + documented migration)
+- [ ] Internal refactor (no externally observable impact)
+- [ ] Documentation / challenge content
 - [ ] Infra / CI / release
 
-## Áreas afetadas
+## Affected areas
 
-<!-- Marque as áreas relevantes. -->
+<!-- Check the relevant areas. -->
 
 - [ ] CLI (`cli/ctf-cli/`)
-- [ ] UI localhost (`ui/localhost-ui/`)
-- [ ] Core / serviços (`platform/core/`)
-- [ ] Catálogo / desafios (`projects/`)
+- [ ] Localhost UI (`ui/localhost-ui/`)
+- [ ] Core / services (`platform/core/`)
+- [ ] Catalog / challenges (`projects/`)
 - [ ] Policy packs (`policies/`)
-- [ ] Contratos (`shared/contracts/`)
+- [ ] Contracts (`shared/contracts/`)
 - [ ] CI/CD (`.github/workflows/`)
-- [ ] Documentação (`docs/`)
-- [ ] Outro:
+- [ ] Documentation (`docs/`)
+- [ ] Other:
 
-## Validação executada
+## Validation performed
 
-<!-- Marque apenas o que foi efetivamente executado neste PR. -->
+<!-- Check only what was actually executed in this PR. -->
 
 - [ ] `npm run typecheck`
 - [ ] `npm run test`
 - [ ] `npm run format:check`
 - [ ] `npm run validate-catalog`
 - [ ] `npm run quality:check`
-- [ ] Smoke manual do fluxo afetado
-- [ ] Testes E2E (Playwright) — quando aplicável
+- [ ] Manual smoke of the affected flow
+- [ ] E2E tests (Playwright) — when applicable
 
-## Impacto em contratos públicos
+## Impact on public contracts
 
-<!-- Marque "não aplicável" se o PR não toca em contratos públicos. -->
+<!-- Check "not applicable" if the PR does not touch public contracts. -->
 
-- [ ] Nenhum contrato público alterado
-- [ ] Schema de desafio / validation report alterado — migração documentada
-- [ ] Rotas / payloads da UI API alterados — documentados em `docs/UI_GUIDE.md`
-- [ ] Flags / comandos da CLI alterados — documentados em `docs/CLI_GUIDE.md`
+- [ ] No public contract changed
+- [ ] Challenge schema / validation report changed — migration documented
+- [ ] UI API routes / payloads changed — documented in `docs/UI_GUIDE.md`
+- [ ] CLI flags / commands changed — documented in `docs/CLI_GUIDE.md`
 
-## Segurança
+## Security
 
-- [ ] Sem introdução de novos segredos, credenciais ou tokens no código
-- [ ] Revi se há risco de path traversal, injection, SSRF, deserialização insegura
-- [ ] Validei entradas em *boundaries* (CLI args, HTTP payloads, JSON do utilizador)
-- [ ] Não degradei nenhum guard-rail existente (localhost-only, export path, sandbox)
+- [ ] No new secrets, credentials, or tokens introduced in the code
+- [ ] Reviewed for path traversal, injection, SSRF, unsafe deserialization
+- [ ] Validated inputs at *boundaries* (CLI args, HTTP payloads, user JSON)
+- [ ] Did not weaken any existing guardrail (localhost-only, export path, sandbox)
 
-## Checklist final
+## Final checklist
 
-- [ ] Atualizei `CHANGELOG.md` com entrada sob `## [Unreleased]` quando aplicável
-- [ ] Atualizei documentação relevante em `docs/`
-- [ ] Mensagens de commit seguem a convenção do repositório
-- [ ] PR está focado num único tema — sem *drive-by refactors* não solicitados
+- [ ] Updated `CHANGELOG.md` with an entry under `## [Unreleased]` when applicable
+- [ ] Updated relevant documentation under `docs/`
+- [ ] Commit messages follow the repository convention
+- [ ] PR is focused on a single theme — no unrequested *drive-by refactors*
 
-## Notas adicionais
+## Additional notes
 
-<!-- Contexto, links para issues, decisões arquitectónicas, trade-offs. -->
+<!-- Context, links to issues, architectural decisions, trade-offs. -->

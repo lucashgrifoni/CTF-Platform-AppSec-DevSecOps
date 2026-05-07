@@ -1,7 +1,7 @@
 {
   "id": "identity-session-04",
   "projectId": "identity-and-session-basics",
-  "title": "Logout e revogação (refresh tokens)",
+  "title": "Logout and revocation (refresh tokens)",
   "category": "iam",
   "difficulty": "easy",
   "severity": "low",
@@ -12,8 +12,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Definir revogação",
-    "Evitar sessões zumbi"
+    "Define revocation",
+    "Avoid zombie sessions"
   ],
   "validationType": "static_analysis",
   "validator": {

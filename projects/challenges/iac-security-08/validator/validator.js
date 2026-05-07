@@ -4,14 +4,14 @@ async function safeRead(filePath) { try { return await fs.readFile(filePath, "ut
 module.exports.validate = async function validate(workspacePath) {
   const readme = (await safeRead(path.join(workspacePath || "",  "README.md"))).toLowerCase();
   const findings = [];
-  if (!readme.includes("terraform")) findings.push({ code: "missing-keyword-terraform", message: "Starter deve mencionar 'terraform' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("state")) findings.push({ code: "missing-keyword-state", message: "Starter deve mencionar 'state' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("secrets")) findings.push({ code: "missing-keyword-secrets", message: "Starter deve mencionar 'secrets' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("hygiene")) findings.push({ code: "missing-keyword-hygiene", message: "Starter deve mencionar 'hygiene' no contexto do desafio.", severity: "medium" });
+  if (!readme.includes("terraform")) findings.push({ code: "missing-keyword-terraform", message: "Starter must mention 'terraform' in the challenge context.", severity: "medium" });
+  if (!readme.includes("state")) findings.push({ code: "missing-keyword-state", message: "Starter must mention 'state' in the challenge context.", severity: "medium" });
+  if (!readme.includes("secrets")) findings.push({ code: "missing-keyword-secrets", message: "Starter must mention 'secrets' in the challenge context.", severity: "medium" });
+  if (!readme.includes("hygiene")) findings.push({ code: "missing-keyword-hygiene", message: "Starter must mention 'hygiene' in the challenge context.", severity: "medium" });
   return {
     ok: findings.length === 0,
     findings,
-    evidenceHints: findings.length ? ["Atualize o starter README com contexto e mitigação do desafio."] : [],
+    evidenceHints: findings.length ? ["Update the starter README with the challenge context and mitigation."] : [],
     details: { challengeId: "iac-security-08", check: "starter-readme-keywords" },
   };
 };

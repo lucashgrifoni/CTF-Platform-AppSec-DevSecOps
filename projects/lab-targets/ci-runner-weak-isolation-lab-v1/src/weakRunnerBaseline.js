@@ -1,6 +1,6 @@
 /**
- * Laboratório — política de job que ignora isolamento do runner.
- * Não usar em produção. Ver desafio cicd-security-05.
+ * Lab — policy of job that ignores isolation of the runner.
+ * Do not use in production. See challenge cicd-security-05.
  *
  * @returns {{ privileged: boolean, hostNetwork: boolean, sharedWithOtherTenants: boolean }}
  */

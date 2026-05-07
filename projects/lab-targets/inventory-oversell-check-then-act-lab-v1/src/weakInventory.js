@@ -1,6 +1,6 @@
 /**
- * Laboratório — reserva de stock com check-then-act não atómico (oversell sob concorrência).
- * Não usar em produção. Ver desafio business-logic-08.
+ * Lab — reservation of stock with check-then-act not atomic (oversell under concurrency).
+ * Do not use in production. See challenge business-logic-08.
  *
  * @param {{ onHand: number }} skuState
  * @param {number} qty

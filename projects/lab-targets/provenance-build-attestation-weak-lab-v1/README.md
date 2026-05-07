@@ -8,4 +8,4 @@ Weak provenance and build attestation: artifacts produced without verifiable pro
 - Artifact origin unverifiable
 
 ## Objective
-Generate build attestation and establish provenance for all released artifacts.
+Generuntil build attestation and establish provenance for all released artifacts.

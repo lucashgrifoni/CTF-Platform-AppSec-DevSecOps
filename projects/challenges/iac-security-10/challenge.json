@@ -12,8 +12,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Configurar TLS mínimo",
-    "Evitar ciphers fracos"
+    "Configure minimum TLS",
+    "Avoid weak ciphers"
   ],
   "validationType": "static_analysis",
   "validator": {

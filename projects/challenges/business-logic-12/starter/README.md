@@ -1,13 +1,13 @@
 # Negative testing: abuse cases pack
 
-Objetivo: tratar **abuse** **cases** como cidadãos de primeira classe no **pack** de testes — **negative** **testing** automatizado (e não só documentado) para falhas esperadas, limites e fluxos maliciosos.
+Objective: treat **abuse** **cases** as first-class citizens in the test **pack** — automated **negative** **testing** (not just documented) for expected failures, limits, and malicious flows.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto alvo relacionado: `projects/lab-targets/abuse-case-pack-happy-only-lab-v1/` (cenário de leitura; o trabalho principal permanece no `starter/`).
+- Related target project: `projects/lab-targets/abuse-case-pack-happy-only-lab-v1/` (read-only scenario; the main work remains in `starter/`).
 
-## Evidência esperada
+## Expected evidence
 
-- Lista de **cases** de abuso mapeados a testes que devem falhar ou rejeitar.
-- Critérios mínimos de cobertura (ex.: pelo menos N **negative** paths por módulo crítico).
-- Integração na CI: o **pack** não pode passar só com happy path.
+- List of abuse **cases** mapped to tests that must fail or reject.
+- Minimum coverage criteria (e.g., at least N **negative** paths per critical module).
+- CI integration: the **pack** cannot pass with happy path alone.

@@ -6,11 +6,11 @@ import { argvAfterSubcommands } from "../commandUtils";
 import { createWriter } from "../output";
 
 export function registerTests(parent: Command) {
-  const tests = parent.command("tests").description("Testes de automatização do monorepo (Vitest)");
+  const tests = parent.command("tests").description("Monorepo automation tests (Vitest)");
 
   tests
     .command("run")
-    .description("node node_modules/vitest/vitest.mjs run [args...] (cwd=raiz do repo; sem shell)")
+    .description("node node_modules/vitest/vitest.mjs run [args...] (cwd=repo root; no shell)")
     .allowExcessArguments(true)
     .action(async function (this: Command) {
       const w = createWriter(this);

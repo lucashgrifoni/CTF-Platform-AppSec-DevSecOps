@@ -1,7 +1,7 @@
 {
   "id": "web-monolith-09",
   "projectId": "web-monolith-security",
-  "title": "Deserialização insegura / type confusion",
+  "title": "Insecure deserialization / type confusion",
   "category": "appsec",
   "difficulty": "advanced",
   "severity": "high",
@@ -12,8 +12,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Reconhecer padrões inseguros",
-    "Aplicar formatos seguros e validação"
+    "Recognize insecure patterns",
+    "Apply safe formats and validation"
   ],
   "validationType": "static_analysis",
   "validator": {

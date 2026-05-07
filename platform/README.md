@@ -1,7 +1,7 @@
 # Platform
 
-| Pacote | Nome npm | Função |
+| Package | npm Name | Role |
 |--------|-----------|--------|
-| `core/` | `@appsec/platform-core` | Orquestração do lab |
-| `validation-runtime/` | `@appsec/validation-runtime` | Execução de validadores de pacote |
-| `leaderboard-store/` | `@appsec/leaderboard-store` | Persistência do leaderboard local |
+| `core/` | `@appsec/platform-core` | Lab orchestration |
+| `validation-runtime/` | `@appsec/validation-runtime` | Package validator execution |
+| `leaderboard-store/` | `@appsec/leaderboard-store` | Local leaderboard persistence |

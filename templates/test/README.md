@@ -1,5 +1,5 @@
-# Template: teste executável (lab)
+# Template: executable test (lab)
 
-Define **como** um desafio ou política referencia testes automatizados **locais** (futuro).
+Defines **how** a challenge or policy references **local** automated tests (future).
 
-- `test.manifest.example.json` — metadados; a execução real será implementada no `validation-runtime` com sandbox documentado.
+- `test.manifest.example.json` — metadata; the actual execution will be implemented in `validation-runtime` with a documented sandbox.

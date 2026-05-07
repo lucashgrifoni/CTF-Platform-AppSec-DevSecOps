@@ -1,9 +1,9 @@
 'use strict';
-// Weak: no AI uso policy for SDLC
+// Weak: in the AI uso policy for SDLC
 const aiPolicyConfig = {
   policyDefined: false,
-  usoPolicyScope: null,            // no scope defined for AI uso
-  sdlcIntegrationCheckpoints: [],  // no SDLC gates
+  usoPolicyScope: null,            // in the scope defined for AI uso
+  sdlcIntegrationCheckpoints: [],  // in the SDLC gates
   approvedAiTools: [],
   prohibitedUseCases: [],
   reviewRequirementForAiOutput: false,

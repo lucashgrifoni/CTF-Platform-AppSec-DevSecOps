@@ -1,12 +1,12 @@
 # session-cookie-flags-lab-v1
 
-Exemplo mínimo de **Set-Cookie** intencionalmente fraco: valor de sessão emitido **sem** `HttpOnly`, **sem** `Secure` e **sem** `SameSite` adequados ao contexto — apenas para leitura e discussão em laboratório.
+Minimal example of **Set-Cookie** intentionally weak: value of the session issued **without** `HttpOnly`, **without** `Secure` and **without** `SameSite` appropriate to the context — only for reading and discussion in the lab.
 
-## Uso
+## Usage
 
-- Leitura de apoio ao desafio [`identity-session-01`](../../challenges/identity-session-01/).
-- A correção esperada está no `starter/` desse desafio.
+- Supporting reading for the challenge [`identity-session-01`](../../challenges/identity-session-01/).
+- The expected fix is in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakSetCookie.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakSetCookie.js` — intentionally weak pattern for lab discussion.

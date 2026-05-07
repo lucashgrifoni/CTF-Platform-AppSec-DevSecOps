@@ -1,12 +1,12 @@
 # per-user-quota-burst-lab-v1
 
-Exemplo de **limits** fracos: `tryConsumeUnitsUnsafe` confia no `clientWindowId` para particionar o contador **per user** — o cliente pode forjar uma nova janela e ignorar **quotas** reais. Não há modelo de **burst** (ex.: token bucket); um único pedido pode pedir muitas unidades de uma vez.
+Example of weak **limits**: `tryConsumeUnitsUnsafe` trusts the `clientWindowId` to partition the counter **per user** — the client can forge a new window and ignore the real **quotas**. There is no **burst** model (e.g., token bucket); a single request can ask for many units at once.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`business-logic-04`](../../challenges/business-logic-04/).
-- O trabalho principal permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`business-logic-04`](../../challenges/business-logic-04/).
+- The main work stays in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakQuota.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakQuota.js` — intentionally weak pattern for lab discussion.

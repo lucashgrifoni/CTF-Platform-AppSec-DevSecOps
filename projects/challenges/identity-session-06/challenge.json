@@ -1,7 +1,7 @@
 {
   "id": "identity-session-06",
   "projectId": "identity-and-session-basics",
-  "title": "MFA: enforcement e fallback seguro",
+  "title": "MFA: enforcement and secure fallback",
   "category": "iam",
   "difficulty": "medium",
   "severity": "high",
@@ -12,8 +12,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Definir enforcement",
-    "Evitar bypass por recovery fraco"
+    "Define enforcement",
+    "Avoid bypass via weak recovery"
   ],
   "validationType": "static_analysis",
   "validator": {

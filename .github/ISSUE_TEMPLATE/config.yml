@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Vulnerabilidade de segurança
+  - name: Security vulnerability
     url: https://github.com/lucashgrifoni/ctf-platform-appsec-devsecops/security/advisories/new
-    about: NÃO abra issues públicas para vulnerabilidades. Use GitHub Security Advisories. Detalhes em SECURITY.md.
-  - name: Dúvidas e discussão
+    about: DO NOT open public issues for vulnerabilities. Use GitHub Security Advisories. Details in SECURITY.md.
+  - name: Questions and discussion
     url: https://github.com/lucashgrifoni/ctf-platform-appsec-devsecops/discussions
-    about: Para perguntas abertas, ideias e discussão use Discussions (não Issues).
+    about: For open-ended questions, ideas, and discussion use Discussions (not Issues).

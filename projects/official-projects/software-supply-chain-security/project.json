@@ -1,7 +1,7 @@
 {
   "id": "software-supply-chain-security",
   "title": "Software Supply Chain Security",
-  "description": "Supply chain: dependências, lockfiles, SBOM, assinatura, provenance, registries, typosquatting e trust.",
+  "description": "Supply chain: dependencies, lockfiles, SBOM, signing, provenance, registries, typosquatting and trust.",
   "challengeIds": [
     "supply-chain-01",
     "supply-chain-02",

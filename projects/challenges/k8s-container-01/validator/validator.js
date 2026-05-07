@@ -9,8 +9,8 @@ function validate(workspacePath) {
   } catch {
     return {
       ok: false,
-      findings: [{ code: "missing-file", message: `Arquivo ausente no workspace: ${target}`, severity: "high" }],
-      evidenceHints: ["Inicie o challenge para copiar o starter para o workspace."],
+      findings: [{ code: "missing-file", message: `File missing in workspace: ${target}`, severity: "high" }],
+      evidenceHints: ["Start the challenge to copy the starter into the workspace."],
     };
   }
 
@@ -19,14 +19,14 @@ function validate(workspacePath) {
   const hasNoPrivEsc = /allowPrivilegeEscalation:\s*false/i.test(raw);
   const hasNotPriv = /privileged:\s*false/i.test(raw);
 
-  if (!hasRunAsNonRoot) findings.push({ code: "missing-runAsNonRoot", message: "Esperado runAsNonRoot: true.", severity: "high" });
-  if (!hasNoPrivEsc) findings.push({ code: "missing-allowPrivilegeEscalation", message: "Esperado allowPrivilegeEscalation: false.", severity: "high" });
-  if (!hasNotPriv) findings.push({ code: "missing-privileged-false", message: "Esperado privileged: false.", severity: "high" });
+  if (!hasRunAsNonRoot) findings.push({ code: "missing-runAsNonRoot", message: "Expected runAsNonRoot: true.", severity: "high" });
+  if (!hasNoPrivEsc) findings.push({ code: "missing-allowPrivilegeEscalation", message: "Expected allowPrivilegeEscalation: false.", severity: "high" });
+  if (!hasNotPriv) findings.push({ code: "missing-privileged-false", message: "Expected privileged: false.", severity: "high" });
 
   return {
     ok: findings.length === 0,
     findings,
-    evidenceHints: ["Aplique o baseline de securityContext (non-root, sem privilege escalation, não-privileged)."],
+    evidenceHints: ["Apply the securityContext baseline (non-root, no privilege escalation, not privileged)."],
   };
 }
 

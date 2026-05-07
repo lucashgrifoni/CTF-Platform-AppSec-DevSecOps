@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Adicionar correlation ids",
-    "Evitar dados sensíveis"
+    "Add correlation ids",
+    "Avoid sensitive data"
   ],
   "validationType": "static_analysis",
   "validator": {

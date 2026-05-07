@@ -1,14 +1,14 @@
 # unsafe-upload-filename-lab-v1
 
-Exemplo mínimo de **upload inseguro**: o destino de armazenamento incorpora o **nome de ficheiro** enviado pelo cliente **sem** normalização de caminho, **sem** allowlist de extensão e **sem** validação de tipo real (magic bytes).
+Minimal example of **insecure upload**: the storage target embeds the **filename** sent by the client **without** path normalization, **without** extension allowlist and **without** real type validation (magic bytes).
 
-Este código **não** escreve no disco; apenas devolve o caminho planeado para discussão.
+This code **does not** write to disk; only returns the planned path for discussion.
 
-## Uso
+## Usage
 
-- Leitura de apoio ao desafio [`web-monolith-06`](../../challenges/web-monolith-06/).
-- A correção esperada está no `starter/` desse desafio.
+- Supporting reading for the challenge [`web-monolith-06`](../../challenges/web-monolith-06/).
+- The expected fix is in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/unsafeUploadPath.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/unsafeUploadPath.js` — intentionally weak pattern for lab discussion.

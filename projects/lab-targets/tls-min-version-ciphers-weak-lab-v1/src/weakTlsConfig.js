@@ -1,5 +1,5 @@
 /**
- * Lab-only: TLS config sem min version e com ciphers fracos habilitados (educational).
+ * Lab-only: TLS config without min version and with ciphers weak habilitados (educational).
  * Contrast with iac-security-10: enforce minProtocolVersion TLSv1.2+, remove weak ciphers.
  */
 

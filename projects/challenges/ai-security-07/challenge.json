@@ -1,7 +1,7 @@
 {
   "id": "ai-security-07",
   "projectId": "ai-assisted-security-review-and-remediation",
-  "title": "Model output: injection e sanitização",
+  "title": "Model output: injection and sanitization",
   "category": "appsec",
   "difficulty": "advanced",
   "severity": "critical",
@@ -12,8 +12,8 @@
     "secure-coding"
   ],
   "learningObjectives": [
-    "Modelar prompt injection",
-    "Aplicar mitigação e validação"
+    "Model prompt injection",
+    "Apply mitigation and validation"
   ],
   "validationType": "static_analysis",
   "validator": {

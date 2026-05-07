@@ -1,6 +1,6 @@
 # sbom-generation-baseline-weak-lab-v1
 
-Weak SBOM generation baseline: no Software Bill of Materials produced or verified.
+Weak SBOM generation baseline: in the Software Bill of Materials produced or verified.
 
 ## What is weak
 - No SBOM generation in CI pipeline

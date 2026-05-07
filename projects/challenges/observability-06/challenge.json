@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Evitar alterações silenciosas",
-    "Definir retenção e integridade"
+    "Avoid silent changes",
+    "Define retention and integrity"
   ],
   "validationType": "static_analysis",
   "validator": {

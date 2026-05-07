@@ -1,7 +1,7 @@
 {
   "id": "supply-chain-01",
   "projectId": "software-supply-chain-security",
-  "title": "Lockfile hygiene e updates seguros",
+  "title": "Lockfile hygiene and secure updates",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "medium",
@@ -12,8 +12,8 @@
     "secure-coding"
   ],
   "learningObjectives": [
-    "Entender lockfiles",
-    "Aplicar updates com validação"
+    "Understand lockfiles",
+    "Apply updates with validation"
   ],
   "validationType": "static_analysis",
   "validator": {

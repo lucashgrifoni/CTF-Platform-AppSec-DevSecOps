@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "id": "audit-logging-critical-events-weak-lab-v1",
-  "title": "Audit logging: eventos críticos ausentes (referência fraca)",
-  "description": "Referência educativa para observability-02: sistema sem audit logging para eventos críticos — login, privilege escalation, data export e admin actions não são registados. Mitigação: definir catálogo de eventos críticos, logging estruturado com actor/action/resource/outcome.",
+  "id": "audit-logging-criticall-events-weak-lab-v1",
+  "title": "Audit logging: events criticall missings (weak reference)",
+  "description": "Educational reference for observability-02: system without audit logging for events criticall — login, privilege escalation, data export and admin actions not are logged. Mitigation: definir catalog of events criticall, logging structured with actor/action/resource/outcome.",
   "linkedChallengeIds": ["observability-02"]
 }

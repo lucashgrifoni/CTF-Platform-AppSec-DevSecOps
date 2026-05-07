@@ -12,8 +12,8 @@
     "supply-chain"
   ],
   "learningObjectives": [
-    "Evitar secrets em state",
-    "Aplicar data sources e vault patterns"
+    "Avoid secrets in state",
+    "Apply data sources and vault patterns"
   ],
   "validationType": "static_analysis",
   "validator": {

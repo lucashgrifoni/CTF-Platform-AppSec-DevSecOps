@@ -9,14 +9,14 @@ function validateSubmission({ bundle }) {
   if (!hasAny(bundle.evidence, ["dependency", "scan", "cve", "pipeline"])) {
     findings.push({
       code: "missing-evidence-topic",
-      message: "Evidência deve mencionar dependency scan e risco de CVE no pipeline.",
+      message: "Evidence must mention dependency scan and CVE risk in the pipeline.",
       severity: "medium",
     });
   }
   if (!hasAny(bundle.remediationProposal, ["gate", "threshold", "ci", "policy"])) {
     findings.push({
       code: "remediation-not-aligned",
-      message: "Remediação deve propor gate no CI com threshold e policy explícita.",
+      message: "Remediation must propose a CI gate with an explicit threshold and policy.",
       severity: "high",
     });
   }

@@ -36,7 +36,7 @@ function validateReferencedManifests(
     if (!fs.existsSync(manifestPath)) {
       issues.push({
         code: "lab-target-missing-manifest",
-        message: `labTargetProjectId "${targetId}" referenciado por desafios mas manifest ausente: ${rel(repoRoot, manifestPath)}`,
+        message: `labTargetProjectId "${targetId}" referenced by challenges but manifest missing: ${rel(repoRoot, manifestPath)}`,
       });
       continue;
     }
@@ -46,7 +46,7 @@ function validateReferencedManifests(
     } catch {
       issues.push({
         code: "lab-target-manifest-unreadable",
-        message: `manifest ilegível: ${rel(repoRoot, manifestPath)}`,
+        message: `manifest unreadable: ${rel(repoRoot, manifestPath)}`,
       });
       continue;
     }
@@ -58,7 +58,7 @@ function validateReferencedManifests(
         .join("; ");
       issues.push({
         code: "lab-target-manifest-invalid",
-        message: `manifest inválido (${rel(repoRoot, manifestPath)}): ${detail}`,
+        message: `invalid manifest (${rel(repoRoot, manifestPath)}): ${detail}`,
       });
       continue;
     }
@@ -66,14 +66,14 @@ function validateReferencedManifests(
     if (m.id !== targetId) {
       issues.push({
         code: "lab-target-id-folder-mismatch",
-        message: `Pasta ${targetId} mas manifest.id="${m.id}" (${rel(repoRoot, manifestPath)})`,
+        message: `Folder ${targetId} but manifest.id="${m.id}" (${rel(repoRoot, manifestPath)})`,
       });
     }
     for (const cid of challengeIds) {
       if (!m.linkedChallengeIds.includes(cid)) {
         issues.push({
           code: "lab-target-backlink-missing",
-          message: `Desafio ${cid} referencia ${targetId} mas manifest.linkedChallengeIds não inclui ${cid}.`,
+          message: `Challenge ${cid} references ${targetId} but manifest.linkedChallengeIds does not include ${cid}.`,
         });
       }
     }
@@ -105,14 +105,14 @@ function validateOrphanManifests(
       if (!ch) {
         issues.push({
           code: "lab-target-unknown-challenge",
-          message: `manifest ${m.id} referencia desafio inexistente na matriz: ${cid}`,
+          message: `manifest ${m.id} references challenge not present in matrix: ${cid}`,
         });
         continue;
       }
       if (ch.labTargetProjectId !== m.id) {
         issues.push({
           code: "lab-target-forwardlink-missing",
-          message: `Desafio ${cid} está em linkedChallengeIds de ${m.id} mas não declara labTargetProjectId="${m.id}" (actual: ${ch.labTargetProjectId ?? "undefined"}).`,
+          message: `Challenge ${cid} is in linkedChallengeIds of ${m.id} but does not declare labTargetProjectId="${m.id}" (actual: ${ch.labTargetProjectId ?? "undefined"}).`,
         });
       }
     }
@@ -120,8 +120,8 @@ function validateOrphanManifests(
 }
 
 /**
- * Verifica consistência entre matriz, `challenge.json` e `projects/lab-targets/<id>/manifest.json`.
- * Chamado por `quality-check` após integridade da matriz.
+ * Verifies consistency between matrix, `challenge.json`, and `projects/lab-targets/<id>/manifest.json`.
+ * Called by `quality-check` after matrix integrity is verified.
  */
 export function collectLabTargetConsistencyIssues(
   matrix: MasterChallengeMatrix,
@@ -135,7 +135,7 @@ export function collectLabTargetConsistencyIssues(
     if (byTarget.size > 0) {
       issues.push({
         code: "lab-targets-dir-missing",
-        message: `Diretório projects/lab-targets ausente mas a matriz referencia labTargetProjectId.`,
+        message: `Directory projects/lab-targets missing but matrix references labTargetProjectId.`,
       });
     }
     return issues;

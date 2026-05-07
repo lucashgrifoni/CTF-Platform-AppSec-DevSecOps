@@ -1,52 +1,52 @@
 # Release readiness checklist
 
-Checklist a verificar antes de cada release (tag + GitHub Release).
+Checklist to verify before each release (tag + GitHub Release).
 
-## Gates automáticos (obrigatórios)
+## Automated gates (required)
 
-- [ ] `npm run validate-catalog` passa sem erros
-- [ ] `npm run quality:check` passa sem erros
-- [ ] `npm run typecheck` passa sem erros
-- [ ] `npm run test` — 97 testes em 27 ficheiros passam (0 falhas)
-- [ ] `npm run format:check` passa sem erros
-- [ ] `npm run ci:check` completo passa (equivale a todos os itens acima em sequência)
-- [ ] `npm run test:e2e` — 9 testes Playwright passam (ou `npm run ci:full` para ci:check + e2e)
-- [ ] `gitpage/`: `npm run test` (43 testes) + `npm run build:gh` passam sem erros
+- [ ] `npm run validate-catalog` passes without errors
+- [ ] `npm run quality:check` passes without errors
+- [ ] `npm run typecheck` passes without errors
+- [ ] `npm run test` — 97 tests across 27 files pass (0 failures)
+- [ ] `npm run format:check` passes without errors
+- [ ] Full `npm run ci:check` passes (equivalent to all of the above run in sequence)
+- [ ] `npm run test:e2e` — 9 Playwright tests pass (or `npm run ci:full` for ci:check + e2e)
+- [ ] `gitpage/`: `npm run test` (43 tests) + `npm run build:gh` pass without errors
 
-## Conteúdo e catálogo
+## Content and catalog
 
-- [ ] 120 desafios em estado `published` no catálogo
-- [ ] `master-challenge-matrix.json` atualizado (`generatedAt`, `version`)
-- [ ] `policyPackIds` corretos nos 36 desafios afetados (iac-security, cicd-security, k8s-container)
-- [ ] Lab targets 100% linkados (`labTargetProjectId` em todos os challenge.json)
+- [ ] 120 challenges in `published` state in the catalog
+- [ ] `master-challenge-matrix.json` updated (`generatedAt`, `version`)
+- [ ] Correct `policyPackIds` on the 36 affected challenges (iac-security, cicd-security, k8s-container)
+- [ ] Lab targets 100% linked (`labTargetProjectId` in every challenge.json)
 
-## Documentação
+## Documentation
 
-- [ ] `CHANGELOG.md` atualizado com a nova versão e itens relevantes
-- [ ] `README.md` reflete o estado atual
-- [ ] `docs/ROADMAP.md` com itens concluídos marcados `[x]`
-- [ ] `docs/OFFICIAL_CATALOG_DISTRIBUTION.md` lista todos os 10 projectos
-- [ ] Docs afetados por mudanças de comportamento actualizados
+- [ ] `CHANGELOG.md` updated with the new version and relevant items
+- [ ] `README.md` reflects the current state
+- [ ] `docs/ROADMAP.md` with completed items marked `[x]`
+- [ ] `docs/OFFICIAL_CATALOG_DISTRIBUTION.md` lists all 10 projects
+- [ ] Docs affected by behavior changes are updated
 
-## Segurança e higiene
+## Security and hygiene
 
-- [ ] Sem secrets ou credenciais no código ou histórico
-- [ ] Sem ficheiros `.cursor`, `.env`, logs ou artefactos locais commitados
-- [ ] Dependências vulneráveis críticas resolvidas (verificar `npm audit` raiz e `gitpage/`)
-- [ ] Workflows CI/CD corretos (github-ci-cd, security-ci-cd, deploy-github-pages — este último
-      constrói `gitpage/` com `build:gh` e publica `gitpage/dist`)
-- [ ] Contrato de Node coerente: `engines.node >= 22` em `package.json` raiz e `gitpage/`,
-      badge README, `NODE_VERSION: "22"` nos workflows e `doctor` com mínimo 22
+- [ ] No secrets or credentials in code or history
+- [ ] No `.cursor`, `.env`, log, or local artifact files committed
+- [ ] Critical vulnerable dependencies resolved (check `npm audit` at root and `gitpage/`)
+- [ ] Correct CI/CD workflows (github-ci-cd, security-ci-cd, deploy-github-pages — the latter
+      builds `gitpage/` with `build:gh` and publishes `gitpage/dist`)
+- [ ] Consistent Node contract: `engines.node >= 22` in root `package.json` and `gitpage/`,
+      README badge, `NODE_VERSION: "22"` in workflows, and `doctor` with minimum 22
 
 ## Git
 
-- [ ] Branch `main` actualizado e limpo
-- [ ] Tag semântica criada (ex.: `v3.1.1`)
-- [ ] GitHub Release criado com notas de versão
-- [ ] `CHANGELOG.md` tem entrada para a versão tagada
+- [ ] `main` branch updated and clean
+- [ ] Semantic tag created (e.g., `v3.1.1`)
+- [ ] GitHub Release created with release notes
+- [ ] `CHANGELOG.md` has an entry for the tagged version
 
-## Após release
+## After release
 
-- [ ] CI/CD verde no GitHub Actions
-- [ ] GitHub Pages publicado (se aplicável)
-- [ ] Versão em `package.json` raiz actualizada
+- [ ] CI/CD green on GitHub Actions
+- [ ] GitHub Pages published (if applicable)
+- [ ] Version in root `package.json` updated

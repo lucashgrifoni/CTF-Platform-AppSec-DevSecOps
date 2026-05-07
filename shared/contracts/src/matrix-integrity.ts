@@ -6,7 +6,7 @@ export type MatrixIntegrityResult =
   | { ok: false; errors: string[] };
 
 /**
- * Validação determinística: Zod + invariantes de integridade referencial.
+ * Deterministic validation: Zod + referential integrity invariants.
  */
 export function checkMasterMatrixIntegrity(raw: unknown): MatrixIntegrityResult {
   let data: MasterChallengeMatrixParsed;
@@ -23,7 +23,7 @@ export function checkMasterMatrixIntegrity(raw: unknown): MatrixIntegrityResult 
   const ids = new Set<string>();
 
   for (const c of data.challenges) {
-    if (ids.has(c.id)) errors.push(`challenge id duplicado: ${c.id}`);
+    if (ids.has(c.id)) errors.push(`duplicate challenge id: ${c.id}`);
     ids.add(c.id);
   }
 
@@ -31,14 +31,14 @@ export function checkMasterMatrixIntegrity(raw: unknown): MatrixIntegrityResult 
 
   for (const c of data.challenges) {
     if (!projectIds.has(c.projectId)) {
-      errors.push(`challenge "${c.id}" referencia projectId desconhecido: ${c.projectId}`);
+      errors.push(`challenge "${c.id}" references unknown projectId: ${c.projectId}`);
     }
   }
 
   for (const p of data.projects) {
     for (const cid of p.challengeIds) {
       if (!ids.has(cid)) {
-        errors.push(`project "${p.id}" lista challengeId inexistente: ${cid}`);
+        errors.push(`project "${p.id}" lists nonexistent challengeId: ${cid}`);
       }
     }
   }

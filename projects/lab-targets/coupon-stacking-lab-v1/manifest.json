@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "coupon-stacking-lab-v1",
-  "title": "Cupons: empilhamento sem tecto nem exclusividade mútua",
-  "description": "Referência educativa para business-logic-02: o servidor soma descontos de vários códigos válidos sem limite global, sem grupos exclusivos e sem validação de política de negócio — permitindo coupon stacking que esvazia margem ou preço. Laboratório local (números em memória).",
+  "title": "Cupons: stacking without tecto or exclusividade mutua",
+  "description": "Educational reference for business-logic-02: the server sums discounts of varios codes valids without limit global, without groups exclusivos and without validation of policy of negocio — allowing coupon stacking that esvazia margem or price. Lab local (numbers in memory).",
   "linkedChallengeIds": ["business-logic-02"]
 }

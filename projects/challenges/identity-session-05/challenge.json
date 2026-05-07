@@ -1,7 +1,7 @@
 {
   "id": "identity-session-05",
   "projectId": "identity-and-session-basics",
-  "title": "CSRF + sessão: double submit vs tokens",
+  "title": "CSRF + session: double submit vs tokens",
   "category": "iam",
   "difficulty": "easy",
   "severity": "medium",
@@ -12,8 +12,8 @@
     "secure-coding"
   ],
   "learningObjectives": [
-    "Escolher estratégia",
-    "Aplicar validação robusta"
+    "Choose strategy",
+    "Apply robust validation"
   ],
   "validationType": "static_analysis",
   "validator": {

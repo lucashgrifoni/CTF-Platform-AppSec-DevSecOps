@@ -1,11 +1,11 @@
 'use strict';
-// Weak: lockfile hygiene not enforced — updates seguros missing
+// Weak: lockfile hygiene not enforced — secure updates missing
 const lockfileConfig = {
   lockfileCommitted: false,
   lockfileVersion: null,
   deterministicInstall: false,
   frozenLockfile: false,
-  updatesSeguroPolicy: null,       // no safe updates policy
+  updatesSecurePolicy: null,       // in the safe updates policy
   auditOnInstall: false,
   allowLooseDependencies: true,    // ^ and ~ ranges without pinning
 };

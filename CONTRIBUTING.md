@@ -1,45 +1,45 @@
-# Contribuir
+# Contributing
 
-Obrigado por considerar contribuir. Este projeto é **lab-only** e **defensivo**; contribuições devem respeitar [docs/SECURITY_GUARDRAILS.md](docs/SECURITY_GUARDRAILS.md) e [SECURITY.md](./SECURITY.md).
+Thanks for considering a contribution. This project is **lab-only** and **defensive**; contributions must follow [docs/SECURITY_GUARDRAILS.md](docs/SECURITY_GUARDRAILS.md) and [SECURITY.md](./SECURITY.md).
 
-## Antes de começar
+## Before you start
 
-1. Leia [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) e [docs/MODULE_BOUNDARIES.md](docs/MODULE_BOUNDARIES.md).
-2. Use [docs/MAINTAINER_GUIDE.md](docs/MAINTAINER_GUIDE.md) para adicionar desafios ou alterar o catálogo.
-3. Consulte [docs/CROSS_PLATFORM_CONTRIBUTOR_CHECKLIST.md](docs/CROSS_PLATFORM_CONTRIBUTOR_CHECKLIST.md) para fluxo operacional em Windows/Linux/macOS.
-4. Execute `npm run ci:check` antes de abrir PR.
+1. Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/MODULE_BOUNDARIES.md](docs/MODULE_BOUNDARIES.md).
+2. Use [docs/MAINTAINER_GUIDE.md](docs/MAINTAINER_GUIDE.md) when adding challenges or changing the catalog.
+3. Check [docs/CROSS_PLATFORM_CONTRIBUTOR_CHECKLIST.md](docs/CROSS_PLATFORM_CONTRIBUTOR_CHECKLIST.md) for the operational flow on Windows/Linux/macOS.
+4. Run `npm run ci:check` before opening a PR.
 
-## Fluxo sugerido
+## Suggested flow
 
-1. Fork / branch a partir do estado atual do repositório.
-2. Alterações pequenas e focadas (uma capacidade ou um desafio por PR, quando possível).
-3. Atualize [CHANGELOG.md](./CHANGELOG.md) para mudanças visíveis ao utilizador ou mantenedor.
-4. Documentação: se mudar fluxo CLI/UI/catálogo, atualize os guias em `docs/` correspondentes.
+1. Fork / branch from the current state of the repository.
+2. Small and focused changes (one capability or one challenge per PR when possible).
+3. Update [CHANGELOG.md](./CHANGELOG.md) for changes visible to users or maintainers.
+4. Documentation: if you change the CLI/UI/catalog flow, update the corresponding guides under `docs/`.
 
-## Guardrails automáticos (obrigatório em PR)
+## Automated guardrails (mandatory in PRs)
 
-- `npm run validate-catalog` — integridade da matriz (`checkMasterMatrixIntegrity`), pastas `projects/challenges/<id>` e `challenge.json` por package (Zod `ChallengeManifestInputSchema`)
-- `npm run quality:check` — valida estrutura de projeto, limites arquiteturais básicos, consistência matrix/packages/docs
-- `npm run typecheck` — contrato de tipos
-- `npm run test` — regressão funcional
-- `npm run format:check` — consistência de formatação
-- `npm run test:e2e` — E2E da UI localhost (Playwright; requer `npm run test:e2e:install` na primeira vez). O CI executa estes testes no job `e2e-ui-localhost` (não faz parte de `ci:check` local para manter o ciclo rápido).
+- `npm run validate-catalog` — matrix integrity (`checkMasterMatrixIntegrity`), `projects/challenges/<id>` folders and `challenge.json` per package (Zod `ChallengeManifestInputSchema`)
+- `npm run quality:check` — validates project structure, basic architectural boundaries, matrix/packages/docs consistency
+- `npm run typecheck` — type contract
+- `npm run test` — functional regression
+- `npm run format:check` — formatting consistency
+- `npm run test:e2e` — E2E for the localhost UI (Playwright; requires `npm run test:e2e:install` the first time). CI runs these tests in the `e2e-ui-localhost` job (not part of the local `ci:check` to keep the loop fast).
 
-Atalho recomendado: `npm run ci:check`
+Recommended shortcut: `npm run ci:check`
 
-## Regras para evolução segura
+## Rules for safe evolution
 
-- Source of truth do catálogo: `projects/catalog/master-challenge-matrix.json`
-- `challenge.json` de cada package deve refletir o manifest correspondente no matrix.
-- Evite acoplamento de `platform/core` com `ui`/`cli`.
-- Mudanças em comportamento de CLI/UI exigem atualização de docs no mesmo PR.
+- Source of truth for the catalog: `projects/catalog/master-challenge-matrix.json`
+- Each package's `challenge.json` must reflect the corresponding manifest in the matrix.
+- Avoid coupling `platform/core` with `ui`/`cli`.
+- Behavior changes in CLI/UI require a docs update in the same PR.
 
-## Estilo de código
+## Code style
 
-- TypeScript estrito onde aplicável.
-- Sem segredos, URLs de produção ou instruções ofensivas em exemplos.
-- Comentários só quando clarificam decisão não óbvia.
+- Strict TypeScript where applicable.
+- No secrets, production URLs, or offensive instructions in examples.
+- Comments only when they clarify a non-obvious decision.
 
-## Conduta
+## Conduct
 
-Veja [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
+See [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).

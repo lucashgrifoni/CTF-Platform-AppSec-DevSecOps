@@ -1,13 +1,13 @@
-# Cloud logging: habilitar audit logs
+# Cloud logging: enable audit logs
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto relacionado: `projects/lab-targets/cloud-audit-logging-disabled-weak-lab-v1/` (cenário sem **audit** **logs**; a **remediação** fica neste pacote).
+- Related project: `projects/lab-targets/cloud-audit-logging-disabled-weak-lab-v1/` (scenario without **audit** **logs**; the **remediation** stays in this package).
 
-Objetivo: reforçar prática defensiva deste desafio de forma local e reproduzível.
+Objective: reinforce the defensive practice for this challenge locally and reproducibly.
 
-## Evidência esperada
+## Expected evidence
 
-- Descrição objetiva do cenário e do risco (**cloud** **logging**; **habilitar** trilhas **audit**; uso de **logs** sem PII em excesso).
-- Proposta de **remediação** concreta e verificável (**mitigação**; **validate** cobertura de eventos).
-- Estratégia de **hardening** com teste de regressão; políticas **deny** onde faltar sink protegido ou retenção mínima.
+- Objective description of the scenario and the risk (**cloud** **logging**; **enable** **audit** trails; use of **logs** without excessive PII).
+- Concrete and verifiable **remediation** proposal (**mitigation**; **validate** event coverage).
+- **Hardening** strategy with regression test; **deny** policies where a protected sink or minimum retention is missing.

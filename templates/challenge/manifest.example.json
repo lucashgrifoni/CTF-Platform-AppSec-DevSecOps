@@ -1,7 +1,7 @@
 {
   "id": "challenge-id-kebab-case",
   "projectId": "project-id-kebab-case",
-  "title": "Título curto (defensivo)",
+  "title": "Short title (defensive)",
   "difficulty": "easy",
   "severity": "medium",
   "tags": ["appsec", "lab-only"],

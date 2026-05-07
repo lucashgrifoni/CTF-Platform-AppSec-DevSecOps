@@ -5,7 +5,7 @@ Weak prompt hygiene: secrets and PII sent to LLM without sanitization, causing l
 ## What is weak
 - Secrets injected directly into prompt context
 - No leakage prevention before sending to AI provider
-- Evitar this pattern: credentials, tokens, PII in prompt
+- Avoid this pattern: credentials, tokens, PII in prompt
 
 ## Objective
 Apply prompt hygiene controls: sanitize secrets and sensitive data before LLM calls.

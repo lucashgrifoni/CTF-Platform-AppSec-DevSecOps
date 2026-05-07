@@ -66,7 +66,7 @@ function parseTagFilter(query: Request["query"]): string[] | undefined {
 async function requireProfile(res: Response) {
   const profile = await getActiveProfile();
   if (!profile) {
-    res.status(401).json({ error: 'Nenhum perfil ativo. Use a CLI: ctf profile set "Nome"' });
+    res.status(401).json({ error: 'No active profile. Use the CLI: ctf profile set "Name"' });
     return null;
   }
   return profile;
@@ -78,7 +78,7 @@ function requireUiMutationToken(req: Request, res: Response): boolean {
   const provided = req.header("x-appsec-ui-token");
   if (provided && provided === expected) return true;
   res.status(403).json({
-    error: "Token inválido para ação mutável local. Defina header x-appsec-ui-token ou desative APPSEC_CTF_UI_TOKEN.",
+    error: "Invalid token for local mutating action. Set the x-appsec-ui-token header or disable APPSEC_CTF_UI_TOKEN.",
   });
   return false;
 }
@@ -88,7 +88,7 @@ async function ensureBootstrapped() {
     await bootstrapLab();
   } catch (e: unknown) {
     // eslint-disable-next-line no-console
-    console.warn("bootstrapLab falhou/foi parcialmente executado:", e instanceof Error ? e.message : String(e));
+    console.warn("bootstrapLab failed/partially executed:", e instanceof Error ? e.message : String(e));
   }
 }
 
@@ -97,14 +97,14 @@ async function main() {
 
   const port = Number(process.env.PORT ?? "3000");
   const app = express();
-  // Origem do browser deve coincidir com a porta efectiva (default 3000 ou E2E/PORT alternativo).
+  // The browser origin must match the effective port (default 3000 or alternate E2E/PORT).
   const allowedOrigins = new Set([`http://127.0.0.1:${port}`, `http://localhost:${port}`]);
   app.use(
     cors({
       origin(origin, cb) {
-        // Permite chamadas sem Origin (curl/CLI) e browser local explícito.
+        // Allow calls without Origin (curl/CLI) and explicit local browser.
         if (!origin || allowedOrigins.has(origin)) return cb(null, true);
-        return cb(new Error("Origin não permitido para esta UI local."), false);
+        return cb(new Error("Origin not allowed for this local UI."), false);
       },
     }),
   );
@@ -173,7 +173,7 @@ async function main() {
   app.get("/api/challenges/:challengeId", async (req: Request, res: Response) => {
     const challengeId = resolveSingleParam(req.params.challengeId);
     const detail = await queryChallengeShow(challengeId);
-    if (!detail) return res.status(404).json({ error: `Challenge não encontrado: ${challengeId}` });
+    if (!detail) return res.status(404).json({ error: `Challenge not found: ${challengeId}` });
     return res.json(detail);
   });
 
@@ -221,12 +221,12 @@ async function main() {
   app.post("/api/workshop/export", async (req: Request, res: Response) => {
     if (!requireUiMutationToken(req, res)) return;
     const outPath = asString(req.body?.outPath);
-    if (!outPath) return res.status(400).json({ error: "body.outPath é obrigatório." });
+    if (!outPath) return res.status(400).json({ error: "body.outPath is required." });
     const ex = await workshopExport({ outPath });
     res.json({ ok: true, exportedAt: ex.exportedAt, outPath });
   });
 
-  // Workshop por projecto — checkpoints sequenciais
+  // Per-project workshop - sequential checkpoints
   app.get("/api/workshop/project/sessions", async (_req: Request, res: Response) => {
     const profile = await requireProfile(res);
     if (!profile) return;
@@ -243,7 +243,7 @@ async function main() {
       projectId,
     });
     if (!session)
-      return res.status(404).json({ error: "Sessão de projecto não encontrada. Inicie com a CLI: ctf workshop start <projectId>" });
+      return res.status(404).json({ error: "Project session not found. Start with the CLI: ctf workshop start <projectId>" });
     const total = session.checkpoints.length;
     const position = completed ? total : session.currentIndex + 1;
     return res.json({
@@ -259,7 +259,7 @@ async function main() {
     if (!profile) return;
     const challengeId = resolveSingleParam(req.params.challengeId);
     const state = await getWorkshopState({ profileId: profile.profileId, challengeId });
-    if (!state) return res.status(404).json({ error: "Desafio não iniciado para este perfil." });
+    if (!state) return res.status(404).json({ error: "Challenge not started for this profile." });
     return res.json({ state, session: workshopSessionFromProgress(state) });
   });
 
@@ -284,7 +284,7 @@ async function main() {
   app.post("/api/submission/validate", async (req: Request, res: Response) => {
     if (!requireUiMutationToken(req, res)) return;
     const bundlePath = asString(req.body?.bundlePath);
-    if (!bundlePath) return res.status(400).json({ error: "body.bundlePath é obrigatório." });
+    if (!bundlePath) return res.status(400).json({ error: "body.bundlePath is required." });
     const out = await validateSubmissionBundle({ bundlePath });
     return res.json(out);
   });
@@ -292,7 +292,7 @@ async function main() {
   app.post("/api/submission/score", async (req: Request, res: Response) => {
     if (!requireUiMutationToken(req, res)) return;
     const bundlePath = asString(req.body?.bundlePath);
-    if (!bundlePath) return res.status(400).json({ error: "body.bundlePath é obrigatório." });
+    if (!bundlePath) return res.status(400).json({ error: "body.bundlePath is required." });
     const out = await scoreSubmissionBundle({ bundlePath });
     return res.json(out);
   });
@@ -330,7 +330,7 @@ async function main() {
     if (!profile) return;
     const challengeId = resolveSingleParam(req.params.challengeId);
     const evidenceBundlePath = asString(req.body?.evidenceBundlePath);
-    if (!evidenceBundlePath) return res.status(400).json({ error: "body.evidenceBundlePath é obrigatório." });
+    if (!evidenceBundlePath) return res.status(400).json({ error: "body.evidenceBundlePath is required." });
     try {
       const result = await submitEvidence({ profileId: profile.profileId, challengeId, evidenceBundlePath });
       return res.json({ ok: true, points: result.points, leaderboardVersion: result.leaderboard.version });
@@ -370,7 +370,7 @@ async function main() {
   app.post("/api/profiles", async (req: Request, res: Response) => {
     if (!requireUiMutationToken(req, res)) return;
     const displayName = asString(req.body?.displayName);
-    if (!displayName) return res.status(400).json({ error: "body.displayName é obrigatório." });
+    if (!displayName) return res.status(400).json({ error: "body.displayName is required." });
     try {
       const profile = await createOrActivateProfile({ displayName });
       return res.status(201).json({ ok: true, profile });
@@ -380,7 +380,7 @@ async function main() {
   });
 
   app.all("/api/*", (req: Request, res: Response) => {
-    res.status(404).json({ error: `Rota da API não encontrada: ${req.method} ${req.path}` });
+    res.status(404).json({ error: `API route not found: ${req.method} ${req.path}` });
   });
 
   app.get("*", (_req: Request, res: Response) => {
@@ -389,7 +389,7 @@ async function main() {
 
   app.listen(port, host, () => {
     // eslint-disable-next-line no-console
-    console.log(`UI local em http://${host}:${port} (localhost apenas).`);
+    console.log(`Local UI at http://${host}:${port} (localhost only).`);
   });
 }
 

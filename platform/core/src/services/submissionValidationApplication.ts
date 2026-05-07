@@ -15,12 +15,12 @@ export type FullSubmissionValidationOutcome =
 
 function summarizeFailure(result: ValidationResult): string {
   const first = result.feedback[0];
-  if (!first) return "Validação falhou em uma ou mais camadas.";
-  return `Validação falhou (${first.phase}:${first.code}) - ${first.message}`;
+  if (!first) return "Validation failed in one or more layers.";
+  return `Validation failed (${first.phase}:${first.code}) - ${first.message}`;
 }
 
 function defaultPolicyPackDir(): string {
-  // Fallback operacional: pack válido de baseline (evita template incompatível no runtime).
+  // Operational fallback: valid baseline pack (avoids a template incompatible with the runtime).
   return path.join(getRepoRootDir(), "policies", "packs", "secure-config-baselines");
 }
 
@@ -55,15 +55,15 @@ async function resolvePolicyPackDir(challengePackagePath: string, explicit?: str
 
 async function loadManifest(challengeId: string): Promise<ChallengeManifest> {
   const d = await queryChallengeShow(challengeId);
-  if (!d) throw new Error(`Challenge não encontrado no catálogo: ${challengeId}`);
+  if (!d) throw new Error(`Challenge not found in catalog: ${challengeId}`);
   return d.challenge;
 }
 
 export async function validateSubmissionFileAllLayers(params: {
   bundlePath: string;
-  /** Se omitido, tenta usar o perfil ativo para resolver workspace. */
+  /** If omitted, tries to use the active profile to resolve the workspace. */
   profileId?: string;
-  /** Se fornecido, força usar este workspace. */
+  /** If provided, forces using this workspace. */
   workspacePath?: string;
   policyPackDir?: string;
 }): Promise<FullSubmissionValidationOutcome> {
@@ -71,17 +71,17 @@ export async function validateSubmissionFileAllLayers(params: {
   try {
     raw = JSON.parse(await fs.readFile(params.bundlePath, "utf8"));
   } catch (e: unknown) {
-    return { ok: false, error: e instanceof Error ? e.message : "JSON inválido" };
+    return { ok: false, error: e instanceof Error ? e.message : "Invalid JSON" };
   }
 
   const challengeId = readChallengeId(raw);
-  if (!challengeId) return { ok: false, error: "bundle.challengeId ausente ou inválido." };
+  if (!challengeId) return { ok: false, error: "bundle.challengeId missing or invalid." };
 
   let manifest: ChallengeManifest;
   try {
     manifest = await loadManifest(challengeId);
   } catch (e: unknown) {
-    return { ok: false, error: e instanceof Error ? e.message : "Falha ao resolver manifest do desafio." };
+    return { ok: false, error: e instanceof Error ? e.message : "Failed to resolve challenge manifest." };
   }
 
   const stateDir = getStateDir();
@@ -94,7 +94,7 @@ export async function validateSubmissionFileAllLayers(params: {
 
   let workspacePath = params.workspacePath;
   if (!workspacePath && profileId) {
-    // Se houver progresso, usa o workspace persistido; caso contrário constrói o caminho padrão.
+    // If progress exists, use the persisted workspace; otherwise build the default path.
     const progress = await listProgressForProfile({ profileId, stateDir });
     const row = progress.find((p) => p.challengeId === challengeId);
     workspacePath = row?.workspacePath ?? workspacePathFor(stateDir, { profileId, challengeId });

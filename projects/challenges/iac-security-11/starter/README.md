@@ -1,17 +1,17 @@
-# Secrets manager: rotação baseline
+# Secrets manager: rotation baseline
 
-Objetivo: configurar o **secrets** **manager** com uma política de **rota**ção automática e um **baseline** de expiração para chaves.
+Objective: configure the **secrets** **manager** with an automatic **rotation** policy and an expiration **baseline** for keys.
 
-## Cenário
+## Scenario
 
-O **secrets** **manager** não tem rotação automática habilitada. Chaves long-lived permanecem válidas indefinidamente sem **baseline** de expiração — qualquer comprometimento não detectado mantém o acesso do atacante de forma permanente.
+The **secrets** **manager** does not have automatic rotation enabled. Long-lived keys remain valid indefinitely without an expiration **baseline** — any undetected compromise keeps the attacker's access permanent.
 
-## Evidência esperada
+## Expected evidence
 
-- Descrição objetiva do cenário: ausência de **rota**ção no **secrets** **manager** e risco de chaves long-lived.
-- Proposta de remediação concreta: habilitar rotação automática (intervalo máximo 90 dias), definir **baseline** de alertas de expiração, auditar acessos.
-- Estratégia de hardening com teste de regressão (ex.: validar via CLI/IaC que `automaticRotationEnabled: true`).
+- Objective description of the scenario: lack of **rotation** in the **secrets** **manager** and the risk of long-lived keys.
+- Concrete remediation proposal: enable automatic rotation (maximum interval 90 days), define a **baseline** of expiration alerts, audit accesses.
+- Hardening strategy with regression test (e.g., validate via CLI/IaC that `automaticRotationEnabled: true`).
 
-## Referência
+## Reference
 
 Lab target: [`secrets-manager-no-rotation-weak-lab-v1`](../../../lab-targets/secrets-manager-no-rotation-weak-lab-v1/).

@@ -1,6 +1,6 @@
 /**
- * Regras puras do fluxo de workshop (sem IO).
- * Mantém alinhamento com o campo workshopStep em contracts, sem acoplar o domínio ao zod.
+ * Pure workshop-flow rules (no IO).
+ * Stays aligned with the workshopStep field in contracts, without coupling the domain to zod.
  */
 export const WORKSHOP_STEPS = ["plan", "workspace", "validate", "submit"] as const;
 

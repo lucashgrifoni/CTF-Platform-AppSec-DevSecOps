@@ -1,5 +1,5 @@
-# Template: remediação
+# Template: remediation
 
-Modelo de texto para `docs/` do desafio: o que constitui **correcção aceitável** no lab sem propor exploit.
+Text template for the challenge's `docs/`: what counts as **acceptable correction** in the lab without proposing an exploit.
 
-Ver `remediation.example.md`.
+See `remediation.example.md`.

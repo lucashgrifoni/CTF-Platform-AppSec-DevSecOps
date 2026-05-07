@@ -1,6 +1,6 @@
 # ai-policy-uso-sdlc-weak-lab-v1
 
-Weak AI policy for uso in the SDLC: no governance controls for AI tool usage.
+Weak AI policy for uso in the SDLC: in the governance controls for AI tool usage.
 
 ## What is weak
 - No policy defined for AI uso in the SDLC

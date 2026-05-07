@@ -12,8 +12,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Correlacionar eventos",
-    "Gerar timeline explicável"
+    "Correlate events",
+    "Generate explainable timeline"
   ],
   "validationType": "static_analysis",
   "validator": {

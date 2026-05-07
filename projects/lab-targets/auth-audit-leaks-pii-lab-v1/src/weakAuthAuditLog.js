@@ -1,8 +1,8 @@
 /**
- * Laboratório — registo de audit de autenticação com PII e password em claro.
- * Não usar em produção. Ver desafio identity-session-10.
+ * Lab — log of audit of authentication with PII and password in clear.
+ * Do not use in production. See challenge identity-session-10.
  *
- * @param {string[]} logLines destino acumulado (simula pipeline de log)
+ * @param {string[]} logLines destination accumulated (simulates pipeline of log)
  * @param {{ action: string; email: string; plainPasswordAttempt?: string }} event
  */
 function appendAuthAuditLine(logLines, event) {

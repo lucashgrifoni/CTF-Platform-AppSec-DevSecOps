@@ -1,19 +1,19 @@
 # Abuse case: coupon stacking
 
-Challenge focado em abuso de regra de negócio por empilhamento indevido de cupons.
+Challenge focused on business rule abuse via undue coupon stacking.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto alvo relacionado: `projects/lab-targets/coupon-stacking-lab-v1/` (cenário de leitura; o trabalho principal permanece no `starter/`).
+- Related target project: `projects/lab-targets/coupon-stacking-lab-v1/` (read-only scenario; the main work remains in `starter/`).
 
-## Objetivo
+## Objective
 
-- Identificar bypass de regra de desconto.
-- Definir limite de combinação de cupons.
-- Aplicar validação defensiva no servidor.
+- Identify the discount rule bypass.
+- Define a coupon combination limit.
+- Apply defensive validation on the server.
 
-## Evidência esperada
+## Expected evidence
 
-- Cenário de abuso (stacking) e impacto em preço final.
-- **Business rule** de bloqueio/limite explicitada (tecto de desconto, exclusividade entre cupões).
-- Teste de regressão para impedir recidiva do bug.
+- Abuse scenario (stacking) and impact on final price.
+- Explicit blocking/limit **business rule** (discount cap, exclusivity between coupons).
+- Regression test to prevent the bug from recurring.

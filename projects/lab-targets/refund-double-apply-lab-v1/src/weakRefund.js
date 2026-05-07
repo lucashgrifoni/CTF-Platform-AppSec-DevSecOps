@@ -1,6 +1,6 @@
 /**
- * Laboratório — refund sem controlo de duplicação nem auditoria.
- * Não usar em produção. Ver desafio business-logic-07.
+ * Lab — refund without control of duplication or auditing.
+ * Do not use in production. See challenge business-logic-07.
  */
 
 /**
@@ -15,7 +15,7 @@ function applyRefundUnsafe(state, orderId, amountCents) {
   }
   const prev = state.totalRefundedCentsByOrder[orderId] ?? 0;
   state.totalRefundedCentsByOrder[orderId] = prev + amountCents;
-  // Falha intencional: sem idempotency key, sem append-only audit log, sem checagem a regras de negócio.
+  // Intentional failure: without idempotency key, without append-only audit log, without checagem the rules of negocio.
   return { ok: true, totalRefundedCents: state.totalRefundedCentsByOrder[orderId] };
 }
 

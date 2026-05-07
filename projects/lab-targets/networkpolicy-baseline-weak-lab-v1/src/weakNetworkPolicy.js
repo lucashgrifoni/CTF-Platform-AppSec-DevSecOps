@@ -1,5 +1,5 @@
 'use strict';
-// Weak: no network policy enforcement
+// Weak: in the network policy enforcement
 const networkConfig = {
   defaultDenyIngress: false,
   defaultDenyEgress: false,

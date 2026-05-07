@@ -1,12 +1,12 @@
 # policies-as-code-gate-noop-lab-v1
 
-Exemplo de **pack** **policies**-as-**code** **educacional** onde violações críticas são apenas listadas — o gate **não** interrompe o merge.
+Example of **pack** **policies**-the-**code** **educacional** where violactions criticals are only listed — the gate **not** interrompe the merge.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`cicd-security-11`](../../challenges/cicd-security-11/).
-- O trabalho principal permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`cicd-security-11`](../../challenges/cicd-security-11/).
+- The main work stays in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakPolicyGate.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakPolicyGate.js` — intentionally weak pattern for lab discussion.

@@ -1,6 +1,6 @@
-# Políticas executáveis (lab-only)
+# Executable policies (lab-only)
 
-Objetivo: validar localmente (sem cloud, sem contas reais) regras educacionais para:
+Goal: locally validate (no cloud, no real accounts) educational rules for:
 
 - CI/CD
 - IaC
@@ -8,36 +8,36 @@ Objetivo: validar localmente (sem cloud, sem contas reais) regras educacionais p
 - secure configuration
 - standards/project rules
 
-## Contratos
+## Contracts
 
-- `PolicyPackManifest` + `PolicyRunResult` em `shared/contracts/src/policy.ts`
+- `PolicyPackManifest` + `PolicyRunResult` in `shared/contracts/src/policy.ts`
 - Runner: `@appsec/policy-runtime` (`platform/policy-runtime/src/runner.ts`)
 
-`PolicyRunResult` é estruturado e pode ser consumido por:
+`PolicyRunResult` is structured and can be consumed by:
 
-- CLI (`ctf policies run`)
-- validação de submissões (camada `policy` do `ValidationResult`)
-- scoring/dashboards (via `ValidationResult.policy.*` e/ou resultados standalone)
+- the CLI (`ctf policies run`)
+- submission validation (the `policy` layer of `ValidationResult`)
+- scoring/dashboards (via `ValidationResult.policy.*` and/or standalone results)
 
-## Packs incluídos (starter)
+## Included packs (starter)
 
-Diretório: `policies/packs/`
+Directory: `policies/packs/`
 
-| Diretório | `packId` | Desafios alvo |
+| Directory | `packId` | Target challenges |
 |-----------|----------|--------------|
 | `cicd-secrets-and-permissions/` | `edu.cicd.secrets-and-permissions` | `cicd-security-*` |
 | `iac-insecure-config/` | `edu.iac.insecure-config` | `iac-security-*` |
 | `kubernetes-security-context/` | `edu.k8s.security-context` | `k8s-container-*` |
-| `secure-config-baselines/` | `edu.config.baselines` | transversal |
+| `secure-config-baselines/` | `edu.config.baselines` | cross-cutting |
 
-Cada pack tem:
+Each pack has:
 
-- `pack.json` (manifest com `packId` e `version`)
-- `*.policy.json` (um ou mais ficheiros com regras)
+- `pack.json` (manifest with `packId` and `version`)
+- `*.policy.json` (one or more files with rules)
 
-## Campo `policyPackIds` no manifest do desafio
+## The `policyPackIds` field in the challenge manifest
 
-Os desafios de categorias IaC, CI/CD e Kubernetes declaram explicitamente os packs a executar via `policyPackIds` em `challenge.json`:
+Challenges in the IaC, CI/CD, and Kubernetes categories explicitly declare which packs to run via `policyPackIds` in `challenge.json`:
 
 ```json
 {
@@ -46,31 +46,30 @@ Os desafios de categorias IaC, CI/CD e Kubernetes declaram explicitamente os pac
 }
 ```
 
-Regras de integridade:
-- Cada `packId` em `policyPackIds` deve existir em `policies/packs/` com `pack.json` válido.
-- Verificado por `npm run validate-catalog` em cada `ci:check`.
-- Desafios sem `policyPackIds` usam apenas o validador estático (`validator.js`).
+Integrity rules:
+- Each `packId` in `policyPackIds` must exist in `policies/packs/` with a valid `pack.json`.
+- Verified by `npm run validate-catalog` on every `ci:check`.
+- Challenges without `policyPackIds` use only the static validator (`validator.js`).
 
-## Executar via CLI
+## Run via the CLI
 
 ```bash
 npm run ctf -- policies run --pack ./policies/packs/cicd-secrets-and-permissions --workspace ~/.appsec-ctf/workspaces/<profile>/<challenge>
 ```
 
-## Adicionar uma nova policy
+## Adding a new policy
 
-1. Crie/edite um pack em `policies/packs/<pack-name>/`.
-2. Atualize `pack.json` com `packId` único e `version`.
-3. Adicione um ficheiro `*.policy.json` com `rules`.
-4. Referencie o `packId` em `policyPackIds` nos `challenge.json` relevantes.
-5. Se precisar de um novo tipo de regra:
-   - adicione ao union em `platform/policy-runtime/src/rules.ts`
-   - implemente avaliação em `platform/policy-runtime/src/runner.ts`
-   - adicione teste em `platform/policy-runtime/src/runner.test.ts`
+1. Create/edit a pack in `policies/packs/<pack-name>/`.
+2. Update `pack.json` with a unique `packId` and `version`.
+3. Add a `*.policy.json` file with `rules`.
+4. Reference the `packId` in `policyPackIds` in the relevant `challenge.json` files.
+5. If you need a new rule type:
+   - add it to the union in `platform/policy-runtime/src/rules.ts`
+   - implement evaluation in `platform/policy-runtime/src/runner.ts`
+   - add a test in `platform/policy-runtime/src/runner.test.ts`
 
-Regras devem ser:
+Rules must be:
 
-- determinísticas
-- locais (sem rede)
-- educativas (mensagens explicam o porquê)
-
+- deterministic
+- local (no network)
+- educational (messages explain the why)

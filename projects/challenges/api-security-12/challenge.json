@@ -12,8 +12,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Modelar policies",
-    "Aplicar guardrails automatizados"
+    "Model policies",
+    "Apply automated guardrails"
   ],
   "validationType": "static_analysis",
   "validator": {

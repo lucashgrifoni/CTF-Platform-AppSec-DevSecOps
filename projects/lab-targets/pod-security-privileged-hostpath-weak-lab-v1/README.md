@@ -3,7 +3,7 @@
 Weak Pod security: privileged containers and hostPath volume mounts.
 
 ## What is weak
-- Container runs as privileged
+- Container runs the privileged
 - hostPath volume mounted — exposes host filesystem
 - No Pod security admission controls
 

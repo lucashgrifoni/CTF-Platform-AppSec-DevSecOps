@@ -1,13 +1,13 @@
-# local-data (opcional)
+# local-data (optional)
 
-Por defeito, o estado do participante **não** fica dentro do clone do repositório:
+By default, participant state does **not** live inside the repository clone:
 
 - `~/.appsec-ctf` (Linux / macOS)
 - `%USERPROFILE%\.appsec-ctf` (Windows)
-- Ou `APPSEC_CTF_HOME` se definir
+- Or `APPSEC_CTF_HOME` if you set it
 
-Pode apontar `APPSEC_CTF_HOME` para um subdirectório **dentro** de `./local-data/` durante desenvolvimento. Não commite dados pessoais ou workspaces gerados.
+You can point `APPSEC_CTF_HOME` to a subdirectory **inside** `./local-data/` during development. Do not commit personal data or generated workspaces.
 
 ## .gitignore
 
-O ficheiro `.gitignore` nesta pasta ignora conteúdo gerado, mantendo apenas documentação.
+The `.gitignore` file in this folder ignores generated content, keeping only documentation.

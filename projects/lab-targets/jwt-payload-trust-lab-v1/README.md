@@ -1,12 +1,12 @@
 # jwt-payload-trust-lab-v1
 
-Exemplo mínimo de **JWT inseguro**: o serviço **lê o segmento de payload** (Base64URL) e trata o JSON como autenticado, **sem** verificar assinatura nem rejeitar `alg` ambíguos ou tokens expirados.
+Minimal example of **JWT insecure**: the service **le the segmento of payload** (Base64URL) and treats the JSON as authenticated, **without** verify signature or reject `alg` ambiguoususs or tokens expiresdos.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`identity-session-03`](../../challenges/identity-session-03/).
-- A solução esperada articula-se no `starter/` desse desafio.
+- Supporting reading for challenge [`identity-session-03`](../../challenges/identity-session-03/).
+- The solution expected articula-if in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/unsafeJwtPayload.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/unsafeJwtPayload.js` — intentionally weak pattern for lab discussion.

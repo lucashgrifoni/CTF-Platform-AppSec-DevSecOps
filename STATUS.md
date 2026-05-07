@@ -1,50 +1,50 @@
-# Estado actual — AppSec & DevSecOps CTF Platform
+# Current state — AppSec & DevSecOps CTF Platform
 
-> Snapshot informal do projecto para colaboradores externos. Para detalhe formal ver [`CHANGELOG.md`](./CHANGELOG.md), [`docs/ROADMAP.md`](./docs/ROADMAP.md) e [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
+> Informal project snapshot for external collaborators. For formal detail see [`CHANGELOG.md`](./CHANGELOG.md), [`docs/ROADMAP.md`](./docs/ROADMAP.md), and [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
 
 **Repo:** https://github.com/lucashgrifoni/CTF-Platform-AppSec-DevSecOps
-**Branch principal:** `main`
-**Última release:** **v3.1.2** (2026-05-05)
-**Licença:** MIT
-**Âmbito:** plataforma educacional **defensiva**, **lab-only**, **local-first**. Não é SaaS nem ferramenta ofensiva.
+**Main branch:** `main`
+**Latest release:** **v3.1.2** (2026-05-05)
+**License:** MIT
+**Scope:** **defensive**, **lab-only**, **local-first** educational platform. Not a SaaS or an offensive tool.
 
 ## Stack
 
-- Node **≥ 22**, TypeScript strict, monorepo via npm workspaces (`shared/`, `platform/`, `scoring/`, `cli/`, `ui/`)
+- Node **≥ 22**, strict TypeScript, monorepo via npm workspaces (`shared/`, `platform/`, `scoring/`, `cli/`, `ui/`)
 - Express + Zod, Vitest, Playwright (E2E), Prettier
-- Frontend adicional em `gitpage/` (Vite + React, Three.js)
+- Additional frontend in `gitpage/` (Vite + React, Three.js)
 
-## O que está implementado e estável
+## What is implemented and stable
 
-- **Catálogo:** 10 projectos × 12 desafios = **120 desafios `published`** ([`projects/catalog/master-challenge-matrix.json`](./projects/catalog/master-challenge-matrix.json))
-- **Lab targets:** cobertura **100%** (120/120 ligados via `labTargetProjectId`)
-- **CLI (`ctf-cli`):** bootstrap, doctor, profile, catalog, challenge start/validate/submit/reset, submission init/validate/validate-full, workshop, leaderboard, completions (bash/zsh/fish), i18n EN/PT (default EN), `--verbose`, `chalk` com `NO_COLOR` honrado
-- **UI localhost:** dashboard, catálogo, leaderboard, workshop em `http://127.0.0.1:3000`. Endpoints POST protegidos por token (`APPSEC_CTF_UI_TOKEN`)
-- **Validação em camadas:** estrutural → desafio → políticas (`policyPackIds[]` em 36 desafios) → lab-tests executáveis isolados (processo filho, timeout, env limpo)
-- **Scoring + leaderboard:** local, JSON, com breakdown (base + bónus + deduções) visível no `submit`
-- **Workshop mode:** tracks por projecto, sequencial, com checkpoints
+- **Catalog:** 10 projects × 12 challenges = **120 `published` challenges** ([`projects/catalog/master-challenge-matrix.json`](./projects/catalog/master-challenge-matrix.json))
+- **Lab targets:** **100%** coverage (120/120 linked via `labTargetProjectId`)
+- **CLI (`ctf-cli`):** bootstrap, doctor, profile, catalog, challenge start/validate/submit/reset, submission init/validate/validate-full, workshop, leaderboard, completions (bash/zsh/fish), i18n EN/PT (default EN), `--verbose`, `chalk` honoring `NO_COLOR`
+- **Localhost UI:** dashboard, catalog, leaderboard, workshop at `http://127.0.0.1:3000`. POST endpoints protected by token (`APPSEC_CTF_UI_TOKEN`)
+- **Layered validation:** structural → challenge → policies (`policyPackIds[]` in 36 challenges) → executable lab tests in isolation (child process, timeout, clean env)
+- **Scoring + leaderboard:** local, JSON, with breakdown (base + bonuses + deductions) visible on `submit`
+- **Workshop mode:** tracks per project, sequential, with checkpoints
 
-## Qualidade & CI
+## Quality & CI
 
 - **Gates:** `validate-catalog → quality:check → typecheck → vitest → format:check → playwright e2e` (`npm run ci:full`)
-- **Testes:** 97 root + 43 gitpage + 9 E2E Playwright
-- **Segurança em CI** ([`.github/workflows/security-ci-cd.yml`](./.github/workflows/security-ci-cd.yml)): Semgrep, Snyk Code, CodeQL, Snyk Open Source, Trivy (vuln/misconfig/secret), Gitleaks, Dependency Review, actionlint, `npm audit --audit-level=low`
-- **CTF-aware:** scanners excluem por desenho `projects/challenges/**`, `projects/lab-targets/**`, `templates/**` (vulnerabilidades intencionais). Plataforma real continua sob análise estrita
-- `npm audit` em **0 vulnerabilidades** root + gitpage desde v3.1.1
+- **Tests:** 97 root + 43 gitpage + 9 E2E Playwright
+- **Security in CI** ([`.github/workflows/security-ci-cd.yml`](./.github/workflows/security-ci-cd.yml)): Semgrep, Snyk Code, CodeQL, Snyk Open Source, Trivy (vuln/misconfig/secret), Gitleaks, Dependency Review, actionlint, `npm audit --audit-level=low`
+- **CTF-aware:** scanners exclude by design `projects/challenges/**`, `projects/lab-targets/**`, `templates/**` (intentional vulnerabilities). Real platform code remains under strict analysis
+- `npm audit` at **0 vulnerabilities** root + gitpage since v3.1.1
 
-## Trabalho recente (resumo)
+## Recent work (summary)
 
-- **v3.1.2** — fix do path do `starter/` em validators dos 120 desafios + UX/i18n CLI (breakdown de score no `submit`, `workshop next` sem argumento, `catalog show` enriquecido, fallback `/api/*` 404 estruturado)
-- **v3.1.1** — restauro dos gates de segurança CTF-aware, bump `postcss`, code-splitting da hero scene 3D
-- **v3.1.0** — OSS scaffolding, error boundaries CLI, i18n EN/PT, completions, `submit --dry-run`, depreciação com versão de remoção (v4.0.0)
+- **v3.1.2** — fixed the `starter/` path in the validators of all 120 challenges + CLI UX/i18n (score breakdown on `submit`, `workshop next` without arguments, enriched `catalog show`, structured `/api/*` 404 fallback)
+- **v3.1.1** — restored CTF-aware security gates, bumped `postcss`, code-splitting of the 3D hero scene
+- **v3.1.0** — OSS scaffolding, CLI error boundaries, i18n EN/PT, completions, `submit --dry-run`, deprecation with removal version (v4.0.0)
 
-## Próximos passos (backlog sem data — `docs/ROADMAP.md`)
+## Next steps (undated backlog — `docs/ROADMAP.md`)
 
-- Novas categorias de desafios: cloud-native (AWS/GCP/Azure misconfigs), LLM/AI red-team (prompt injection, model abuse), secure-by-default frameworks
-- Modo multi-player / leaderboard partilhado em tempo real (WebSocket/SSE)
-- Export de relatórios de progresso (PDF/HTML)
-- Evolução visual do dashboard (radar/bar charts, timeline, dark mode consistente)
-- Formalização da publicação OSS
+- New challenge categories: cloud-native (AWS/GCP/Azure misconfigs), LLM/AI red-team (prompt injection, model abuse), secure-by-default frameworks
+- Multi-player mode / shared real-time leaderboard (WebSocket/SSE)
+- Progress report export (PDF/HTML)
+- Visual evolution of the dashboard (radar/bar charts, timeline, consistent dark mode)
+- Formalization of the OSS publication
 
 ## Quickstart
 
@@ -53,24 +53,24 @@ git clone https://github.com/lucashgrifoni/CTF-Platform-AppSec-DevSecOps.git
 cd CTF-Platform-AppSec-DevSecOps
 npm install
 npm run ctf -- bootstrap
-npm run ctf -- profile set "Nome"
-npm run ctf -- doctor          # 14/14 checks devem passar
+npm run ctf -- profile set "Name"
+npm run ctf -- doctor          # 14/14 checks should pass
 npm run ctf -- catalog list
 npm run ui                      # http://127.0.0.1:3000
 ```
 
-Detalhe completo em [`QUICKSTART.md`](./QUICKSTART.md) e [`docs/`](./docs/) (`ARCHITECTURE.md`, `CLI_GUIDE.md`, `UI_GUIDE.md`, `ROADMAP.md`).
+Full detail in [`QUICKSTART.md`](./QUICKSTART.md) and [`docs/`](./docs/) (`ARCHITECTURE.md`, `CLI_GUIDE.md`, `UI_GUIDE.md`, `ROADMAP.md`).
 
-## Notas operacionais
+## Operational notes
 
-- Idioma: docs/CHANGELOG em **PT-PT**, CLI default **EN** (mudar com `CTF_LANG=pt`)
-- Estado opcional vai para `~/.appsec-ctf` (override via `APPSEC_CTF_HOME`)
-- Cores desligadas automaticamente em pipes/CI ou com `NO_COLOR=1`
-- **Inconsistência conhecida:** `package.json` ainda em `"version": "3.1.1"` apesar da tag/changelog `v3.1.2` — alinhar num próximo bump
+- Language: docs/CHANGELOG in **English**, CLI default **EN** (switch with `CTF_LANG=pt`)
+- Optional state goes to `~/.appsec-ctf` (override via `APPSEC_CTF_HOME`)
+- Colors auto-disabled in pipes/CI or with `NO_COLOR=1`
+- **Known inconsistency:** `package.json` is still on `"version": "3.1.1"` despite the `v3.1.2` tag/changelog — to be aligned in a future bump
 
-## Onde colaborar
+## Where to collaborate
 
-- [`CONTRIBUTING.md`](./CONTRIBUTING.md) — fluxo de contribuição
-- [`docs/ROADMAP.md`](./docs/ROADMAP.md) — backlog priorizado
-- [`SECURITY.md`](./SECURITY.md) — política de divulgação e âmbito CTF-aware
+- [`CONTRIBUTING.md`](./CONTRIBUTING.md) — contribution flow
+- [`docs/ROADMAP.md`](./docs/ROADMAP.md) — prioritized backlog
+- [`SECURITY.md`](./SECURITY.md) — disclosure policy and CTF-aware scope
 - [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md)

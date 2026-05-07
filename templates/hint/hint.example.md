@@ -1,8 +1,8 @@
-## Nível 1
-Pense em que entrada do utilizador atravessa o caminho até ao sistema de ficheiros fictício.
+## Level 1
+Think about which user input traverses the path to the fictional file system.
 
-## Nível 2
-Compare `join` vs `resolve` e fronteiras de directório.
+## Level 2
+Compare `join` vs `resolve` and directory boundaries.
 
-## Nível 3
-Após corrigir, verifique se o caminho canónico continua sob o directório base.
+## Level 3
+After fixing, verify that the canonical path stays within the base directory.

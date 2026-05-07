@@ -1,30 +1,30 @@
-# Modelo de execução local
+# Local execution model
 
-## Processos
+## Processes
 
-| Processo | Comando | Função |
+| Process | Command | Purpose |
 |----------|---------|--------|
-| CLI | `npm run ctf -- …` | Núcleo operacional. |
-| UI | `npm run ui` | Complemento em **127.0.0.1**. |
+| CLI | `npm run ctf -- …` | Operational core. |
+| UI | `npm run ui` | Companion on **127.0.0.1**. |
 
-Partilham o mesmo estado em `APPSEC_CTF_HOME` ou `~/.appsec-ctf`.
+They share the same state under `APPSEC_CTF_HOME` or `~/.appsec-ctf`.
 
 ## Bootstrap
 
-1. Valida e cacheia `projects/catalog/master-challenge-matrix.json`.
-2. Garante ficheiros base de estado (`profiles.json`, `progress.json`, …).
+1. Validates and caches `projects/catalog/master-challenge-matrix.json`.
+2. Ensures the base state files (`profiles.json`, `progress.json`, …).
 
-## Fluxo de desafio
+## Challenge flow
 
-1. `start` copia `projects/challenges/<id>/starter/` → `workspaces/<profileId>/<id>/`.
-2. `validate` executa o validador do pacote; actualiza `progress.json`.
-3. `submit` (quando usar) grava evidence e pode actualizar `leaderboard.json`.
+1. `start` copies `projects/challenges/<id>/starter/` → `workspaces/<profileId>/<id>/`.
+2. `validate` runs the package validator; updates `progress.json`.
+3. `submit` (when used) writes evidence and may update `leaderboard.json`.
 
 ## Localhost-only
 
-- UI: host **127.0.0.1**, porta `PORT` (default 3000).
-- Sem dependência de SaaS para o núcleo documentado aqui.
+- UI: host **127.0.0.1**, port `PORT` (default 3000).
+- No SaaS dependency for the core documented here.
 
-## Artefactos de estado
+## State artifacts
 
-Ver pasta de runtime do participante (não versionada por defeito). Opcional: [../local-data/README.md](../local-data/README.md).
+See the participant's runtime folder (not versioned by default). Optional: [../local-data/README.md](../local-data/README.md).

@@ -1,111 +1,111 @@
-# Decisões de arquitetura (ADR leve)
+# Architecture decisions (lightweight ADRs)
 
-Registro **conciso** de decisões que guiam implementação incremental. Cada entrada: contexto, decisão, consequências.
-
----
-
-## ADR-001 — Monorepo npm workspaces (sem publicação de pacotes)
-
-**Contexto:** Um único repositório para docs, dados versionados, core, CLI e UI.
-
-**Decisão:** Manter `workspaces` no `package.json` raiz; pacotes internos com versão `0.1.0` e referências locais.
-
-**Consequências:** CI e devs trabalham com um `npm install` na raiz; releases podem versionar o repo como um todo ou por pacote no futuro.
+A **concise** record of decisions that guide incremental implementation. Each entry: context, decision, consequences.
 
 ---
 
-## ADR-002 — Contratos em `shared/contracts` com Zod
+## ADR-001 — npm workspaces monorepo (no package publication)
 
-**Contexto:** CLI, UI, scoring e persistência compartilham JSON.
+**Context:** A single repository for docs, versioned data, core, CLI, and UI.
 
-**Decisão:** Esquemas Zod como fonte de tipos e validação em runtime para dados persistidos e APIs internas.
+**Decision:** Keep `workspaces` in the root `package.json`; internal packages with version `0.1.0` and local references.
 
-**Consequências:** Mudanças de contrato são explícitas (schema + tipos inferidos); evita silenciosamente ler estado corrompido.
-
----
-
-## ADR-003 — Persistência local em JSON (sem SQLite na fundação)
-
-**Contexto:** Suporte Windows/Linux sem compilar extensões nativas; tráfego zero para nuvem.
-
-**Decisão:** Arquivos JSON no diretório de estado do participante, com escrita atômica quando aplicável.
-
-**Consequências:** Escala limitada a uso educacional local (aceitável); migração futura para outro store mantendo os mesmos contratos.
+**Consequences:** CI and devs work with a single `npm install` at the root; releases can version the repo as a whole or per-package in the future.
 
 ---
 
-## ADR-004 — Validação static-first; execução dinâmica opt-in futura
+## ADR-002 — Contracts in `shared/contracts` with Zod
 
-**Contexto:** Safe-by-default; código do participante não confiável.
+**Context:** CLI, UI, scoring, and persistence share JSON.
 
-**Decisão:** Validadores padrão inspecionam artefatos; execução de binários/código exigirá fase explícita com sandbox e política documentada.
+**Decision:** Zod schemas as the source of types and runtime validation for persisted data and internal APIs.
 
-**Consequências:** Alguns desafios “reais” de pipeline podem chegar depois, com ADR próprio.
-
----
-
-## ADR-005 — Scoring apenas a partir de `ValidationReport`
-
-**Contexto:** Evitar duplicar regra entre validador e pontuação.
-
-**Decisão:** `scoring/engine` (`@appsec/scoring-engine`) recebe apenas saída validada + metadados do manifest (dificuldade, severidade).
-
-**Consequências:** Se o relatório estiver errado, o score reflete isso; correção é no pipeline de validação, não no scoring.
+**Consequences:** Contract changes are explicit (schema + inferred types); avoids silently reading corrupted state.
 
 ---
 
-## ADR-006 — UI complementar; CLI operacionalmente completa
+## ADR-003 — Local persistence in JSON (no SQLite at the foundation)
 
-**Contexto:** Requisito de produto: CLI obrigatória; UI em localhost.
+**Context:** Windows/Linux support without compiling native extensions; zero traffic to the cloud.
 
-**Decisão:** Toda operação suportada pela UI deve existir na application layer consumível pela CLI; UI não é fonte de verdade.
+**Decision:** JSON files in the participant's state directory, with atomic writes when applicable.
 
-**Consequências:** Testes de integração podem focar CLI + core; UI pode ser smoke-tested com HTTP local.
-
----
-
-## ADR-007 — Bind `127.0.0.1` para servidor da UI
-
-**Contexto:** Reduzir superfície em redes locais; reforçar “lab-only”.
-
-**Decisão:** Servidor Express escuta apenas em loopback por padrão; porta por `PORT`.
-
-**Consequências:** Acesso apenas da mesma máquina (ou túnel explícito feito pelo operador — fora do escopo padrão).
+**Consequences:** Scale limited to local educational use (acceptable); future migration to another store while keeping the same contracts.
 
 ---
 
-## ADR-008 — Scripts `npm run ctf` / `test` via `node .../cli.mjs` paths
+## ADR-004 — Static-first validation; opt-in dynamic execution in the future
 
-**Contexto:** Caminhos de projeto no Windows podem conter `&`, quebrando wrappers `.cmd` do npm.
+**Context:** Safe-by-default; participant code is not trusted.
 
-**Decisão:** Scripts invocam `node "node_modules/.../entry"` diretamente.
+**Decision:** Default validators inspect artifacts; executing binaries/code will require an explicit phase with a sandbox and a documented policy.
 
-**Consequências:** Logs de documentação devem usar estes scripts; comportamento portável.
-
----
-
-## ADR-009 — Challenge packages em `projects/challenges`, catálogo em `projects/catalog`
-
-**Contexto:** Contribuidores adicionam desafios sem alterar o core.
-
-**Decisão:** Conteúdo versionado sob `projects/challenges/`; `projects/catalog/master-challenge-matrix.json` lista inventário; `templates/` para cópia segura.
-
-**Consequências:** CI pode validar integridade referencial (`scripts/validate-catalog.ts` — matriz via `checkMasterMatrixIntegrity` e pastas `projects/challenges/<id>`; `scripts/quality-check.ts` para packages completos).
+**Consequences:** Some "real" pipeline challenges may arrive later, with their own ADR.
 
 ---
 
-## ADR-010 — Source-of-truth de leaderboard para consumo externo
+## ADR-005 — Scoring only from `ValidationReport`
 
-**Contexto:** O repositório possui duas representações relacionadas a leaderboard:
-- store incremental (`leaderboard-store`, arquivo `leaderboard.json`) atualizado no fluxo de submissão;
-- read-model derivado (`buildLocalLeaderboardView`) calculado a partir de submissões validadas + catálogo.
+**Context:** Avoid duplicating rules between validator and scoring.
 
-Isso pode gerar ambiguidade sobre qual representação deve ser consumida por CLI/UI e por integrações futuras.
+**Decision:** `scoring/engine` (`@appsec/scoring-engine`) receives only the validated output + manifest metadata (difficulty, severity).
 
-**Decisão:** Definir o **read-model derivado** (`LeaderboardView`) como fonte canônica de **consumo externo** (CLI/UI/APIs de leitura).  
-O store incremental permanece como mecanismo interno de persistência/compatibilidade do fluxo de submissão.
+**Consequences:** If the report is wrong, the score reflects that; corrections happen in the validation pipeline, not in scoring.
 
-**Consequências:**
-- CLI e endpoint de leaderboard permanecem alinhados com visão determinística derivada.
-- O store incremental não deve ser tratado como API pública de leitura canônica.
-- Mudanças futuras devem preservar coerência entre submissões persistidas e projeção derivada, com testes focados.
+---
+
+## ADR-006 — Complementary UI; operationally complete CLI
+
+**Context:** Product requirement: CLI is mandatory; UI is on localhost.
+
+**Decision:** Every operation supported by the UI must exist in the application layer consumable by the CLI; the UI is not the source of truth.
+
+**Consequences:** Integration tests can focus on CLI + core; the UI can be smoke-tested via local HTTP.
+
+---
+
+## ADR-007 — Bind `127.0.0.1` for the UI server
+
+**Context:** Reduce surface on local networks; reinforce "lab-only".
+
+**Decision:** The Express server listens only on loopback by default; port via `PORT`.
+
+**Consequences:** Access only from the same machine (or an explicit tunnel set up by the operator — outside the default scope).
+
+---
+
+## ADR-008 — `npm run ctf` / `test` scripts via `node .../cli.mjs` paths
+
+**Context:** Project paths on Windows can contain `&`, breaking npm's `.cmd` wrappers.
+
+**Decision:** Scripts invoke `node "node_modules/.../entry"` directly.
+
+**Consequences:** Documentation logs should use these scripts; behavior is portable.
+
+---
+
+## ADR-009 — Challenge packages in `projects/challenges`, catalog in `projects/catalog`
+
+**Context:** Contributors add challenges without changing the core.
+
+**Decision:** Content versioned under `projects/challenges/`; `projects/catalog/master-challenge-matrix.json` lists the inventory; `templates/` for safe copying.
+
+**Consequences:** CI can validate referential integrity (`scripts/validate-catalog.ts` — matrix via `checkMasterMatrixIntegrity` and `projects/challenges/<id>` folders; `scripts/quality-check.ts` for full packages).
+
+---
+
+## ADR-010 — Source-of-truth for the leaderboard for external consumption
+
+**Context:** The repository has two related representations of the leaderboard:
+- the incremental store (`leaderboard-store`, file `leaderboard.json`) updated during the submission flow;
+- the derived read-model (`buildLocalLeaderboardView`) computed from validated submissions + catalog.
+
+This may create ambiguity about which representation should be consumed by CLI/UI and by future integrations.
+
+**Decision:** Define the **derived read-model** (`LeaderboardView`) as the canonical source for **external consumption** (CLI/UI/read APIs).  
+The incremental store remains the internal mechanism for persistence/compatibility of the submission flow.
+
+**Consequences:**
+- The CLI and the leaderboard endpoint stay aligned with a deterministic derived view.
+- The incremental store should not be treated as a canonical public read API.
+- Future changes must preserve coherence between persisted submissions and the derived projection, with focused tests.

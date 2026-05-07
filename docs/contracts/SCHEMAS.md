@@ -1,83 +1,83 @@
-# Contratos e schemas (`@appsec/contracts`)
+# Contracts and schemas (`@appsec/contracts`)
 
-Fonte de verdade em TypeScript + [Zod](https://zod.dev) sob `shared/contracts/src/`. Os tipos inferidos (`z.infer`) são o **contrato de domínio**; serialização JSON segue os mesmos campos (sem nomes “Wire DTO” separados), para reutilização directa por CLI, UI, validador, scoring, leaderboard e modo workshop.
+Source of truth in TypeScript + [Zod](https://zod.dev) under `shared/contracts/src/`. The inferred types (`z.infer`) are the **domain contract**; JSON serialization follows the same fields (no separate "Wire DTO" names), for direct reuse by the CLI, UI, validator, scoring, leaderboard, and workshop mode.
 
-## Versionamento
+## Versioning
 
-- **`CONTRACT_SCHEMA_VERSION`** (`shared/contracts/src/constants.ts`): literal presente em cada artefacto versionado (`contractVersion`). Incrementar quando houver breaking change estrutural.
-- **Matriz master**: além de `contractVersion`, o ficheiro inclui **`version`** (número ou string de catálogo) para evolução editorial sem confundir com o contrato.
+- **`CONTRACT_SCHEMA_VERSION`** (`shared/contracts/src/constants.ts`): a literal present in each versioned artifact (`contractVersion`). Bump when there is a structural breaking change.
+- **Master matrix**: in addition to `contractVersion`, the file includes **`version`** (a catalog number or string) for editorial evolution without confusing it with the contract.
 
-Validação com Zod é **determinística** para um mesmo input (sem I/O nem aleatoriedade nos parsers).
+Validation with Zod is **deterministic** for the same input (no I/O or randomness in the parsers).
 
 ## IDs
 
-- **`ChallengeId`**: identificadores estruturados em segmentos kebab-case (`^[a-z][a-z0-9]*(?:-[a-z0-9]+)+$`), únicos no âmbito da matriz. Ver `ChallengeIdSchema` em `ids.ts`.
-- **`ProjectId`**: mesmo padrão; cada challenge referencia um projeto da matriz.
+- **`ChallengeId`**: identifiers structured in kebab-case segments (`^[a-z][a-z0-9]*(?:-[a-z0-9]+)+$`), unique within the matrix scope. See `ChallengeIdSchema` in `ids.ts`.
+- **`ProjectId`**: same pattern; each challenge references a project from the matrix.
 
 ## Master challenge matrix
 
-- **Schema**: `MasterChallengeMatrixSchema`, parser `parseMasterChallengeMatrix` em `matrix.ts`.
-- **Conteúdo**: lista de projetos e, por projeto, lista de **manifests** de desafio; `schemaVersion` + `version` ao nível do documento.
-- **Integridade**: `checkMasterMatrixIntegrity` (`matrix-integrity.ts`) — Zod, unicidade de `challengeId`, coerência projeto ↔ challenges.
+- **Schema**: `MasterChallengeMatrixSchema`, parser `parseMasterChallengeMatrix` in `matrix.ts`.
+- **Content**: list of projects and, per project, list of challenge **manifests**; `schemaVersion` + `version` at the document level.
+- **Integrity**: `checkMasterMatrixIntegrity` (`matrix-integrity.ts`) — Zod, uniqueness of `challengeId`, project ↔ challenges coherence.
 
-Ficheiro inicial: `projects/catalog/master-challenge-matrix.json`.
+Initial file: `projects/catalog/master-challenge-matrix.json`.
 
-## Metadados do desafio (manifest)
+## Challenge metadata (manifest)
 
-- **Schema**: `ChallengeManifestSchema` (+ input com defaults em `ChallengeManifestInputSchema`) em `challenge-metadata.ts`.
-- **Campos obrigatórios / derivados**: `id`, `project`, `title`, `category`, `severity`, `difficulty`, `status`, `technicalTags`, `learningObjectives`, `validationType` (alias de entrada `tags` → `technicalTags` quando aplicável).
-- **Opcional**: `labTargetProjectId` — referência a um projecto alvo em `projects/lab-targets/<id>/` (ver `lab-target.ts`, `V5_TARGET_PROJECT_MODEL.md`).
+- **Schema**: `ChallengeManifestSchema` (+ input with defaults in `ChallengeManifestInputSchema`) in `challenge-metadata.ts`.
+- **Required / derived fields**: `id`, `project`, `title`, `category`, `severity`, `difficulty`, `status`, `technicalTags`, `learningObjectives`, `validationType` (input alias `tags` → `technicalTags` when applicable).
+- **Optional**: `labTargetProjectId` — reference to a target project under `projects/lab-targets/<id>/` (see `lab-target.ts`, `V5_TARGET_PROJECT_MODEL.md`).
 
-## Lab target (projecto alvo local)
+## Lab target (local target project)
 
-- **Schema**: `LabTargetManifestSchema` em `lab-target.ts`; ficheiro `projects/lab-targets/<id>/manifest.json`.
-- **Ligação**: bidireccional com desafios (`linkedChallengeIds` no manifest ↔ `labTargetProjectId` no manifest do desafio); verificação em `scripts/labTargetIntegrity.ts` + `npm run quality:check`.
+- **Schema**: `LabTargetManifestSchema` in `lab-target.ts`; file `projects/lab-targets/<id>/manifest.json`.
+- **Linking**: bidirectional with challenges (`linkedChallengeIds` in the manifest ↔ `labTargetProjectId` in the challenge manifest); checked by `scripts/labTargetIntegrity.ts` + `npm run quality:check`.
 
-## Evidence bundle (submissão)
+## Evidence bundle (submission)
 
-- **Schema**: `EvidenceBundleSchema`; função **`validateEvidenceBundle(input: unknown)`** em `evidence-bundle.ts`.
-- **Inclui**: `challengeId`, participante (`profileId`, opcional `localAlias` / `displayName`), narrativa `evidence`, `rootCauseExplanation`, `remediationProposal`, `hardeningProposal`, `validationResult`, `validationResultHash` (deve corresponder ao hash canónico do `validationResult`), `attachments` e `references` opcionais.
-- **CLI (template válido)**: `ctf submission init --challenge <id> --out <path>` após `challenge validate` — ver [CLI_GUIDE.md](../CLI_GUIDE.md).
+- **Schema**: `EvidenceBundleSchema`; function **`validateEvidenceBundle(input: unknown)`** in `evidence-bundle.ts`.
+- **Includes**: `challengeId`, participant (`profileId`, optional `localAlias` / `displayName`), narrative `evidence`, `rootCauseExplanation`, `remediationProposal`, `hardeningProposal`, `validationResult`, `validationResultHash` (must match the canonical hash of `validationResult`), optional `attachments` and `references`.
+- **CLI (valid template)**: `ctf submission init --challenge <id> --out <path>` after `challenge validate` — see [CLI_GUIDE.md](../CLI_GUIDE.md).
 
-## Resultado de validação
+## Validation result
 
-- **Schema**: `ValidationResultSchema` em `validation-result.ts`.
-- **Fases** (cada uma com `PhaseValidationBlockSchema` em `phase-validation.ts`): `structural`, `challengeSpecific`, `policy`, `executableTest` — cada uma com `phaseStatus`, `findings`, etc.
-- **Agregado**: `finalDecision` (`pass` | `fail`), `feedback` (itens com `phase`), `aggregateValidatorId`, `executedAt`.
-- **Helpers**: `isValidationSuccess`, `buildValidationResultFromChallengePhase` (runtime que só preenche a fase challenge-specific).
+- **Schema**: `ValidationResultSchema` in `validation-result.ts`.
+- **Phases** (each one with `PhaseValidationBlockSchema` in `phase-validation.ts`): `structural`, `challengeSpecific`, `policy`, `executableTest` — each one with `phaseStatus`, `findings`, etc.
+- **Aggregate**: `finalDecision` (`pass` | `fail`), `feedback` (items with `phase`), `aggregateValidatorId`, `executedAt`.
+- **Helpers**: `isValidationSuccess`, `buildValidationResultFromChallengePhase` (runtime helper that only fills the challenge-specific phase).
 
-## Resultado de pontuação
+## Score result
 
-- **Schema**: `ScoreResultSchema` em `score-result.ts`.
-- **Campos**: totais, `pointsByCategory`, `deductions`, `completeness`, `ok`, etc. (validação de deduções com pontos ≤ 0).
+- **Schema**: `ScoreResultSchema` in `score-result.ts`.
+- **Fields**: totals, `pointsByCategory`, `deductions`, `completeness`, `ok`, etc. (deduction validation with points ≤ 0).
 
 ## Leaderboard
 
-- **Schema**: `LeaderboardSchema` em `leaderboard.ts` (entradas com `totalPoints`, `pointsByCategory`; leitura legacy pode mapear `score` → `totalPoints` via preprocess).
+- **Schema**: `LeaderboardSchema` in `leaderboard.ts` (entries with `totalPoints`, `pointsByCategory`; legacy reads can map `score` → `totalPoints` via preprocess).
 
-## Agregado de dashboard
+## Dashboard aggregate
 
-- **Schema**: `DashboardAggregateSchema` em `dashboard.ts`.
-- **Progresso**: `byProject`, `bySeverity`, `byDifficulty`, `byTechnicalTag` (cada um mapa para contagens `attempted` / `passed` / `totalInScope`), mais `validationSuccessRate` e `accumulatedScore`.
+- **Schema**: `DashboardAggregateSchema` in `dashboard.ts`.
+- **Progress**: `byProject`, `bySeverity`, `byDifficulty`, `byTechnicalTag` (each one a map to `attempted` / `passed` / `totalInScope` counts), plus `validationSuccessRate` and `accumulatedScore`.
 
-## Sessão de workshop
+## Workshop session
 
-- **Schema**: `WorkshopSessionSchema`, `WorkshopStepSchema` em `workshop.ts`.
+- **Schema**: `WorkshopSessionSchema`, `WorkshopStepSchema` in `workshop.ts`.
 
-## Estado de progresso e participante
+## Progress and participant state
 
-- **Progresso**: `ProgressStateSchema` em `progress.ts` (incl. `lastValidation` opcional como `ValidationResult`).
-- **Perfil**: `ProfileSchema` em `participant.ts`.
+- **Progress**: `ProgressStateSchema` in `progress.ts` (incl. optional `lastValidation` as `ValidationResult`).
+- **Profile**: `ProfileSchema` in `participant.ts`.
 
-## Estado local (snapshot)
+## Local state (snapshot)
 
-- **Schema**: `LocalStateSchema` em `local-state.ts` — agregação opcional de perfis, progressos, sessões workshop, settings e snapshot de leaderboard para export/import ou debug.
+- **Schema**: `LocalStateSchema` in `local-state.ts` — optional aggregation of profiles, progress, workshop sessions, settings, and a leaderboard snapshot for export/import or debugging.
 
-## Testes
+## Tests
 
-- `shared/contracts/src/contracts.test.ts` — validação de IDs, matriz, evidence bundle.
-- Scripts: `npm run validate-catalog` — matriz, integridade referencial (`checkMasterMatrixIntegrity`), pastas `projects/challenges/<id>` e `challenge.json` por package (`ChallengeManifestInputSchema`).
+- `shared/contracts/src/contracts.test.ts` — validation of IDs, matrix, evidence bundle.
+- Scripts: `npm run validate-catalog` — matrix, referential integrity (`checkMasterMatrixIntegrity`), `projects/challenges/<id>` folders, and `challenge.json` per package (`ChallengeManifestInputSchema`).
 
-## Separação contrato / infra
+## Contract / infra separation
 
-Módulos em `shared/contracts` não leem ficheiros nem rede. Plataforma (`platform/core`, stores, CLI) importa `@appsec/contracts` e aplica persistência; o contrato permanece estável e testável isoladamente.
+Modules in `shared/contracts` do not read files or the network. The platform (`platform/core`, stores, CLI) imports `@appsec/contracts` and applies persistence; the contract remains stable and testable in isolation.

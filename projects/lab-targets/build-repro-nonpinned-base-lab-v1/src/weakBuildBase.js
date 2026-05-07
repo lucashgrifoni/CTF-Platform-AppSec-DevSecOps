@@ -1,6 +1,6 @@
 /**
- * Laboratório — referência de imagem sem digest (anti-reprodutibilidade).
- * Não usar em produção. Ver desafio cicd-security-09.
+ * Lab — reference of image without digest (anti-reprodutibireadde).
+ * Do not use in production. See challenge cicd-security-09.
  *
  * @returns {{ imageRef: string, pinnedByDigest: boolean }}
  */

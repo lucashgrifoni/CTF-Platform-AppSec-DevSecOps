@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { bootstrapLab, createOrActivateProfile, listChallenges, listProgressForProfile, startChallenge } from "./appsecCtfPlatform";
 
 describe("appsecCtfPlatform challenge lifecycle slice", () => {
-  it("preserva startChallenge com inicialização de progresso e timestamps de início", async () => {
+  it("preserves startChallenge with progress initialization and start timestamps", async () => {
     const prevHome = process.env.APPSEC_CTF_HOME;
     const tempHome = await fs.mkdtemp(path.join(os.tmpdir(), "appsec-ctf-challenge-lifecycle-"));
     process.env.APPSEC_CTF_HOME = tempHome;

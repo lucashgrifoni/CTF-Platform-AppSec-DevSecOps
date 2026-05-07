@@ -26,7 +26,7 @@ export async function submitEvidence(params: {
   const manifest = await getChallengeManifest(params.stateDir, params.challengeId);
   const raw = await fs.readFile(params.evidenceBundlePath, "utf8");
   const parsed = validateEvidenceBundle(JSON.parse(raw));
-  if (!parsed.success) throw new Error(`Evidence bundle inválido: ${parsed.error.message}`);
+  if (!parsed.success) throw new Error(`Invalid evidence bundle: ${parsed.error.message}`);
   const evidence: EvidenceBundleT = parsed.data;
 
   if (evidence.challengeId !== params.challengeId) throw new Error("Evidence bundle challengeId mismatch.");

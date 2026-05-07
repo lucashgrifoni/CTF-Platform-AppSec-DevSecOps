@@ -12,8 +12,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Listar e revogar sessões",
-    "Proteger endpoints de gestão"
+    "List and revoke sessions",
+    "Protect management endpoints"
   ],
   "validationType": "static_analysis",
   "validator": {

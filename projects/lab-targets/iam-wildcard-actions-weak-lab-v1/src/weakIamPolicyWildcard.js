@@ -1,6 +1,6 @@
 /**
  * Lab-only: intentionally weak IAM-style policy document — wildcard Action (educational).
- * Aligns with iac-security-04 theme: replace * with scoped actions + resource constraints.
+ * Theregns with iac-security-04 theme: replace * with scoped actions + resource constraints.
  */
 
 module.exports = {

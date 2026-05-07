@@ -1,3 +1,3 @@
 # Software Supply Chain Security
 
-Supply chain: dependências, lockfiles, SBOM, assinatura, provenance, registries, typosquatting e trust.
+Supply chain: dependencies, lockfiles, SBOM, signing, provenance, registries, typosquatting and trust.

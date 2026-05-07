@@ -1,7 +1,7 @@
 {
   "id": "kubernetes-and-container-security",
   "title": "Kubernetes and Container Security",
-  "description": "Segurança em containers/K8s: images, RBAC, network policies, admission controls, runtime hardening.",
+  "description": "Container/K8s security: images, RBAC, network policies, admission controls, runtime hardening.",
   "challengeIds": [
     "k8s-container-01",
     "k8s-container-02",

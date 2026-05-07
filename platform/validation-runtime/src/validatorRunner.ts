@@ -80,7 +80,7 @@ export async function runChallengeValidator(params: {
       findings: [
         {
           code: "validator-load-failed",
-          message: e instanceof Error ? e.message : `Falha ao carregar validator: ${entryPath}`,
+          message: e instanceof Error ? e.message : `Failed to load validator: ${entryPath}`,
           severity: "high",
         },
       ],
@@ -117,7 +117,7 @@ export async function runChallengeValidator(params: {
       findings: [
         {
           code: "validator-execution-failed",
-          message: e instanceof Error ? e.message : "Falha ao executar validator.",
+          message: e instanceof Error ? e.message : "Failed to execute validator.",
           severity: "high",
         },
       ],
@@ -145,7 +145,7 @@ export async function runChallengeValidator(params: {
   return buildValidationResultFromChallengePhase({
     challengeId: manifest.id,
     aggregateValidatorId: validatorId,
-    // Guardrail: não permitir "pass" com findings.
+    // Guardrail: do not allow "pass" with findings.
     ok: Boolean(result.ok) && findings.length === 0,
     findings,
     evidenceHints: result.evidenceHints ?? [],

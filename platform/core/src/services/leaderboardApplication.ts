@@ -31,7 +31,7 @@ async function loadCatalogManifests(stateDir: string): Promise<{ manifests: Chal
   };
 }
 
-/** Leaderboard local determinístico, derivado de submissões + catálogo. */
+/** Deterministic local leaderboard, derived from submissions + catalog. */
 export async function buildLocalLeaderboardView(params?: { stateDir?: string }): Promise<LeaderboardView> {
   const stateDir = params?.stateDir ?? getStateDir();
   const { manifests, catalogVersion } = await loadCatalogManifests(stateDir);

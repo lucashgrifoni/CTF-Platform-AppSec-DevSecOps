@@ -1,7 +1,7 @@
 {
   "id": "web-monolith-05",
   "projectId": "web-monolith-security",
-  "title": "CSRF proteção em fluxo crítico",
+  "title": "CSRF protection in a critical flow",
   "category": "appsec",
   "difficulty": "medium",
   "severity": "medium",
@@ -12,8 +12,8 @@
     "secure-coding"
   ],
   "learningObjectives": [
-    "Explicar CSRF",
-    "Aplicar token/headers e validar origem"
+    "Explain CSRF",
+    "Apply token/headers and validate origin"
   ],
   "validationType": "static_analysis",
   "validator": {

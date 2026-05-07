@@ -12,8 +12,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Reduzir campos expostos",
-    "Aplicar DTO/view models"
+    "Reduce exposed fields",
+    "Apply DTO/view models"
   ],
   "validationType": "static_analysis",
   "validator": {

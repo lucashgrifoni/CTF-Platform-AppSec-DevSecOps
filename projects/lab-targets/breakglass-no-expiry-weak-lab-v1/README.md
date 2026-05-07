@@ -1,12 +1,12 @@
 # breakglass-no-expiry-weak-lab-v1
 
-Cenário **lab-only**: conta **breakglass** de **acesso** **emergencial** sem TTL nem auditoria — padrão não **seguro** de acesso de emergência.
+Scenario **lab-only**: account **breakglass** of **access** **emergency** without TTL or auditing — pattern not **secure** of access of emergency.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`iac-security-12`](../../challenges/iac-security-12/).
-- A **remediação** e o texto de entrega ficam no `starter/` desse desafio.
+- Supporting reading for challenge [`iac-security-12`](../../challenges/iac-security-12/).
+- The **remediation** and the delivery text stay in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakBreakglassAccess.js` — baseline intencionalmente fraco para discussão.
+- `src/weakBreakglassAccess.js` — baseline intentionally weak for discussion.

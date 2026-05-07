@@ -1,13 +1,13 @@
 /**
- * Laboratório — XSS reflectido: eco de input em HTML sem escape.
- * Não usar em produção. Ver desafio web-monolith-03.
+ * Lab — XSS reflected: input echo in HTML without escape.
+ * Do not use in production. See challenge web-monolith-03.
  *
- * @param {string} userQuery valor vindo de query string / input (laboratório)
- * @returns {string} página HTML mínima
+ * @param {string} userQuery value from query string / input (lab)
+ * @returns {string} minimal HTML page
  */
 function buildSearchResultPage(userQuery) {
-  // Intencional: falta encoding para contexto HTML.
-  return `<!DOCTYPE html><html><body><p>Procurou: ${userQuery}</p></body></html>`;
+  // Intentional: missing encoding for HTML context.
+  return `<!DOCTYPE html><html><body><p>Searched: ${userQuery}</p></body></html>`;
 }
 
 module.exports = { buildSearchResultPage };

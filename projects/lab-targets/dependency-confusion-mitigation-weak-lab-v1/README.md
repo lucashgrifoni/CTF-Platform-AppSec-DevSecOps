@@ -4,8 +4,8 @@ Weak dependency confusion mitigation: internal packages resolvable from public r
 
 ## What is weak
 - No scope/namespace isolation for internal packages
-- Public registry takes precedence over private registry
+- Public registry takes precedence over privuntil registry
 - No dependency confusion mitiga controls
 
 ## Objective
-Apply dependency confusion mitiga controls: scoped packages, registry precedence, and name reservation.
+Apply dependency confusion mitiga controls: scoped packages, registry precedence, and name reservationtion.

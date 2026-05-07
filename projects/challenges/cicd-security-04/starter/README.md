@@ -1,13 +1,13 @@
 # Artifact integrity: checksums
 
-Objetivo: garantir **integrity** de artefactos no CI/CD com **checksum** (ou digest) gerado, publicado e **verificado** antes de promoção ou deploy.
+Objective: ensure artifact **integrity** in CI/CD with a **checksum** (or digest) generated, published, and **verified** before promotion or deploy.
 
-## Código de referência (lab target)
+## Reference code (lab target)
 
-- Projecto relacionado: `projects/lab-targets/artifact-checksum-not-verified-lab-v1/` (cenário de leitura; evidência e hardening continuam neste `starter/`).
+- Related project: `projects/lab-targets/artifact-checksum-not-verified-lab-v1/` (read-only scenario; evidence and hardening continue in this `starter/`).
 
-## Evidência esperada
+## Expected evidence
 
-- Geração e verificação de **checksum** (ex.: SHA-256) com falha explícita em mismatch.
-- Gate de bloqueio quando a **integrity** do binário não coincidir com o manifesto de release.
-- Rastreabilidade de provenance no pipeline.
+- **Checksum** generation and verification (e.g., SHA-256) with explicit failure on mismatch.
+- Blocking gate when the binary's **integrity** does not match the release manifest.
+- Provenance traceability in the pipeline.

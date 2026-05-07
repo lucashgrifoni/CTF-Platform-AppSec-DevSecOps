@@ -1,362 +1,361 @@
 # Changelog
 
-Todas as alterações notáveis ao projeto serão documentadas aqui.
+All notable changes to the project are documented here.
 
-O formato segue [Keep a Changelog](https://keepachangelog.com/) e o versionamento é semântico quando aplicável ao conjunto do monorepo.
+The format follows [Keep a Changelog](https://keepachangelog.com/) and versioning is semantic when applicable to the monorepo as a whole.
 
 ## [Unreleased]
 
 ## [3.1.2] — 2026-05-05
 
-Patch da linha **v3.1.x** com um fix funcional importante (validators dos 120 desafios) e um conjunto de melhorias de UX/i18n na CLI e UI. Sem breaking changes.
+Patch on the **v3.1.x** line with one important functional fix (validators for the 120 challenges) and a set of CLI/UX/i18n improvements. No breaking changes.
 
 ### Fixed
 
-- **Validators — path do starter corrigido nos 120 desafios** (`projects/challenges/*/validator/validator.js`): a função `validate(workspacePath)` deixa de procurar `starter/README.md` dentro do workspace — `workspacePath` já aponta para o conteúdo do starter copiado pelo orchestrator, pelo que o segmento `"starter"` adicional gerava `safeRead` sempre vazio e qualquer `README.md` real era ignorado. Aplicado mecanicamente via [`scripts/fixStarterPathInValidators.cjs`](scripts/fixStarterPathInValidators.cjs) (auditável, idempotente, valida sintaxe antes de gravar).
+- **Validators — fixed starter path in all 120 challenges** (`projects/challenges/*/validator/validator.js`): the `validate(workspacePath)` function no longer looks for `starter/README.md` inside the workspace — `workspacePath` already points to the starter content copied by the orchestrator, so the extra `"starter"` segment caused `safeRead` to return empty and any real `README.md` to be ignored. Applied mechanically via [`scripts/fixStarterPathInValidators.cjs`](scripts/fixStarterPathInValidators.cjs) (auditable, idempotent, validates syntax before writing).
 
 ### Added
 
-- **CLI — `submit` mostra breakdown de score:** após `challenge submit` a CLI imprime `base`, cada bónus (`+N code: reason`) e cada dedução (`-N code: reason`) devolvidos pelo scoring engine. Possível agora porque `submitEvidence` (em `platform/core` e `submissionOrchestrationService`) passa a devolver o `ScoreResult` completo.
-- **CLI — `workshop next` sem argumento:** quando há exactamente uma sessão de projecto activa, `ctf workshop next` resolve o `projectId` automaticamente; com várias activas, lista os IDs e pede para especificar.
-- **CLI — `catalog show` enriquecido:** detalhe de desafio passa a incluir `status`, `lab target`, `learning objectives` e formatação tabular consistente.
-- **CLI — i18n EN/PT expandido:** novas chaves para `catalog`, `progress` e `workshop` (`CATALOG_HEADER`, `PROGRESS_ROW`, `WORKSHOP_CHECKPOINT`, `WORKSHOP_NO_ACTIVE_SESSION`, etc.). Strings hard-coded em PT migradas para o módulo `messages/`.
-- **UI — fallback `/api/*` 404 estruturado:** rotas `/api/...` não-existentes deixam de cair no SPA (`index.html`); devolvem `{ error: "Rota da API não encontrada: <method> <path>" }` com status 404.
-- **UI — leaderboard demo opt-in:** `GET /api/leaderboard` filtra por omissão o perfil de demonstração `PlayableCore` (`p-demo-playablecore`); `?include_demo=true` inclui-o.
+- **CLI — `submit` shows score breakdown:** after `challenge submit` the CLI prints `base`, each bonus (`+N code: reason`) and each deduction (`-N code: reason`) returned by the scoring engine. Now possible because `submitEvidence` (in `platform/core` and `submissionOrchestrationService`) returns the full `ScoreResult`.
+- **CLI — `workshop next` without argument:** when there is exactly one active project session, `ctf workshop next` resolves the `projectId` automatically; with several active, it lists the IDs and asks you to specify one.
+- **CLI — enriched `catalog show`:** challenge detail now includes `status`, `lab target`, `learning objectives`, and consistent tabular formatting.
+- **CLI — expanded EN/PT i18n:** new keys for `catalog`, `progress`, and `workshop` (`CATALOG_HEADER`, `PROGRESS_ROW`, `WORKSHOP_CHECKPOINT`, `WORKSHOP_NO_ACTIVE_SESSION`, etc.). Hard-coded PT strings migrated to the `messages/` module.
+- **UI — structured `/api/*` 404 fallback:** non-existent `/api/...` routes no longer fall back to the SPA (`index.html`); they return `{ error: "API route not found: <method> <path>" }` with status 404.
+- **UI — opt-in demo leaderboard:** `GET /api/leaderboard` filters out the demo profile `PlayableCore` (`p-demo-playablecore`) by default; `?include_demo=true` includes it.
 
 ### Changed
 
-- **`QUICKSTART.md`:** exemplos de `--tag` actualizados (kebab-case + repetição para OR — `--tag devsecops --tag supply-chain`); secção de bundles refere os campos correctos do schema actual (`evidence`, `rootCauseExplanation`, `remediationProposal`, `hardeningProposal`) e clarifica que placeholders/texto curto não recebem bónus de evidência.
+- **`QUICKSTART.md`:** updated `--tag` examples (kebab-case + repetition for OR — `--tag devsecops --tag supply-chain`); the bundles section references the correct fields of the current schema (`evidence`, `rootCauseExplanation`, `remediationProposal`, `hardeningProposal`) and clarifies that placeholders or short text do not get the evidence bonus.
 
 ## [3.1.1] — 2026-04-28
 
-Patch de estabilização da linha **v3.1.x**. Não introduz novas funcionalidades — repõe gates de segurança, fecha um aviso de `npm audit`, fortalece o CI remoto e arruma documentação. A tag `v3.1.0` permanece imutável no commit original; `v3.1.1` representa o estado realmente estabilizado.
+Stabilization patch for the **v3.1.x** line. Introduces no new functionality — restores security gates, closes one `npm audit` advisory, hardens remote CI, and tidies documentation. The `v3.1.0` tag remains immutable on the original commit; `v3.1.1` represents the actually stabilized state.
 
 ### Added
 
-- **CTF-aware security CI restaurado** ([`.github/workflows/security-ci-cd.yml`](.github/workflows/security-ci-cd.yml)): Semgrep, Snyk Code, CodeQL, Snyk Open Source, Trivy (vuln/misconfig/secret), Gitleaks, Dependency Review (PR), actionlint e novo job `npm audit` cobrindo raiz e `gitpage/`. Os scanners excluem por desenho fixtures intencionalmente vulneráveis (`projects/challenges/**`, `projects/lab-targets/**`, `templates/**`, `docs/05-challenges/**`) via [`.semgrepignore`](.semgrepignore), [`.github/codeql/config.yml`](.github/codeql/config.yml), [`.gitleaks.toml`](.gitleaks.toml), [`.snyk`](.snyk) e `TRIVY_SKIP_DIRS`. Código real da plataforma (`cli/`, `platform/`, `shared/`, `scoring/`, `ui/localhost-ui/`, `scripts/`, `.github/`, `gitpage/`) continua sob análise estrita.
-- **`gitpage/` validado explicitamente em CI:** novo job `gitpage` em `github-ci-cd.yml` corre `npm ci`, `npm run test` (43 testes) e `npm run build:gh` no workspace.
-- **Code-splitting da hero scene 3D:** `gitpage/vite.config.ts` agora separa `three`, `@react-three/*` e `postprocessing` em chunks vendor (`three-core`, `three-helpers`) via `manualChunks`. O chunk `HeroScene3D` cai para ~8 kB; orçamento de bundle documentado com `chunkSizeWarningLimit: 700`.
+- **CTF-aware security CI restored** ([`.github/workflows/security-ci-cd.yml`](.github/workflows/security-ci-cd.yml)): Semgrep, Snyk Code, CodeQL, Snyk Open Source, Trivy (vuln/misconfig/secret), Gitleaks, Dependency Review (PR), actionlint, and a new `npm audit` job covering root and `gitpage/`. The scanners exclude by design the intentionally vulnerable fixtures (`projects/challenges/**`, `projects/lab-targets/**`, `templates/**`, `docs/05-challenges/**`) via [`.semgrepignore`](.semgrepignore), [`.github/codeql/config.yml`](.github/codeql/config.yml), [`.gitleaks.toml`](.gitleaks.toml), [`.snyk`](.snyk), and `TRIVY_SKIP_DIRS`. Real platform code (`cli/`, `platform/`, `shared/`, `scoring/`, `ui/localhost-ui/`, `scripts/`, `.github/`, `gitpage/`) remains under strict analysis.
+- **`gitpage/` explicitly validated in CI:** new `gitpage` job in `github-ci-cd.yml` runs `npm ci`, `npm run test` (43 tests), and `npm run build:gh` in the workspace.
+- **3D hero scene code-splitting:** `gitpage/vite.config.ts` now splits `three`, `@react-three/*`, and `postprocessing` into vendor chunks (`three-core`, `three-helpers`) via `manualChunks`. The `HeroScene3D` chunk drops to ~8 kB; bundle budget documented with `chunkSizeWarningLimit: 700`.
 
 ### Changed
 
-- **`github-ci-cd.yml` — gate forte com `ci:full`:** removidos `npm run … --if-present` silenciosos. O job `quality-and-tests` corre `npm ci` + `npm run test:e2e:install` (chromium) + `npm run ci:full` (catalog → quality:check → typecheck → vitest → format:check → Playwright e2e). Falhas Playwright publicam `playwright-report/` como artefacto.
-- **`SECURITY.md`:** aponta para o workflow de segurança restaurado e documenta o âmbito CTF-aware (paths excluídos por desenho).
-- **`docs/RELEASE_SMOKE_POLICY.md`:** removidas referências a documentos de planeamento já apagados (`DEPENDABOT_TRIAGE_*`, `STRICT_GO_*`, `FINAL_RELEASE_DECISION`); cross-references actualizados para [`RELEASE_READINESS_CHECKLIST.md`](docs/RELEASE_READINESS_CHECKLIST.md), [`RELEASE_VERSIONING.md`](docs/RELEASE_VERSIONING.md), [`SECURITY.md`](SECURITY.md) e o workflow de segurança.
-- **`docs/RELEASE_VERSIONING.md`:** adicionado marco **3.1.1** e referência de "próximos marcos" sincronizada.
+- **`github-ci-cd.yml` — strong gate with `ci:full`:** silent `npm run … --if-present` calls removed. The `quality-and-tests` job runs `npm ci` + `npm run test:e2e:install` (chromium) + `npm run ci:full` (catalog → quality:check → typecheck → vitest → format:check → Playwright e2e). Playwright failures publish `playwright-report/` as an artifact.
+- **`SECURITY.md`:** points to the restored security workflow and documents the CTF-aware scope (paths excluded by design).
+- **`docs/RELEASE_SMOKE_POLICY.md`:** removed references to already-deleted planning documents (`DEPENDABOT_TRIAGE_*`, `STRICT_GO_*`, `FINAL_RELEASE_DECISION`); cross-references updated to [`RELEASE_READINESS_CHECKLIST.md`](docs/RELEASE_READINESS_CHECKLIST.md), [`RELEASE_VERSIONING.md`](docs/RELEASE_VERSIONING.md), [`SECURITY.md`](SECURITY.md), and the security workflow.
+- **`docs/RELEASE_VERSIONING.md`:** added the **3.1.1** milestone and synchronized the "next milestones" reference.
 
 ### Fixed
 
-- **`postcss` < 8.5.10 (GHSA-qx2v-qp2m-jg93, moderate):** bump para `postcss@8.5.12` na raiz e em `gitpage/`. `npm audit --audit-level=low` agora reporta **0 vulnerabilidades** em ambos os workspaces.
-- **Links Markdown relativos:** varredura sobre 423 ficheiros, 215 links relativos validados — 0 quebrados após a remoção de docs internos das séries V3/H1/H2/STRICT_GO/DEPENDABOT_TRIAGE.
+- **`postcss` < 8.5.10 (GHSA-qx2v-qp2m-jg93, moderate):** bumped to `postcss@8.5.12` at the root and in `gitpage/`. `npm audit --audit-level=low` now reports **0 vulnerabilities** in both workspaces.
+- **Relative Markdown links:** scanned 423 files, 215 relative links validated — 0 broken after the removal of internal docs in the V3/H1/H2/STRICT_GO/DEPENDABOT_TRIAGE series.
 
 ### Security
 
-- O gate de `npm audit` passa a ser executado em CI (job `npm-audit` no `security-ci-cd.yml`) com `--audit-level=low`, falhando em qualquer aviso `low+` para a plataforma real e para o GitPage.
-- A política de exclusão CTF está documentada inline no YAML do workflow ("CTF intentional vulnerable fixtures") e em [`SECURITY.md`](SECURITY.md), reforçando que findings dentro de challenge starters / lab-targets são por desenho — e não devem ser interpretados como falhas de produto.
+- The `npm audit` gate is now executed in CI (`npm-audit` job in `security-ci-cd.yml`) with `--audit-level=low`, failing on any `low+` advisory for the real platform and for the GitPage.
+- The CTF exclusion policy is documented inline in the workflow YAML ("CTF intentional vulnerable fixtures") and in [`SECURITY.md`](SECURITY.md), reinforcing that findings inside challenge starters / lab-targets are by design — and must not be interpreted as product flaws.
 
 ## [3.1.0] — 2026-04-23
 
 ### Added
 
-- **CLI — error boundaries com `DomainError`:** erros esperados de domínio (perfil ausente, desafio não iniciado, ficheiro de evidência em falta) passam a ser capturados pelos handlers e convertidos em mensagens limpas via `cliExitFail`, substituindo stack traces expostos ao utilizador.
-- **CLI — cor e formatação via `chalk`:** módulo `cli/ctf-cli/src/format.ts` expõe helpers `fmt.success/fail/warn/info/muted/id/path/points`, `fmt.severity`, `fmt.difficulty`, `fmt.decision` (`✓ pass` / `✗ fail`) e prefixos `[OK]/[FAIL]/[SKIP]/[ERR]/[RUN]`. Respeita `NO_COLOR` e desativa automaticamente em pipes/CI.
-- **CLI — `challenge reset`:** comando para reiniciar workspace a partir do starter, com `--keep-progress` para preservar histórico de tentativas.
-- **CLI — flag global `--verbose` / `CTF_DEBUG=1`:** expõe `w.debug()` para diagnósticos não-JSON (perfil ativo, paths resolvidos, decisões internas).
-- **CLI — shell completions (`ctf completions <bash|zsh|fish>`):** script gerado dinamicamente inclui IDs de desafios e projectos do catálogo actual, instalável com `eval "$(ctf completions bash)"`.
-- **CLI — i18n EN/PT:** módulo `cli/ctf-cli/src/messages/{en,pt}.ts` com inglês como língua base. Seleção via `CTF_LANG=pt|en` ou `LANG`; por omissão inglês.
-- **CLI — `submit --dry-run`:** simula submissão calculando score sem gravar no leaderboard.
-- **CLI — contagem de tentativas visível:** `challenge validate` inclui `attempt #N` no output por omissão.
-- **CLI — mensagens "próximo passo":** após `challenge start`, `validate` (pass/fail), `submit`, `reset` e `workshop start/next`, a CLI indica explicitamente a acção seguinte.
-- **CLI — `submission validate/validate-full` documentação inline:** `--help` de ambos os comandos agora descreve as 4 camadas de validação e clarifica quando usar cada um.
-- **UI — endpoints POST de ação:** `/api/challenges/:id/{start,validate,submit}`, `/api/workshop/project/:projectId/{start,next}`, `/api/profiles` permitem mutações a partir de interfaces externas. Protegidos pelo guard `requireUiMutationToken` (`APPSEC_CTF_UI_TOKEN`).
-- **UI — versão no `/api/system/health`:** resposta inclui `version` lida do `package.json` para identificação de instâncias em workshops multi-instrutor.
-- **Catálogo — normalização de tags:** gate em `scripts/validate-catalog.ts` exige `kebab-case` para todas as `technicalTags`; 120 manifestos migrados.
-- **Leaderboard — filtro de perfil demo:** `PlayableCore` passa a ser tratado como perfil de demonstração e é ocultado do leaderboard por omissão.
-- **Depreciação com versão de remoção:** aliases legados (`list`, `start`, `validate`, `submit`, `profile-set-name`) agora declaram remoção na `v4.0.0`.
+- **CLI — error boundaries with `DomainError`:** expected domain errors (missing profile, challenge not started, missing evidence file) are now caught by the handlers and converted to clean messages via `cliExitFail`, replacing stack traces exposed to the user.
+- **CLI — color and formatting via `chalk`:** the `cli/ctf-cli/src/format.ts` module exposes helpers `fmt.success/fail/warn/info/muted/id/path/points`, `fmt.severity`, `fmt.difficulty`, `fmt.decision` (`✓ pass` / `✗ fail`), and prefixes `[OK]/[FAIL]/[SKIP]/[ERR]/[RUN]`. Honors `NO_COLOR` and disables automatically in pipes/CI.
+- **CLI — `challenge reset`:** command to restart the workspace from the starter, with `--keep-progress` to preserve attempt history.
+- **CLI — global flag `--verbose` / `CTF_DEBUG=1`:** exposes `w.debug()` for non-JSON diagnostics (active profile, resolved paths, internal decisions).
+- **CLI — shell completions (`ctf completions <bash|zsh|fish>`):** dynamically generated script that includes challenge and project IDs from the current catalog, installable with `eval "$(ctf completions bash)"`.
+- **CLI — EN/PT i18n:** `cli/ctf-cli/src/messages/{en,pt}.ts` module with English as the base language. Selected via `CTF_LANG=pt|en` or `LANG`; defaults to English.
+- **CLI — `submit --dry-run`:** simulates submission by computing the score without writing to the leaderboard.
+- **CLI — visible attempt count:** `challenge validate` includes `attempt #N` in the output by default.
+- **CLI — "next step" messages:** after `challenge start`, `validate` (pass/fail), `submit`, `reset`, and `workshop start/next`, the CLI explicitly indicates the next action.
+- **CLI — `submission validate/validate-full` inline documentation:** the `--help` output of both commands now describes the 4 validation layers and clarifies when to use each.
+- **UI — POST action endpoints:** `/api/challenges/:id/{start,validate,submit}`, `/api/workshop/project/:projectId/{start,next}`, `/api/profiles` allow mutations from external interfaces. Protected by the `requireUiMutationToken` guard (`APPSEC_CTF_UI_TOKEN`).
+- **UI — version in `/api/system/health`:** the response includes `version` read from `package.json` to identify instances in multi-instructor workshops.
+- **Catalog — tag normalization:** gate in `scripts/validate-catalog.ts` requires `kebab-case` for all `technicalTags`; 120 manifests migrated.
+- **Leaderboard — demo profile filter:** `PlayableCore` is now treated as a demo profile and is hidden from the leaderboard by default.
+- **Deprecation with removal version:** legacy aliases (`list`, `start`, `validate`, `submit`, `profile-set-name`) now declare removal in `v4.0.0`.
 
 ### Changed
 
-- **Filtragem do catálogo — case-insensitive:** `--tag` em `catalog list`, `lab-tests run` e `workshop tracks create` normaliza ambos os lados para lowercase. Tags mixed-case (`API Security`, `AppSec`) deixam de causar resultados vazios silenciosos.
-- **`catalog list` — projectos filtrados coerentes:** a listagem de projectos passa a refletir apenas os que têm desafios no resultado, eliminando a discrepância "10 projectos / 50 desafios" quando filtros são aplicados.
-- **`workshop export` — erro contextualizado:** quando o caminho de saída viola a restrição de segurança (deve estar dentro de `~/.appsec-ctf/exports/`), a mensagem indica a área permitida e um exemplo válido. `addHelpText` do comando documenta a restrição.
-- **`lab-tests run` — output sem ambiguidade:** estados distintos `[OK]`, `[FAIL]`, `[SKIP]` substituem o `[OK] N/N falhas` contraditório.
-- **CI/CD — hardening dos 3 workflows:** adicionados `step-security/harden-runner` (egress audit), `persist-credentials: false`, `fetch-depth: 1` e permissões mínimas por job. `github-ci-cd.yml` passa a executar `format:check` e `typecheck` no job `lint`.
-- **Security pipeline — expansão SAST/SCA:** adicionados CodeQL (matriz `javascript-typescript` + `python`), Snyk Code e Snyk Open Source com upload de SARIF. Jobs Snyk fazem skip limpo quando `SNYK_TOKEN` não está configurado — não falham em forks.
+- **Catalog filtering — case-insensitive:** `--tag` in `catalog list`, `lab-tests run`, and `workshop tracks create` normalizes both sides to lowercase. Mixed-case tags (`API Security`, `AppSec`) no longer cause silent empty results.
+- **`catalog list` — coherent filtered projects:** the project listing now reflects only those with challenges in the result, eliminating the "10 projects / 50 challenges" discrepancy when filters are applied.
+- **`workshop export` — contextualized error:** when the output path violates the security restriction (must be within `~/.appsec-ctf/exports/`), the message indicates the allowed area and a valid example. The command's `addHelpText` documents the restriction.
+- **`lab-tests run` — output without ambiguity:** distinct states `[OK]`, `[FAIL]`, `[SKIP]` replace the contradictory `[OK] N/N failures`.
+- **CI/CD — hardening of the 3 workflows:** added `step-security/harden-runner` (egress audit), `persist-credentials: false`, `fetch-depth: 1`, and minimum permissions per job. `github-ci-cd.yml` now runs `format:check` and `typecheck` in the `lint` job.
+- **Security pipeline — SAST/SCA expansion:** added CodeQL (`javascript-typescript` + `python` matrix), Snyk Code, and Snyk Open Source with SARIF upload. Snyk jobs skip cleanly when `SNYK_TOKEN` is not configured — they don't fail in forks.
 
 ### Security
 
-- Execução isolada de lab-tests continua via child process com timeout, stdin fechado e stdout limitado a 512 KB.
-- Sem introdução de novos endpoints não autenticados. Endpoints POST mutáveis permanecem cobertos por `requireUiMutationToken` quando `APPSEC_CTF_UI_TOKEN` está definido.
-- `workshop export` preserva a restrição de path (`~/.appsec-ctf/exports/`) contra path traversal acidental; a mudança cobre apenas a comunicação do limite ao utilizador.
+- Isolated lab-test execution still happens via child process with timeout, closed stdin, and stdout limited to 512 KB.
+- No new unauthenticated endpoints introduced. Mutating POST endpoints remain covered by `requireUiMutationToken` when `APPSEC_CTF_UI_TOKEN` is set.
+- `workshop export` preserves the path restriction (`~/.appsec-ctf/exports/`) against accidental path traversal; the change only covers communicating the limit to the user.
 
 ### Repository
 
-- **OSS scaffolding:** adicionados `.github/dependabot.yml` (npm raiz + `/gitpage` + github-actions, scheduling semanal), `.github/CODEOWNERS`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/{config,bug_report,feature_request}.yml` com deflection para GitHub Security Advisories.
-- **README:** badges de CI, security, license, Node, TypeScript, challenges e scope lab-only. Nota sobre `CTF_LANG` e `NO_COLOR`.
-- **`.gitignore`:** exclui `/melhorias/` (rascunhos internos de planeamento de melhorias).
+- **OSS scaffolding:** added `.github/dependabot.yml` (npm root + `/gitpage` + github-actions, weekly scheduling), `.github/CODEOWNERS`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/{config,bug_report,feature_request}.yml` with deflection to GitHub Security Advisories.
+- **README:** badges for CI, security, license, Node, TypeScript, challenges, and lab-only scope. Note about `CTF_LANG` and `NO_COLOR`.
+- **`.gitignore`:** excludes `/melhorias/` (internal improvement-planning drafts).
 
 ## [3.0.2] — 2026-04-16
 
 ### Changed
 
-- **gitpage — hero 3D redesign (AppSec Control Plane):** cena 3D do hero completamente redesenhada. A visualização "Lab node graph" foi substituída por um "AppSec Control Plane" semântico com 6 tipos de nós (attack, defense, pipeline, artifact, policy, runtime), fluxos animados via curvas Catmull-Rom, anéis orbitais em 3 camadas, e HUD labels mapeadas a domínios de segurança. Post-processing com Bloom + Vignette adicionado via `@react-three/postprocessing`.
-- **gitpage — refactor modular de `HeroScene3D`:** componente monolítico (117 linhas) dividido em 7 módulos focados em `hero-control-plane/`: `palette.ts`, `constants.ts`, `SecurityControlPlaneCore`, `OrbitalRings`, `SemanticNodes`, `PipelineFlows`, `HudLabels`, `SecurityPostProcessing`.
-- **gitpage — constantes extraídas para `constants.ts`:** todos os números mágicos (raios de nós, contagens, threshold de mobile, velocidades de rotação, amplitudes, opacidades) centralizados em `hero-control-plane/constants.ts`.
+- **gitpage — 3D hero redesign (AppSec Control Plane):** the 3D hero scene was completely redesigned. The "Lab node graph" visualization was replaced with a semantic "AppSec Control Plane" with 6 node types (attack, defense, pipeline, artifact, policy, runtime), animated flows via Catmull-Rom curves, 3-layer orbital rings, and HUD labels mapped to security domains. Post-processing with Bloom + Vignette added via `@react-three/postprocessing`.
+- **gitpage — modular refactor of `HeroScene3D`:** monolithic component (117 lines) split into 7 focused modules under `hero-control-plane/`: `palette.ts`, `constants.ts`, `SecurityControlPlaneCore`, `OrbitalRings`, `SemanticNodes`, `PipelineFlows`, `HudLabels`, `SecurityPostProcessing`.
+- **gitpage — constants extracted to `constants.ts`:** all magic numbers (node radii, counts, mobile threshold, rotation speeds, amplitudes, opacities) centralized in `hero-control-plane/constants.ts`.
 
 ### Added
 
-- **gitpage — testes unitários para lógica pura do hero:** `SemanticNodes.logic.test.ts` e `HudLabels.logic.test.ts` cobrem `colorForType`, `buildSemanticNodes` (contagens desktop/mobile, radii, tipos, posicionamento angular) e resolução de labels HUD (`LABEL_TO_TYPE`, mapeamento tipo→label, limite mobile). Vitest configurado em `gitpage/`.
-- **gitpage — dependências:** `@react-three/postprocessing@^2.16.3` e `postprocessing@^6.39.0` adicionadas.
+- **gitpage — unit tests for hero pure logic:** `SemanticNodes.logic.test.ts` and `HudLabels.logic.test.ts` cover `colorForType`, `buildSemanticNodes` (desktop/mobile counts, radii, types, angular positioning), and HUD label resolution (`LABEL_TO_TYPE`, type→label mapping, mobile cap). Vitest configured under `gitpage/`.
+- **gitpage — dependencies:** `@react-three/postprocessing@^2.16.3` and `postprocessing@^6.39.0` added.
 
 ## [3.0.1] — 2026-04-14
 
 ### Added
 
-- **policyPackIds no manifest:** campo `policyPackIds?: string[]` adicionado ao `ChallengeManifestSchema` (Zod). 36 desafios das categorias `iac-security`, `cicd-security` e `k8s-container` passam a referenciar os packs executáveis associados (`edu.iac.insecure-config`, `edu.cicd.secrets-and-permissions`, `edu.k8s.security-context`). Integridade verificada por `npm run validate-catalog`.
-- **Lab-tests sandbox (`isolated: true`):** `runChallengeLabTests` aceita `isolated: true` para executar `run.js` num processo filho separado com timeout configurável (padrão 30s), ambiente limpo (sem credenciais do pai), stdin fechado e stdout limitado a 512 KB. Documentado em `docs/LAB_TESTS.md`.
-- **Workshop sequencial por projecto:** `WorkshopProjectSessionSchema`, funções `workshopProjectStart`, `workshopProjectNext`, `workshopProjectStatus`, `workshopProjectList` no core; comandos `ctf workshop start <projectId>`, `ctf workshop next <projectId>`, `ctf workshop project-status` na CLI; endpoints `/api/workshop/project/sessions` e `/api/workshop/project/:projectId/status` na UI. Documentado em `docs/WORKSHOP_GUIDE.md`.
-- **docs/OFFICIAL_CATALOG_DISTRIBUTION.md:** documento obrigatório criado com lista dos 10 projectos, tabela de policy packs e estado de cobertura de lab targets.
-- **docs/MAINTAINABILITY_NOTES.md:** notas de manutenção para contratos, policies, lab-tests, workshop e boundaries.
-- **docs/RELEASE_READINESS_CHECKLIST.md:** checklist pré-release com gates automáticos, conteúdo, documentação, segurança e Git.
+- **policyPackIds in the manifest:** field `policyPackIds?: string[]` added to `ChallengeManifestSchema` (Zod). 36 challenges in the `iac-security`, `cicd-security`, and `k8s-container` categories now reference the associated executable packs (`edu.iac.insecure-config`, `edu.cicd.secrets-and-permissions`, `edu.k8s.security-context`). Integrity verified by `npm run validate-catalog`.
+- **Lab-tests sandbox (`isolated: true`):** `runChallengeLabTests` accepts `isolated: true` to run `run.js` in a separate child process with configurable timeout (default 30s), clean environment (no parent credentials), closed stdin, and stdout limited to 512 KB. Documented in `docs/LAB_TESTS.md`.
+- **Sequential workshop per project:** `WorkshopProjectSessionSchema`, functions `workshopProjectStart`, `workshopProjectNext`, `workshopProjectStatus`, `workshopProjectList` in core; commands `ctf workshop start <projectId>`, `ctf workshop next <projectId>`, `ctf workshop project-status` in the CLI; endpoints `/api/workshop/project/sessions` and `/api/workshop/project/:projectId/status` in the UI. Documented in `docs/WORKSHOP_GUIDE.md`.
+- **docs/OFFICIAL_CATALOG_DISTRIBUTION.md:** mandatory document created with the list of 10 projects, policy pack table, and lab target coverage status.
+- **docs/MAINTAINABILITY_NOTES.md:** maintenance notes for contracts, policies, lab-tests, workshop, and boundaries.
+- **docs/RELEASE_READINESS_CHECKLIST.md:** pre-release checklist with automatic gates, content, documentation, security, and Git.
 
 ### Changed
 
-- **CI/CD:** substituídos `ci.yml` e `deploy-gitpage.yml` por três workflows especializados: `github-ci-cd.yml` (CI geral), `security-ci-cd.yml` (Semgrep + Trivy + Gitleaks + actionlint) e `deploy-github-pages.yml` (Pages deploy).
-- **Challenge metadata refresh:** `challenge.json` e `starter/README.md` actualizados para as categorias `api-security-05..12`, `business-logic-01..12`, `cicd-security-01..12`, `iac-security-01..09`, `identity-session-03..12`.
-- **master-challenge-matrix.json:** `generatedAt` actualizado para `2026-04-14`; 36 entradas de desafio actualizadas com `policyPackIds`.
-- **docs/ROADMAP.md:** itens "Expandir lab targets", "Políticas executáveis no manifest", "Testes executáveis isolados" e "Modo workshop avançado" marcados como `[x]`.
-- **docs/POLICIES.md:** documentado o campo `policyPackIds`, tabela de packs e instruções de adição.
-- **docs/VALIDATION_ARCHITECTURE.md:** documentados tipos de regra e resolução por `policyPackIds`.
-- **scripts/validate-catalog.ts:** verifica integridade referencial de `policyPackIds` — cada packId deve existir em `policies/packs/`.
+- **CI/CD:** `ci.yml` and `deploy-gitpage.yml` replaced with three specialized workflows: `github-ci-cd.yml` (general CI), `security-ci-cd.yml` (Semgrep + Trivy + Gitleaks + actionlint), and `deploy-github-pages.yml` (Pages deploy).
+- **Challenge metadata refresh:** `challenge.json` and `starter/README.md` updated for categories `api-security-05..12`, `business-logic-01..12`, `cicd-security-01..12`, `iac-security-01..09`, `identity-session-03..12`.
+- **master-challenge-matrix.json:** `generatedAt` updated to `2026-04-14`; 36 challenge entries updated with `policyPackIds`.
+- **docs/ROADMAP.md:** items "Expand lab targets", "Executable policies in the manifest", "Isolated executable tests", and "Advanced workshop mode" marked as `[x]`.
+- **docs/POLICIES.md:** documented the `policyPackIds` field, packs table, and addition instructions.
+- **docs/VALIDATION_ARCHITECTURE.md:** documented rule types and resolution by `policyPackIds`.
+- **scripts/validate-catalog.ts:** verifies referential integrity of `policyPackIds` — each packId must exist under `policies/packs/`.
 
 ## [3.0.0] — 2026-04-11
 
 ### Added
 
-- **CY6-118:** lab target `ai-governance-rastreabilidade-auditoria-weak-lab-v1` ↔ `ai-security-12` (`projects/lab-targets/ai-governance-rastreabilidade-auditoria-weak-lab-v1/`); relatório `docs/CY6_118_EXECUTION_REPORT.md`.
-- **CY6-117:** lab target `ai-remediation-qa-verification-weak-lab-v1` ↔ `ai-security-11` (`projects/lab-targets/ai-remediation-qa-verification-weak-lab-v1/`); relatório `docs/CY6_117_EXECUTION_REPORT.md`.
-- **CY6-116:** lab target `secure-prompt-templates-baseline-weak-lab-v1` ↔ `ai-security-10` (`projects/lab-targets/secure-prompt-templates-baseline-weak-lab-v1/`); relatório `docs/CY6_116_EXECUTION_REPORT.md`.
-- **CY6-115:** lab target `ai-cicd-riscos-gates-weak-lab-v1` ↔ `ai-security-09` (`projects/lab-targets/ai-cicd-riscos-gates-weak-lab-v1/`); relatório `docs/CY6_115_EXECUTION_REPORT.md`.
-- **CY6-114:** lab target `human-in-the-loop-approvals-logs-weak-lab-v1` ↔ `ai-security-08` (`projects/lab-targets/human-in-the-loop-approvals-logs-weak-lab-v1/`); relatório `docs/CY6_114_EXECUTION_REPORT.md`.
-- **CY6-113:** lab target `model-output-injection-sanitization-weak-lab-v1` ↔ `ai-security-07` (`projects/lab-targets/model-output-injection-sanitization-weak-lab-v1/`); relatório `docs/CY6_113_EXECUTION_REPORT.md`.
-- **CY6-112:** lab target `data-governance-classification-redaction-weak-lab-v1` ↔ `ai-security-06` (`projects/lab-targets/data-governance-classification-redaction-weak-lab-v1/`); relatório `docs/CY6_112_EXECUTION_REPORT.md`.
-- **CY6-111:** lab target `secure-coding-ai-guardrails-weak-lab-v1` ↔ `ai-security-05` (`projects/lab-targets/secure-coding-ai-guardrails-weak-lab-v1/`); relatório `docs/CY6_111_EXECUTION_REPORT.md`.
-- **CY6-110:** lab target `threat-modeling-ai-assisted-weak-lab-v1` ↔ `ai-security-04` (`projects/lab-targets/threat-modeling-ai-assisted-weak-lab-v1/`); relatório `docs/CY6_110_EXECUTION_REPORT.md`.
-- **CY6-109:** lab target `ai-policy-uso-sdlc-weak-lab-v1` ↔ `ai-security-03` (`projects/lab-targets/ai-policy-uso-sdlc-weak-lab-v1/`); relatório `docs/CY6_109_EXECUTION_REPORT.md`.
-- **CY6-108:** lab target `ai-code-review-triage-explicavel-weak-lab-v1` ↔ `ai-security-02` (`projects/lab-targets/ai-code-review-triage-explicavel-weak-lab-v1/`); relatório `docs/CY6_108_EXECUTION_REPORT.md`.
-- **CY6-107:** lab target `prompt-hygiene-leakage-secrets-weak-lab-v1` ↔ `ai-security-01` (`projects/lab-targets/prompt-hygiene-leakage-secrets-weak-lab-v1/`); relatório `docs/CY6_107_EXECUTION_REPORT.md`.
-- **CY6-106:** lab target `incident-response-dependency-compromise-weak-lab-v1` ↔ `supply-chain-12` (`projects/lab-targets/incident-response-dependency-compromise-weak-lab-v1/`); relatório `docs/CY6_106_EXECUTION_REPORT.md`.
-- **CY6-105:** lab target `third-party-code-review-baseline-weak-lab-v1` ↔ `supply-chain-11` (`projects/lab-targets/third-party-code-review-baseline-weak-lab-v1/`); relatório `docs/CY6_105_EXECUTION_REPORT.md`.
-- **CY6-104:** lab target `package-scripts-risk-mitigation-weak-lab-v1` ↔ `supply-chain-10` (`projects/lab-targets/package-scripts-risk-mitigation-weak-lab-v1/`); relatório `docs/CY6_104_EXECUTION_REPORT.md`.
-- **CY6-103:** lab target `license-policy-allow-deny-weak-lab-v1` ↔ `supply-chain-09` (`projects/lab-targets/license-policy-allow-deny-weak-lab-v1/`); relatório `docs/CY6_103_EXECUTION_REPORT.md`.
-- **CY6-102:** lab target `integrity-signature-verification-weak-lab-v1` ↔ `supply-chain-08` (`projects/lab-targets/integrity-signature-verification-weak-lab-v1/`); relatório `docs/CY6_102_EXECUTION_REPORT.md`.
-- **CY6-101:** lab target `private-registry-config-weak-lab-v1` ↔ `supply-chain-07` (`projects/lab-targets/private-registry-config-weak-lab-v1/`); relatório `docs/CY6_101_EXECUTION_REPORT.md`.
-- **CY6-100:** lab target `dependency-review-policy-pack-weak-lab-v1` ↔ `supply-chain-06` (`projects/lab-targets/dependency-review-policy-pack-weak-lab-v1/`); relatório `docs/CY6_100_EXECUTION_REPORT.md`.
-- **CY6-099:** lab target `dependency-confusion-mitigation-weak-lab-v1` ↔ `supply-chain-05` (`projects/lab-targets/dependency-confusion-mitigation-weak-lab-v1/`); relatório `docs/CY6_099_EXECUTION_REPORT.md`.
-- **CY6-098:** lab target `provenance-build-attestation-weak-lab-v1` ↔ `supply-chain-04` (`projects/lab-targets/provenance-build-attestation-weak-lab-v1/`); relatório `docs/CY6_098_EXECUTION_REPORT.md`.
-- **CY6-097:** lab target `sbom-generation-baseline-weak-lab-v1` ↔ `supply-chain-03` (`projects/lab-targets/sbom-generation-baseline-weak-lab-v1/`); relatório `docs/CY6_097_EXECUTION_REPORT.md`.
-- **CY6-096:** lab target `typosquatting-detection-prevention-weak-lab-v1` ↔ `supply-chain-02` (`projects/lab-targets/typosquatting-detection-prevention-weak-lab-v1/`); relatório `docs/CY6_096_EXECUTION_REPORT.md`.
-- **CY6-095:** lab target `lockfile-hygiene-updates-weak-lab-v1` ↔ `supply-chain-01` (`projects/lab-targets/lockfile-hygiene-updates-weak-lab-v1/`); relatório `docs/CY6_095_EXECUTION_REPORT.md`.
-- **CY6-094:** lab target `cluster-baseline-cis-inspired-weak-lab-v1` ↔ `k8s-container-12` (`projects/lab-targets/cluster-baseline-cis-inspired-weak-lab-v1/`); relatório `docs/CY6_094_EXECUTION_REPORT.md`.
-- **CY6-093:** lab target `egress-control-ssrf-mitigation-weak-lab-v1` ↔ `k8s-container-11` (`projects/lab-targets/egress-control-ssrf-mitigation-weak-lab-v1/`); relatório `docs/CY6_093_EXECUTION_REPORT.md`.
-- **CY6-092:** lab target `serviceaccounts-automount-tokens-weak-lab-v1` ↔ `k8s-container-10` (`projects/lab-targets/serviceaccounts-automount-tokens-weak-lab-v1/`); relatório `docs/CY6_092_EXECUTION_REPORT.md`.
-- **CY6-091:** lab target `container-scanning-gate-weak-lab-v1` ↔ `k8s-container-09` (`projects/lab-targets/container-scanning-gate-weak-lab-v1/`); relatório `docs/CY6_091_EXECUTION_REPORT.md`.
-- **CY6-090:** lab target `runtime-readonly-rootfs-weak-lab-v1` ↔ `k8s-container-08` (`projects/lab-targets/runtime-readonly-rootfs-weak-lab-v1/`); relatório `docs/CY6_090_EXECUTION_REPORT.md`.
-- **CY6-089:** lab target `k8s-secrets-env-var-weak-lab-v1` ↔ `k8s-container-07` (`projects/lab-targets/k8s-secrets-env-var-weak-lab-v1/`); relatório `docs/CY6_089_EXECUTION_REPORT.md`.
-- **CY6-088:** lab target `admission-controls-policies-weak-lab-v1` ↔ `k8s-container-06` (`projects/lab-targets/admission-controls-policies-weak-lab-v1/`); relatório `docs/CY6_088_EXECUTION_REPORT.md`.
-- **CY6-087:** lab target `pod-security-privileged-hostpath-weak-lab-v1` ↔ `k8s-container-05` (`projects/lab-targets/pod-security-privileged-hostpath-weak-lab-v1/`); relatório `docs/CY6_087_EXECUTION_REPORT.md`.
-- **CY6-086:** lab target `networkpolicy-baseline-weak-lab-v1` ↔ `k8s-container-04` (`projects/lab-targets/networkpolicy-baseline-weak-lab-v1/`); relatório `docs/CY6_086_EXECUTION_REPORT.md`.
-- **CY6-085:** lab target `k8s-rbac-least-privilege-weak-lab-v1` ↔ `k8s-container-03` (`projects/lab-targets/k8s-rbac-least-privilege-weak-lab-v1/`); relatório `docs/CY6_085_EXECUTION_REPORT.md`.
-- **CY6-084:** lab target `image-pinning-tags-vs-digests-weak-lab-v1` ↔ `k8s-container-02` (`projects/lab-targets/image-pinning-tags-vs-digests-weak-lab-v1/`); relatório `docs/CY6_084_EXECUTION_REPORT.md`.
-- **CY6-083:** lab target `k8s-security-context-baseline-weak-lab-v1` ↔ `k8s-container-01` (`projects/lab-targets/k8s-security-context-baseline-weak-lab-v1/`); relatório `docs/CY6_083_EXECUTION_REPORT.md`.
-- **CY6-082:** lab target `detection-as-code-workflow-weak-lab-v1` ↔ `observability-12` (`projects/lab-targets/detection-as-code-workflow-weak-lab-v1/`); relatório `docs/CY6_082_EXECUTION_REPORT.md`.
-- **CY6-081:** lab target `authz-failures-logging-weak-lab-v1` ↔ `observability-11` (`projects/lab-targets/authz-failures-logging-weak-lab-v1/`); relatório `docs/CY6_081_EXECUTION_REPORT.md`.
-- **CY6-080:** lab target `incident-timeline-audit-correlation-weak-lab-v1` ↔ `observability-10` (`projects/lab-targets/incident-timeline-audit-correlation-weak-lab-v1/`); relatório `docs/CY6_080_EXECUTION_REPORT.md`.
-- **CY6-079:** lab target `detection-ssrf-egress-anomalies-weak-lab-v1` ↔ `observability-09` (`projects/lab-targets/detection-ssrf-egress-anomalies-weak-lab-v1/`); relatório `docs/CY6_079_EXECUTION_REPORT.md`.
-- **CY6-078:** lab target `threat-modeling-logging-requirements-weak-lab-v1` ↔ `observability-08` (`projects/lab-targets/threat-modeling-logging-requirements-weak-lab-v1/`); relatório `docs/CY6_078_EXECUTION_REPORT.md`.
-- **CY6-077:** lab target `sensitive-actions-no-alerting-lab-v1` ↔ `observability-07` (`projects/lab-targets/sensitive-actions-no-alerting-lab-v1/`); relatório `docs/CY6_077_EXECUTION_REPORT.md`.
-- **CY6-076:** lab target `tamper-evident-logs-baseline-weak-lab-v1` ↔ `observability-06` (`projects/lab-targets/tamper-evident-logs-baseline-weak-lab-v1/`); relatório `docs/CY6_076_EXECUTION_REPORT.md`.
-- **CY6-075:** lab target `structured-logging-no-correlation-ids-lab-v1` ↔ `observability-05` (`projects/lab-targets/structured-logging-no-correlation-ids-lab-v1/`); relatório `docs/CY6_075_EXECUTION_REPORT.md`.
-- **CY6-074:** lab target `alert-fatigue-no-tuning-lab-v1` ↔ `observability-04` (`projects/lab-targets/alert-fatigue-no-tuning-lab-v1/`); relatório `docs/CY6_074_EXECUTION_REPORT.md`.
-- **CY6-073:** lab target `detection-rule-brute-force-missing-lab-v1` ↔ `observability-03` (`projects/lab-targets/detection-rule-brute-force-missing-lab-v1/`); relatório `docs/CY6_073_EXECUTION_REPORT.md`.
-- **CY6-072:** lab target `audit-logging-critical-events-weak-lab-v1` ↔ `observability-02` (`projects/lab-targets/audit-logging-critical-events-weak-lab-v1/`); relatório `docs/CY6_072_EXECUTION_REPORT.md`.
-- **CY6-071:** lab target `log-redaction-secrets-pii-weak-lab-v1` ↔ `observability-01` (`projects/lab-targets/log-redaction-secrets-pii-weak-lab-v1/`); relatório `docs/CY6_071_EXECUTION_REPORT.md`.
-- **CY6-070:** lab target `breakglass-no-expiry-weak-lab-v1` ↔ `iac-security-12` (`projects/lab-targets/breakglass-no-expiry-weak-lab-v1/`); relatório `docs/CY6_070_EXECUTION_REPORT.md`.
-- **CY6-069:** lab target `secrets-manager-no-rotation-weak-lab-v1` ↔ `iac-security-11` (`projects/lab-targets/secrets-manager-no-rotation-weak-lab-v1/`); relatório `docs/CY6_069_EXECUTION_REPORT.md`.
-- **CY6-068:** lab target `tls-min-version-ciphers-weak-lab-v1` ↔ `iac-security-10` (`projects/lab-targets/tls-min-version-ciphers-weak-lab-v1/`); relatório `docs/CY6_068_EXECUTION_REPORT.md`.
-- **CY6-067:** lab target `iac-policy-pack-noop-weak-lab-v1` ↔ `iac-security-09` (`projects/lab-targets/iac-policy-pack-noop-weak-lab-v1/`); relatório `docs/CY6_067_EXECUTION_REPORT.md`.
-- **CY6-066:** lab target `terraform-state-secrets-plaintext-weak-lab-v1` ↔ `iac-security-08` (`projects/lab-targets/terraform-state-secrets-plaintext-weak-lab-v1/`); relatório `docs/CY6_066_EXECUTION_REPORT.md`.
-- **CY6-065:** lab target `private-networking-missing-baseline-weak-lab-v1` ↔ `iac-security-07` (`projects/lab-targets/private-networking-missing-baseline-weak-lab-v1/`); relatório `docs/CY6_065_EXECUTION_REPORT.md`.
-- **CY6-064:** lab target `cloud-audit-logging-disabled-weak-lab-v1` ↔ `iac-security-06` (`projects/lab-targets/cloud-audit-logging-disabled-weak-lab-v1/`); relatório `docs/CY6_064_EXECUTION_REPORT.md`.
-- **CY6-063:** lab target `iac-drift-undetected-weak-lab-v1` ↔ `iac-security-05` (`projects/lab-targets/iac-drift-undetected-weak-lab-v1/`); relatório `docs/CY6_063_EXECUTION_REPORT.md`.
-- **CY6-062:** lab target `iam-wildcard-actions-weak-lab-v1` ↔ `iac-security-04` (`projects/lab-targets/iam-wildcard-actions-weak-lab-v1/`); relatório `docs/CY6_062_EXECUTION_REPORT.md`.
-- **CY6-061:** lab target `encryption-at-rest-disabled-weak-lab-v1` ↔ `iac-security-03` (`projects/lab-targets/encryption-at-rest-disabled-weak-lab-v1/`); relatório `docs/CY6_061_EXECUTION_REPORT.md`.
-- **CY6-060:** lab target `terraform-open-ingress-weak-lab-v1` ↔ `iac-security-02` (`projects/lab-targets/terraform-open-ingress-weak-lab-v1/`); relatório `docs/CY6_060_EXECUTION_REPORT.md`.
-- **CY6-059:** lab target `s3-bucket-public-access-weak-lab-v1` ↔ `iac-security-01` (`projects/lab-targets/s3-bucket-public-access-weak-lab-v1/`); relatório `docs/CY6_059_EXECUTION_REPORT.md`.
-- **CY6-058:** lab target `release-no-provenance-attest-lab-v1` ↔ `cicd-security-12` (`projects/lab-targets/release-no-provenance-attest-lab-v1/`); relatório `docs/CY6_058_EXECUTION_REPORT.md`.
-- **CY6-057:** lab target `policies-as-code-gate-noop-lab-v1` ↔ `cicd-security-11` (`projects/lab-targets/policies-as-code-gate-noop-lab-v1/`); relatório `docs/CY6_057_EXECUTION_REPORT.md`.
-- **CY6-056:** lab target `dast-nonlocal-target-lab-v1` ↔ `cicd-security-10` (`projects/lab-targets/dast-nonlocal-target-lab-v1/`); relatório `docs/CY6_056_EXECUTION_REPORT.md`.
-- **CY6-055:** lab target `build-repro-nonpinned-base-lab-v1` ↔ `cicd-security-09` (`projects/lab-targets/build-repro-nonpinned-base-lab-v1/`); relatório `docs/CY6_055_EXECUTION_REPORT.md`.
-- **CY6-054:** lab target `oidc-workflow-static-secret-lab-v1` ↔ `cicd-security-08` (`projects/lab-targets/oidc-workflow-static-secret-lab-v1/`); relatório `docs/CY6_054_EXECUTION_REPORT.md`.
-- **CY6-053:** lab target `branch-protection-weak-defaults-lab-v1` ↔ `cicd-security-07` (`projects/lab-targets/branch-protection-weak-defaults-lab-v1/`); relatório `docs/CY6_053_EXECUTION_REPORT.md`.
-- **CY6-052:** lab target `sast-gate-no-high-block-lab-v1` ↔ `cicd-security-06` (`projects/lab-targets/sast-gate-no-high-block-lab-v1/`); relatório `docs/CY6_052_EXECUTION_REPORT.md`.
-- **CY6-051:** lab target `ci-runner-weak-isolation-lab-v1` ↔ `cicd-security-05` (`projects/lab-targets/ci-runner-weak-isolation-lab-v1/`); relatório `docs/CY6_051_EXECUTION_REPORT.md`.
-- **CY6-050:** lab target `artifact-checksum-not-verified-lab-v1` ↔ `cicd-security-04` (`projects/lab-targets/artifact-checksum-not-verified-lab-v1/`); relatório `docs/CY6_050_EXECUTION_REPORT.md`.
-- **CY6-049:** lab target `dependency-scan-gate-always-pass-lab-v1` ↔ `cicd-security-03` (`projects/lab-targets/dependency-scan-gate-always-pass-lab-v1/`); relatório `docs/CY6_049_EXECUTION_REPORT.md`.
-- **CY6-048:** lab target `ci-workflow-secret-echo-lab-v1` ↔ `cicd-security-02` (`projects/lab-targets/ci-workflow-secret-echo-lab-v1/`); relatório `docs/CY6_048_EXECUTION_REPORT.md`.
-- **CY6-047:** lab target `workflow-token-overprivileged-lab-v1` ↔ `cicd-security-01` (`projects/lab-targets/workflow-token-overprivileged-lab-v1/`); relatório `docs/CY6_047_EXECUTION_REPORT.md`.
-- **CY6-046:** lab target `abuse-case-pack-happy-only-lab-v1` ↔ `business-logic-12` (`projects/lab-targets/abuse-case-pack-happy-only-lab-v1/`); relatório `docs/CY6_046_EXECUTION_REPORT.md`.
-- **CY6-045:** lab target `admin-privileged-no-dual-approve-lab-v1` ↔ `business-logic-11` (`projects/lab-targets/admin-privileged-no-dual-approve-lab-v1/`); relatório `docs/CY6_045_EXECUTION_REPORT.md`.
-- **CY6-044:** lab target `order-total-invariant-bypass-lab-v1` ↔ `business-logic-10` (`projects/lab-targets/order-total-invariant-bypass-lab-v1/`); relatório `docs/CY6_044_EXECUTION_REPORT.md`.
-- **CY6-043:** lab target `entitlement-declared-tier-trust-lab-v1` ↔ `business-logic-09` (`projects/lab-targets/entitlement-declared-tier-trust-lab-v1/`); relatório `docs/CY6_043_EXECUTION_REPORT.md`.
-- **CY6-042:** lab target `inventory-oversell-check-then-act-lab-v1` ↔ `business-logic-08` (`projects/lab-targets/inventory-oversell-check-then-act-lab-v1/`); relatório `docs/CY6_042_EXECUTION_REPORT.md`.
-- **CY6-041:** lab target `refund-double-apply-lab-v1` ↔ `business-logic-07` (`projects/lab-targets/refund-double-apply-lab-v1/`); relatório `docs/CY6_041_EXECUTION_REPORT.md`.
-- **CY6-040:** lab target `fraud-signals-unstructured-log-lab-v1` ↔ `business-logic-06` (`projects/lab-targets/fraud-signals-unstructured-log-lab-v1/`); relatório `docs/CY6_040_EXECUTION_REPORT.md`.
-- **CY6-039:** lab target `client-declared-price-lab-v1` ↔ `business-logic-05` (`projects/lab-targets/client-declared-price-lab-v1/`); relatório `docs/CY6_039_EXECUTION_REPORT.md`.
-- **CY6-038:** lab target `per-user-quota-burst-lab-v1` ↔ `business-logic-04` (`projects/lab-targets/per-user-quota-burst-lab-v1/`); relatório `docs/CY6_038_EXECUTION_REPORT.md`.
-- **CY6-037:** lab target `workflow-step-skip-lab-v1` ↔ `business-logic-03` (`projects/lab-targets/workflow-step-skip-lab-v1/`); relatório `docs/CY6_037_EXECUTION_REPORT.md`.
-- **CY6-036:** lab target `coupon-stacking-lab-v1` ↔ `business-logic-02` (`projects/lab-targets/coupon-stacking-lab-v1/`); relatório `docs/CY6_036_EXECUTION_REPORT.md`.
-- **CY6-035:** lab target `debit-check-then-act-race-lab-v1` ↔ `business-logic-01` (`projects/lab-targets/debit-check-then-act-race-lab-v1/`); relatório `docs/CY6_035_EXECUTION_REPORT.md`.
-- **CY6-034:** lab target `sso-role-claim-default-admin-lab-v1` ↔ `identity-session-12` (`projects/lab-targets/sso-role-claim-default-admin-lab-v1/`); relatório `docs/CY6_034_EXECUTION_REPORT.md`.
-- **CY6-033:** lab target `session-revoke-without-ownership-lab-v1` ↔ `identity-session-11` (`projects/lab-targets/session-revoke-without-ownership-lab-v1/`); relatório `docs/CY6_033_EXECUTION_REPORT.md`.
-- **CY6-032:** lab target `auth-audit-leaks-pii-lab-v1` ↔ `identity-session-10` (`projects/lab-targets/auth-audit-leaks-pii-lab-v1/`); relatório `docs/CY6_032_EXECUTION_REPORT.md`.
-- **CY6-031:** lab target `jwt-localstorage-store-lab-v1` ↔ `identity-session-09` (`projects/lab-targets/jwt-localstorage-store-lab-v1/`); relatório `docs/CY6_031_EXECUTION_REPORT.md`.
-- **CY6-030:** lab target `oauth-redirect-prefix-only-lab-v1` ↔ `identity-session-08` (`projects/lab-targets/oauth-redirect-prefix-only-lab-v1/`); relatório `docs/CY6_030_EXECUTION_REPORT.md`.
-- **CY6-029:** lab target `password-policy-login-unthrottled-lab-v1` ↔ `identity-session-07` (`projects/lab-targets/password-policy-login-unthrottled-lab-v1/`); relatório `docs/CY6_029_EXECUTION_REPORT.md`.
-- **CY6-028:** lab target `mfa-enrollment-gap-lab-v1` ↔ `identity-session-06` (`projects/lab-targets/mfa-enrollment-gap-lab-v1/`); relatório `docs/CY6_028_EXECUTION_REPORT.md`.
-- **CY6-027:** lab target `csrf-synchronizer-omitted-lab-v1` ↔ `identity-session-05` (`projects/lab-targets/csrf-synchronizer-omitted-lab-v1/`); relatório `docs/CY6_027_EXECUTION_REPORT.md`.
-- **CY6-026:** lab target `logout-no-server-revoke-lab-v1` ↔ `identity-session-04` (`projects/lab-targets/logout-no-server-revoke-lab-v1/`); relatório `docs/CY6_026_EXECUTION_REPORT.md`.
-- **CY6-025:** lab target `jwt-payload-trust-lab-v1` ↔ `identity-session-03` (`projects/lab-targets/jwt-payload-trust-lab-v1/`); relatório `docs/CY6_025_EXECUTION_REPORT.md`.
-- **CY6-024:** lab target `gateway-policy-bypass-lab-v1` ↔ `api-security-12` (`projects/lab-targets/gateway-policy-bypass-lab-v1/`); relatório `docs/CY6_024_EXECUTION_REPORT.md`.
-- **CY6-023:** lab target `sensitive-api-cache-public-lab-v1` ↔ `api-security-11` (`projects/lab-targets/sensitive-api-cache-public-lab-v1/`); relatório `docs/CY6_023_EXECUTION_REPORT.md`.
-- **CY6-022:** lab target `request-log-no-redaction-lab-v1` ↔ `api-security-10` (`projects/lab-targets/request-log-no-redaction-lab-v1/`); relatório `docs/CY6_022_EXECUTION_REPORT.md`.
-- **CY6-021:** lab target `openapi-drift-ignored-lab-v1` ↔ `api-security-09` (`projects/lab-targets/openapi-drift-ignored-lab-v1/`); relatório `docs/CY6_021_EXECUTION_REPORT.md`.
-- **CY6-020:** lab target `cors-origin-echo-lab-v1` ↔ `api-security-08` (`projects/lab-targets/cors-origin-echo-lab-v1/`); relatório `docs/CY6_020_EXECUTION_REPORT.md`.
-- **CY6-019:** lab target `idempotency-key-ignored-lab-v1` ↔ `api-security-07` (`projects/lab-targets/idempotency-key-ignored-lab-v1/`); relatório `docs/CY6_019_EXECUTION_REPORT.md`.
-- **CY6-018:** lab target `api-raw-entity-response-lab-v1` ↔ `api-security-06` (`projects/lab-targets/api-raw-entity-response-lab-v1/`); relatório `docs/CY6_018_EXECUTION_REPORT.md`.
-- **CY6-017:** lab target `unsafe-nosql-filter-lab-v1` ↔ `api-security-05` (`projects/lab-targets/unsafe-nosql-filter-lab-v1/`); relatório `docs/CY6_017_EXECUTION_REPORT.md`.
-- **CY6-016:** lab target `api-token-querystring-lab-v1` ↔ `api-security-04` (`projects/lab-targets/api-token-querystring-lab-v1/`); relatório `docs/CY6_016_EXECUTION_REPORT.md`.
-- **CY6-015:** lab target `dependency-audit-gate-weak-lab-v1` ↔ `web-monolith-12` (`projects/lab-targets/dependency-audit-gate-weak-lab-v1/`); relatório `docs/CY6_015_EXECUTION_REPORT.md`.
-- **CY6-014:** lab target `ssr-overexposed-context-lab-v1` ↔ `web-monolith-11` (`projects/lab-targets/ssr-overexposed-context-lab-v1/`); relatório `docs/CY6_014_EXECUTION_REPORT.md`.
-- **CY6-013:** lab target `missing-security-headers-lab-v1` ↔ `web-monolith-10` (`projects/lab-targets/missing-security-headers-lab-v1/`); relatório `docs/CY6_013_EXECUTION_REPORT.md`.
-- **CY6-012:** lab target `unsafe-json-parse-lab-v1` ↔ `web-monolith-09` (`projects/lab-targets/unsafe-json-parse-lab-v1/`); relatório `docs/CY6_012_EXECUTION_REPORT.md`.
-- **CY6-011:** lab target `open-redirect-query-lab-v1` ↔ `web-monolith-08` (`projects/lab-targets/open-redirect-query-lab-v1/`); relatório `docs/CY6_011_EXECUTION_REPORT.md`.
-- **CY6-010:** lab target `sql-string-concat-lab-v1` ↔ `web-monolith-07` (`projects/lab-targets/sql-string-concat-lab-v1/`); relatório `docs/CY6_010_EXECUTION_REPORT.md`.
-- **CY6-009:** lab target `unsafe-upload-filename-lab-v1` ↔ `web-monolith-06` (`projects/lab-targets/unsafe-upload-filename-lab-v1/`); relatório `docs/CY6_009_EXECUTION_REPORT.md`.
-- **CY6-008:** lab target `csrf-missing-token-lab-v1` ↔ `web-monolith-05` (`projects/lab-targets/csrf-missing-token-lab-v1/`); relatório `docs/CY6_008_EXECUTION_REPORT.md`.
-- **CY6-007:** lab target `session-fixation-no-rotate-lab-v1` ↔ `identity-session-02` (`projects/lab-targets/session-fixation-no-rotate-lab-v1/`); relatório `docs/CY6_007_EXECUTION_REPORT.md`.
-- **CY6-006:** lab target `ssrf-unsafe-fetch-lab-v1` ↔ `web-monolith-04` (`projects/lab-targets/ssrf-unsafe-fetch-lab-v1/`); relatório `docs/CY6_006_EXECUTION_REPORT.md`.
-- **CY6-005:** lab target `no-rate-limit-lab-v1` ↔ `api-security-03` (`projects/lab-targets/no-rate-limit-lab-v1/`); relatório `docs/CY6_005_EXECUTION_REPORT.md`.
-- **CY6-004:** lab target `session-cookie-flags-lab-v1` ↔ `identity-session-01` (`projects/lab-targets/session-cookie-flags-lab-v1/`); relatório `docs/CY6_004_EXECUTION_REPORT.md`.
-- **Planeamento v3.0.0:** estado de preparação (`docs/V3_RELEASE_PREPARATION_STATE.md`), âmbito e critérios (`docs/V3_SCOPE.md`, `docs/V3_SUCCESS_CRITERIA.md`, `docs/V3_RELEASE_THEMES.md`), ordem de execução H1→CY6-004→release (`docs/V3_EXECUTION_ORDER.md`), plano **H1** (`docs/H1_PREPARATION_PLAN.md`), relatório de transição (`docs/V3_TRANSITION_REPORT.md`).
-- Pós-release **v2.0.0** (higiene documental, **não** tratada como publicação imediata): triagem Dependabot (`docs/DEPENDABOT_TRIAGE_v2_0_0.md`), higiene (`docs/POST_RELEASE_HYGIENE_v2_0_0.md`), notas/checklist v2.0.0 **de referência** (`docs/FINAL_PUBLIC_RELEASE_NOTES_v2_0_0.md`, `docs/RELEASE_PUBLICATION_CHECKLIST_v2_0_0.md`), política de smoke (`docs/RELEASE_SMOKE_POLICY.md`), disciplina (`docs/NEXT_CYCLE_DISCIPLINE.md`), plano CY6-004 (`docs/CY6_004_PREPARATION_PLAN.md`), relatório pós-release v2 (`docs/POST_RELEASE_ACTION_REPORT_v2_0_0.md`).
+- **CY6-118:** lab target `ai-governance-rastreabilidade-auditoria-weak-lab-v1` ↔ `ai-security-12` (`projects/lab-targets/ai-governance-rastreabilidade-auditoria-weak-lab-v1/`); report `docs/CY6_118_EXECUTION_REPORT.md`.
+- **CY6-117:** lab target `ai-remediation-qa-verification-weak-lab-v1` ↔ `ai-security-11` (`projects/lab-targets/ai-remediation-qa-verification-weak-lab-v1/`); report `docs/CY6_117_EXECUTION_REPORT.md`.
+- **CY6-116:** lab target `secure-prompt-templates-baseline-weak-lab-v1` ↔ `ai-security-10` (`projects/lab-targets/secure-prompt-templates-baseline-weak-lab-v1/`); report `docs/CY6_116_EXECUTION_REPORT.md`.
+- **CY6-115:** lab target `ai-cicd-riscos-gates-weak-lab-v1` ↔ `ai-security-09` (`projects/lab-targets/ai-cicd-riscos-gates-weak-lab-v1/`); report `docs/CY6_115_EXECUTION_REPORT.md`.
+- **CY6-114:** lab target `human-in-the-loop-approvals-logs-weak-lab-v1` ↔ `ai-security-08` (`projects/lab-targets/human-in-the-loop-approvals-logs-weak-lab-v1/`); report `docs/CY6_114_EXECUTION_REPORT.md`.
+- **CY6-113:** lab target `model-output-injection-sanitization-weak-lab-v1` ↔ `ai-security-07` (`projects/lab-targets/model-output-injection-sanitization-weak-lab-v1/`); report `docs/CY6_113_EXECUTION_REPORT.md`.
+- **CY6-112:** lab target `data-governance-classification-redaction-weak-lab-v1` ↔ `ai-security-06` (`projects/lab-targets/data-governance-classification-redaction-weak-lab-v1/`); report `docs/CY6_112_EXECUTION_REPORT.md`.
+- **CY6-111:** lab target `secure-coding-ai-guardrails-weak-lab-v1` ↔ `ai-security-05` (`projects/lab-targets/secure-coding-ai-guardrails-weak-lab-v1/`); report `docs/CY6_111_EXECUTION_REPORT.md`.
+- **CY6-110:** lab target `threat-modeling-ai-assisted-weak-lab-v1` ↔ `ai-security-04` (`projects/lab-targets/threat-modeling-ai-assisted-weak-lab-v1/`); report `docs/CY6_110_EXECUTION_REPORT.md`.
+- **CY6-109:** lab target `ai-policy-uso-sdlc-weak-lab-v1` ↔ `ai-security-03` (`projects/lab-targets/ai-policy-uso-sdlc-weak-lab-v1/`); report `docs/CY6_109_EXECUTION_REPORT.md`.
+- **CY6-108:** lab target `ai-code-review-triage-explicavel-weak-lab-v1` ↔ `ai-security-02` (`projects/lab-targets/ai-code-review-triage-explicavel-weak-lab-v1/`); report `docs/CY6_108_EXECUTION_REPORT.md`.
+- **CY6-107:** lab target `prompt-hygiene-leakage-secrets-weak-lab-v1` ↔ `ai-security-01` (`projects/lab-targets/prompt-hygiene-leakage-secrets-weak-lab-v1/`); report `docs/CY6_107_EXECUTION_REPORT.md`.
+- **CY6-106:** lab target `incident-response-dependency-compromise-weak-lab-v1` ↔ `supply-chain-12` (`projects/lab-targets/incident-response-dependency-compromise-weak-lab-v1/`); report `docs/CY6_106_EXECUTION_REPORT.md`.
+- **CY6-105:** lab target `third-party-code-review-baseline-weak-lab-v1` ↔ `supply-chain-11` (`projects/lab-targets/third-party-code-review-baseline-weak-lab-v1/`); report `docs/CY6_105_EXECUTION_REPORT.md`.
+- **CY6-104:** lab target `package-scripts-risk-mitigation-weak-lab-v1` ↔ `supply-chain-10` (`projects/lab-targets/package-scripts-risk-mitigation-weak-lab-v1/`); report `docs/CY6_104_EXECUTION_REPORT.md`.
+- **CY6-103:** lab target `license-policy-allow-deny-weak-lab-v1` ↔ `supply-chain-09` (`projects/lab-targets/license-policy-allow-deny-weak-lab-v1/`); report `docs/CY6_103_EXECUTION_REPORT.md`.
+- **CY6-102:** lab target `integrity-signature-verification-weak-lab-v1` ↔ `supply-chain-08` (`projects/lab-targets/integrity-signature-verification-weak-lab-v1/`); report `docs/CY6_102_EXECUTION_REPORT.md`.
+- **CY6-101:** lab target `private-registry-config-weak-lab-v1` ↔ `supply-chain-07` (`projects/lab-targets/private-registry-config-weak-lab-v1/`); report `docs/CY6_101_EXECUTION_REPORT.md`.
+- **CY6-100:** lab target `dependency-review-policy-pack-weak-lab-v1` ↔ `supply-chain-06` (`projects/lab-targets/dependency-review-policy-pack-weak-lab-v1/`); report `docs/CY6_100_EXECUTION_REPORT.md`.
+- **CY6-099:** lab target `dependency-confusion-mitigation-weak-lab-v1` ↔ `supply-chain-05` (`projects/lab-targets/dependency-confusion-mitigation-weak-lab-v1/`); report `docs/CY6_099_EXECUTION_REPORT.md`.
+- **CY6-098:** lab target `provenance-build-attestation-weak-lab-v1` ↔ `supply-chain-04` (`projects/lab-targets/provenance-build-attestation-weak-lab-v1/`); report `docs/CY6_098_EXECUTION_REPORT.md`.
+- **CY6-097:** lab target `sbom-generation-baseline-weak-lab-v1` ↔ `supply-chain-03` (`projects/lab-targets/sbom-generation-baseline-weak-lab-v1/`); report `docs/CY6_097_EXECUTION_REPORT.md`.
+- **CY6-096:** lab target `typosquatting-detection-prevention-weak-lab-v1` ↔ `supply-chain-02` (`projects/lab-targets/typosquatting-detection-prevention-weak-lab-v1/`); report `docs/CY6_096_EXECUTION_REPORT.md`.
+- **CY6-095:** lab target `lockfile-hygiene-updates-weak-lab-v1` ↔ `supply-chain-01` (`projects/lab-targets/lockfile-hygiene-updates-weak-lab-v1/`); report `docs/CY6_095_EXECUTION_REPORT.md`.
+- **CY6-094:** lab target `cluster-baseline-cis-inspired-weak-lab-v1` ↔ `k8s-container-12` (`projects/lab-targets/cluster-baseline-cis-inspired-weak-lab-v1/`); report `docs/CY6_094_EXECUTION_REPORT.md`.
+- **CY6-093:** lab target `egress-control-ssrf-mitigation-weak-lab-v1` ↔ `k8s-container-11` (`projects/lab-targets/egress-control-ssrf-mitigation-weak-lab-v1/`); report `docs/CY6_093_EXECUTION_REPORT.md`.
+- **CY6-092:** lab target `serviceaccounts-automount-tokens-weak-lab-v1` ↔ `k8s-container-10` (`projects/lab-targets/serviceaccounts-automount-tokens-weak-lab-v1/`); report `docs/CY6_092_EXECUTION_REPORT.md`.
+- **CY6-091:** lab target `container-scanning-gate-weak-lab-v1` ↔ `k8s-container-09` (`projects/lab-targets/container-scanning-gate-weak-lab-v1/`); report `docs/CY6_091_EXECUTION_REPORT.md`.
+- **CY6-090:** lab target `runtime-readonly-rootfs-weak-lab-v1` ↔ `k8s-container-08` (`projects/lab-targets/runtime-readonly-rootfs-weak-lab-v1/`); report `docs/CY6_090_EXECUTION_REPORT.md`.
+- **CY6-089:** lab target `k8s-secrets-env-var-weak-lab-v1` ↔ `k8s-container-07` (`projects/lab-targets/k8s-secrets-env-var-weak-lab-v1/`); report `docs/CY6_089_EXECUTION_REPORT.md`.
+- **CY6-088:** lab target `admission-controls-policies-weak-lab-v1` ↔ `k8s-container-06` (`projects/lab-targets/admission-controls-policies-weak-lab-v1/`); report `docs/CY6_088_EXECUTION_REPORT.md`.
+- **CY6-087:** lab target `pod-security-privileged-hostpath-weak-lab-v1` ↔ `k8s-container-05` (`projects/lab-targets/pod-security-privileged-hostpath-weak-lab-v1/`); report `docs/CY6_087_EXECUTION_REPORT.md`.
+- **CY6-086:** lab target `networkpolicy-baseline-weak-lab-v1` ↔ `k8s-container-04` (`projects/lab-targets/networkpolicy-baseline-weak-lab-v1/`); report `docs/CY6_086_EXECUTION_REPORT.md`.
+- **CY6-085:** lab target `k8s-rbac-least-privilege-weak-lab-v1` ↔ `k8s-container-03` (`projects/lab-targets/k8s-rbac-least-privilege-weak-lab-v1/`); report `docs/CY6_085_EXECUTION_REPORT.md`.
+- **CY6-084:** lab target `image-pinning-tags-vs-digests-weak-lab-v1` ↔ `k8s-container-02` (`projects/lab-targets/image-pinning-tags-vs-digests-weak-lab-v1/`); report `docs/CY6_084_EXECUTION_REPORT.md`.
+- **CY6-083:** lab target `k8s-security-context-baseline-weak-lab-v1` ↔ `k8s-container-01` (`projects/lab-targets/k8s-security-context-baseline-weak-lab-v1/`); report `docs/CY6_083_EXECUTION_REPORT.md`.
+- **CY6-082:** lab target `detection-as-code-workflow-weak-lab-v1` ↔ `observability-12` (`projects/lab-targets/detection-as-code-workflow-weak-lab-v1/`); report `docs/CY6_082_EXECUTION_REPORT.md`.
+- **CY6-081:** lab target `authz-failures-logging-weak-lab-v1` ↔ `observability-11` (`projects/lab-targets/authz-failures-logging-weak-lab-v1/`); report `docs/CY6_081_EXECUTION_REPORT.md`.
+- **CY6-080:** lab target `incident-timeline-audit-correlation-weak-lab-v1` ↔ `observability-10` (`projects/lab-targets/incident-timeline-audit-correlation-weak-lab-v1/`); report `docs/CY6_080_EXECUTION_REPORT.md`.
+- **CY6-079:** lab target `detection-ssrf-egress-anomalies-weak-lab-v1` ↔ `observability-09` (`projects/lab-targets/detection-ssrf-egress-anomalies-weak-lab-v1/`); report `docs/CY6_079_EXECUTION_REPORT.md`.
+- **CY6-078:** lab target `threat-modeling-logging-requirements-weak-lab-v1` ↔ `observability-08` (`projects/lab-targets/threat-modeling-logging-requirements-weak-lab-v1/`); report `docs/CY6_078_EXECUTION_REPORT.md`.
+- **CY6-077:** lab target `sensitive-actions-no-alerting-lab-v1` ↔ `observability-07` (`projects/lab-targets/sensitive-actions-no-alerting-lab-v1/`); report `docs/CY6_077_EXECUTION_REPORT.md`.
+- **CY6-076:** lab target `tamper-evident-logs-baseline-weak-lab-v1` ↔ `observability-06` (`projects/lab-targets/tamper-evident-logs-baseline-weak-lab-v1/`); report `docs/CY6_076_EXECUTION_REPORT.md`.
+- **CY6-075:** lab target `structured-logging-no-correlation-ids-lab-v1` ↔ `observability-05` (`projects/lab-targets/structured-logging-no-correlation-ids-lab-v1/`); report `docs/CY6_075_EXECUTION_REPORT.md`.
+- **CY6-074:** lab target `alert-fatigue-no-tuning-lab-v1` ↔ `observability-04` (`projects/lab-targets/alert-fatigue-no-tuning-lab-v1/`); report `docs/CY6_074_EXECUTION_REPORT.md`.
+- **CY6-073:** lab target `detection-rule-brute-force-missing-lab-v1` ↔ `observability-03` (`projects/lab-targets/detection-rule-brute-force-missing-lab-v1/`); report `docs/CY6_073_EXECUTION_REPORT.md`.
+- **CY6-072:** lab target `audit-logging-critical-events-weak-lab-v1` ↔ `observability-02` (`projects/lab-targets/audit-logging-critical-events-weak-lab-v1/`); report `docs/CY6_072_EXECUTION_REPORT.md`.
+- **CY6-071:** lab target `log-redaction-secrets-pii-weak-lab-v1` ↔ `observability-01` (`projects/lab-targets/log-redaction-secrets-pii-weak-lab-v1/`); report `docs/CY6_071_EXECUTION_REPORT.md`.
+- **CY6-070:** lab target `breakglass-no-expiry-weak-lab-v1` ↔ `iac-security-12` (`projects/lab-targets/breakglass-no-expiry-weak-lab-v1/`); report `docs/CY6_070_EXECUTION_REPORT.md`.
+- **CY6-069:** lab target `secrets-manager-no-rotation-weak-lab-v1` ↔ `iac-security-11` (`projects/lab-targets/secrets-manager-no-rotation-weak-lab-v1/`); report `docs/CY6_069_EXECUTION_REPORT.md`.
+- **CY6-068:** lab target `tls-min-version-ciphers-weak-lab-v1` ↔ `iac-security-10` (`projects/lab-targets/tls-min-version-ciphers-weak-lab-v1/`); report `docs/CY6_068_EXECUTION_REPORT.md`.
+- **CY6-067:** lab target `iac-policy-pack-noop-weak-lab-v1` ↔ `iac-security-09` (`projects/lab-targets/iac-policy-pack-noop-weak-lab-v1/`); report `docs/CY6_067_EXECUTION_REPORT.md`.
+- **CY6-066:** lab target `terraform-state-secrets-plaintext-weak-lab-v1` ↔ `iac-security-08` (`projects/lab-targets/terraform-state-secrets-plaintext-weak-lab-v1/`); report `docs/CY6_066_EXECUTION_REPORT.md`.
+- **CY6-065:** lab target `private-networking-missing-baseline-weak-lab-v1` ↔ `iac-security-07` (`projects/lab-targets/private-networking-missing-baseline-weak-lab-v1/`); report `docs/CY6_065_EXECUTION_REPORT.md`.
+- **CY6-064:** lab target `cloud-audit-logging-disabled-weak-lab-v1` ↔ `iac-security-06` (`projects/lab-targets/cloud-audit-logging-disabled-weak-lab-v1/`); report `docs/CY6_064_EXECUTION_REPORT.md`.
+- **CY6-063:** lab target `iac-drift-undetected-weak-lab-v1` ↔ `iac-security-05` (`projects/lab-targets/iac-drift-undetected-weak-lab-v1/`); report `docs/CY6_063_EXECUTION_REPORT.md`.
+- **CY6-062:** lab target `iam-wildcard-actions-weak-lab-v1` ↔ `iac-security-04` (`projects/lab-targets/iam-wildcard-actions-weak-lab-v1/`); report `docs/CY6_062_EXECUTION_REPORT.md`.
+- **CY6-061:** lab target `encryption-at-rest-disabled-weak-lab-v1` ↔ `iac-security-03` (`projects/lab-targets/iac-encryption-at-rest-disabled-weak-lab-v1/`); report `docs/CY6_061_EXECUTION_REPORT.md`.
+- **CY6-060:** lab target `terraform-open-ingress-weak-lab-v1` ↔ `iac-security-02` (`projects/lab-targets/terraform-open-ingress-weak-lab-v1/`); report `docs/CY6_060_EXECUTION_REPORT.md`.
+- **CY6-059:** lab target `s3-bucket-public-access-weak-lab-v1` ↔ `iac-security-01` (`projects/lab-targets/s3-bucket-public-access-weak-lab-v1/`); report `docs/CY6_059_EXECUTION_REPORT.md`.
+- **CY6-058:** lab target `release-no-provenance-attest-lab-v1` ↔ `cicd-security-12` (`projects/lab-targets/release-no-provenance-attest-lab-v1/`); report `docs/CY6_058_EXECUTION_REPORT.md`.
+- **CY6-057:** lab target `policies-as-code-gate-noop-lab-v1` ↔ `cicd-security-11` (`projects/lab-targets/policies-as-code-gate-noop-lab-v1/`); report `docs/CY6_057_EXECUTION_REPORT.md`.
+- **CY6-056:** lab target `dast-nonlocal-target-lab-v1` ↔ `cicd-security-10` (`projects/lab-targets/dast-nonlocal-target-lab-v1/`); report `docs/CY6_056_EXECUTION_REPORT.md`.
+- **CY6-055:** lab target `build-repro-nonpinned-base-lab-v1` ↔ `cicd-security-09` (`projects/lab-targets/build-repro-nonpinned-base-lab-v1/`); report `docs/CY6_055_EXECUTION_REPORT.md`.
+- **CY6-054:** lab target `oidc-workflow-static-secret-lab-v1` ↔ `cicd-security-08` (`projects/lab-targets/oidc-workflow-static-secret-lab-v1/`); report `docs/CY6_054_EXECUTION_REPORT.md`.
+- **CY6-053:** lab target `branch-protection-weak-defaults-lab-v1` ↔ `cicd-security-07` (`projects/lab-targets/branch-protection-weak-defaults-lab-v1/`); report `docs/CY6_053_EXECUTION_REPORT.md`.
+- **CY6-052:** lab target `sast-gate-no-high-block-lab-v1` ↔ `cicd-security-06` (`projects/lab-targets/sast-gate-no-high-block-lab-v1/`); report `docs/CY6_052_EXECUTION_REPORT.md`.
+- **CY6-051:** lab target `ci-runner-weak-isolation-lab-v1` ↔ `cicd-security-05` (`projects/lab-targets/ci-runner-weak-isolation-lab-v1/`); report `docs/CY6_051_EXECUTION_REPORT.md`.
+- **CY6-050:** lab target `artifact-checksum-not-verified-lab-v1` ↔ `cicd-security-04` (`projects/lab-targets/artifact-checksum-not-verified-lab-v1/`); report `docs/CY6_050_EXECUTION_REPORT.md`.
+- **CY6-049:** lab target `dependency-scan-gate-always-pass-lab-v1` ↔ `cicd-security-03` (`projects/lab-targets/dependency-scan-gate-always-pass-lab-v1/`); report `docs/CY6_049_EXECUTION_REPORT.md`.
+- **CY6-048:** lab target `ci-workflow-secret-echo-lab-v1` ↔ `cicd-security-02` (`projects/lab-targets/ci-workflow-secret-echo-lab-v1/`); report `docs/CY6_048_EXECUTION_REPORT.md`.
+- **CY6-047:** lab target `workflow-token-overprivileged-lab-v1` ↔ `cicd-security-01` (`projects/lab-targets/workflow-token-overprivileged-lab-v1/`); report `docs/CY6_047_EXECUTION_REPORT.md`.
+- **CY6-046:** lab target `abuse-case-pack-happy-only-lab-v1` ↔ `business-logic-12` (`projects/lab-targets/abuse-case-pack-happy-only-lab-v1/`); report `docs/CY6_046_EXECUTION_REPORT.md`.
+- **CY6-045:** lab target `admin-privileged-no-dual-approve-lab-v1` ↔ `business-logic-11` (`projects/lab-targets/admin-privileged-no-dual-approve-lab-v1/`); report `docs/CY6_045_EXECUTION_REPORT.md`.
+- **CY6-044:** lab target `order-total-invariant-bypass-lab-v1` ↔ `business-logic-10` (`projects/lab-targets/order-total-invariant-bypass-lab-v1/`); report `docs/CY6_044_EXECUTION_REPORT.md`.
+- **CY6-043:** lab target `entitlement-declared-tier-trust-lab-v1` ↔ `business-logic-09` (`projects/lab-targets/entitlement-declared-tier-trust-lab-v1/`); report `docs/CY6_043_EXECUTION_REPORT.md`.
+- **CY6-042:** lab target `inventory-oversell-check-then-act-lab-v1` ↔ `business-logic-08` (`projects/lab-targets/inventory-oversell-check-then-act-lab-v1/`); report `docs/CY6_042_EXECUTION_REPORT.md`.
+- **CY6-041:** lab target `refund-double-apply-lab-v1` ↔ `business-logic-07` (`projects/lab-targets/refund-double-apply-lab-v1/`); report `docs/CY6_041_EXECUTION_REPORT.md`.
+- **CY6-040:** lab target `fraud-signals-unstructured-log-lab-v1` ↔ `business-logic-06` (`projects/lab-targets/fraud-signals-unstructured-log-lab-v1/`); report `docs/CY6_040_EXECUTION_REPORT.md`.
+- **CY6-039:** lab target `client-declared-price-lab-v1` ↔ `business-logic-05` (`projects/lab-targets/client-declared-price-lab-v1/`); report `docs/CY6_039_EXECUTION_REPORT.md`.
+- **CY6-038:** lab target `per-user-quota-burst-lab-v1` ↔ `business-logic-04` (`projects/lab-targets/per-user-quota-burst-lab-v1/`); report `docs/CY6_038_EXECUTION_REPORT.md`.
+- **CY6-037:** lab target `workflow-step-skip-lab-v1` ↔ `business-logic-03` (`projects/lab-targets/workflow-step-skip-lab-v1/`); report `docs/CY6_037_EXECUTION_REPORT.md`.
+- **CY6-036:** lab target `coupon-stacking-lab-v1` ↔ `business-logic-02` (`projects/lab-targets/coupon-stacking-lab-v1/`); report `docs/CY6_036_EXECUTION_REPORT.md`.
+- **CY6-035:** lab target `debit-check-then-act-race-lab-v1` ↔ `business-logic-01` (`projects/lab-targets/debit-check-then-act-race-lab-v1/`); report `docs/CY6_035_EXECUTION_REPORT.md`.
+- **CY6-034:** lab target `sso-role-claim-default-admin-lab-v1` ↔ `identity-session-12` (`projects/lab-targets/sso-role-claim-default-admin-lab-v1/`); report `docs/CY6_034_EXECUTION_REPORT.md`.
+- **CY6-033:** lab target `session-revoke-without-ownership-lab-v1` ↔ `identity-session-11` (`projects/lab-targets/session-revoke-without-ownership-lab-v1/`); report `docs/CY6_033_EXECUTION_REPORT.md`.
+- **CY6-032:** lab target `auth-audit-leaks-pii-lab-v1` ↔ `identity-session-10` (`projects/lab-targets/auth-audit-leaks-pii-lab-v1/`); report `docs/CY6_032_EXECUTION_REPORT.md`.
+- **CY6-031:** lab target `jwt-localstorage-store-lab-v1` ↔ `identity-session-09` (`projects/lab-targets/jwt-localstorage-store-lab-v1/`); report `docs/CY6_031_EXECUTION_REPORT.md`.
+- **CY6-030:** lab target `oauth-redirect-prefix-only-lab-v1` ↔ `identity-session-08` (`projects/lab-targets/oauth-redirect-prefix-only-lab-v1/`); report `docs/CY6_030_EXECUTION_REPORT.md`.
+- **CY6-029:** lab target `password-policy-login-unthrottled-lab-v1` ↔ `identity-session-07` (`projects/lab-targets/password-policy-login-unthrottled-lab-v1/`); report `docs/CY6_029_EXECUTION_REPORT.md`.
+- **CY6-028:** lab target `mfa-enrollment-gap-lab-v1` ↔ `identity-session-06` (`projects/lab-targets/mfa-enrollment-gap-lab-v1/`); report `docs/CY6_028_EXECUTION_REPORT.md`.
+- **CY6-027:** lab target `csrf-synchronizer-omitted-lab-v1` ↔ `identity-session-05` (`projects/lab-targets/csrf-synchronizer-omitted-lab-v1/`); report `docs/CY6_027_EXECUTION_REPORT.md`.
+- **CY6-026:** lab target `logout-no-server-revoke-lab-v1` ↔ `identity-session-04` (`projects/lab-targets/logout-no-server-revoke-lab-v1/`); report `docs/CY6_026_EXECUTION_REPORT.md`.
+- **CY6-025:** lab target `jwt-payload-trust-lab-v1` ↔ `identity-session-03` (`projects/lab-targets/jwt-payload-trust-lab-v1/`); report `docs/CY6_025_EXECUTION_REPORT.md`.
+- **CY6-024:** lab target `gateway-policy-bypass-lab-v1` ↔ `api-security-12` (`projects/lab-targets/gateway-policy-bypass-lab-v1/`); report `docs/CY6_024_EXECUTION_REPORT.md`.
+- **CY6-023:** lab target `sensitive-api-cache-public-lab-v1` ↔ `api-security-11` (`projects/lab-targets/sensitive-api-cache-public-lab-v1/`); report `docs/CY6_023_EXECUTION_REPORT.md`.
+- **CY6-022:** lab target `request-log-no-redaction-lab-v1` ↔ `api-security-10` (`projects/lab-targets/request-log-no-redaction-lab-v1/`); report `docs/CY6_022_EXECUTION_REPORT.md`.
+- **CY6-021:** lab target `openapi-drift-ignored-lab-v1` ↔ `api-security-09` (`projects/lab-targets/openapi-drift-ignored-lab-v1/`); report `docs/CY6_021_EXECUTION_REPORT.md`.
+- **CY6-020:** lab target `cors-origin-echo-lab-v1` ↔ `api-security-08` (`projects/lab-targets/cors-origin-echo-lab-v1/`); report `docs/CY6_020_EXECUTION_REPORT.md`.
+- **CY6-019:** lab target `idempotency-key-ignored-lab-v1` ↔ `api-security-07` (`projects/lab-targets/idempotency-key-ignored-lab-v1/`); report `docs/CY6_019_EXECUTION_REPORT.md`.
+- **CY6-018:** lab target `api-raw-entity-response-lab-v1` ↔ `api-security-06` (`projects/lab-targets/api-raw-entity-response-lab-v1/`); report `docs/CY6_018_EXECUTION_REPORT.md`.
+- **CY6-017:** lab target `unsafe-nosql-filter-lab-v1` ↔ `api-security-05` (`projects/lab-targets/unsafe-nosql-filter-lab-v1/`); report `docs/CY6_017_EXECUTION_REPORT.md`.
+- **CY6-016:** lab target `api-token-querystring-lab-v1` ↔ `api-security-04` (`projects/lab-targets/api-token-querystring-lab-v1/`); report `docs/CY6_016_EXECUTION_REPORT.md`.
+- **CY6-015:** lab target `dependency-audit-gate-weak-lab-v1` ↔ `web-monolith-12` (`projects/lab-targets/dependency-audit-gate-weak-lab-v1/`); report `docs/CY6_015_EXECUTION_REPORT.md`.
+- **CY6-014:** lab target `ssr-overexposed-context-lab-v1` ↔ `web-monolith-11` (`projects/lab-targets/ssr-overexposed-context-lab-v1/`); report `docs/CY6_014_EXECUTION_REPORT.md`.
+- **CY6-013:** lab target `missing-security-headers-lab-v1` ↔ `web-monolith-10` (`projects/lab-targets/missing-security-headers-lab-v1/`); report `docs/CY6_013_EXECUTION_REPORT.md`.
+- **CY6-012:** lab target `unsafe-json-parse-lab-v1` ↔ `web-monolith-09` (`projects/lab-targets/unsafe-json-parse-lab-v1/`); report `docs/CY6_012_EXECUTION_REPORT.md`.
+- **CY6-011:** lab target `open-redirect-query-lab-v1` ↔ `web-monolith-08` (`projects/lab-targets/open-redirect-query-lab-v1/`); report `docs/CY6_011_EXECUTION_REPORT.md`.
+- **CY6-010:** lab target `sql-string-concat-lab-v1` ↔ `web-monolith-07` (`projects/lab-targets/sql-string-concat-lab-v1/`); report `docs/CY6_010_EXECUTION_REPORT.md`.
+- **CY6-009:** lab target `unsafe-upload-filename-lab-v1` ↔ `web-monolith-06` (`projects/lab-targets/unsafe-upload-filename-lab-v1/`); report `docs/CY6_009_EXECUTION_REPORT.md`.
+- **CY6-008:** lab target `csrf-missing-token-lab-v1` ↔ `web-monolith-05` (`projects/lab-targets/csrf-missing-token-lab-v1/`); report `docs/CY6_008_EXECUTION_REPORT.md`.
+- **CY6-007:** lab target `session-fixation-no-rotate-lab-v1` ↔ `identity-session-02` (`projects/lab-targets/session-fixation-no-rotate-lab-v1/`); report `docs/CY6_007_EXECUTION_REPORT.md`.
+- **CY6-006:** lab target `ssrf-unsafe-fetch-lab-v1` ↔ `web-monolith-04` (`projects/lab-targets/ssrf-unsafe-fetch-lab-v1/`); report `docs/CY6_006_EXECUTION_REPORT.md`.
+- **CY6-005:** lab target `no-rate-limit-lab-v1` ↔ `api-security-03` (`projects/lab-targets/no-rate-limit-lab-v1/`); report `docs/CY6_005_EXECUTION_REPORT.md`.
+- **CY6-004:** lab target `session-cookie-flags-lab-v1` ↔ `identity-session-01` (`projects/lab-targets/session-cookie-flags-lab-v1/`); report `docs/CY6_004_EXECUTION_REPORT.md`.
+- **v3.0.0 planning:** preparation state (`docs/V3_RELEASE_PREPARATION_STATE.md`), scope and criteria (`docs/V3_SCOPE.md`, `docs/V3_SUCCESS_CRITERIA.md`, `docs/V3_RELEASE_THEMES.md`), execution order H1→CY6-004→release (`docs/V3_EXECUTION_ORDER.md`), **H1** plan (`docs/H1_PREPARATION_PLAN.md`), transition report (`docs/V3_TRANSITION_REPORT.md`).
+- **v2.0.0 post-release** (documentation hygiene, **not** treated as immediate publication): Dependabot triage (`docs/DEPENDABOT_TRIAGE_v2_0_0.md`), hygiene (`docs/POST_RELEASE_HYGIENE_v2_0_0.md`), v2.0.0 reference notes/checklist (`docs/FINAL_PUBLIC_RELEASE_NOTES_v2_0_0.md`, `docs/RELEASE_PUBLICATION_CHECKLIST_v2_0_0.md`), smoke policy (`docs/RELEASE_SMOKE_POLICY.md`), discipline (`docs/NEXT_CYCLE_DISCIPLINE.md`), CY6-004 plan (`docs/CY6_004_PREPARATION_PLAN.md`), v2 post-release report (`docs/POST_RELEASE_ACTION_REPORT_v2_0_0.md`).
 
 ### Changed
 
-- **Estratégia:** **adiados** commit/push/publicação imediata da linha de higiene; **alvo de release activo** documental: **v3.0.0**; **H1** antes de **CY6-004** (`docs/NEXT_CONTINUATION_POINT.md`, `docs/V6_EXECUTION_BACKLOG.md`).
-- `README.md`, `projects/lab-targets/README.md`: **sessenta e nove** desafios com lab target após CY6-067.
+- **Strategy:** **deferred** immediate commit/push/publication of the hygiene line; **active release target** documentation: **v3.0.0**; **H1** before **CY6-004** (`docs/NEXT_CONTINUATION_POINT.md`, `docs/V6_EXECUTION_BACKLOG.md`).
+- `README.md`, `projects/lab-targets/README.md`: **sixty-nine** challenges with a lab target after CY6-067.
 
 ### Fixed
 
-- **H1 (v3):** `path-to-regexp` **0.1.13** via `overrides` no `package.json` — mitiga [GHSA-37ch-88jc-xwx2](https://github.com/advisories/GHSA-37ch-88jc-xwx2); Express mantém-se em **4.x**. Ver `docs/H1_EXECUTION_REPORT.md`.
-- **H2 (v3):** `vitest` **^3.2.4** (de **2.x**) — cadeia **Vite/esbuild** actualizada; `npm audit` **0** no root. Ver `docs/H2_EXECUTION_REPORT.md`.
+- **H1 (v3):** `path-to-regexp` **0.1.13** via `overrides` in `package.json` — mitigates [GHSA-37ch-88jc-xwx2](https://github.com/advisories/GHSA-37ch-88jc-xwx2); Express remains on **4.x**. See `docs/H1_EXECUTION_REPORT.md`.
+- **H2 (v3):** `vitest` **^3.2.4** (from **2.x**) — **Vite/esbuild** chain updated; `npm audit` **0** at the root. See `docs/H2_EXECUTION_REPORT.md`.
 
 ## [2.0.0] — 2026-03-30
 
 ### Added
 
 - **CY6-002:** lab target `mass-assignment-lab-v1` ↔ `api-security-02` (`projects/lab-targets/mass-assignment-lab-v1/`).
-- Artefactos de reconciliação e continuidade: `docs/POST_V1_RELEASE_DOC_RECONCILIATION.md`, `docs/CURRENT_METRICS_RECONCILIATION.md`, `docs/TECHNICAL_DEBT_RECONCILIATION_POST_PA021.md`, `docs/ROADMAP_THEME_BOUNDARIES.md`, `docs/CY6_002_EXECUTION_REPORT.md`, `docs/CY6_003_HANDOFF.md`, `docs/GENERAL_PROJECT_RAY_X_ACTION_REPORT.md`.
-- Testes **E2E** da UI localhost com **Playwright** (`e2e/ui-localhost.spec.ts`, `playwright.config.ts`); scripts `npm run test:e2e`, `test:e2e:ui`, `test:e2e:install`; job CI `e2e-ui-localhost` (Ubuntu + Chromium).
-- Documentação em `docs/UI_GUIDE.md` e `docs/UI_REFINEMENT_VALIDATION.md`.
+- Reconciliation and continuity artifacts: `docs/POST_V1_RELEASE_DOC_RECONCILIATION.md`, `docs/CURRENT_METRICS_RECONCILIATION.md`, `docs/TECHNICAL_DEBT_RECONCILIATION_POST_PA021.md`, `docs/ROADMAP_THEME_BOUNDARIES.md`, `docs/CY6_002_EXECUTION_REPORT.md`, `docs/CY6_003_HANDOFF.md`, `docs/GENERAL_PROJECT_RAY_X_ACTION_REPORT.md`.
+- **E2E** tests of the localhost UI with **Playwright** (`e2e/ui-localhost.spec.ts`, `playwright.config.ts`); scripts `npm run test:e2e`, `test:e2e:ui`, `test:e2e:install`; CI job `e2e-ui-localhost` (Ubuntu + Chromium).
+- Documentation in `docs/UI_GUIDE.md` and `docs/UI_REFINEMENT_VALIDATION.md`.
 
 ### Changed
 
-- Documentos de release **v0.2.0** / strict GO: banners de arquivo + verdade actual (`STRICT_GO_FINAL_REPORT`, `FINAL_RELEASE_*`, `L10_FINAL_CLOSURE`, `LAUNCH_BLOCKER_REMEDIATION_LOG`, `TAG_V0_2_0_RELEASE_STEPS`, `UI_SMOKE_CHECKLIST_V0_2_0`).
-- `docs/CURRENT_PROJECT_STATE.md`: métricas Vitest **25** ficheiros / **52** testes; remissão a `CURRENT_METRICS_RECONCILIATION.md`.
-- `docs/FINAL_TECHNICAL_DEBT_REGISTER.md`: apêndice de reconciliação pós-PA021.
-- `README.md`: **cinco** desafios com lab target; `projects/lab-targets/README.md`, `FINAL_LAUNCH_CHECKLIST.md` alinhados.
-- `docs/NEXT_CONTINUATION_POINT.md`, `docs/V6_EXECUTION_BACKLOG.md`, `docs/NEXT_ENGINEERING_CYCLE_PLAN_V6.md`, `docs/ROADMAP.md` (ligação a limites V6).
-- `ui/localhost-ui/src/server.ts`: CORS permite `Origin` em `127.0.0.1`/`localhost` na **mesma porta** que `PORT` (suporta E2E em 3100 sem colidir com UI manual em 3000).
-- `package.json`: versão **2.0.0**.
+- Release **v0.2.0** / strict GO documents: archive banners + current truth (`STRICT_GO_FINAL_REPORT`, `FINAL_RELEASE_*`, `L10_FINAL_CLOSURE`, `LAUNCH_BLOCKER_REMEDIATION_LOG`, `TAG_V0_2_0_RELEASE_STEPS`, `UI_SMOKE_CHECKLIST_V0_2_0`).
+- `docs/CURRENT_PROJECT_STATE.md`: Vitest metrics **25** files / **52** tests; cross-reference to `CURRENT_METRICS_RECONCILIATION.md`.
+- `docs/FINAL_TECHNICAL_DEBT_REGISTER.md`: post-PA021 reconciliation appendix.
+- `README.md`: **five** challenges with lab target; `projects/lab-targets/README.md`, `FINAL_LAUNCH_CHECKLIST.md` aligned.
+- `docs/NEXT_CONTINUATION_POINT.md`, `docs/V6_EXECUTION_BACKLOG.md`, `docs/NEXT_ENGINEERING_CYCLE_PLAN_V6.md`, `docs/ROADMAP.md` (link to V6 boundaries).
+- `ui/localhost-ui/src/server.ts`: CORS allows `Origin` on `127.0.0.1`/`localhost` on the **same port** as `PORT` (supports E2E on 3100 without colliding with manual UI on 3000).
+- `package.json`: version **2.0.0**.
 
 ## [1.0.0] — 2026-03-30
 
 ### Added
 
-- `docs/DOCUMENTATION_HYGIENE_v1.0.md` — registo da higienização de documentação.
-- `docs/GITHUB_RELEASE_v1.0_TEMPLATE_EN.md` — texto modelo (inglês) para o formulário de **GitHub Release**.
+- `docs/DOCUMENTATION_HYGIENE_v1.0.md` — record of documentation hygiene.
+- `docs/GITHUB_RELEASE_v1.0_TEMPLATE_EN.md` — template text (English) for the **GitHub Release** form.
 
 ### Changed
 
-- Higienização de `docs/`: remoção de planos de ciclo intermédios duplicados (ficheiros `NEXT_ENGINEERING_CYCLE_PLAN_V2.md` … `V5.md`), artefactos CY2/CY3 pontuais, relatórios de auditoria one-off redundantes, `PA009`/`PA010` standalone, `R005_*` standalone, relatórios de refinamento UI duplicados, `STRICT_GO_CLOSURE_PLAN.md`, `GIT_STATUS_RELEASE_CLEANUP.md`. Actualização de referências nos documentos hub (`NEXT_ENGINEERING_CYCLE_PLAN.md`, `CURRENT_PROJECT_STATE.md`, `NEXT_CYCLE_DECISION.md`, etc.).
-- `package.json`: versão **1.0.0** (release de linha de produto **lab-only**; sem alteração de garantias — ver `WHAT_EXISTS_WHAT_DOES_NOT.md`).
+- Hygiene of `docs/`: removal of duplicated intermediate cycle plans (files `NEXT_ENGINEERING_CYCLE_PLAN_V2.md` … `V5.md`), point-in-time CY2/CY3 artifacts, redundant one-off audit reports, standalone `PA009`/`PA010`, standalone `R005_*`, duplicated UI refinement reports, `STRICT_GO_CLOSURE_PLAN.md`, `GIT_STATUS_RELEASE_CLEANUP.md`. References updated in hub documents (`NEXT_ENGINEERING_CYCLE_PLAN.md`, `CURRENT_PROJECT_STATE.md`, `NEXT_CYCLE_DECISION.md`, etc.).
+- `package.json`: version **1.0.0** (release of the **lab-only** product line; no warranty change — see `WHAT_EXISTS_WHAT_DOES_NOT.md`).
 
 ## [0.2.0] — 2026-03-30
 
 ### Added
 
-- `LICENSE` (MIT) no root.
-- `docs/RELEASE_VERSIONING.md`: política de versão e tags para release de código-fonte (`private` npm permanece; distribuição por clone/fonte).
-- `docs/LAUNCH_BLOCKER_REMEDIATION_LOG.md`, `docs/FINAL_RELEASE_VERIFICATION.md`, `docs/FINAL_RELEASE_DECISION.md`: remediação de blockers de lançamento e decisão pós-verificação.
+- `LICENSE` (MIT) at the root.
+- `docs/RELEASE_VERSIONING.md`: version and tag policy for source-code release (`private` npm remains; distribution via clone/source).
+- `docs/LAUNCH_BLOCKER_REMEDIATION_LOG.md`, `docs/FINAL_RELEASE_VERIFICATION.md`, `docs/FINAL_RELEASE_DECISION.md`: launch blocker remediation and post-verification decision.
 
 ### Changed
 
-- `README.md`, `docs/CTF_OVERVIEW.md`: alinhamento ao catálogo **120×** `published`, **10** projectos; **4** desafios com lab target opcional em `projects/lab-targets/`.
-- `SECURITY.md`: instruções de reporte para repos GitHub (Security Advisories ou issue `[security]`).
-- `QUICKSTART.md`, `docs/PLAYER_GUIDE.md`: escala do catálogo; nota Node 18+ vs CI Node 20.
-- `docs/FINAL_RELEASE_READINESS_ASSESSMENT.md`: remoção de contagens fixas obsoletas de testes; remissão a `FINAL_RELEASE_VERIFICATION.md`.
-- `docs/FINAL_AUDIT_SKEPTICAL_REVIEW.md`: §7 — contexto histórico «5/120 published» obsoleto face ao catálogo actual.
+- `README.md`, `docs/CTF_OVERVIEW.md`: alignment with the **120×** `published` catalog, **10** projects; **4** challenges with optional lab target under `projects/lab-targets/`.
+- `SECURITY.md`: reporting instructions for GitHub repos (Security Advisories or `[security]` issue).
+- `QUICKSTART.md`, `docs/PLAYER_GUIDE.md`: catalog scale; Node 18+ vs CI Node 20 note.
+- `docs/FINAL_RELEASE_READINESS_ASSESSMENT.md`: removal of fixed obsolete test counts; cross-reference to `FINAL_RELEASE_VERIFICATION.md`.
+- `docs/FINAL_AUDIT_SKEPTICAL_REVIEW.md`: §7 — historical context "5/120 published" obsolete vs the current catalog.
 
 ## [0.1.0] — 2026-03-25
 
 ### Added
 
-- Fundação inicial: contratos, core, validation-runtime, scoring, leaderboard, CLI, UI localhost, desafio exemplo, testes Vitest.
+- Initial foundation: contracts, core, validation-runtime, scoring, leaderboard, CLI, localhost UI, sample challenge, Vitest tests.
 
-## Histórico de trabalho (pré-consolidação no changelog)
+## Work history (pre-consolidation in the changelog)
 
-_As entradas abaixo citam ficheiros `.md` que podem ter sido removidos na higienização **v1.0.0**; ver `docs/DOCUMENTATION_HYGIENE_v1.0.md`._
+_The entries below cite `.md` files that may have been removed during **v1.0.0** hygiene; see `docs/DOCUMENTATION_HYGIENE_v1.0.md`._
 
 ### Added
 
-- Refino da **UI operacional localhost** (`ui/localhost-ui/`): tokens CSS (`:root`), identidade alinhada à paleta `Paleta_Cores_CTF_Plataform.png`, componentes (alertas, badges, tabelas, leaderboard, métricas), melhorias de acessibilidade e submissão com resumo semântico + JSON; documentação em `docs/UI_LOCALHOST_DESIGN_SYSTEM.md` (relatórios de refinamento one-off posteriores arquivados/removidos em v1.0.0).
-- `docs/NEXT_CYCLE_DECISION.md`, `docs/V5_CANDIDATE_OPTIONS.md`, `docs/V5_RECOMMENDED_DIRECTION.md`: decisão pós-CY4 (fecho V4, opções V5, direcção recomendada «lab target realism»).
-- `docs/NEXT_ENGINEERING_CYCLE_PLAN_V5.md`: Ciclo 5 (placeholder) — tema recomendado e ligações à decisão.
-- `docs/CY3_CLI_UI_TYPING_INVENTORY.md`: inventário CY3-002 (`any` / supressões TS em CLI e UI localhost; sem achados em TS; `server.ts` alinhado a `catch (e: unknown)`).
-- `docs/PA021_FOCUSED_REAUDIT_POST_WAVE2.md`: parecer de encerramento do backlog post-audit **PA-000…PA-020** (decisão GO; maturidade do repositório mantém-se *controlled evolution*).
-- `docs/NEXT_ENGINEERING_CYCLE_PLAN_V2.md`: plano explícito do ciclo pós-PA (itens **CY2-*** — tipagem residual, opcional UI wiring, exclusões de escopo).
-- Estrutura de monorepo alinhada a áreas de topo: `projects/`, `platform/`, `scoring/`, `shared/`, `cli/`, `ui/`, `tests/`, `examples/`, `local-data/`, `.github/`.
-- Documentação de fundação: guias CTF, jogador, instrutor, maintainer, CLI/UI, compatibilidade, matriz mestre de vulnerabilidades (planeamento), modelos de dificuldade/severidade/scoring.
-- Templates sob `templates/` para expansão segura (challenge, finding, remediation, validation, hint, policy, test, project).
-- Catálogo de desafios em `projects/catalog/` e pacotes em `projects/challenges/`.
+- Refinement of the **localhost operational UI** (`ui/localhost-ui/`): CSS tokens (`:root`), identity aligned to the `Paleta_Cores_CTF_Plataform.png` palette, components (alerts, badges, tables, leaderboard, metrics), accessibility improvements, and submission with semantic + JSON summary; documentation in `docs/UI_LOCALHOST_DESIGN_SYSTEM.md` (later one-off refinement reports archived/removed in v1.0.0).
+- `docs/NEXT_CYCLE_DECISION.md`, `docs/V5_CANDIDATE_OPTIONS.md`, `docs/V5_RECOMMENDED_DIRECTION.md`: post-CY4 decision (V4 closure, V5 options, recommended direction "lab target realism").
+- `docs/NEXT_ENGINEERING_CYCLE_PLAN_V5.md`: Cycle 5 (placeholder) — recommended theme and links to the decision.
+- `docs/CY3_CLI_UI_TYPING_INVENTORY.md`: CY3-002 inventory (`any` / TS suppressions in CLI and localhost UI; no findings in TS; `server.ts` aligned with `catch (e: unknown)`).
+- `docs/PA021_FOCUSED_REAUDIT_POST_WAVE2.md`: closing opinion for the post-audit backlog **PA-000…PA-020** (GO decision; repository maturity remains *controlled evolution*).
+- `docs/NEXT_ENGINEERING_CYCLE_PLAN_V2.md`: explicit plan for the post-PA cycle (items **CY2-*** — residual typing, optional UI wiring, scope exclusions).
+- Monorepo structure aligned with top-level areas: `projects/`, `platform/`, `scoring/`, `shared/`, `cli/`, `ui/`, `tests/`, `examples/`, `local-data/`, `.github/`.
+- Foundational documentation: CTF, player, instructor, maintainer, CLI/UI, compatibility guides, master vulnerability matrix (planning), difficulty/severity/scoring models.
+- Templates under `templates/` for safe expansion (challenge, finding, remediation, validation, hint, policy, test, project).
+- Challenge catalog under `projects/catalog/` and packages under `projects/challenges/`.
 
 ### Changed
 
-- Planeamento: `docs/NEXT_ENGINEERING_CYCLE_PLAN_V4.md` concluído; `docs/NEXT_ENGINEERING_CYCLE_PLAN.md` aponta para Ciclo V5 e `docs/NEXT_CYCLE_DECISION.md`.
-- Tipagem: `readJsonFile<unknown>` no bootstrap de settings e na cache do catálogo em `leaderboardApplication` (Ciclo 2 / CY2-001); plano em `docs/NEXT_ENGINEERING_CYCLE_PLAN_V2.md`.
-- Tipagem (CY2-002 — scope core completo): `catch (e: unknown)` em `matrixApplication.ts`, `submissionApplication.ts`, `submissionValidationApplication.ts`, `doctorApplication.ts`; cobertura anterior em `jsonFileStore`, dashboard, readSubmissions, officialCatalogScaffold e `leaderboard-store`. **CY3-004:** mesmo padrão em `platform/validation-runtime` (`validatorRunner.ts`, `submissionValidation.ts`); defer CY2-002 fechado — `docs/CY2_002_RISK_MAP.md`.
-- UI localhost: filtros do catálogo e formulário de submissão movidos para `ui/localhost-ui/src/public/formWiring.js` (Ciclo 2 / CY2-003).
-- Documentação: revisão CY2-004 do `quality-check` (`docs/CY2_QUALITY_CHECK_REVIEW.md`); **Ciclo 2** do plano V2 encerrado sem nova regra no gate (`docs/NEXT_ENGINEERING_CYCLE_PLAN_V2.md`).
-- UI localhost: wiring do workshop em `workshopWiring.js` (`appsecWorkshopWiring`); `hashchange` em `globalThis`; plano Ciclo 3 em `docs/NEXT_ENGINEERING_CYCLE_PLAN_V3.md` (CY3-001).
-- UI localhost: `ensureBootstrapped` em `ui/localhost-ui/src/server.ts` usa `catch (e: unknown)` e mensagem consistente com o core (CY3-002).
-- **Breaking (estrutura):** código movido de `packages/*` e `apps/*` para `shared/`, `platform/`, `scoring/`, `cli/`, `ui/`.
-- Paths de dados versionados: de `data/` para `projects/catalog` e `projects/challenges`.
-- Remediação R-011 concluída: `publishedChallengesE2E.test.ts` cobre o loop `start -> validate -> validate-full -> score -> submit` para todos os challenges `published`, com verificação de projeções em leaderboard/dashboard.
-- Documentação de remediação e checklist de release atualizadas para refletir fechamento de R-001..R-011 e evidência de `npm run ci:check`.
-- Wave 1 de conteúdo promovida para `published` (`web-monolith-02`, `api-security-02`, `identity-session-02`, `business-logic-02`, `cicd-security-03`) com validação em `validate-catalog`, `test` e `ci:check`.
-- Wave 2 de conteúdo promovida para `published` (`web-monolith-03`, `api-security-03`, `identity-session-03`, `business-logic-03`, `cicd-security-04`) com validação em `validate-catalog`, `publishedChallengesE2E` e `ci:check`.
-- Promoção total de conteúdo concluída: catálogo em `projects/catalog/master-challenge-matrix.json` com **120/120** challenges `published`.
-- Alinhamento documental pós-escala concluído para relatórios centrais (`IMPLEMENTATION_VERIFICATION_REPORT`, `FINAL_POST_REMEDIATION_AUDIT_REPORT`, `FINAL_POST_REMEDIATION_SCORECARD`, `ROADMAP`).
-- Política de documentação publicada em `docs/DOCUMENTATION_STATE_POLICY.md` para separar “estado atual” de “snapshot histórico”.
-- Backlog pós-auditoria refinado com slices de execução em `docs/POST_AUDIT_EXECUTION_BACKLOG.md`.
-- Backlog **PA-000…PA-020** marcado como concluído em `docs/POST_AUDIT_EXECUTION_BACKLOG.md`; `PA-002` explicitado nas *execution updates*; `POST_AUDIT_ROADMAP.md`, `ARCHITECTURE.md`, `NEXT_ENGINEERING_CYCLE_PLAN.md`, `ROADMAP_DEPENDENCY_MAP.md` e `ROADMAP_PRIORITIZATION_RATIONALE.md` alinhados ao encerramento (2026-03-30).
-- Documentação: Ciclo V3 encerrado formalmente (`NEXT_ENGINEERING_CYCLE_PLAN_V3.md`); Ciclo V4 placeholder (`NEXT_ENGINEERING_CYCLE_PLAN_V4.md`); `NEXT_CONTINUATION_POINT.md` e `NEXT_ENGINEERING_CYCLE_PLAN.md` actualizados.
-- Tipagem (Ciclo 4 / CY4-001): `cli/ctf-cli/src/main.ts` — `main().catch((err: unknown) => …)` com `instanceof Error` para stack/mensagem; plano em `docs/NEXT_ENGINEERING_CYCLE_PLAN_V4.md`.
-- Tipagem (Ciclo 4 / CY4-002): `shared/contracts/src/matrix-integrity.ts` — `catch (e: unknown)` em `checkMasterMatrixIntegrity` (parse Zod); mensagens de erro inalteradas.
-- Gate `validate-catalog` (Ciclo 4 / CY4-003): após integridade da matriz, verifica existência de diretório `projects/challenges/<id>` para cada desafio; `scripts/challengePackageDirs.ts` + `scripts/challengePackageDirs.test.ts`; roadmap em `docs/ROADMAP.md`.
-- Gate `validate-catalog` (Ciclo 4 / CY4-008): cada `challenge.json` validado com `ChallengeManifestInputSchema` e `id` consistente com a pasta; `scripts/challengeManifestGate.ts` + testes; `docs/ROADMAP.md` (item opcional fechado).
-- Documentação (Ciclo 4 / CY4-004): `ARCHITECTURE.md`, `DECISIONS.md` (ADR-009), `contracts/SCHEMAS.md` — referências ao script de catálogo alinhadas a `scripts/validate-catalog.ts` e ao check de pastas (sem `validate-catalog.mjs` obsoleto).
-- Documentação (Ciclo 4 / CY4-005): `ARCHITECTURE.md` — secção «Validação» com pipeline de submissão (`validateSubmissionAllLayers`) e gates `ci:check`; `VALIDATION_ARCHITECTURE.md` com remissão; `ROADMAP.md` — item de pipeline unificado marcado com evidência.
-- Documentação (Ciclo 4 / CY4-006): `CLI_GUIDE.md` — `ctf submission init`, fluxo mínimo assistido, remoção da flag inexistente `--policy-pack` em `validate-full`; `ROADMAP.md` — item de geração assistida de `EvidenceBundle` marcado (comportamento já em `evidenceTemplateApplication` / `submission init`).
-- Documentação (Ciclo 4 / CY4-007): `DASHBOARD_GUIDE.md` — read-model consolidado (fontes `progress.json`, submissões, catálogo; caminhos `dashboardApplication` / `dashboardBuilders`); `ARCHITECTURE.md` — secção Dashboard; `ROADMAP.md` — item read-model marcado.
+- Planning: `docs/NEXT_ENGINEERING_CYCLE_PLAN_V4.md` completed; `docs/NEXT_ENGINEERING_CYCLE_PLAN.md` points to Cycle V5 and `docs/NEXT_CYCLE_DECISION.md`.
+- Typing: `readJsonFile<unknown>` in settings bootstrap and the catalog cache in `leaderboardApplication` (Cycle 2 / CY2-001); plan in `docs/NEXT_ENGINEERING_CYCLE_PLAN_V2.md`.
+- Typing (CY2-002 — full core scope): `catch (e: unknown)` in `matrixApplication.ts`, `submissionApplication.ts`, `submissionValidationApplication.ts`, `doctorApplication.ts`; previous coverage in `jsonFileStore`, dashboard, readSubmissions, officialCatalogScaffold, and `leaderboard-store`. **CY3-004:** same pattern in `platform/validation-runtime` (`validatorRunner.ts`, `submissionValidation.ts`); deferred CY2-002 closed — `docs/CY2_002_RISK_MAP.md`.
+- Localhost UI: catalog filters and submission form moved to `ui/localhost-ui/src/public/formWiring.js` (Cycle 2 / CY2-003).
+- Documentation: CY2-004 review of `quality-check` (`docs/CY2_QUALITY_CHECK_REVIEW.md`); **Cycle 2** of plan V2 closed without a new gate rule (`docs/NEXT_ENGINEERING_CYCLE_PLAN_V2.md`).
+- Localhost UI: workshop wiring in `workshopWiring.js` (`appsecWorkshopWiring`); `hashchange` on `globalThis`; Cycle 3 plan in `docs/NEXT_ENGINEERING_CYCLE_PLAN_V3.md` (CY3-001).
+- Localhost UI: `ensureBootstrapped` in `ui/localhost-ui/src/server.ts` uses `catch (e: unknown)` and a message consistent with the core (CY3-002).
+- **Breaking (structure):** code moved from `packages/*` and `apps/*` to `shared/`, `platform/`, `scoring/`, `cli/`, `ui/`.
+- Versioned data paths: from `data/` to `projects/catalog` and `projects/challenges`.
+- R-011 remediation completed: `publishedChallengesE2E.test.ts` covers the `start -> validate -> validate-full -> score -> submit` loop for all `published` challenges, with verification of leaderboard/dashboard projections.
+- Remediation documentation and release checklist updated to reflect closure of R-001..R-011 and `npm run ci:check` evidence.
+- Wave 1 of content promoted to `published` (`web-monolith-02`, `api-security-02`, `identity-session-02`, `business-logic-02`, `cicd-security-03`) with validation in `validate-catalog`, `test`, and `ci:check`.
+- Wave 2 of content promoted to `published` (`web-monolith-03`, `api-security-03`, `identity-session-03`, `business-logic-03`, `cicd-security-04`) with validation in `validate-catalog`, `publishedChallengesE2E`, and `ci:check`.
+- Full content promotion completed: catalog at `projects/catalog/master-challenge-matrix.json` with **120/120** `published` challenges.
+- Documentation alignment after scaling completed for central reports (`IMPLEMENTATION_VERIFICATION_REPORT`, `FINAL_POST_REMEDIATION_AUDIT_REPORT`, `FINAL_POST_REMEDIATION_SCORECARD`, `ROADMAP`).
+- Documentation policy published in `docs/DOCUMENTATION_STATE_POLICY.md` to separate "current state" from "historical snapshot".
+- Post-audit backlog refined with execution slices in `docs/POST_AUDIT_EXECUTION_BACKLOG.md`.
+- Post-audit backlog **PA-000…PA-020** marked completed in `docs/POST_AUDIT_EXECUTION_BACKLOG.md`; `PA-002` made explicit in *execution updates*; `POST_AUDIT_ROADMAP.md`, `ARCHITECTURE.md`, `NEXT_ENGINEERING_CYCLE_PLAN.md`, `ROADMAP_DEPENDENCY_MAP.md`, and `ROADMAP_PRIORITIZATION_RATIONALE.md` aligned with closure (2026-03-30).
+- Documentation: Cycle V3 formally closed (`NEXT_ENGINEERING_CYCLE_PLAN_V3.md`); Cycle V4 placeholder (`NEXT_ENGINEERING_CYCLE_PLAN_V4.md`); `NEXT_CONTINUATION_POINT.md` and `NEXT_ENGINEERING_CYCLE_PLAN.md` updated.
+- Typing (Cycle 4 / CY4-001): `cli/ctf-cli/src/main.ts` — `main().catch((err: unknown) => …)` with `instanceof Error` for stack/message; plan in `docs/NEXT_ENGINEERING_CYCLE_PLAN_V4.md`.
+- Typing (Cycle 4 / CY4-002): `shared/contracts/src/matrix-integrity.ts` — `catch (e: unknown)` in `checkMasterMatrixIntegrity` (Zod parse); error messages unchanged.
+- `validate-catalog` gate (Cycle 4 / CY4-003): after matrix integrity, verifies existence of `projects/challenges/<id>` directory for each challenge; `scripts/challengePackageDirs.ts` + `scripts/challengePackageDirs.test.ts`; roadmap in `docs/ROADMAP.md`.
+- `validate-catalog` gate (Cycle 4 / CY4-008): each `challenge.json` validated with `ChallengeManifestInputSchema` and `id` consistent with the folder; `scripts/challengeManifestGate.ts` + tests; `docs/ROADMAP.md` (optional item closed).
+- Documentation (Cycle 4 / CY4-004): `ARCHITECTURE.md`, `DECISIONS.md` (ADR-009), `contracts/SCHEMAS.md` — references to the catalog script aligned with `scripts/validate-catalog.ts` and the folder check (no obsolete `validate-catalog.mjs`).
+- Documentation (Cycle 4 / CY4-005): `ARCHITECTURE.md` — "Validation" section with submission pipeline (`validateSubmissionAllLayers`) and `ci:check` gates; `VALIDATION_ARCHITECTURE.md` with cross-reference; `ROADMAP.md` — unified pipeline item marked with evidence.
+- Documentation (Cycle 4 / CY4-006): `CLI_GUIDE.md` — `ctf submission init`, minimal assisted flow, removal of the non-existent `--policy-pack` flag in `validate-full`; `ROADMAP.md` — assisted `EvidenceBundle` generation item marked (behavior already in `evidenceTemplateApplication` / `submission init`).

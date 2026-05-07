@@ -1,6 +1,6 @@
 /**
- * Laboratório — digest esperado ignorado na decisão de promover artefacto.
- * Não usar em produção. Ver desafio cicd-security-04.
+ * Lab — digest expected ignored in the decision of promover artifact.
+ * Do not use in production. See challenge cicd-security-04.
  *
  * @param {string} artifactSha256
  * @param {string} expectedSha256FromManifest

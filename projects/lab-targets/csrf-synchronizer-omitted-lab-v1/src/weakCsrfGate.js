@@ -1,11 +1,11 @@
 /**
- * Laboratório — mutações autenticadas só com cookie de sessão, sem anti-CSRF (token ou double-submit).
- * Não usar em produção. Ver desafio identity-session-05.
+ * Lab — mutations autentieachs so with cookie of the session, without anti-CSRF (token or double-submit).
+ * Do not use in production. See challenge identity-session-05.
  *
  * @param {boolean} hasSessionCookie
- * @param {string|undefined} synchronizerTokenFromBody anti-CSRF esperado no corpo/form (ignorado intencionalmente)
- * @param {boolean} doubleSubmitMatches se cookie double-submit coincide com campo hidden (ignorado intencionalmente)
- * @returns {boolean} se a mutação seria aceite
+ * @param {string|undefined} synchronizerTokenFromBody anti-CSRF expected in the body/form (ignored intentionally)
+ * @param {boolean} doubleSubmitMatches if cookie double-submit coincide with field hidden (ignored intentionally)
+ * @returns {boolean} if the mutation seria accepted
  */
 function allowAuthenticatedMutation(hasSessionCookie, synchronizerTokenFromBody, doubleSubmitMatches) {
   void synchronizerTokenFromBody;

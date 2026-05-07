@@ -1,5 +1,5 @@
 'use strict';
-// Weak: model output injection and sanitização not handled
+// Weak: model output injection and sanitization not handled
 const modelOutputConfig = {
   outputSanitizaEnabled: false,
   injectionDefenseEnabled: false,
@@ -11,7 +11,7 @@ const modelOutputConfig = {
 };
 
 function renderModelOutput(output) {
-  // Weak: no sanitização — direct rendering of model output
+  // Weak: in the sanitization — direct rendering of model output
   return output;
 }
 

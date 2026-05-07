@@ -1,7 +1,7 @@
 {
   "id": "iac-security",
   "title": "IaC Security",
-  "description": "Infra como código segura: Terraform, cloud policies, least privilege, networking, encryption, drift e guardrails.",
+  "description": "Secure infrastructure as code: Terraform, cloud policies, least privilege, networking, encryption, drift and guardrails.",
   "challengeIds": [
     "iac-security-01",
     "iac-security-02",

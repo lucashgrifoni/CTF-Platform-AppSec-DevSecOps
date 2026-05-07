@@ -7,16 +7,16 @@ import { createWriter } from "../output";
 import { fmt } from "../format.js";
 
 export function registerLabTests(parent: Command) {
-  const lt = parent.command("lab-tests").description("Testes executáveis lab-only (por challenge package)");
+  const lt = parent.command("lab-tests").description("Executable lab-only tests (per challenge package)");
 
   lt.command("run")
-    .description("Executa lab-tests do(s) desafio(s) (usa perfil ativo para resolver workspaces)")
-    .option("--project <id>", "Filtrar por projectId")
-    .option("--challenge <id>", "Filtrar por challengeId")
-    .option("--severity <s>", "Filtrar por severidade")
-    .option("--difficulty <d>", "Filtrar por dificuldade")
-    .option("--status <st>", "Filtrar por estado")
-    .option("--tag <t>", "Filtrar por tag técnica (repetir)", collectOption, [] as string[])
+    .description("Run lab-tests for the selected challenge(s) (uses the active profile to resolve workspaces)")
+    .option("--project <id>", "Filter by projectId")
+    .option("--challenge <id>", "Filter by challengeId")
+    .option("--severity <s>", "Filter by severity")
+    .option("--difficulty <d>", "Filter by difficulty")
+    .option("--status <st>", "Filter by status")
+    .option("--tag <t>", "Filter by technical tag (repeat)", collectOption, [] as string[])
     .action(async function (this: Command) {
       const w = createWriter(this);
       const opts = this.opts<{
@@ -39,9 +39,9 @@ export function registerLabTests(parent: Command) {
           const { failed, total } = o.result.summary;
           const passed = total - failed;
           if (failed === 0) {
-            w.line(`${fmt.prefix.ok()} ${id}: ${passed}/${total} passaram`);
+            w.line(`${fmt.prefix.ok()} ${id}: ${passed}/${total} passed`);
           } else {
-            w.line(`${fmt.prefix.fail()} ${id}: ${failed}/${total} falharam`);
+            w.line(`${fmt.prefix.fail()} ${id}: ${failed}/${total} failed`);
           }
         }
       }

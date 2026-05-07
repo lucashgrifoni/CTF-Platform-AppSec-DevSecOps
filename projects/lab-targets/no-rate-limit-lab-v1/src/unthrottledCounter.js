@@ -1,16 +1,16 @@
 /**
- * Laboratório — contagem de pedidos sem throttling nem quota.
- * Não usar em produção. Ver desafio api-security-03.
+ * Lab — contagem of orders without throttling or quota.
+ * Do not use in production. See challenge api-security-03.
  *
- * @param {string} clientId identificador fictício do cliente (laboratório)
- * @returns {{ ok: true, count: number }} sempre "ok"; intencionalmente sem 429
+ * @param {string} clientId identifier fictional from the client (lab)
+ * @returns {{ ok: true, count: number }} always "ok"; intentionally without 429
  */
 const requestCounts = new Map();
 
 function recordRequest(clientId) {
   const n = (requestCounts.get(clientId) ?? 0) + 1;
   requestCounts.set(clientId, n);
-  // Intencional: falta limite por janela, burst, IP, ou utilizador autenticado.
+  // Intentional: missing limit per janela, burst, IP, or authenticated user.
   return { ok: true, count: n };
 }
 

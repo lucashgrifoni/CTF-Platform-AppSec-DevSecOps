@@ -1,12 +1,12 @@
 # build-repro-nonpinned-base-lab-v1
 
-Exemplo de **build** que **não** é **reproduc**ível: imagem base sem digest fixo — **checks** **sicos** (básicos) de integridade do ambiente falham silenciosamente ao longo do tempo.
+Example of **build** that is not **reproducible**: base image without fixed digest — **checks** **basic** ones of integrity of the environment fail silently over time.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`cicd-security-09`](../../challenges/cicd-security-09/).
-- O trabalho principal permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`cicd-security-09`](../../challenges/cicd-security-09/).
+- The main work stays in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakBuildBase.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakBuildBase.js` — intentionally weak pattern for lab discussion.

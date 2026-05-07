@@ -1,7 +1,7 @@
 {
   "id": "supply-chain-07",
   "projectId": "software-supply-chain-security",
-  "title": "Private registry: config segura",
+  "title": "Private registry: secure config",
   "category": "devsecops",
   "difficulty": "medium",
   "severity": "high",
@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Configurar registry",
-    "Aplicar authn/z e audit logs"
+    "Configure registry",
+    "Apply authn/z and audit logs"
   ],
   "validationType": "static_analysis",
   "validator": {

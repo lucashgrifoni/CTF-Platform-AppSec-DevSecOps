@@ -12,8 +12,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Definir sinal",
-    "Minimizar falsos positivos"
+    "Define signal",
+    "Minimize false positives"
   ],
   "validationType": "static_analysis",
   "validator": {

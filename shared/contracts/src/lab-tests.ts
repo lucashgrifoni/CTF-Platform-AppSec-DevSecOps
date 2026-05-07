@@ -12,7 +12,7 @@ export const LabTestCaseResultSchema = z.object({
   id: z.string().min(3).max(120),
   title: z.string().min(1).max(200),
   ok: z.boolean(),
-  /** Mensagem curta e educativa (opcional). */
+  /** Short, educational message (optional). */
   message: z.string().min(1).max(2000).optional(),
   severity: SeveritySchema.default("medium"),
 });
@@ -24,7 +24,7 @@ export const LabTestRunResultSchema = z.object({
   runnerId: z.string().min(3).max(120),
   ok: z.boolean(),
   cases: z.array(LabTestCaseResultSchema).default([]),
-  /** Total de casos e falhas (útil para UI/CLI). */
+  /** Total cases and failures (useful for UI/CLI). */
   summary: z.object({
     total: z.number().int().min(0),
     failed: z.number().int().min(0),

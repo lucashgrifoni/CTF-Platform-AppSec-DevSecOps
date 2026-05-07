@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { bootstrapLab, createOrActivateProfile, getActiveProfile } from "./appsecCtfPlatform";
 
 describe("appsecCtfPlatform profile slice", () => {
-  it("mantém semântica de criar perfil e ativar perfil atual", async () => {
+  it("preserves create-profile and activate-current-profile semantics", async () => {
     const prevHome = process.env.APPSEC_CTF_HOME;
     const tempHome = await fs.mkdtemp(path.join(os.tmpdir(), "appsec-ctf-profile-"));
     process.env.APPSEC_CTF_HOME = tempHome;

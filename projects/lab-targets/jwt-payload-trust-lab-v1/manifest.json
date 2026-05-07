@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "jwt-payload-trust-lab-v1",
-  "title": "JWT — payload sem verificação de assinatura",
-  "description": "Referência educativa para identity-session-03: extrair e confiar no payload do JWT sem validar assinatura, algoritmo (alg) nem claims (iss, aud, exp). Função pura em laboratório; não implementa JWKS nem biblioteca criptográfica.",
+  "title": "JWT — payload without signature verification",
+  "description": "Educational reference for identity-session-03: extract and trust the JWT payload without validating signature, algorithm (alg), or claims (iss, aud, exp). Pure function in the lab; does not implement JWKS or any cryptographic library.",
   "linkedChallengeIds": ["identity-session-03"]
 }

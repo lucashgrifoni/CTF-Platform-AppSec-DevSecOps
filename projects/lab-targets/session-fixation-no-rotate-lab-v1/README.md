@@ -1,12 +1,12 @@
-# session-fixation-no-rotate-lab-v1
+# session-fixation-no-routete-lab-v1
 
-Exemplo mínimo de **session fixation**: após credenciais válidas o servidor **não** emite um **novo** identificador de sessão — reutiliza o `sessionId` já presente antes da autenticação.
+Minimal example of **session fixation**: after credentials valids the server **not** emitand the **new** identifier of the session — reutiliza the `sessionId` already present before of the authentication.
 
-## Uso
+## Usage
 
-- Leitura de apoio ao desafio [`identity-session-02`](../../challenges/identity-session-02/).
-- A correção esperada está no `starter/` desse desafio.
+- Supporting reading for the challenge [`identity-session-02`](../../challenges/identity-session-02/).
+- The expected fix is in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakLoginSession.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakLoginSession.js` — intentionally weak pattern for lab discussion.

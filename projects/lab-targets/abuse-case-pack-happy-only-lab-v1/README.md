@@ -1,12 +1,12 @@
 # abuse-case-pack-happy-only-lab-v1
 
-Exemplo de **negative** **testing** incompleto: um **pack** de **abuse** **cases** existe como lista, mas só os fluxos felizes entram na corrida automatizada.
+Example of **negative** **testing** incomplete: a **pack** of **abuse** **cases** existe as lista, but so the flows felizes entram in the race automated.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`business-logic-12`](../../challenges/business-logic-12/).
-- O trabalho principal permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`business-logic-12`](../../challenges/business-logic-12/).
+- The main work stays in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/abusePackStub.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/abusePackStub.js` — intentionally weak pattern for lab discussion.

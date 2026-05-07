@@ -1,12 +1,12 @@
 # iac-drift-undetected-weak-lab-v1
 
-Cenário **educacional**: **IaC** aplicado uma vez, sem pipeline de **detection** de **drift** entre estado real e declarativo.
+Scenario **educacional**: **IaC** applied a vez, without pipeline of **detection** of **drift** between state real and declaractive.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`iac-security-05`](../../challenges/iac-security-05/).
-- A **remediação** e o texto de entrega ficam no `starter/` desse desafio.
+- Supporting reading for challenge [`iac-security-05`](../../challenges/iac-security-05/).
+- The **remediation** and the delivery text stay in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakIacDriftBaseline.js` — configuração intencionalmente cega a drift para discussão em laboratório.
+- `src/weakIacDriftBaseline.js` — configuration intentionally cega the drift for lab discussion.

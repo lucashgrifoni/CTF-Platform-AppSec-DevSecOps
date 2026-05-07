@@ -1,7 +1,7 @@
 {
   "id": "ai-security-08",
   "projectId": "ai-assisted-security-review-and-remediation",
-  "title": "Human-in-the-loop: approvals e logs",
+  "title": "Human-in-the-loop: approvals and logs",
   "category": "other",
   "difficulty": "medium",
   "severity": "medium",
@@ -12,8 +12,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Definir approvals",
-    "Auditar decisões e mudanças"
+    "Define approvals",
+    "Audit decisions and changes"
   ],
   "validationType": "static_analysis",
   "validator": {

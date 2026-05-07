@@ -1,6 +1,6 @@
 /**
- * Laboratório — padrão vulnerável intencional (path traversal).
- * Não usar em produção. Ver desafio fix-path-traversal-01.
+ * Lab — intentional vulnerable pattern (path traversal).
+ * Do not use in production. See challenge fix-path-traversal-01.
  */
 const path = require("node:path");
 const fs = require("node:fs");
@@ -8,12 +8,12 @@ const fs = require("node:fs");
 const BASE = path.resolve(__dirname, "..", "sandbox");
 
 /**
- * @param {string} userRelativePath segmento fornecido pelo "utilizador" (laboratório)
- * @returns {string} conteúdo do ficheiro
+ * @param {string} userRelativePath segment provided by the "user" (lab)
+ * @returns {string} file contents
  */
 function readUserFile(userRelativePath) {
   const resolved = path.resolve(BASE, userRelativePath);
-  // Intencionalmente falta: garantir que `resolved` começa por BASE após normalização.
+  // Intentionally missing: ensure that `resolved` starts with BASE after normalization.
   return fs.readFileSync(resolved, "utf8");
 }
 

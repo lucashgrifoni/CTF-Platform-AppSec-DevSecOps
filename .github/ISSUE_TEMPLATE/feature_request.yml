@@ -1,5 +1,5 @@
 name: Feature request
-description: Proponha uma nova funcionalidade, melhoria de UX, ou ampliação de conteúdo educacional.
+description: Propose a new feature, UX improvement, or expansion of educational content.
 title: "[feature]: "
 labels:
   - enhancement
@@ -8,56 +8,56 @@ body:
   - type: markdown
     attributes:
       value: |
-        Antes de continuar, confirme:
-        - A proposta se alinha com o foco **defensivo, local-first, lab-only** da plataforma.
-        - Você leu `docs/ROADMAP.md` e `docs/DECISIONS.md`.
+        Before proceeding, please confirm:
+        - The proposal aligns with the platform's **defensive, local-first, lab-only** focus.
+        - You have read `docs/ROADMAP.md` and `docs/DECISIONS.md`.
   - type: dropdown
     id: kind
     attributes:
-      label: Tipo de proposta
+      label: Proposal type
       options:
-        - Nova funcionalidade (CLI ou UI)
-        - Novo desafio ou projecto no catálogo
-        - Novo policy pack
-        - Melhoria de UX / documentação
-        - Integração com ferramenta externa (ex.: IDE, shell)
-        - Outro
+        - New feature (CLI or UI)
+        - New challenge or project in the catalog
+        - New policy pack
+        - UX / documentation improvement
+        - Integration with an external tool (e.g. IDE, shell)
+        - Other
     validations:
       required: true
   - type: textarea
     id: motivation
     attributes:
-      label: Problema ou motivação
-      description: Que necessidade concreta esta proposta resolve? Para quem?
+      label: Problem or motivation
+      description: What concrete need does this proposal solve? For whom?
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
-      label: Proposta
-      description: Descrição da funcionalidade. Se aplicável, exemplos de uso ou mocks.
+      label: Proposal
+      description: Description of the feature. If applicable, usage examples or mocks.
     validations:
       required: true
   - type: textarea
     id: alternatives
     attributes:
-      label: Alternativas consideradas
-      description: Outras abordagens que você descartou e por quê.
+      label: Alternatives considered
+      description: Other approaches you discarded and why.
     validations:
       required: false
   - type: textarea
     id: security
     attributes:
-      label: Implicações de segurança
-      description: Esta proposta abre novas superfícies de ataque, requer novos secrets, ou altera guard-rails existentes?
+      label: Security implications
+      description: Does this proposal open new attack surfaces, require new secrets, or change existing guardrails?
     validations:
       required: false
   - type: checkboxes
     id: alignment
     attributes:
-      label: Alinhamento com o projecto
+      label: Alignment with the project
       options:
-        - label: A proposta é **defensiva** (sem técnicas ofensivas contra sistemas reais)
+        - label: The proposal is **defensive** (no offensive techniques against real systems)
           required: true
-        - label: A proposta é **local-first / lab-only** (sem depender de serviço externo em produção)
+        - label: The proposal is **local-first / lab-only** (does not depend on an external service in production)
           required: true

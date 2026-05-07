@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "serviceaccounts-automount-tokens-weak-lab-v1",
-  "title": "ServiceAccounts: automount tokens (referência fraca)",
-  "description": "automountServiceAccountToken ativo em todos os pods. Mitigação: desativar automount onde não necessário.",
+  "title": "ServiceAccounts: automount tokens (weak reference)",
+  "description": "automountServiceAccountToken active in all the pods. Mitigation: desactiver automount where not necessary.",
   "linkedChallengeIds": [
     "k8s-container-10"
   ]

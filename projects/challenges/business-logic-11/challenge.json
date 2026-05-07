@@ -1,7 +1,7 @@
 {
   "id": "business-logic-11",
   "projectId": "business-logic-security",
-  "title": "Admin actions: dual control e logging",
+  "title": "Admin actions: dual control and logging",
   "category": "other",
   "difficulty": "advanced",
   "severity": "critical",
@@ -12,8 +12,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Reduzir risco de admin",
-    "Aplicar controles e auditoria"
+    "Reduce admin risk",
+    "Apply controls and auditing"
   ],
   "validationType": "static_analysis",
   "validator": {

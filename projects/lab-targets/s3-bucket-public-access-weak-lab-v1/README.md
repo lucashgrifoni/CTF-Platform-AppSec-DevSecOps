@@ -1,12 +1,12 @@
 # s3-bucket-public-access-weak-lab-v1
 
-Exemplo de **bucket** com bloqueios de **acesso** **público** desactivados — não **bloquear** leitura anónima (**blico** / object exposure).
+Example of **bucket** with blocks of **access** **public** desactivedos — not **block** reading anonima (**lic** / object exposure).
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`iac-security-01`](../../challenges/iac-security-01/).
-- O trabalho principal permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`iac-security-01`](../../challenges/iac-security-01/).
+- The main work stays in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakBucketPublicAccess.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakBucketPublicAccess.js` — intentionally weak pattern for lab discussion.

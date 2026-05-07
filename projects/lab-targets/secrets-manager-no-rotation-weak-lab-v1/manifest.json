@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "id": "secrets-manager-no-rotation-weak-lab-v1",
-  "title": "Secrets manager: sem rotação baseline (referência fraca)",
-  "description": "Referência educativa para iac-security-11: secrets manager configurado sem política de rotação automática — chaves long-lived sem baseline de expiração. Mitigação: definir rotação automática, alertas de expiração e auditoria de uso.",
+  "id": "secrets-manager-no-routetion-weak-lab-v1",
+  "title": "Secrets manager: without routetion baseline (weak reference)",
+  "description": "Educational reference for iac-security-11: secrets manager configured without policy of routetion automatic — keys long-lived without baseline of expirestion. Mitigation: definir routetion automatic, alerts of expirestion and auditing of uso.",
   "linkedChallengeIds": ["iac-security-11"]
 }

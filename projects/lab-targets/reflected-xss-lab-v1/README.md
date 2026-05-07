@@ -1,12 +1,12 @@
 # reflected-xss-lab-v1
 
-Exemplo mínimo de **XSS reflectido**: valor fornecido pelo “utilizador” é incorporado na página **sem** encoding contextual.
+Minimal example of **XSS reflected**: value provided by the “user” is embedded in the page **without** encoding contextual.
 
-## Uso
+## Usage
 
-- Leitura de apoio ao desafio [`web-monolith-03`](../../challenges/web-monolith-03/).
-- A correção esperada está no `starter/` desse desafio.
+- Supporting reading for the challenge [`web-monolith-03`](../../challenges/web-monolith-03/).
+- The expected fix is in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/vulnerableReflection.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/vulnerableReflection.js` — intentionally weak pattern for lab discussion.

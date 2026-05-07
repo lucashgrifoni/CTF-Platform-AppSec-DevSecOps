@@ -1,7 +1,7 @@
 {
   "id": "business-logic-05",
   "projectId": "business-logic-security",
-  "title": "Price tampering: validação server-side",
+  "title": "Price tampering: server-side validation",
   "category": "other",
   "difficulty": "easy",
   "severity": "high",
@@ -12,8 +12,8 @@
     "secure-coding"
   ],
   "learningObjectives": [
-    "Evitar confiança no cliente",
-    "Recalcular preço no servidor"
+    "Avoid trusting the client",
+    "Recalculate price on the server"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -1,7 +1,7 @@
 {
   "id": "api-security-11",
   "projectId": "api-security-fundamentals",
-  "title": "Security headers para APIs (cache/no-store)",
+  "title": "Security headers for APIs (cache/no-store)",
   "category": "appsec",
   "difficulty": "advanced",
   "severity": "medium",
@@ -12,8 +12,8 @@
     "secure-coding"
   ],
   "learningObjectives": [
-    "Aplicar no-store quando apropriado",
-    "Evitar cache de dados sensíveis"
+    "Apply no-store when appropriate",
+    "Avoid caching sensitive data"
   ],
   "validationType": "static_analysis",
   "validator": {

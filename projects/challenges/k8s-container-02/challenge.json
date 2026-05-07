@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Fixar por digest",
-    "Evitar mutable tags"
+    "Pin by digest",
+    "Avoid mutable tags"
   ],
   "validationType": "static_analysis",
   "validator": {

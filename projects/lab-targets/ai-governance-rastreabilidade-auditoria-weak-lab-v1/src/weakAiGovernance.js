@@ -1,9 +1,9 @@
 'use strict';
-// Weak: AI governança — rastreabilidade and auditoria missing
+// Weak: AI governance — traceability and auditing missing
 const aiGovernanceConfig = {
-  governancaFrameworkDefined: false,
-  rastreabilidadeEnabled: false,   // no decision traceability
-  auditoriaTrail: false,           // no audit trail
+  governanceFrameworkDefined: false,
+  traceabilityEnabled: false,   // in the decision traceability
+  auditingTrail: false,           // in the audit trail
   decisionLogging: false,
   complianceCheckEnabled: false,
   modelVersionTracking: false,

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "data-governance-classification-redaction-weak-lab-v1",
-  "title": "Data governance: classificação e redaction (referência fraca)",
-  "description": "Dados enviados para modelos de IA sem classificação nem redaction de PII. Mitigação: aplicar data governance.",
+  "title": "Data governance: classification and redaction (weak reference)",
+  "description": "Data sent for models of IA without classification or redaction of PII. Mitigation: apply data governance.",
   "linkedChallengeIds": [
     "ai-security-06"
   ]

@@ -4,14 +4,14 @@ async function safeRead(filePath) { try { return await fs.readFile(filePath, "ut
 module.exports.validate = async function validate(workspacePath) {
   const readme = (await safeRead(path.join(workspacePath || "",  "README.md"))).toLowerCase();
   const findings = [];
-  if (!readme.includes("remediation")) findings.push({ code: "missing-keyword-remediation", message: "Starter deve mencionar 'remediation' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("verifica")) findings.push({ code: "missing-keyword-verifica", message: "Starter deve mencionar 'verifica' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("determin")) findings.push({ code: "missing-keyword-determin", message: "Starter deve mencionar 'determin' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("stica")) findings.push({ code: "missing-keyword-stica", message: "Starter deve mencionar 'stica' no contexto do desafio.", severity: "medium" });
+  if (!readme.includes("remediation")) findings.push({ code: "missing-keyword-remediation", message: "Starter must mention 'remediation' in the challenge context.", severity: "medium" });
+  if (!readme.includes("verifi")) findings.push({ code: "missing-keyword-verifi", message: "Starter must mention 'verifi' in the challenge context.", severity: "medium" });
+  if (!readme.includes("determin")) findings.push({ code: "missing-keyword-determin", message: "Starter must mention 'determin' in the challenge context.", severity: "medium" });
+  if (!readme.includes("istic")) findings.push({ code: "missing-keyword-istic", message: "Starter must mention 'istic' in the challenge context.", severity: "medium" });
   return {
     ok: findings.length === 0,
     findings,
-    evidenceHints: findings.length ? ["Atualize o starter README com contexto e mitigação do desafio."] : [],
+    evidenceHints: findings.length ? ["Update the starter README with the challenge context and mitigation."] : [],
     details: { challengeId: "ai-security-11", check: "starter-readme-keywords" },
   };
 };

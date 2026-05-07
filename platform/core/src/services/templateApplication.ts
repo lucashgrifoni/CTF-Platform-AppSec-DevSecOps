@@ -12,7 +12,7 @@ export type ChallengeFixItTemplateInput = {
 };
 
 /**
- * Gera uma árvore de pacote a partir de `templates/challenge-fix-it` (determinístico).
+ * Generates a package tree from `templates/challenge-fix-it` (deterministic).
  */
 export async function generateChallengeFixItTemplate(params: ChallengeFixItTemplateInput): Promise<{ outDir: string }> {
   const repo = getRepoRootDir();
@@ -25,7 +25,7 @@ export async function generateChallengeFixItTemplate(params: ChallengeFixItTempl
   try {
     await rename(manifestOld, manifestNew);
   } catch {
-    /* já renomeado ou ausente */
+    /* already renamed or missing */
   }
 
   const raw = await readFile(manifestNew, "utf8");

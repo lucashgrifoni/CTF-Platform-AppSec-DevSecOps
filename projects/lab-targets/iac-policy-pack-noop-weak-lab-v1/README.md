@@ -1,12 +1,12 @@
 # iac-policy-pack-noop-weak-lab-v1
 
-Cenário **lab-only**: **policy**-as-**code** **para** **IaC** declarado, mas o **pack** não bloqueia merges — apenas aviso ou ausência de scan.
+Scenario **lab-only**: **policy**-the-**code** **for** **IaC** declared, but the **pack** not blocks merges — only warning or absence of scan.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`iac-security-09`](../../challenges/iac-security-09/).
-- A **remediação** e o texto de entrega ficam no `starter/` desse desafio.
+- Supporting reading for challenge [`iac-security-09`](../../challenges/iac-security-09/).
+- The **remediation** and the delivery text stay in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakIacPolicyPack.js` — baseline intencionalmente fraco para discussão.
+- `src/weakIacPolicyPack.js` — baseline intentionally weak for discussion.

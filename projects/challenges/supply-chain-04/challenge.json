@@ -12,8 +12,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Criar attestation",
-    "Verificar provenance"
+    "Create attestation",
+    "Verify provenance"
   ],
   "validationType": "static_analysis",
   "validator": {

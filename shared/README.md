@@ -1,5 +1,5 @@
 # Shared
 
-| Pacote | Nome npm | Função |
+| Package | npm Name | Role |
 |--------|-----------|--------|
-| `contracts/` | `@appsec/contracts` | Schemas e tipos partilhados |
+| `contracts/` | `@appsec/contracts` | Shared schemas and types |

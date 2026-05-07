@@ -1,6 +1,6 @@
 /**
- * Laboratório — alvo de scan fora do localhost (anti-pattern para lab-only).
- * Não usar em produção nem contra sistemas sem autorização. Ver desafio cicd-security-10.
+ * Lab — target of scan outside the localhost (anti-pattern for lab-only).
+ * Do not usesr in production or against sistebut without authorization. See challenge cicd-security-10.
  *
  * @returns {{ targetUrl: string, labOnlyEnforced: boolean }}
  */

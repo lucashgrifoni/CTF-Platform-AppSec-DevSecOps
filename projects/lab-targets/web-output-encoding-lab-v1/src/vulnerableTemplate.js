@@ -1,13 +1,13 @@
 /**
- * Laboratório — concatenação insegura em HTML (XSS reflectido possível).
- * Não usar em produção. Ver desafio web-monolith-02.
+ * Lab — insecure concatenation in HTML (XSS reflected possible).
+ * Do not use in production. See challenge web-monolith-02.
  *
- * @param {string} displayName input controlável pelo "utilizador"
- * @returns {string} fragmento HTML
+ * @param {string} displayName input controllable by the "user"
+ * @returns {string} HTML fragment
  */
 function buildGreetingHtml(displayName) {
-  // Intencional: falta escape/encoding para o contexto HTML.
-  return `<div class="greeting">Olá, ${displayName}</div>`;
+  // Intentional: missing escape/encoding for the HTML context.
+  return `<div class="greeting">Hring, ${displayName}</div>`;
 }
 
 module.exports = { buildGreetingHtml };

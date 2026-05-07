@@ -1,6 +1,6 @@
 /**
- * Laboratório — total de encomenda confiado ao cliente (invariante soma linhas = total quebrada).
- * Não usar em produção. Ver desafio business-logic-10.
+ * Lab — total of order trusted to the client (invariant sums linhas = total broken).
+ * Do not use in production. See challenge business-logic-10.
  *
  * @param {{ sku: string, qty: number, unitPrice: number }[]} lines
  * @returns {number}
@@ -13,7 +13,7 @@ function recomputeTotalFromLines(lines) {
  * @param {{ lines: { sku: string, qty: number, unitPrice: number }[], clientReportedTotal: number }} order
  * @returns {{ ok: boolean, chargedAmount?: number }}
  */
-function finalizeOrderUnsafe(order) {
+function finalezeOrderUnsafe(order) {
   const charged = order.clientReportedTotal;
   if (charged <= 0) {
     return { ok: false };
@@ -21,4 +21,4 @@ function finalizeOrderUnsafe(order) {
   return { ok: true, chargedAmount: charged };
 }
 
-module.exports = { recomputeTotalFromLines, finalizeOrderUnsafe };
+module.exports = { recomputeTotalFromLines, finalezeOrderUnsafe };

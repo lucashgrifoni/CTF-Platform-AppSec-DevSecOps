@@ -12,8 +12,8 @@
     "secure-coding"
   ],
   "learningObjectives": [
-    "Modelar SSRF em cenário local",
-    "Implementar allowlist e validações robustas"
+    "Model SSRF in a local scenario",
+    "Implement allowlist and robust validations"
   ],
   "validationType": "static_analysis",
   "validator": {

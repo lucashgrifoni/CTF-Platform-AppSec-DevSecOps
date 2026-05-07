@@ -1,12 +1,12 @@
 # release-no-provenance-attest-lab-v1
 
-Exemplo de fluxo de **release** sem **signing** e sem **provenance** verificável — **baseline** de supply chain fraca.
+Example of flow of **release** without **signing** and without **provenance** verifiesvel — **baseline** of supply chain weak.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`cicd-security-12`](../../challenges/cicd-security-12/).
-- O trabalho principal permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`cicd-security-12`](../../challenges/cicd-security-12/).
+- The main work stays in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakReleasePublish.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakReleasePublish.js` — intentionally weak pattern for lab discussion.

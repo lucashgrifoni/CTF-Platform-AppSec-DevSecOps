@@ -4,15 +4,15 @@ async function safeRead(filePath) { try { return await fs.readFile(filePath, "ut
 module.exports.validate = async function validate(workspacePath) {
   const readme = (await safeRead(path.join(workspacePath || "",  "README.md"))).toLowerCase();
   const findings = [];
-  if (!readme.includes("human")) findings.push({ code: "missing-keyword-human", message: "Starter deve mencionar 'human' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("the")) findings.push({ code: "missing-keyword-the", message: "Starter deve mencionar 'the' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("loop")) findings.push({ code: "missing-keyword-loop", message: "Starter deve mencionar 'loop' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("approvals")) findings.push({ code: "missing-keyword-approvals", message: "Starter deve mencionar 'approvals' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("logs")) findings.push({ code: "missing-keyword-logs", message: "Starter deve mencionar 'logs' no contexto do desafio.", severity: "medium" });
+  if (!readme.includes("human")) findings.push({ code: "missing-keyword-human", message: "Starter must mention 'human' in the challenge context.", severity: "medium" });
+  if (!readme.includes("the")) findings.push({ code: "missing-keyword-the", message: "Starter must mention 'the' in the challenge context.", severity: "medium" });
+  if (!readme.includes("loop")) findings.push({ code: "missing-keyword-loop", message: "Starter must mention 'loop' in the challenge context.", severity: "medium" });
+  if (!readme.includes("approvals")) findings.push({ code: "missing-keyword-approvals", message: "Starter must mention 'approvals' in the challenge context.", severity: "medium" });
+  if (!readme.includes("logs")) findings.push({ code: "missing-keyword-logs", message: "Starter must mention 'logs' in the challenge context.", severity: "medium" });
   return {
     ok: findings.length === 0,
     findings,
-    evidenceHints: findings.length ? ["Atualize o starter README com contexto e mitigação do desafio."] : [],
+    evidenceHints: findings.length ? ["Update the starter README with the challenge context and mitigation."] : [],
     details: { challengeId: "ai-security-08", check: "starter-readme-keywords" },
   };
 };

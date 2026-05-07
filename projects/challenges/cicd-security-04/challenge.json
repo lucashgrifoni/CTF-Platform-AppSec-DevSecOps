@@ -12,8 +12,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Gerar/validar checksum",
-    "Evitar artifact swapping"
+    "Generate/validate checksum",
+    "Avoid artifact swapping"
   ],
   "validationType": "static_analysis",
   "validator": {

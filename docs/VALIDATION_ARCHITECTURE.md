@@ -1,127 +1,126 @@
-# Arquitetura de validação (camadas)
+# Validation architecture (layered)
 
-**Ordem de orquestração** (submissão): alinhada a `validateSubmissionAllLayers` em `platform/validation-runtime/src/submissionValidation.ts` e ao panorama em [ARCHITECTURE.md](./ARCHITECTURE.md) (§ Validação — pipeline A vs. gates `ci:check`).
+**Orchestration order** (submission): aligned with `validateSubmissionAllLayers` in `platform/validation-runtime/src/submissionValidation.ts` and the overview in [ARCHITECTURE.md](./ARCHITECTURE.md) (§ Validation — pipeline A vs. `ci:check` gates).
 
-Objetivo: validar submissões de forma **forte, explicável, determinística e local-first**, com separação clara entre:
+Goal: validate submissions in a way that is **strong, explainable, deterministic, and local-first**, with a clear separation between:
 
-- **orquestração** (runtime comum)
-- **conteúdo específico do desafio** (pluggable por package)
-- **políticas reutilizáveis** (isoladas de regras do desafio)
-- **testes lab-only** (seguros por defeito)
+- **orchestration** (common runtime)
+- **challenge-specific content** (pluggable per package)
+- **reusable policies** (isolated from challenge rules)
+- **lab-only tests** (safe by default)
 
-## Contrato de saída
+## Output contract
 
-Todas as validações produzem um `ValidationResult` (ver `shared/contracts/src/validation-result.ts`) com 4 camadas:
+All validations produce a `ValidationResult` (see `shared/contracts/src/validation-result.ts`) with 4 layers:
 
 - `structural`
 - `challengeSpecific`
 - `policy`
 - `executableTest`
 
-Cada camada produz um `PhaseValidationBlock` com:
+Each layer produces a `PhaseValidationBlock` with:
 
 - `phaseStatus`: `passed | failed | skipped`
-- `findings`: itens normalizados (`code`, `message`, `severity`)
-- `executedAt` quando aplicável
+- `findings`: normalized items (`code`, `message`, `severity`)
+- `executedAt` when applicable
 
-O resultado final inclui:
+The final result includes:
 
 - **`finalDecision`**: `pass | fail`
-- **`feedback`**: lista agregada e explicável com `phase` para UI/CLI.
+- **`feedback`**: aggregated, explainable list with `phase` for the UI/CLI.
 
-## Runtime (orquestração)
+## Runtime (orchestration)
 
-Implementação em `platform/validation-runtime/src/submissionValidation.ts`:
+Implementation in `platform/validation-runtime/src/submissionValidation.ts`:
 
 1. **Structural** (fail-fast)
-   - valida `EvidenceBundleSchema`
-   - valida `validationResultHash` determinístico
+   - validates `EvidenceBundleSchema`
+   - validates the deterministic `validationResultHash`
 2. **Challenge-specific**
-   - tenta carregar `validator/submissionValidator.js` do package do desafio
-   - se não existir, aplica checks genéricos (ex.: mínimos de conteúdo e consistência)
+   - tries to load `validator/submissionValidator.js` from the challenge package
+   - if not present, applies generic checks (e.g., minimum content and consistency)
 3. **Policy**
-   - executa um pack de políticas (JSONs) sobre o workspace local (quando fornecido)
-   - na fundação, inclui regra lab-only `max_file_bytes`
+   - runs a policy pack (JSON files) against the local workspace (when provided)
+   - at the foundation level, includes the lab-only `max_file_bytes` rule
 4. **Executable lab-only tests**
-   - tenta carregar `lab-tests/run.js` do package do desafio e executar testes seguros no workspace
+   - tries to load `lab-tests/run.js` from the challenge package and run safe tests on the workspace
 
-Camadas são **componíveis**: se uma camada não tem inputs suficientes (ex.: sem `workspacePath`), ela retorna `skipped`.
+Layers are **composable**: if a layer does not have enough inputs (e.g., no `workspacePath`), it returns `skipped`.
 
-## Guardrails de execução dinâmica (estado atual)
+## Dynamic execution guardrails (current state)
 
-- Timeouts aplicados em fases dinâmicas (challenge-specific/policy/executable tests).
-- Falhas de execução/carga retornam findings com códigos explícitos (ex.: `validator-execution-failed`, `policy-execution-failed`), mantendo `ValidationResult` íntegro.
-- Em caso de erro operacional, o comportamento padrão é `fail` com feedback acionável por fase.
-- Limite conhecido: ainda sem sandbox forte de processo/SO (mesmo processo Node em partes do runtime).
+- Timeouts applied to dynamic phases (challenge-specific/policy/executable tests).
+- Execution/load failures return findings with explicit codes (e.g., `validator-execution-failed`, `policy-execution-failed`), keeping the `ValidationResult` intact.
+- On operational error, the default behavior is `fail` with actionable per-phase feedback.
+- Known limit: still no strong process/OS sandbox (parts of the runtime still run in the same Node process).
 
-## Como adicionar validação específica de submissão a um desafio
+## How to add submission-specific validation to a challenge
 
-No package `projects/challenges/<challengeId>/`, crie:
+In the package `projects/challenges/<challengeId>/`, create:
 
-### `validator/submissionValidator.js` (opcional)
+### `validator/submissionValidator.js` (optional)
 
-Export CommonJS:
+CommonJS export:
 
 - `validateSubmission({ bundle, manifest, workspacePath? })`
 
-Retorno:
+Return:
 
 - `{ ok: boolean, findings: Array<{code,message,severity}>, evidenceHints?: string[] }`
 
-Regras:
+Rules:
 
-- determinístico (sem rede, sem random)
-- lab-only e seguro por defeito
-- não executar comandos externos por shell (a menos que isolado e justificado)
+- deterministic (no network, no randomness)
+- lab-only and safe by default
+- do not run external commands via shell (unless isolated and justified)
 
-### `lab-tests/run.js` (opcional)
+### `lab-tests/run.js` (optional)
 
-Export CommonJS:
+CommonJS export:
 
 - `runLabTests({ workspacePath, bundle, manifest })`
 
-Retorno:
+Return:
 
 - `{ ok: boolean, findings: Array<{code,message,severity}> }`
 
-Os testes devem:
+The tests should:
 
-- validar comportamento do fix/hardening
-- reduzir risco de regressão
-- manter-se **local** (sem rede)
+- validate the behavior of the fix/hardening
+- reduce regression risk
+- stay **local** (no network)
 
-## Políticas
+## Policies
 
-Packs executáveis ficam em `policies/packs/*` e são reutilizáveis entre desafios.
-`templates/policy/*` é apenas base de modelagem/scaffold, não caminho operacional de execução.
+Executable packs live in `policies/packs/*` and are reusable across challenges.
+`templates/policy/*` is only a base for modeling/scaffolding, not the operational execution path.
 
-Desafios declaram os packs a executar via `policyPackIds` em `challenge.json`:
+Challenges declare which packs to run via `policyPackIds` in `challenge.json`:
 
 ```json
 { "policyPackIds": ["edu.iac.insecure-config"] }
 ```
 
-Os packs activos para o desafio corrente são resolvidos a partir de `policies/packs/` pelo `packId` declarado.
-A integridade referencial dos `policyPackIds` é verificada por `npm run validate-catalog`.
+The active packs for the current challenge are resolved from `policies/packs/` by the declared `packId`.
+The referential integrity of `policyPackIds` is verified by `npm run validate-catalog`.
 
-Tipos de regra suportados:
+Supported rule types:
 
-- `forbidden_regex` — procura padrão regex em ficheiros filtrados
-- `terraform_open_ingress` — detecta `0.0.0.0/0` em ficheiros `.tf`
-- `k8s_security_context_baseline` — verifica flags de securityContext em YAML
-- `github_actions_permissions` — detecta `write-all` ou `contents: write` em workflows
+- `forbidden_regex` — searches for a regex pattern in filtered files
+- `terraform_open_ingress` — detects `0.0.0.0/0` in `.tf` files
+- `k8s_security_context_baseline` — checks securityContext flags in YAML
+- `github_actions_permissions` — detects `write-all` or `contents: write` in workflows
 
-Consulte [`POLICIES.md`](./POLICIES.md) para detalhes e como adicionar novos packs.
+See [`POLICIES.md`](./POLICIES.md) for details and how to add new packs.
 
-## Testes automatizados
+## Automated tests
 
 Base:
 
 - `platform/validation-runtime/src/submissionValidation.test.ts`
 
-Cobrem:
+They cover:
 
-- falha estrutural por schema inválido
-- falha estrutural por hash inválido
-- carregamento de `submissionValidator.js` quando presente
-
+- structural failure due to invalid schema
+- structural failure due to invalid hash
+- loading `submissionValidator.js` when present

@@ -2,8 +2,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 /**
- * Leitura/escrita JSON tolerante a ficheiro ausente (ENOENT → null).
- * `writeJsonAtomic` usa ficheiro temporário e `rename` (com fallback em Windows).
+ * JSON read/write tolerant to a missing file (ENOENT -> null).
+ * `writeJsonAtomic` uses a temporary file and `rename` (with a Windows fallback).
  */
 export const jsonFileStore = {
   async readJsonFile<T>(filePath: string): Promise<T | null> {

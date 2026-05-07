@@ -1,12 +1,12 @@
 /**
- * Laboratório — extracção de token só a partir de query (sem Authorization header).
- * Não valida JWT/HMAC. Ver desafio api-security-04.
+ * Lab — extraction of token so from query (without Authorization header).
+ * Does not validate JWT/HMAC. See challenge api-security-04.
  *
- * @param {Record<string, string | undefined>} query parâmetros do pedido (laboratório)
+ * @param {Record<string, string | undefined>} query parameters of the order (lab)
  * @returns {{ token: string | undefined }}
  */
 function readApiTokenFromQuery(query) {
-  // Intencional: ?token= exposto em URLs partilháveis e em logs de proxy/CDN.
+  // Intentional: ?token= exposed in URLs shareable and in logs of proxy/CDN.
   return { token: query?.token };
 }
 

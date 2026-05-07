@@ -4,14 +4,14 @@ async function safeRead(filePath) { try { return await fs.readFile(filePath, "ut
 module.exports.validate = async function validate(workspacePath) {
   const readme = (await safeRead(path.join(workspacePath || "",  "README.md"))).toLowerCase();
   const findings = [];
-  if (!readme.includes("pipeline")) findings.push({ code: "missing-keyword-pipeline", message: "Starter deve mencionar 'pipeline' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("permissions")) findings.push({ code: "missing-keyword-permissions", message: "Starter deve mencionar 'permissions' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("least")) findings.push({ code: "missing-keyword-least", message: "Starter deve mencionar 'least' no contexto do desafio.", severity: "medium" });
-  if (!readme.includes("privilege")) findings.push({ code: "missing-keyword-privilege", message: "Starter deve mencionar 'privilege' no contexto do desafio.", severity: "medium" });
+  if (!readme.includes("pipeline")) findings.push({ code: "missing-keyword-pipeline", message: "Starter must mention 'pipeline' in the challenge context.", severity: "medium" });
+  if (!readme.includes("permissions")) findings.push({ code: "missing-keyword-permissions", message: "Starter must mention 'permissions' in the challenge context.", severity: "medium" });
+  if (!readme.includes("least")) findings.push({ code: "missing-keyword-least", message: "Starter must mention 'least' in the challenge context.", severity: "medium" });
+  if (!readme.includes("privilege")) findings.push({ code: "missing-keyword-privilege", message: "Starter must mention 'privilege' in the challenge context.", severity: "medium" });
   return {
     ok: findings.length === 0,
     findings,
-    evidenceHints: findings.length ? ["Atualize o starter README com contexto e mitigação do desafio."] : [],
+    evidenceHints: findings.length ? ["Update the starter README with the challenge context and mitigation."] : [],
     details: { challengeId: "cicd-security-01", check: "starter-readme-keywords" },
   };
 };

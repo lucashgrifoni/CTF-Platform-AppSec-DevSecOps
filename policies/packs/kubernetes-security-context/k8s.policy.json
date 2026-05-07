@@ -8,7 +8,7 @@
       "ruleId": "k8s-securitycontext-baseline",
       "category": "kubernetes",
       "severity": "medium",
-      "description": "Exige runAsNonRoot:true, allowPrivilegeEscalation:false e privileged:false em YAML."
+      "description": "Requires runAsNonRoot:true, allowPrivilegeEscalation:false and privileged:false in YAML."
     }
   ]
 }

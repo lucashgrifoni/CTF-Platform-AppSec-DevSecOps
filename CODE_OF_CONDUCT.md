@@ -1,23 +1,23 @@
-# Código de conduta
+# Code of conduct
 
-## O nosso compromisso
+## Our pledge
 
-No interesse de um ambiente aberto e acolhedor, comprometemo-nos a tornar a participação no projeto livre de assédio para todos, independentemente de idade, identidade, experiência ou outras características.
+In the interest of an open and welcoming environment, we commit to making participation in this project free of harassment for everyone, regardless of age, identity, experience, or other characteristics.
 
-## Comportamento esperado
+## Expected behavior
 
-- Linguagem e acções respeitosas
-- Crítica construtiva ao trabalho, não à pessoa
-- Respeito por limites claros de segurança e ética do projeto (lab-only)
+- Respectful language and actions
+- Constructive criticism of the work, not the person
+- Respect for the project's clear safety and ethical limits (lab-only)
 
-## Comportamento inaceitável
+## Unacceptable behavior
 
-Assédio, insultos, linguagem discriminatória, ou divulgação não consentida de dados privados.
+Harassment, insults, discriminatory language, or non-consensual disclosure of private data.
 
-## Aplicação
+## Enforcement
 
-Comportamentos abusivos podem ser reportados aos maintainers do projeto. Medidas podem incluir aviso, remoção temporária ou banimento da comunidade.
+Abusive behavior can be reported to the project maintainers. Measures may include a warning, temporary removal, or community ban.
 
-## Atribuição
+## Attribution
 
-Adaptado da [Contributor Covenant](https://www.contributor-covenant.org), versão 2.1, simplificado para este repositório.
+Adapted from the [Contributor Covenant](https://www.contributor-covenant.org), version 2.1, simplified for this repository.

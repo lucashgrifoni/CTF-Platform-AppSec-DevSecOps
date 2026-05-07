@@ -1,6 +1,6 @@
 /**
- * Laboratório — flags de block-public-access todos permissivos (anti-pattern).
- * Não usar em produção. Ver desafio iac-security-01.
+ * Lab — flags of block-public-access all permissives (anti-pattern).
+ * Do not use in production. See challenge iac-security-01.
  *
  * @returns {{ blockPublicAcls: boolean, blockPublicPolicy: boolean, ignorePublicAcls: boolean, restrictPublicBuckets: boolean }}
  */

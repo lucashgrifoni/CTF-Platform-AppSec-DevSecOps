@@ -1,9 +1,9 @@
 'use strict';
-// Weak: AI in CI/CD — riscos without gates
+// Weak: AI in CI/CD — risks without gates
 const aiCicdConfig = {
   aiGeneratedStepsValidated: false,
-  gatesEnabled: false,             // no gates for AI CI/CD output
-  riscosAssessment: false,
+  gatesEnabled: false,             // in the gates for AI CI/CD output
+  risksAssessment: false,
   pipelineStepReview: false,
   secretExposureCheck: false,
   injectionRiskMitigation: false,

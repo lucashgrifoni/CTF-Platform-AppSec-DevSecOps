@@ -17,7 +17,7 @@ import {
 import { generateEvidenceBundleTemplate } from "./evidenceTemplateApplication";
 
 describe("appsecCtfPlatform submission slice", () => {
-  it("preserva orquestração de submitEvidence com progresso e leaderboard", async () => {
+  it("preserves submitEvidence orchestration with progress and leaderboard", async () => {
     const prevHome = process.env.APPSEC_CTF_HOME;
     const tempHome = await fs.mkdtemp(path.join(os.tmpdir(), "appsec-ctf-submission-slice-"));
     process.env.APPSEC_CTF_HOME = tempHome;

@@ -1,7 +1,7 @@
 {
   "id": "supply-chain-06",
   "projectId": "software-supply-chain-security",
-  "title": "Review de dependências: policy pack",
+  "title": "Dependency review: policy pack",
   "category": "devsecops",
   "difficulty": "easy",
   "severity": "medium",
@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Definir políticas",
-    "Executar checks localmente"
+    "Define policies",
+    "Run checks locally"
   ],
   "validationType": "static_analysis",
   "validator": {

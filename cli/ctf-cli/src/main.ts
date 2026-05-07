@@ -8,11 +8,11 @@ async function main() {
   program
     .name("ctf")
     .description(
-      "AppSec & DevSecOps CTF Platform — núcleo operacional (lab-only, local-first).\n" +
-        "Todos os comandos delegam em serviços de @appsec/platform-core (sem regras de domínio embutidas na CLI).",
+      "AppSec & DevSecOps CTF Platform — operational core (lab-only, local-first).\n" +
+        "All commands delegate to @appsec/platform-core services (no domain rules embedded in the CLI).",
     );
-  program.option("--json", "Emitir dados estruturados em JSON (útil para scripts)", false);
-  program.option("--verbose", "Saída detalhada para debugging (equivalente a CTF_DEBUG=1)", false);
+  program.option("--json", "Emit structured JSON data (useful for scripts)", false);
+  program.option("--verbose", "Detailed output for debugging (equivalent to CTF_DEBUG=1)", false);
   program.configureHelp({
     sortSubcommands: true,
     subcommandTerm: (cmd) => cmd.name(),
@@ -20,10 +20,10 @@ async function main() {
   program.addHelpText(
     "after",
     "\n" +
-      "Variável APPSEC_CTF_HOME: directório de estado (opcional).\n" +
-      "Variável CTF_DEBUG=1: activar output detalhado (equivalente a --verbose).\n" +
-      "Variável NO_COLOR=1: desactivar cor na saída.\n" +
-      "Documentação: docs/CLI_GUIDE.md · QUICKSTART.md\n",
+      "APPSEC_CTF_HOME variable: state directory (optional).\n" +
+      "CTF_DEBUG=1 variable: enable detailed output (equivalent to --verbose).\n" +
+      "NO_COLOR=1 variable: disable color in output.\n" +
+      "Documentation: docs/CLI_GUIDE.md · QUICKSTART.md\n",
   );
   program.showHelpAfterError(true);
 
@@ -33,12 +33,12 @@ async function main() {
 
 main().catch((err: unknown) => {
   if (err instanceof DomainError) {
-    console.error(`Erro: ${err.message}`);
-    if (err.hint) console.error(`Dica: ${err.hint}`);
+    console.error(`Error: ${err.message}`);
+    if (err.hint) console.error(`Hint: ${err.hint}`);
     process.exit(1);
   }
   if (err instanceof Error) {
-    console.error("Erro inesperado:", err.stack ?? err.message);
+    console.error("Unexpected error:", err.stack ?? err.message);
   } else {
     console.error(String(err));
   }

@@ -1,33 +1,33 @@
-# Política de segurança
+# Security policy
 
-## Âmbito
+## Scope
 
-Este repositório descreve uma plataforma **educacional** e **local**. O código e os desafios são para **laboratório**, com falhas **intencionais** em contexto controlado.
+This repository describes an **educational** and **local** platform. The code and challenges are for the **lab**, with **intentional** flaws in a controlled context.
 
-## Como reportar vulnerabilidades no projeto
+## How to report vulnerabilities in the project
 
-Se encontrar uma vulnerabilidade **acidental** no código da plataforma (por exemplo, exposição indevida fora do modelo lab-only):
+If you find an **accidental** vulnerability in the platform code (for example, undue exposure outside the lab-only model):
 
-1. **Repositório em GitHub (público):** use [**Security advisories**](https://docs.github.com/en/code-security/security-advisories) do próprio repositório, se estiver activado; caso contrário, abra um **issue** público com título prefixado `[security]` e **sem** incluir exploit completo contra terceiros — descreva o impacto no modelo *localhost / lab-only*.
-2. **Outros forges:** abra um ticket privado ao mantenedor ou um issue com o prefixo `[security]`, conforme a política do projeto.
-3. **Contribuintes:** não use o repositório para coordenar ataques a sistemas sem autorização; ver [docs/SECURITY_GUARDRAILS.md](docs/SECURITY_GUARDRAILS.md).
+1. **GitHub repository (public):** use the repository's [**Security advisories**](https://docs.github.com/en/code-security/security-advisories) if enabled; otherwise open a public **issue** with the title prefixed `[security]` and **without** including a full exploit against third parties — describe the impact in the *localhost / lab-only* model.
+2. **Other forges:** open a private ticket with the maintainer or an issue prefixed `[security]`, per the project's policy.
+3. **Contributors:** do not use the repository to coordinate attacks against systems without authorization; see [docs/SECURITY_GUARDRAILS.md](docs/SECURITY_GUARDRAILS.md).
 
-Inclua:
+Include:
 
-- Descrição curtamente reproduzível
-- Impacto limitado ao modelo threat (local / participante na mesma máquina)
+- A short reproducible description
+- Impact limited to the threat model (local / participant on the same machine)
 
-## O que **não** é objectivo desta política
+## What this policy is **not** about
 
-- Não fornecemos suporte para usar os materiais contra sistemas sem autorização.
-- Não aceitamos relatórios de “como explorar” infra-estruturas reais usando este repo.
+- We do not provide support for using the materials against systems without authorization.
+- We do not accept "how to exploit" reports targeting real infrastructure using this repo.
 
-## Dependências e alertas (Dependabot / npm audit)
+## Dependencies and alerts (Dependabot / npm audit)
 
-O repositório pode apresentar **avisos** no GitHub (**Dependabot**) ou em `npm audit`. **Não** assuma “zero vulnerabilidades” só porque o produto é lab-only. A política de avaliação e remediação está documentada em [**docs/RELEASE_VERSIONING.md**](docs/RELEASE_VERSIONING.md) (secção *Gates e políticas activas*) e é reforçada pelo workflow [`.github/workflows/security-ci-cd.yml`](.github/workflows/security-ci-cd.yml) (SAST + SCA + secrets + IaC + `npm audit` como gate).
+The repository may show **alerts** on GitHub (**Dependabot**) or via `npm audit`. **Do not** assume "zero vulnerabilities" just because the product is lab-only. The evaluation and remediation policy is documented in [**docs/RELEASE_VERSIONING.md**](docs/RELEASE_VERSIONING.md) (section *Active gates and policies*) and is enforced by the [`.github/workflows/security-ci-cd.yml`](.github/workflows/security-ci-cd.yml) workflow (SAST + SCA + secrets + IaC + `npm audit` as a gate).
 
-> **Note — CTF intentional fixtures.** Os scanners (Semgrep, CodeQL, Trivy, Snyk, Gitleaks) excluem por desenho os caminhos `projects/challenges/**`, `projects/lab-targets/**`, `templates/**` e `docs/05-challenges/**`, que contêm vulnerabilidades **intencionais** para fins didácticos (ver [`.semgrepignore`](.semgrepignore), [`.github/codeql/config.yml`](.github/codeql/config.yml), [`.gitleaks.toml`](.gitleaks.toml), [`.snyk`](.snyk)). O código real da plataforma (`cli/`, `platform/`, `shared/`, `scoring/`, `ui/localhost-ui/`, `scripts/`, `.github/`, `gitpage/`, configs raiz) **continua** sob análise estrita.
+> **Note — CTF intentional fixtures.** The scanners (Semgrep, CodeQL, Trivy, Snyk, Gitleaks) exclude by design the paths `projects/challenges/**`, `projects/lab-targets/**`, `templates/**`, and `docs/05-challenges/**`, which contain **intentional** vulnerabilities for didactic purposes (see [`.semgrepignore`](.semgrepignore), [`.github/codeql/config.yml`](.github/codeql/config.yml), [`.gitleaks.toml`](.gitleaks.toml), [`.snyk`](.snyk)). The actual platform code (`cli/`, `platform/`, `shared/`, `scoring/`, `ui/localhost-ui/`, `scripts/`, `.github/`, `gitpage/`, root configs) **remains** under strict analysis.
 
-## Relação com [docs/SECURITY_GUARDRAILS.md](docs/SECURITY_GUARDRAILS.md)
+## Relationship with [docs/SECURITY_GUARDRAILS.md](docs/SECURITY_GUARDRAILS.md)
 
-Os guardrails explicam limites éticos e técnicos do laboratório; leia-os antes de contribuir com conteúdo ou código.
+The guardrails explain ethical and technical limits of the lab; read them before contributing content or code.

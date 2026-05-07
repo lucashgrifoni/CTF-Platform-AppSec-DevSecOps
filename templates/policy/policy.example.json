@@ -1,7 +1,7 @@
 {
   "id": "lab.policy.file-size-cap",
   "version": 1,
-  "description": "Limite de tamanho para ficheiros analisados no workspace (exemplo).",
+  "description": "Size limit for files analyzed in the workspace (example).",
   "rules": [
     {
       "type": "max_file_bytes",

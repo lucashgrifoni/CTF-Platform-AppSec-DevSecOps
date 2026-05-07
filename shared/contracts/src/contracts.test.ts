@@ -11,7 +11,7 @@ import {
 } from "./index";
 
 describe("@appsec/contracts", () => {
-  it("LabTargetManifestSchema aceita manifest mínimo válido", () => {
+  it("LabTargetManifestSchema accepts minimal valid manifest", () => {
     const r = LabTargetManifestSchema.safeParse({
       schemaVersion: CONTRACT_SCHEMA_VERSION,
       id: "path-traversal-lab-v1",
@@ -21,7 +21,7 @@ describe("@appsec/contracts", () => {
     expect(r.success).toBe(true);
   });
 
-  it("LabTargetManifestSchema rejeita id inválido", () => {
+  it("LabTargetManifestSchema rejects invalid id", () => {
     const r = LabTargetManifestSchema.safeParse({
       id: "BadId",
       title: "Lab",
@@ -30,13 +30,13 @@ describe("@appsec/contracts", () => {
     expect(r.success).toBe(false);
   });
 
-  it("ChallengeIdSchema rejeita IDs mal formados", () => {
+  it("ChallengeIdSchema rejects malformed IDs", () => {
     expect(ChallengeIdSchema.safeParse("bad").success).toBe(false);
     expect(ChallengeIdSchema.safeParse("noLeadingNumber-01").success).toBe(false);
     expect(ChallengeIdSchema.safeParse("valid-id-01").success).toBe(true);
   });
 
-  it("checkMasterMatrixIntegrity falha com id duplicado", () => {
+  it("checkMasterMatrixIntegrity fails with duplicate id", () => {
     const raw = {
       schemaVersion: CONTRACT_SCHEMA_VERSION,
       version: 1,
@@ -79,10 +79,10 @@ describe("@appsec/contracts", () => {
     };
     const r = checkMasterMatrixIntegrity(raw);
     expect(r.ok).toBe(false);
-    if (!r.ok) expect(r.errors.some((e) => e.includes("duplicado"))).toBe(true);
+    if (!r.ok) expect(r.errors.some((e) => e.includes("duplicate"))).toBe(true);
   });
 
-  it("validateEvidenceBundle exige anexo com path ou reference", () => {
+  it("validateEvidenceBundle requires attachment with path or reference", () => {
     const vr = buildValidationResultFromChallengePhase({
       challengeId: "c-one-01",
       aggregateValidatorId: "v",
@@ -96,7 +96,7 @@ describe("@appsec/contracts", () => {
       challengeId: "c-one-01",
       participant: { profileId: "p1" },
       createdAt: new Date(0).toISOString(),
-      evidence: "texto",
+      evidence: "text",
       rootCauseExplanation: "rc",
       remediationProposal: "rem",
       hardeningProposal: "hard",

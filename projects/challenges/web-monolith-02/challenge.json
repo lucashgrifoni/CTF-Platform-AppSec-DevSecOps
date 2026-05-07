@@ -1,7 +1,7 @@
 {
   "id": "web-monolith-02",
   "projectId": "web-monolith-security",
-  "title": "Output encoding e templating baseline",
+  "title": "Output encoding and templating baseline",
   "category": "appsec",
   "difficulty": "easy",
   "severity": "medium",
@@ -12,8 +12,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Entender o vetor e a mitigação",
-    "Aplicar encoding/sanitização conforme contexto"
+    "Understand the vector and the mitigation",
+    "Apply encoding/sanitization according to context"
   ],
   "validationType": "static_analysis",
   "validator": {

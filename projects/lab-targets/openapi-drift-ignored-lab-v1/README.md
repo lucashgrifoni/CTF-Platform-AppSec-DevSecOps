@@ -1,12 +1,12 @@
 # openapi-drift-ignored-lab-v1
 
-Exemplo mínimo de **schema drift não observado**: existe um “gate” que deveria comparar **resposta/handlers** com o **contrato OpenAPI**, mas **nunca** marca divergência — o documento e o código podem afastar-se sem alarme.
+Minimal example of **schema drift not observado**: existand the “gate” that deveria comparar **response/handlers** with the **contract OpenAPI**, but **never** marca divergence — the document and the code can afastar-if without alarme.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`api-security-09`](../../challenges/api-security-09/).
-- A solução esperada articula-se no `starter/` desse desafio.
+- Supporting reading for challenge [`api-security-09`](../../challenges/api-security-09/).
+- The solution expected articula-if in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/openapiDriftStub.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/openapiDriftStub.js` — intentionally weak pattern for lab discussion.

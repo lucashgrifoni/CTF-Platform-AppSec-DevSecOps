@@ -1,7 +1,7 @@
 {
   "id": "identity-and-session-basics",
   "title": "Identity and Session Basics",
-  "description": "Identidade, sessão e autenticação: cookies, JWT, CSRF, session fixation, MFA, logout, tokens e refresh.",
+  "description": "Identity, session and authentication: cookies, JWT, CSRF, session fixation, MFA, logout, tokens and refresh.",
   "challengeIds": [
     "identity-session-01",
     "identity-session-02",

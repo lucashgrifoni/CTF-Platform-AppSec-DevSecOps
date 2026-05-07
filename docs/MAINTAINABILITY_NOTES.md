@@ -1,47 +1,47 @@
-# Notas de manutenibilidade
+# Maintainability notes
 
-Este documento regista decisões e padrões que facilitam a manutenção do projecto a longo prazo.
+This document records decisions and patterns that make the project easier to maintain in the long term.
 
-## Contratos e compatibilidade
+## Contracts and compatibility
 
-- Todos os contratos públicos estão em `shared/contracts/src/` como schemas Zod.
-- Campos novos são adicionados como opcionais (`z.optional()`) para não quebrar leitores existentes.
-- O campo `contractVersion` em todos os schemas permite versionar leituras futuras.
-- `policyPackIds` em `ChallengeManifestSchema` é opcional e tem `default([])` — retrocompatível.
+- All public contracts live in `shared/contracts/src/` as Zod schemas.
+- New fields are added as optional (`z.optional()`) so they do not break existing readers.
+- The `contractVersion` field in all schemas allows future read versioning.
+- `policyPackIds` in `ChallengeManifestSchema` is optional and has `default([])` — backward compatible.
 
-## Adição de policy packs
+## Adding policy packs
 
-1. Crie `policies/packs/<nome>/pack.json` com `packId` único e estável.
-2. Adicione `*.policy.json` com regras.
-3. Referencie o `packId` em `challenge.json` dos desafios relevantes.
-4. Verifique com `npm run validate-catalog`.
+1. Create `policies/packs/<name>/pack.json` with a unique, stable `packId`.
+2. Add `*.policy.json` with rules.
+3. Reference the `packId` from `challenge.json` of the relevant challenges.
+4. Verify with `npm run validate-catalog`.
 
-## Lab-tests: contrato e isolamento
+## Lab-tests: contract and isolation
 
-- Novos `run.js` devem retornar `LabTestRunResult` (novo contrato).
-- Para execução isolada, use `isolated: true` em `runChallengeLabTests`.
-- `legacyLabTestsAllowList` em `quality-check.ts` contém os 5 desafios com formato legado.
+- New `run.js` files should return `LabTestRunResult` (the new contract).
+- For isolated execution, use `isolated: true` in `runChallengeLabTests`.
+- `legacyLabTestsAllowList` in `quality-check.ts` lists the 5 challenges still on the legacy format.
 
-## Workshop por projecto
+## Per-project workshop
 
-- `WorkshopProjectSession` persiste em `APPSEC_CTF_HOME/workshop-project-sessions.json`.
-- Não forkar o core; usar apenas `queryCatalogShow` + `jsonFileStore`.
-- Checkpoints derivados do catálogo em tempo de execução (não armazenados separadamente).
+- `WorkshopProjectSession` is persisted to `APPSEC_CTF_HOME/workshop-project-sessions.json`.
+- Do not fork the core; use only `queryCatalogShow` + `jsonFileStore`.
+- Checkpoints are derived from the catalog at runtime (not stored separately).
 
-## Boundary de arquitectura
+## Architecture boundary
 
-Verificado em `npm run quality:check`:
+Verified by `npm run quality:check`:
 
-- `platform/core` não pode importar `cli/` nem `ui/`
-- `shared/contracts` não pode importar pacotes de plataforma
-- `platform/core/src/domain` não pode importar camadas superiores
+- `platform/core` cannot import `cli/` or `ui/`
+- `shared/contracts` cannot import platform packages
+- `platform/core/src/domain` cannot import upper layers
 
-## Scripts de manutenção
+## Maintenance scripts
 
-| Script                     | Uso                                       |
+| Script                     | Purpose                                   |
 | -------------------------- | ----------------------------------------- |
-| `npm run validate-catalog` | Integridade do catálogo + policyPackIds   |
-| `npm run quality:check`    | Estrutura, arquitetura, docs, lab-targets |
-| `npm run typecheck`        | TypeScript sem emissão                    |
-| `npm run test`             | Vitest (52 testes)                        |
-| `npm run ci:check`         | Gate completo (todos os acima)            |
+| `npm run validate-catalog` | Catalog integrity + policyPackIds         |
+| `npm run quality:check`    | Structure, architecture, docs, lab-targets |
+| `npm run typecheck`        | TypeScript without emit                   |
+| `npm run test`             | Vitest (52 tests)                         |
+| `npm run ci:check`         | Full gate (all of the above)              |

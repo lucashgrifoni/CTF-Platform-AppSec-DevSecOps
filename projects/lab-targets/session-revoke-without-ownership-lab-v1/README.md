@@ -1,12 +1,12 @@
 # session-revoke-without-ownership-lab-v1
 
-Exemplo de **gestão de sessão insegura**: a operação de **revogar** aceita um identificador de sessão alvo **sem** validar que a sessão do pedido (`caller`) é dona dessa sessão ou que o actor tem papel administrativo explícito. Combinado com **enumeração ou fuga de ids**, permite terminar sessões de terceiros.
+Example of **gare of the session insecure**: the operation of **revoke** accepts a identifier of the session target **without** validate that the session of the order (`caller`) is dona of that session or that the actor has papel administrative explicit. Combined with **enumeration or fuga of ids**, allows terminar sessions of terceiros.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`identity-session-11`](../../challenges/identity-session-11/).
-- O trabalho principal permanece no `starter/` desse desafio.
+- Supporting reading for challenge [`identity-session-11`](../../challenges/identity-session-11/).
+- The main work stays in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakSessionRevoke.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakSessionRevoke.js` — intentionally weak pattern for lab discussion.

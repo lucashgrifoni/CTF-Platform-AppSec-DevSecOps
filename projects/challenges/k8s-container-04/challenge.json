@@ -12,8 +12,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Definir deny-by-default",
-    "Permitir só tráfego necessário"
+    "Define deny-by-default",
+    "Allow only necessary traffic"
   ],
   "validationType": "static_analysis",
   "validator": {

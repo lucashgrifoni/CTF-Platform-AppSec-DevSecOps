@@ -1,7 +1,7 @@
 # Domain (`platform/core/src/domain`)
 
-Camada **pura**: tipos e funções sem `fs`, HTTP ou processos.
+**Pure** layer: types and functions without `fs`, HTTP or processes.
 
-- **`workshop.ts`**: passos do workshop e validação nominal de strings.
+- **`workshop.ts`**: workshop steps and nominal string validation.
 
-Regras: nada aqui importa `infrastructure/` ou `cli/` / `ui/`. Evolução futura: invariantes de evidence, políticas expressas como dados + interpretador puro.
+Rules: nothing here imports `infrastructure/` or `cli/` / `ui/`. Future evolution: evidence invariants, policies expressed as data + a pure interpreter.

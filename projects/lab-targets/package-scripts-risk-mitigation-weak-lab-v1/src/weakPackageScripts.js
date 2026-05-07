@@ -1,8 +1,8 @@
 'use strict';
-// Weak: package scripts risco and mitiga not controlled
+// Weak: package scripts risk and mitiga not controlled
 const packageScriptsConfig = {
   lifecycleScriptsEnabled: true,    // preinstall/postinstall run unchecked
-  scriptsRiscoAssessment: false,
+  scriptsRiskAssessment: false,
   mitigaControls: false,
   sandboxScripts: false,
   ignoreScripts: false,             // --ignore-scripts not set

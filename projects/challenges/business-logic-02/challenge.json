@@ -12,8 +12,8 @@
     "appsec"
   ],
   "learningObjectives": [
-    "Identificar abuso",
-    "Aplicar regras e validações"
+    "Identify abuse",
+    "Apply rules and validations"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -1,12 +1,12 @@
 # sensitive-api-cache-public-lab-v1
 
-Exemplo mínimo de **cache inseguro em API**: o valor de `Cache-Control` é **sempre** permissivo (`public` + `max-age` longo), **sem** variantes `no-store` / privado para dados sensíveis.
+Minimal example of **cache insecure in API**: the value of `Cache-Control` is **always** permissive (`public` + `max-age` long), **without** varibefore `no-store` / privado for data sensitive.
 
-## Uso
+## Usage
 
-- Apoio ao desafio [`api-security-11`](../../challenges/api-security-11/).
-- A solução esperada articula-se no `starter/` desse desafio.
+- Supporting reading for challenge [`api-security-11`](../../challenges/api-security-11/).
+- The solution expected articula-if in this challenge's `starter/`.
 
-## Ficheiros
+## Files
 
-- `src/weakCacheControl.js` — padrão intencionalmente fraco para discussão em laboratório.
+- `src/weakCacheControl.js` — intentionally weak pattern for lab discussion.

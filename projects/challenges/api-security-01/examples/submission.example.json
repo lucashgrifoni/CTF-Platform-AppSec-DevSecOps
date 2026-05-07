@@ -7,10 +7,10 @@
     "profileId": "p-EXAMPLE",
     "displayName": "Example Participant"
   },
-  "evidence": "Demonstrei que o usuário u-1 conseguia obter order-2 apenas mudando o orderId (BOLA / ID enumeration). Depois do fix, getOrderForUser('u-1','order-2') retorna null e apenas o pedido do próprio usuário é retornado.",
-  "rootCauseExplanation": "A função retornava o objeto do pedido sem checar ownership (order.userId vs userId). Isso é Broken Object Level Authorization: a autorização não era aplicada no nível do objeto.",
-  "remediationProposal": "Aplicar deny-by-default: sempre validar que order.userId === userId antes de retornar. Remover o bypass ALLOW_INSECURE_BOLA e manter a checagem server-side como obrigatória.",
-  "hardeningProposal": "Adicionar testes de regressão para garantir que orderId não permite acesso cruzado, registrar tentativas de acesso negadas e considerar rate limiting/alertas para enumeração de IDs.",
+  "evidence": "I demonstrated that user u-1 could obtain order-2 just by changing the orderId (BOLA / ID enumeration). After the fix, getOrderForUser('u-1','order-2') returns null and only the user's own order is returned.",
+  "rootCauseExplanation": "The function returned the order object without checking ownership (order.userId vs userId). This is Broken Object Level Authorization: authorization was not applied at the object level.",
+  "remediationProposal": "Apply deny-by-default: always validate that order.userId === userId before returning. Remove the ALLOW_INSECURE_BOLA bypass and keep the server-side check mandatory.",
+  "hardeningProposal": "Add regression tests to ensure orderId does not allow cross-account access, log denied access attempts, and consider rate limiting/alerts for ID enumeration.",
   "attachments": [],
   "validationResult": {
     "contractVersion": 1,
