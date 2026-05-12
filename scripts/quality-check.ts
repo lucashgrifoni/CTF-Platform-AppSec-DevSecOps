@@ -72,7 +72,7 @@ function relativeResolvesUnder(absFile: string, target: string, rootSegments: st
   if (!target.startsWith(".")) return false;
   const resolved = normalizePath(path.resolve(path.dirname(absFile), target));
   const rootAbs = normalizePath(path.join(repoRoot, ...rootSegments));
-  return resolved.startsWith(rootAbs);
+  return resolved === rootAbs || resolved.startsWith(rootAbs + "/");
 }
 
 function importTargets(raw: string): string[] {

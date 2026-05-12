@@ -15,8 +15,8 @@ export function registerTests(parent: Command) {
     .action(async function (this: Command) {
       const w = createWriter(this);
       const extra = argvAfterSubcommands(["tests", "run"]);
-      w.emitJson({ ok: true, vitestArgs: extra });
       const code = await runVitestSuite(extra);
+      w.emitJson({ ok: code === 0, vitestArgs: extra, exitCode: code });
       process.exit(code);
     });
 }

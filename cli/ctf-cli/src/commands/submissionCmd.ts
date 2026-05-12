@@ -46,6 +46,7 @@ export function registerSubmission(parent: Command) {
       const profile = await getActiveProfile();
       if (!profile) {
         w.emitJson({ ok: false, error: 'No active profile. Run: ctf profile set "Your Name"' });
+        w.line('No active profile. Run: ctf profile set "Your Name"');
         process.exit(2);
       }
       const bundle = await generateEvidenceBundleTemplate({

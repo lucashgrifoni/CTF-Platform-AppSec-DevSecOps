@@ -67,7 +67,23 @@ export async function runChallengeValidator(params: {
   const validatorId = manifest.validator.validatorId ?? validatorEntry;
   const executedAt = new Date().toISOString();
 
-  const entryPath = path.join(challengePackagePath, "validator", validatorEntry);
+  const validatorDir = path.resolve(challengePackagePath, "validator");
+  const entryPath = path.resolve(validatorDir, validatorEntry);
+  if (!entryPath.startsWith(validatorDir + path.sep) && entryPath !== validatorDir) {
+    return buildValidationResultFromChallengePhase({
+      challengeId: manifest.id,
+      aggregateValidatorId: validatorId,
+      ok: false,
+      findings: [
+        {
+          code: "validator-path-traversal",
+          message: `Validator entry "${validatorEntry}" resolves outside the validator directory.`,
+          severity: "high",
+        },
+      ],
+      executedAt,
+    });
+  }
   let mod: ValidatorModule;
   try {
     // eslint-disable-next-line @typescript-eslint/no-var-requires

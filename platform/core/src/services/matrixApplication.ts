@@ -13,7 +13,7 @@ export async function validateMasterMatrixFile(params?: { filePath?: string }): 
   try {
     raw = JSON.parse(await readFile(p, "utf8"));
   } catch (e: unknown) {
-    return { ok: false, errors: [e instanceof Error ? e.message : "Leitura/parsing JSON falhou"] };
+    return { ok: false, errors: [e instanceof Error ? e.message : "Failed to read/parse JSON"] };
   }
   const r = checkMasterMatrixIntegrity(raw);
   if (!r.ok) return { ok: false, errors: r.errors };

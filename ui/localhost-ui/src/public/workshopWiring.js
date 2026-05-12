@@ -9,15 +9,25 @@
       document.querySelectorAll("[data-start]").forEach((b) => {
         b.onclick = async () => {
           const id = b.getAttribute("data-start");
-          await api(`/api/workshop/${encodeURIComponent(id)}/start`, { method: "POST" });
-          afterMutation();
+          try {
+            await api(`/api/workshop/${encodeURIComponent(id)}/start`, { method: "POST" });
+            afterMutation();
+          } catch (e) {
+            console.error("Failed to start challenge:", e);
+            alert(`Failed to start challenge: ${e.message || e}`);
+          }
         };
       });
       document.querySelectorAll("[data-validate]").forEach((b) => {
         b.onclick = async () => {
           const id = b.getAttribute("data-validate");
-          await api(`/api/workshop/${encodeURIComponent(id)}/validate`, { method: "POST" });
-          afterMutation();
+          try {
+            await api(`/api/workshop/${encodeURIComponent(id)}/validate`, { method: "POST" });
+            afterMutation();
+          } catch (e) {
+            console.error("Failed to validate challenge:", e);
+            alert(`Failed to validate challenge: ${e.message || e}`);
+          }
         };
       });
 

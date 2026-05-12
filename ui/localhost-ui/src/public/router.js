@@ -18,7 +18,18 @@
   function parseRoute() {
     const raw = (location.hash || "#/home").slice(2);
     const [name, q = ""] = raw.split("?");
-    const params = Object.fromEntries(new URLSearchParams(q).entries());
+    const params = {};
+    for (const [key, value] of new URLSearchParams(q)) {
+      if (params[key] !== undefined) {
+        if (Array.isArray(params[key])) {
+          params[key].push(value);
+        } else {
+          params[key] = [params[key], value];
+        }
+      } else {
+        params[key] = value;
+      }
+    }
     return { name: name || "home", params };
   }
 

@@ -29,8 +29,10 @@ export function registerLeaderboard(parent: Command) {
       entries.forEach((e, i) => {
         const rank = String(i + 1).padStart(3);
         const name = e.displayName.padEnd(22);
-        const score = fmt.points(e.totalScore).padStart(7);
-        w.line(`  ${rank}  ${name}  ${score}   ${e.completedChallenges.length}`);
+        const rawScore = String(e.totalScore);
+        const padded = rawScore.padStart(7);
+        const coloredScore = padded.replace(rawScore, fmt.points(e.totalScore));
+        w.line(`  ${rank}  ${name}  ${coloredScore}   ${e.completedChallenges.length}`);
       });
     });
 }

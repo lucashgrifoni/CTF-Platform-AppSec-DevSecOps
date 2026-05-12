@@ -6,6 +6,10 @@ async function main() {
   for (const c of doctor.checks) {
     console.log(`${c.ok ? "[OK]" : "[FAIL]"} ${c.id}: ${c.detail}`);
   }
+  if (!doctor.allOk) {
+    console.error("[onboard] Pre-bootstrap doctor failed. Fix the [FAIL] items above before continuing.");
+    process.exit(1);
+  }
 
   console.log("[onboard] Matrix validate...");
   const mv = await validateMasterMatrixFile();
