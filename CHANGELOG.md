@@ -6,6 +6,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and versionin
 
 ## [Unreleased]
 
+### Security
+
+- **Lab-tests now run isolated by default.** `runIsolated()` (child process, SIGKILL timeout, reduced environment, capped stdout) existed but no production caller ever requested it, so every challenge `lab-tests/run.js` — and the participant workspace code it `require()`s — executed inside the CLI or UI server process. The 30s `withTimeout()` wrapper is a `Promise.race` and cannot interrupt synchronous blocking code. `isolated` now defaults to `true`, with `isolated: false` kept as an explicit opt-out. Added `runner.isolation.test.ts` covering the properties in-process execution cannot provide.
+- **`npm audit` clean again in root and `gitpage/`.** Cleared 7 root advisories (1 critical, 2 high, 3 moderate, 1 low) and 5 in `gitpage/` (1 critical, 2 high, 2 low), which were failing the `npm audit --audit-level=low` gate in `security-ci-cd.yml`. Patch/minor bumps plus an `esbuild ^0.28.1` override for GHSA-g7r4-m6w7-qqqr (advisory covers `esbuild serve`, which this project never runs).
+
+### Fixed
+
+- **Test suites no longer write an `undefined/` directory into the repository root.** Seven test files restored `process.env.APPSEC_CTF_HOME = prevHome` in a `finally` block; assigning `undefined` to a `process.env` property stores the string `"undefined"`, so `getStateDir()` resolved to `<cwd>/undefined` and subsequent tests shared that polluted state instead of the real default.
+- **CLI smoke tests are hermetic and assert the real contract.** They read the developer's actual `~/.appsec-ctf`, so the outcome depended on whether that machine had an active profile; two cases claimed to check exit code `1` for an unknown challenge id but stopped at the profile precondition, which exits `2` by design.
+- **Playwright specs are deterministic.** `e2e/global-setup.ts` seeds a disposable state directory and pins `APPSEC_CTF_HOME` for the UI server under test, so the dashboard, workshop and projects specs assert the populated view instead of branching on ambient machine state. Fixed two strict-mode locator violations and added coverage for the `/api` 400 and 404 error paths.
+- **Skipping lab-tests no longer costs a process spawn.** The runner resolves `lab-tests/run.js` before choosing a strategy, so the 115 challenges without lab-tests are skipped without launching Node.
+- `package.json` version aligned to `3.1.2`, matching the released tag and changelog.
+
+### Documentation
+
+- `docs/CLI_GUIDE.md` documents the exit-code contract (`0` / `1` / `2`) and the `--json` failure shape, and corrects the `doctor` Node baseline from 18 to 22.
+- `pipelines/README.md` is now tracked; `README.md` already linked it.
+- Removed stale hard-coded counts and the resolved version-mismatch note from `STATUS.md` and `docs/MAINTAINABILITY_NOTES.md`.
+
 ## [3.1.2] — 2026-05-05
 
 Patch on the **v3.1.x** line with one important functional fix (validators for the 120 challenges) and a set of CLI/UX/i18n improvements. No breaking changes.
