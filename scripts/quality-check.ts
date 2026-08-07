@@ -279,6 +279,31 @@ function checkLabTestsContractForNewChallenges(issues: CheckIssue[]): void {
   }
 }
 
+/**
+ * Reports how many published challenges actually ship something to fix.
+ *
+ * A starter holding only README.md gives the participant nothing to change, and
+ * the package validator passes on the untouched workspace — `challenge start`
+ * followed immediately by `challenge validate` awards full points. This is not
+ * treated as a build failure, because the catalog has shipped this way; it is
+ * printed on every run so the number cannot quietly drift again, and so that
+ * "120 published challenges" is never read as "120 solvable exercises".
+ */
+function reportPlayableChallenges(matrix: MasterChallengeMatrix | null): void {
+  if (!matrix) return;
+  const scaffoldOnly: string[] = [];
+  for (const ch of matrix.challenges) {
+    const starterDir = path.join(challengePackagesRoot, ch.id, "starter");
+    const files = listFilesRecursive(starterDir).map((f) => path.basename(f));
+    if (files.filter((f) => f.toLowerCase() !== "readme.md").length === 0) scaffoldOnly.push(ch.id);
+  }
+  const playable = matrix.challenges.length - scaffoldOnly.length;
+  console.log(
+    `[quality-check] challenge content: ${playable}/${matrix.challenges.length} ship files to fix; ` +
+      `${scaffoldOnly.length} are scaffold-only (starter contains README.md alone and validates on an untouched workspace).`,
+  );
+}
+
 function main(): void {
   const issues: CheckIssue[] = [];
   checkTopLevelStructure(issues);
@@ -301,6 +326,7 @@ function main(): void {
   console.log(
     `[quality-check] OK — structure, architecture, matrix/packages, lab-targets and docs consistent (${projects} projects / ${challenges} challenges).`,
   );
+  reportPlayableChallenges(matrix);
 }
 
 main();

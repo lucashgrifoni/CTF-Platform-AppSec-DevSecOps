@@ -16,7 +16,7 @@
 
 ## What is implemented and stable
 
-- **Catalog:** 10 projects × 12 challenges = **120 `published` challenges** ([`projects/catalog/master-challenge-matrix.json`](./projects/catalog/master-challenge-matrix.json))
+- **Catalog:** 10 projects × 12 = **120 `published` challenge packages** ([`projects/catalog/master-challenge-matrix.json`](./projects/catalog/master-challenge-matrix.json)). **5 of them ship code to fix** (`fix-path-traversal-01`, `api-security-01`, `cicd-security-02`, `iac-security-02`, `k8s-container-01`); the other **115 are scaffolding** — the `starter/` holds only a `README.md`, so they validate and award full points on an untouched workspace. `quality:check` reports the split on every run. Authoring the missing exercises is the largest open item.
 - **Lab targets:** **100%** coverage (120/120 linked via `labTargetProjectId`)
 - **CLI (`ctf-cli`):** bootstrap, doctor, profile, catalog, challenge start/validate/submit/reset, submission init/validate/validate-full, workshop, leaderboard, completions (bash/zsh/fish), i18n EN/PT (default EN), `--verbose`, `chalk` honoring `NO_COLOR`
 - **Localhost UI:** dashboard, catalog, leaderboard, workshop at `http://127.0.0.1:3000`. POST endpoints protected by token (`APPSEC_CTF_UI_TOKEN`)
