@@ -13,6 +13,8 @@ Thumbs.db
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+# Disposable state dir seeded by e2e/global-setup.ts
+/.e2e-state/
 
 # IDE / editor artifacts — never version these
 .vscode/
@@ -23,6 +25,9 @@ Thumbs.db
 
 # AI tool local config — never version these
 .claude/
+
+# Local PR-monitor state (loop runtime)
+.pr-monitor-state.json
 
 # Internal design drafts / local assets
 Paleta_Cores_CTF_Plataform.png

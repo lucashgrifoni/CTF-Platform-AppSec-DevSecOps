@@ -119,7 +119,10 @@ describe("published challenges e2e loop", () => {
       expect(Array.isArray(leaderboard.entries)).toBe(true);
       expect((dashboard.overall?.attempted ?? 0)).toBeGreaterThanOrEqual(published.length);
     } finally {
-      process.env.APPSEC_CTF_HOME = prevHome;
+      // Assigning `undefined` to a process.env property stores the STRING
+      // "undefined", which would make getStateDir() resolve to <cwd>/undefined.
+      if (prevHome === undefined) delete process.env.APPSEC_CTF_HOME;
+      else process.env.APPSEC_CTF_HOME = prevHome;
       await fs.rm(tempHome, { recursive: true, force: true }).catch(() => undefined);
     }
   });
@@ -203,7 +206,10 @@ describe("published challenges e2e loop", () => {
         }),
       ).rejects.toThrow("challengeId mismatch");
     } finally {
-      process.env.APPSEC_CTF_HOME = prevHome;
+      // Assigning `undefined` to a process.env property stores the STRING
+      // "undefined", which would make getStateDir() resolve to <cwd>/undefined.
+      if (prevHome === undefined) delete process.env.APPSEC_CTF_HOME;
+      else process.env.APPSEC_CTF_HOME = prevHome;
       await fs.rm(tempHome, { recursive: true, force: true }).catch(() => undefined);
     }
   });
