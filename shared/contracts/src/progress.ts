@@ -15,8 +15,8 @@ export const ProgressStateSchema = z.object({
       if (!v) return undefined;
       if (typeof v !== "object") return v;
       const o = v as Record<string, unknown>;
-      // Compat/robustez: alguns estados antigos podem ter lastValidation como {}
-      // ou com shape incompleto; tratamos como "ausente".
+      // Compatibility: older state files may carry lastValidation as {} or with
+      // an incomplete shape; both are treated as absent.
       if (Object.keys(o).length === 0) return undefined;
       if (!("finalDecision" in o) || !("aggregateValidatorId" in o)) return undefined;
       return v;

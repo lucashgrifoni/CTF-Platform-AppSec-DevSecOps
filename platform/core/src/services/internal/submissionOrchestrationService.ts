@@ -35,7 +35,27 @@ export async function submitEvidence(params: {
   const computedHash = hashJsonDeterministic(evidence.validationResult);
   if (computedHash !== evidence.validationResultHash) throw new Error("Evidence bundle validationResultHash invalid.");
 
-  const score = calculateScore({ manifest, result: evidence.validationResult, evidence });
+  // The hash above only proves the bundle is internally consistent. It cannot
+  // prove the verdict is genuine: the algorithm is public and keyless, so
+  // editing `finalDecision` to "pass" and recomputing the hash produced a bundle
+  // that scored and reached the leaderboard for a challenge that had never been
+  // solved. The scoring input has to come from the platform's own record, not
+  // from a document the participant is told to open and edit.
+  const recorded = progress.lastValidation;
+  if (!recorded) {
+    throw new Error(
+      `No recorded validation for ${params.challengeId}. Run: ctf challenge validate ${params.challengeId}`,
+    );
+  }
+  if (hashJsonDeterministic(recorded) !== computedHash) {
+    throw new Error(
+      `Evidence bundle validationResult does not match the validation this platform recorded for ` +
+        `${params.challengeId}. Re-run "ctf challenge validate ${params.challengeId}" and regenerate the ` +
+        `bundle with "ctf submission init" — the narrative fields are yours to edit, the validation result is not.`,
+    );
+  }
+
+  const score = calculateScore({ manifest, result: recorded, evidence });
 
   const submissionDir = path.join(params.stateDir, "submissions");
   await fs.mkdir(submissionDir, { recursive: true });
