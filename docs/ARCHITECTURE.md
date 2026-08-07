@@ -18,8 +18,8 @@ A **lab-only**, **local-first** platform with a **mandatory CLI** and a **comple
 | `cli/` | Command-line interface. |
 | `ui/` | HTTP server on **127.0.0.1** + assets. |
 | `scripts/` | Local tooling (e.g. `validate-catalog.ts`, `quality-check.ts`, `challengePackageDirs.ts`). |
-| `tests/` | Cross-module tests (in addition to `*.test.ts` inside packages). |
-| `examples/` | Minimal examples for extensions. |
+| `e2e/` | Playwright specs and the global setup that seeds a disposable state directory. |
+| `pipelines/` | Azure DevOps pipeline definitions. |
 | `local-data/` | Documentation for optional state in the repo; default participant state lives **outside** git. |
 
 ## Clean Architecture (layers)
@@ -40,7 +40,7 @@ A **lab-only**, **local-first** platform with a **mandatory CLI** and a **comple
 1. **Structural** — `EvidenceBundle` + deterministic hash (`structuralValidateEvidenceBundle`).
 2. **Challenge-specific** — `validator/submissionValidator.js` from the package or generic checks (`runChallengeSpecificSubmissionValidation`).
 3. **Policies** — executable JSON packs when `workspacePath` / `policyPackDir` exist (`runPolicyValidation`).
-4. **Executable tests (lab-only)** — `lab-tests/run.js` via `platform/lab-tests-runtime` (`runExecutableLabTests`).
+4. **Executable tests (lab-only)** — `lab-tests/run.js` via `platform/lab-tests-runtime` (`runExecutableLabTests`), in an isolated child process by default.
 
 Per-phase detail, contracts, and guardrails: [VALIDATION_ARCHITECTURE.md](./VALIDATION_ARCHITECTURE.md).
 
@@ -84,6 +84,6 @@ The UI listens on **127.0.0.1**. There is no requirement for public exposure. Se
 - Remaining debt / evolution (honest):
   - Local UI: `app.js` still concentrates orchestration and wiring; `apiClient.js`, `router.js`, and `views.js` modules already isolate responsibilities (optional evolution: less wiring in the main file).
   - Leaderboard: **external consumption** contract closed (`LeaderboardView` read-model, ADR-010); `leaderboard-store` remains the internal submission mechanism — not a pending ambiguity, just a separation of roles.
-  - Typing: main passes in CLI/workshop/submission (PA-007/PA-008); residual inventory in `docs/PA006_CLI_WORKSHOP_TYPING_INVENTORY.md` if you want to keep reducing `any`.
-  - Dynamic execution: timeouts and per-phase errors (PA-010); security model and **non-**guarantees in `docs/PA011_VALIDATOR_PLUGIN_SECURITY_MODEL.md`.
+  - Typing: main passes in CLI/workshop/submission (PA-007/PA-008); some `any` remains in the CLI and workshop layers.
+  - Dynamic execution: challenge `lab-tests/run.js` runs in an isolated child process with a hard SIGKILL timeout, a reduced environment and capped output (`platform/lab-tests-runtime/src/runner.ts`). The challenge-specific `validator/submissionValidator.js` is still `require()`d in-process by `platform/validation-runtime`, guarded only by a `Promise.race` timeout that cannot interrupt synchronous code — acceptable while every challenge package ships with the repository, but it is the constraint to revisit before accepting third-party challenge content.
 - The base remains functional and tested; strict Clean Architecture is still in **controlled evolution**, not "final" state.
