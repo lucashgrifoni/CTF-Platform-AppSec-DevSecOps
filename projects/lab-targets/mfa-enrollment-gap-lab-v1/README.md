@@ -1,6 +1,6 @@
 # mfa-enrollment-gap-lab-v1
 
-Example of **enforcement of MFA incomplete**: users **without** second factor configured can runsr operations sensitive without prova adicional. The flow favorece *onboarding* but **adelanta** risk until existir **fallback secure** (block, grace policy, or MFA required).
+Example of **incomplete MFA enforcement**: users **without** a second factor configured can perform sensitive operations without additional proof. The flow favors *onboarding* but **brings risk forward** until a **secure fallback** exists (blocking, a grace policy, or mandatory MFA).
 
 ## Usage
 

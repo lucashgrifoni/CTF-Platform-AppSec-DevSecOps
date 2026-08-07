@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "session-revoke-without-ownership-lab-v1",
-  "title": "Revocation of the session without verification of owner",
-  "description": "Educational reference for identity-session-11: the endpoint of gare of the sessions remove any session id known without confirmar that pertence to the authenticated user or exigir re-authentication/MFA. Lab local (Map in memory).",
+  "title": "Session revocation without ownership verification",
+  "description": "Educational reference for identity-session-11: the session management endpoint removes any known session id without confirming that it belongs to the authenticated user or requiring re-authentication/MFA. Local lab (in-memory Map).",
   "linkedChallengeIds": ["identity-session-11"]
 }

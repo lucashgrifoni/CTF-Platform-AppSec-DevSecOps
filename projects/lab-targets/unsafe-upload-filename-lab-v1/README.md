@@ -1,8 +1,8 @@
 # unsafe-upload-filename-lab-v1
 
-Minimal example of **insecure upload**: the storage target embeds the **filename** sent by the client **without** path normalization, **without** extension allowlist and **without** real type validation (magic bytes).
+Minimal example of **insecure upload**: the storage target embeds the **filename** sent by the client **without** path normalization, **without** an extension allowlist and **without** real type validation (magic bytes).
 
-This code **does not** write to disk; only returns the planned path for discussion.
+This code **does not** write to disk; it only returns the planned path for discussion.
 
 ## Usage
 

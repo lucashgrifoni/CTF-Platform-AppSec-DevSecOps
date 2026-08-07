@@ -1,13 +1,13 @@
 # cors-origin-echo-lab-v1
 
-Minimal example of **permissive CORS**: the value of `Access-Control-Allow-Origin` **echoes** the `Origin` of the order without verifying a **allowlist** fixed. Any site can therefore obtain headers that the browser treats as “trusted origin” for reading cross-origin, when combined with sensitive routes.
+Minimal example of **permissive CORS**: the `Access-Control-Allow-Origin` value **echoes** the request's `Origin` without checking it against a fixed **allowlist**. Any site can therefore obtain headers that the browser treats as a “trusted origin” for cross-origin reads, which matters when it is combined with sensitive routes.
 
-For the challenge, compare with allowlist explicit and rejection of origins not previewed.
+For the challenge, compare this with an explicit allowlist and the rejection of origins that were not anticipated.
 
 ## Usage
 
 - Supporting reading for challenge [`api-security-08`](../../challenges/api-security-08/).
-- The solution expected articula-if in this challenge's `starter/`.
+- The expected solution is worked out in this challenge's `starter/`.
 
 ## Files
 

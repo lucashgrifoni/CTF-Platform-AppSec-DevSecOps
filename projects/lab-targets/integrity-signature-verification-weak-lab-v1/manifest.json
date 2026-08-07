@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "integrity-signature-verification-weak-lab-v1",
   "title": "Integrity: signature verification (weak reference)",
-  "description": "Without verification of integrity or signature of artifacts. Mitigation: add signature verification and checksum validation.",
+  "description": "No integrity or signature verification for artifacts. Mitigation: add signature verification and checksum validation.",
   "linkedChallengeIds": [
     "supply-chain-08"
   ]

@@ -1,6 +1,6 @@
 # csrf-missing-token-lab-v1
 
-Minimal example of **surface CSRF**: a operation that alters state accepts input **without** token anti-CSRF, **without** validation of `Origin` / `Referer` and **without** other binding strong to the context of the user.
+Minimal example of a **CSRF surface**: a state-changing operation accepts input **without** an anti-CSRF token, **without** validating `Origin` / `Referer` and **without** any other strong binding to the user's context.
 
 ## Usage
 

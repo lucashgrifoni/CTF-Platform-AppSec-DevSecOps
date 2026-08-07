@@ -1,13 +1,13 @@
 # api-token-querystring-lab-v1
 
-Minimal example of **mau handling of token**: the identifier of the session/API is read **directly of the query string**, where aparece in logs of access, caches intermedailys and headers `Referer`.
+Minimal example of **poor token handling**: the session/API identifier is read **directly from the query string**, where it appears in access logs, intermediate caches, and `Referer` headers.
 
-This module **not** implements OAuth or verifies JWT; only models the anti-pattern for lab discussion.
+This module does **not** implement OAuth or verify JWTs; it only models the anti-pattern for lab discussion.
 
 ## Usage
 
 - Supporting reading for the challenge [`api-security-04`](../../challenges/api-security-04/).
-- The expected fix is in this challenge's `starter/`.
+- The expected fix is in that challenge's `starter/`.
 
 ## Files
 

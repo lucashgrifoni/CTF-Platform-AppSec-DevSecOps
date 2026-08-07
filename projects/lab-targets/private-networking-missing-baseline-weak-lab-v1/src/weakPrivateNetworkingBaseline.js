@@ -1,6 +1,6 @@
 /**
- * Lab-only: intentionally weak — in the privuntil subnet baseline (educational).
- * Contrast with iac-security-07: privuntil app tiers, controlled egress, NACLs/SG least privilege.
+ * Lab-only: intentionally weak — no private subnet baseline (educational).
+ * Contrast with iac-security-07: private app tiers, controlled egress, NACLs/SG least privilege.
  */
 
 module.exports = {

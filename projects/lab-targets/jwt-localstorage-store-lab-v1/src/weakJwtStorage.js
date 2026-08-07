@@ -1,11 +1,11 @@
 /**
- * Lab — guardar JWT in storage type localStorage (acessivel the script).
+ * Lab — storing a JWT in a localStorage-style store (accessible to any script).
  * Do not use in production. See challenge identity-session-09.
  *
- * In browser corresponderia the `localStorage.setItem(key, jwt)`. Here uses-sand the `Map` for tests without DOM.
+ * In a browser this would correspond to `localStorage.setItem(key, jwt)`. Here a `Map` is used so the test runs without a DOM.
  *
- * @param {Map<string, string>} storage simulates localStorage per key/value
- * @param {string} jwt token complete
+ * @param {Map<string, string>} storage simulates localStorage as key/value
+ * @param {string} jwt the complete token
  * @param {string} [key='access_token']
  */
 function persistJwtInLocalStorage(storage, jwt, key = "access_token") {

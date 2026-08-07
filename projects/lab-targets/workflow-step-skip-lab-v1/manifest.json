@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "workflow-step-skip-lab-v1",
-  "title": "Workflow: transition without order or persisted state",
-  "description": "Educational reference for business-logic-03: the order can jump to any recognized step without verifying the current step persisted on the server — step-skipping bypass. Typical fix: server-side state machine with preconditions and a single source of truth for the flow.",
+  "title": "Workflow: transition without ordering or persisted state",
+  "description": "Educational reference for business-logic-03: an order can jump to any recognized step without checking the step currently persisted on the server — a step-skipping bypass. Typical fix: a server-side state machine with preconditions and a single source of truth for the flow.",
   "linkedChallengeIds": ["business-logic-03"]
 }

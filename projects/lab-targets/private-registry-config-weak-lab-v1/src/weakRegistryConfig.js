@@ -1,11 +1,11 @@
 'use strict';
-// Weak: privuntil registry config secure not applied
+// Weak: secure private registry configuration not applied
 const registryConfig = {
   privateRegistryUrl: 'http://registry.internal:5000',  // HTTP, not HTTPS
   tlsEnabled: false,
   anonymousPullAllowed: true,
   credentialsHardcoded: true,
-  credentialRoutetion: false,
+  credentialRotation: false,
   accessControl: 'none',
   configSecure: false,
   auditPullEnabled: false,

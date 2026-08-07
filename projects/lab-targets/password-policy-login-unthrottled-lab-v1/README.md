@@ -1,9 +1,9 @@
 # password-policy-login-unthrottled-lab-v1
 
-Two habits **intentionally weak** aligned to the challenge:
+Two **intentionally weak** behaviors aligned with the challenge:
 
-1. **Password policy** reduzida the **length minimal** (without complexidade, history or checagens of leakage).
-2. **Without runtil limits** in the surface of login: failures repetidas **not** activem delay or block.
+1. **Password policy** reduced to a **minimum length** (no complexity, history, or leaked-password checks).
+2. **No rate limits** on the login surface: repeated failures do **not** trigger a delay or a lockout.
 
 ## Usage
 
@@ -12,4 +12,4 @@ Two habits **intentionally weak** aligned to the challenge:
 
 ## Files
 
-- `src/weakPasswordAndLogin.js` — functions puras for lab discussion.
+- `src/weakPasswordAndLogin.js` — pure functions for lab discussion.

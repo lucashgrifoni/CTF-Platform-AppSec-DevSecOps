@@ -1,5 +1,5 @@
 /**
- * Lab — policy of job that ignores isolation of the runner.
+ * Lab — job policy that ignores runner isolation.
  * Do not use in production. See challenge cicd-security-05.
  *
  * @returns {{ privileged: boolean, hostNetwork: boolean, sharedWithOtherTenants: boolean }}

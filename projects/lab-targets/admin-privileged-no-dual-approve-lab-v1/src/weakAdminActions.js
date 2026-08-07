@@ -1,5 +1,5 @@
 /**
- * Lab — admin actions sensitive without segundo approver or auditing.
+ * Lab — sensitive admin actions without a second approver or auditing.
  * Do not use in production. See challenge business-logic-11.
  *
  * @param {{ callerRole: string, callerId: string }} ctx

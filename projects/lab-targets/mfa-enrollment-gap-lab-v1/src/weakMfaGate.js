@@ -1,10 +1,10 @@
 /**
- * Lab — actions sensitive alloweds without MFA when the user ainda not completeu enrollment.
+ * Lab — sensitive actions allowed without MFA when the user has not yet completed enrollment.
  * Do not use in production. See challenge identity-session-06.
  *
  * @param {boolean} userCompletedMfaEnrollment
- * @param {boolean} secondFactorAssertionValid second factor valid in this order (e.g., TOTP/WebAuthn)
- * @returns {boolean} if the operation sensitive seria authorized
+ * @param {boolean} secondFactorAssertionValid second factor valid for this request (e.g., TOTP/WebAuthn)
+ * @returns {boolean} whether the sensitive operation would be authorized
  */
 function allowSensitiveOperation(userCompletedMfaEnrollment, secondFactorAssertionValid) {
   if (!userCompletedMfaEnrollment) {

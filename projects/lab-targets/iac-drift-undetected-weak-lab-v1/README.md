@@ -1,6 +1,6 @@
 # iac-drift-undetected-weak-lab-v1
 
-Scenario **educacional**: **IaC** applied a vez, without pipeline of **detection** of **drift** between state real and declaractive.
+**Educational** scenario: **IaC** applied once, with no pipeline for **detection** of **drift** between the actual state and the declarative state.
 
 ## Usage
 
@@ -9,4 +9,4 @@ Scenario **educacional**: **IaC** applied a vez, without pipeline of **detection
 
 ## Files
 
-- `src/weakIacDriftBaseline.js` — configuration intentionally cega the drift for lab discussion.
+- `src/weakIacDriftBaseline.js` — configuration intentionally blind to drift, for lab discussion.

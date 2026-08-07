@@ -1,9 +1,9 @@
 /**
- * Lab — price final with coupons empilhados without policy of negocio (coupon stacking).
+ * Lab — final price with stacked coupons and no business policy (coupon stacking).
  * Do not use in production. See challenge business-logic-02.
  *
- * Each coupon valid applies discount about the subtotal original; the discounts somam-if
- * without limit global (e.g., 10% + 15% + 20% = 45% of reduction if all forem accepted).
+ * Each valid coupon applies its discount to the original subtotal; the discounts add up
+ * with no global limit (e.g., 10% + 15% + 20% = a 45% reduction if all of them are accepted).
  */
 
 /** @type {Record<string, { percentBps: number }>} discount = subtotal * percentBps / 10000 (e.g., 1000 → 10%). */
@@ -16,7 +16,7 @@ const KNOWN_COUPONS = {
 /**
  * @param {number} subtotalCents
  * @param {string[]} couponCodes
- * @returns {number} price final in centimos (minimal 0)
+ * @returns {number} final price in cents (minimum 0)
  */
 function priceAfterCouponsUnsafe(subtotalCents, couponCodes) {
   let totalDiscountCents = 0;

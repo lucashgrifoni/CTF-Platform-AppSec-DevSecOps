@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "release-no-provenance-attest-lab-v1",
-  "title": "Release without signing or provenance verifiesvel",
-  "description": "Educational reference for cicd-security-12: artifact of release publicado without signature or attestation of provenance consumivel. Mitigation: assinar releases (cosign/sigstore or equivalent educactive); SLSA/provenance as baseline; verification in the consumption.",
+  "title": "Release without signing or verifiable provenance",
+  "description": "Educational reference for cicd-security-12: a release artifact published without a signature or a consumable provenance attestation. Mitigation: sign releases (cosign/sigstore or an educational equivalent); SLSA/provenance as the baseline; verification at consumption time.",
   "linkedChallengeIds": ["cicd-security-12"]
 }

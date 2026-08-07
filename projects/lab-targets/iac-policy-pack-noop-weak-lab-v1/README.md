@@ -1,6 +1,6 @@
 # iac-policy-pack-noop-weak-lab-v1
 
-Scenario **lab-only**: **policy**-the-**code** **for** **IaC** declared, but the **pack** not blocks merges — only warning or absence of scan.
+**Lab-only** scenario: **policy-as-code** for **IaC** is declared, but the **pack** does not block merges — only a warning, or no scan at all.
 
 ## Usage
 

@@ -3,9 +3,9 @@
 const reviewPolicyConfig = {
   dependencyReviewEnabled: false,
   policyPackDefined: false,
-  allowedLicenses: [],             // in the license allowlist
-  blockedPackages: [],             // in the blocklist
-  cveThreshold: null,              // in the CVE severity gate
+  allowedLicenses: [],             // no license allowlist
+  blockedPackages: [],             // no blocklist
+  cveThreshold: null,              // no CVE severity gate
   reviewOnPrEnabled: false,
   autoBlockHighSeverity: false,
   dependenciasChangeApproval: false,

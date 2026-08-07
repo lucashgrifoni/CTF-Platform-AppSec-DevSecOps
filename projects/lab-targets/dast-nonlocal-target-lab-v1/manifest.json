@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "dast-nonlocal-target-lab-v1",
-  "title": "DAST against target not-local (outside the lab-only)",
-  "description": "Educational reference for cicd-security-10: configuration that aponta scanner for URL external or shared instead of environment local isoside. Mitigation: target only localhost/staging of lab; allowlist; never production without authorization explicit; lab-only in the CI when applicable.",
+  "title": "DAST against a non-local target (outside lab-only scope)",
+  "description": "Educational reference for cicd-security-10: a configuration that points the scanner at an external or shared URL instead of an isolated local environment. Mitigation: target only localhost or a lab staging environment; use an allowlist; never production without explicit authorization; enforce lab-only in CI where applicable.",
   "linkedChallengeIds": ["cicd-security-10"]
 }

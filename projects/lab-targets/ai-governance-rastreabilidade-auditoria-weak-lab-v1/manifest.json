@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "ai-governance-traceability-auditing-weak-lab-v1",
+  "id": "ai-governance-rastreabilidade-auditoria-weak-lab-v1",
   "title": "Governance: traceability and auditing (weak reference)",
   "description": "Decisions of IA without traceability or auditing. Mitigation: implementsr governance with traceability and auditing.",
   "linkedChallengeIds": [

@@ -1,6 +1,6 @@
 # dependency-scan-gate-always-pass-lab-v1
 
-Example of **dependency** scanning without **gate** efectivo: the relatorio existe, but the job never failure the merge.
+Example of **dependency** scanning with no effective **gate**: the report exists, but the job never fails the merge.
 
 ## Usage
 

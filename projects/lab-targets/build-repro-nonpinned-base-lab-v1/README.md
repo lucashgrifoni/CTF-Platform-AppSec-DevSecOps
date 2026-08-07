@@ -1,6 +1,6 @@
 # build-repro-nonpinned-base-lab-v1
 
-Example of **build** that is not **reproducible**: base image without fixed digest — **checks** **basic** ones of integrity of the environment fail silently over time.
+Example of a **build** that is not **reproducible**: base image without a pinned digest — **basic checks** on environment integrity fail silently over time.
 
 ## Usage
 

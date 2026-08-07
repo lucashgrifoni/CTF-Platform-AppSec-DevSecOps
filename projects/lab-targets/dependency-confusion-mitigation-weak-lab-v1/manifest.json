@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "dependency-confusion-mitigation-weak-lab-v1",
   "title": "Dependency confusion: mitigation (weak reference)",
-  "description": "Without mitigation controls of dependency confusion. Mitigation: scoped packages and precedence of registry privado.",
+  "description": "No dependency confusion mitigation controls. Mitigation: scoped packages and private registry precedence.",
   "linkedChallengeIds": [
     "supply-chain-05"
   ]

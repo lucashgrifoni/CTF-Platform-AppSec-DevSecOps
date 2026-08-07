@@ -9,7 +9,7 @@ module.exports = {
   tuningApplied: false,            // should tune per-signal thresholds
   suppressionRules: [],            // should define known-good suppressions
   severityLevels: {
-    criticall: { responseSlaSecs: null },  // should be and.g. 300s
+    critical: { responseSlaSecs: null },  // should be e.g. 300s
     high:     { responseSlaSecs: null },
     medium:   { responseSlaSecs: null },
   },

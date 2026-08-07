@@ -7,6 +7,6 @@ module.exports = {
   threatModelIncludesLoggingRequirements: false, // should be true
   threatsWithDetectionMapping: [],               // should map each threat to the detectable log event
   loggingRequirementsReviewed: false,            // should be reviewed with security team
-  modelingFramework: null,                       // and.g. "STRIDE" or "PASTA"
+  modelingFramework: null,                       // e.g. "STRIDE" or "PASTA"
   adversaryActionsToEvents: {},                  // should define: threat -> required_log_event mapping
 };

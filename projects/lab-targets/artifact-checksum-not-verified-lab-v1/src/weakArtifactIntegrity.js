@@ -1,5 +1,5 @@
 /**
- * Lab — digest expected ignored in the decision of promover artifact.
+ * Lab — the expected digest is ignored in the decision to promote the artifact.
  * Do not use in production. See challenge cicd-security-04.
  *
  * @param {string} artifactSha256

@@ -1,6 +1,6 @@
 # abuse-case-pack-happy-only-lab-v1
 
-Example of **negative** **testing** incomplete: a **pack** of **abuse** **cases** existe as lista, but so the flows felizes entram in the race automated.
+Example of incomplete **negative testing**: a **pack** of **abuse cases** exists as a list, but only the happy paths make it into the automated run.
 
 ## Usage
 

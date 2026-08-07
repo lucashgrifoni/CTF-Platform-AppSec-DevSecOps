@@ -1,5 +1,5 @@
 /**
- * Lab — reservation of stock with check-then-act not atomic (oversell under concurrency).
+ * Lab — stock reservation with a non-atomic check-then-act (oversell under concurrency).
  * Do not use in production. See challenge business-logic-08.
  *
  * @param {{ onHand: number }} skuState

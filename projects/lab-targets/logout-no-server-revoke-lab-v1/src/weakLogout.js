@@ -1,17 +1,17 @@
 /**
- * Lab — logout without revoking the refresh token in the server (risk of the session zombie).
+ * Lab — logout without revoking the refresh token on the server (zombie session risk).
  * Do not use in production. See challenge identity-session-04.
  *
- * `refreshTokensByUser` representa tokens ainda valids in the backend; this flow not the remove
- * or marca as revokeds (only the client deixa of show the session).
+ * `refreshTokensByUser` represents tokens that are still valid in the backend; this flow neither removes
+ * them nor marks them as revoked (the client merely stops showing the session).
  *
  * @param {string} userId
- * @param {Map<string, string>} refreshTokensByUser userId → identifier opaco of the refresh ainda issued
+ * @param {Map<string, string>} refreshTokensByUser userId → opaque identifier of the still-issued refresh token
  * @returns {{ clientHintsCleared: boolean, serverRefreshStillIssued: boolean }}
  */
 function performLogoutClientOnly(userId, refreshTokensByUser) {
   const serverRefreshStillIssued = refreshTokensByUser.has(userId);
-  // Intentional: not chama delete/revoke in the storage; a actor with the refresh token can continuesr the obtain access tokens.
+  // Intentional: never calls delete/revoke on the store; an actor holding the refresh token can keep obtaining access tokens.
   return { clientHintsCleared: true, serverRefreshStillIssued };
 }
 

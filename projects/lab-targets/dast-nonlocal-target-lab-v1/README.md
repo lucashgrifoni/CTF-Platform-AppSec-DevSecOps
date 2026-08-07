@@ -1,6 +1,6 @@
 # dast-nonlocal-target-lab-v1
 
-Example of configuration **DAST** that violates the scope **lab-only**: target outside the **environment** **local** controlled.
+Example of a **DAST** configuration that violates the **lab-only** scope: a target outside the controlled **local environment**.
 
 ## Usage
 

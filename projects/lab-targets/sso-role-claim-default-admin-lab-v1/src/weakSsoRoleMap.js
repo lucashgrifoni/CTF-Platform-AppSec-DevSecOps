@@ -1,8 +1,8 @@
 /**
- * Lab — papeis deriveds of claims SSO with fallback dangerous for admin.
+ * Lab — roles derived from SSO claims with a dangerous fallback to admin.
  * Do not use in production. See challenge identity-session-12.
  *
- * @param {Record<string, unknown>} claims fragment of payload already decoded (no lab not if valid signature/iss/aud)
+ * @param {Record<string, unknown>} claims already-decoded payload fragment (the lab does not validate signature/iss/aud)
  * @returns {string[]}
  */
 function rolesFromSsoClaims(claims) {

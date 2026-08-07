@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "ssrf-unsafe-fetch-lab-v1",
-  "title": "Destination of fetch derived of input without allowlist (SSRF)",
-  "description": "Educational reference for web-monolith-04: URL accepted from the user without host validation or DNS hardening. Only reading in the lab; does not perform real network.",
+  "title": "Fetch destination derived from input without an allowlist (SSRF)",
+  "description": "Educational reference for web-monolith-04: request URL accepted from the user without host validation or DNS hardening. Reading material only in the lab; performs no real network activity.",
   "linkedChallengeIds": ["web-monolith-04"]
 }

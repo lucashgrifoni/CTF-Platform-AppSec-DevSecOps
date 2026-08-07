@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "iac-policy-pack-noop-weak-lab-v1",
-  "title": "Policy-the-code for IaC: pack without enforcement (weak reference)",
-  "description": "Educational reference for iac-security-09: repositorio without guardrails automated. Mitigation: pack of policies versionado, CI with validate, hardening progressivo and deny in PR when violar baseline.",
+  "title": "Policy-as-code for IaC: pack without enforcement (weak reference)",
+  "description": "Educational reference for iac-security-09: a repository with no automated guardrails. Mitigation: a versioned policy pack, CI running validate, progressive hardening and deny in the PR when the baseline is violated.",
   "linkedChallengeIds": ["iac-security-09"]
 }

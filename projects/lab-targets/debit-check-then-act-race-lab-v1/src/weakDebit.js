@@ -1,5 +1,5 @@
 /**
- * Lab — debit with check-then-act not atomic (risk of double spend under concurrency).
+ * Lab — debit using a non-atomic check-then-act (risk of double spend under concurrency).
  * Do not use in production. See challenge business-logic-01.
  *
  * @param {{ balanceCents: number }} account

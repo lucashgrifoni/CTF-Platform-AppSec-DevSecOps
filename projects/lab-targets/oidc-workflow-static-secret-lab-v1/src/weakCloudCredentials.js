@@ -1,5 +1,5 @@
 /**
- * Lab — escolha of credentials without OIDC / without routetion.
+ * Lab — credential selection without OIDC and without rotation.
  * Do not use in production. See challenge cicd-security-08.
  *
  * @returns {{ useOidc: boolean, staticSecretEnv: string }}

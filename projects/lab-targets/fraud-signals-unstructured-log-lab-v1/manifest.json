@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "fraud-signals-unstructured-log-lab-v1",
-  "title": "Fraud: logging not structured and rules of detection vazias",
-  "description": "Educational reference for business-logic-06: attempts of payment are logged as text livre (noise, risk of PII) without fields stable for SIEM or rules of detection; the heuristics of fraud signals returnsm always 'ok'. Fix: events structureds, correlation, reduction of PII and rules of detection testable.",
+  "title": "Fraud: unstructured logging and empty detection rules",
+  "description": "Educational reference for business-logic-06: payment attempts are logged as free text (noisy, PII risk) with no stable fields for SIEM or detection rules; the fraud-signal heuristics always return 'ok'. Fix: structured events, correlation, PII reduction and testable detection rules.",
   "linkedChallengeIds": ["business-logic-06"]
 }

@@ -6,7 +6,7 @@
  */
 function runPolicyPackUnsafe() {
   return {
-    violations: [{ rule: "EXAMPLE_DENY_PUBLIC_ADMIN", severity: "criticall" }],
+    violations: [{ rule: "EXAMPLE_DENY_PUBLIC_ADMIN", severity: "critical" }],
     blockPipeline: false,
   };
 }

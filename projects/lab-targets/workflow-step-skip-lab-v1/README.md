@@ -1,6 +1,6 @@
 # workflow-step-skip-lab-v1
 
-Example of **workflow bypass**: `advanceOrderUnsafe` accepts any `requestedStep` that exists in the step catalog **without** comparing with the current state of the order on the server — allows moving from `draft` directly to `shipped` (or other illegal combinations).
+Example of a **workflow bypass**: `advanceOrderUnsafe` accepts any `requestedStep` that exists in the step catalog **without** comparing it against the order's current state on the server — which allows a jump from `draft` straight to `shipped` (or other illegal combinations).
 
 ## Usage
 

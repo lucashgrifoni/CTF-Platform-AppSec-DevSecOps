@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "oauth-redirect-prefix-only-lab-v1",
-  "title": "OAuth redirect_uri validdo so per prefixed",
-  "description": "Educational reference for identity-session-08: the redirect_uri of the order is accepted if start per an entry from the supposed allowlist (prefix match), instead of exact/normalized comparison against logged URIs. Allows bypass style subdomain concatenated. Lab local.",
+  "title": "OAuth redirect_uri validated by prefix only",
+  "description": "Educational reference for identity-session-08: the request's redirect_uri is accepted if it starts with an entry from the supposed allowlist (prefix match), instead of an exact, normalized comparison against the registered URIs. This allows a concatenated-subdomain style bypass. Local lab.",
   "linkedChallengeIds": ["identity-session-08"]
 }

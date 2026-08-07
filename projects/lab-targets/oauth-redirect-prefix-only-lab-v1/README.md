@@ -1,6 +1,6 @@
 # oauth-redirect-prefix-only-lab-v1
 
-Example of **allowlist weak** in OAuth: `redirect_uri` is treated as valid when **comeca with** a string of configuration (prefixed), **without** parsing RFC 3986 or igualdade exact with inputs logged. That can acceptsr URIs of attacker that partilham the prefixed but **not** are in the allowlist real.
+Example of a **weak allowlist** in OAuth: `redirect_uri` is treated as valid when it **starts with** a configuration string (a prefix), **without** RFC 3986 parsing or exact equality against the registered entries. That can accept attacker-controlled URIs which share the prefix but are **not** in the real allowlist.
 
 ## Usage
 

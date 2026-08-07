@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "private-registry-config-weak-lab-v1",
-  "title": "Privuntil registry: config secure (weak reference)",
-  "description": "Registry privado without TLS, pull anonymous allowed, credentials hardcoded. Mitigation: apply config secure.",
+  "title": "Private registry: secure configuration (weak reference)",
+  "description": "Private registry without TLS, anonymous pull allowed, hardcoded credentials. Mitigation: apply a secure configuration.",
   "linkedChallengeIds": [
     "supply-chain-07"
   ]

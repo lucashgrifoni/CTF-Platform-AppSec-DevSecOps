@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "debit-check-then-act-race-lab-v1",
-  "title": "Debit check-then-act without atomicidade (double spend)",
-  "description": "Educational reference for business-logic-01: the balance is read, compared and so debecause updated — pattern TOCTOU that allows duas debits concurrent when not ha single transaction, lock or idempotency. Lab local (object in memory).",
+  "title": "Debit check-then-act without atomicity (double spend)",
+  "description": "Educational reference for business-logic-01: the balance is read, compared and only then updated — a TOCTOU pattern that allows two concurrent debits when there is no single transaction, lock or idempotency key. Local lab (in-memory object).",
   "linkedChallengeIds": ["business-logic-01"]
 }

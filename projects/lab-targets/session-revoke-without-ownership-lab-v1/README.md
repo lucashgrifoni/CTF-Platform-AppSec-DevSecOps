@@ -1,6 +1,6 @@
 # session-revoke-without-ownership-lab-v1
 
-Example of **gare of the session insecure**: the operation of **revoke** accepts a identifier of the session target **without** validate that the session of the order (`caller`) is dona of that session or that the actor has papel administrative explicit. Combined with **enumeration or fuga of ids**, allows terminar sessions of terceiros.
+Example of **insecure session management**: the **revoke** operation accepts a target session identifier **without** validating that the requesting session (`caller`) owns that session or that the actor holds an explicit administrative role. Combined with **id enumeration or leakage**, this allows terminating other users' sessions.
 
 ## Usage
 

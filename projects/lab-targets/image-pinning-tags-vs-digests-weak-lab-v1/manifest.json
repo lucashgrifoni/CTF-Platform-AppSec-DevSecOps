@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "image-pinning-tags-vs-digests-weak-lab-v1",
   "title": "Image pinning: tags vs digests (weak reference)",
-  "description": "Images referencedas per tags mutable instead of digests immutable. Mitigation: usesr digests SHA256.",
+  "description": "Images referenced by mutable tags instead of immutable digests. Mitigation: use SHA256 digests.",
   "linkedChallengeIds": [
     "k8s-container-02"
   ]

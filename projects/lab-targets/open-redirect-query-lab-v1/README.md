@@ -1,8 +1,8 @@
 # open-redirect-query-lab-v1
 
-Minimal example of **open redirect**: the redirect destination is copied **directly** from the parameter (e.g., `next`, `returnUrl`) **without** host allowlist, scheme verification or canonicalization.
+Minimal example of an **open redirect**: the redirect destination is copied **directly** from a request parameter (e.g., `next`, `returnUrl`) **without** a host allowlist, scheme verification or canonicalization.
 
-This module **not** sends responses HTTP; only calculates the target for lab discussion.
+This module does **not** send HTTP responses; it only computes the target for lab discussion.
 
 ## Usage
 

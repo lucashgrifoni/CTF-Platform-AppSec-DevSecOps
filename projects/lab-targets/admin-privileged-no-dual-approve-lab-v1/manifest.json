@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "admin-privileged-no-dual-approve-lab-v1",
-  "title": "Admin: action privilegiada without dual control or logging of auditing",
-  "description": "Educational reference for business-logic-11: a single admin triggers effect sensitive without segundo approver, without confirmation window and without event of logging immutable. Mitigation: dual control / maker-checker, break-glass tickets, auditing append-only and alerts.",
+  "title": "Admin: privileged action without dual control or audit logging",
+  "description": "Educational reference for business-logic-11: a single admin triggers a sensitive effect with no second approver, no confirmation window and no immutable log event. Mitigation: dual control / maker-checker, break-glass tickets, append-only auditing and alerts.",
   "linkedChallengeIds": ["business-logic-11"]
 }

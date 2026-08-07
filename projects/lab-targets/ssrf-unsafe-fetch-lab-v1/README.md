@@ -1,6 +1,6 @@
 # ssrf-unsafe-fetch-lab-v1
 
-Minimal example of an **SSRF surface**: the destination of the HTTP request is derived **directly** from user input **without** a host allowlist, **without** blocking internal IPs/metadata, and **without** rebound DNS validation.
+Minimal example of an **SSRF surface**: the destination of an HTTP request is derived **directly** from user input **without** a host allowlist, **without** blocking internal IPs/metadata, and **without** hardened DNS validation.
 
 This code **does not** make network requests; it only serves as discussion material for an insecure design.
 

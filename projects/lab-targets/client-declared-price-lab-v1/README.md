@@ -1,6 +1,6 @@
 # client-declared-price-lab-v1
 
-Example of **price tampering**: `sumCartTotalUnsafe` trusts `clientDeclaredUnitPriceCents` per linha. An attacker modifies the request JSON and pays less; only **server-side validation** (price coming from the catalog in the **server**) closes the hole.
+Example of **price tampering**: `sumCartTotalUnsafe` trusts `clientDeclaredUnitPriceCents` on every line item. An attacker edits the request JSON and pays less; only **server-side validation** — the price coming from the catalog on the **server** — closes the gap.
 
 ## Usage
 

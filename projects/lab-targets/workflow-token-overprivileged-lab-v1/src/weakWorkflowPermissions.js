@@ -1,5 +1,5 @@
 /**
- * Lab — map of permissions of workflow CI too permissive.
+ * Lab — an overly permissive CI workflow permission map.
  * Do not use in production. See challenge cicd-security-01.
  *
  * @returns {Record<string, string>}

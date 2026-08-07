@@ -1,6 +1,6 @@
-# session-fixation-no-routete-lab-v1
+# session-fixation-no-rotate-lab-v1
 
-Minimal example of **session fixation**: after credentials valids the server **not** emitand the **new** identifier of the session — reutiliza the `sessionId` already present before of the authentication.
+Minimal example of **session fixation**: after the credentials are validated, the server does **not** issue a **new** session identifier — it reuses the `sessionId` that was already present before authentication.
 
 ## Usage
 

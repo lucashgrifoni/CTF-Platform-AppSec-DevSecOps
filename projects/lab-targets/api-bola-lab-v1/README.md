@@ -5,7 +5,7 @@ Minimal example of **BOLA**: resource read by ID **without** validating that the
 ## Usage
 
 - Supporting reading for the [`api-security-01`](../../challenges/api-security-01/) challenge.
-- The expected fix is in `starter/lib/orders.js` of the challenge.
+- The expected fix is in the challenge's `starter/lib/orders.js`.
 
 ## Files
 

@@ -1,5 +1,5 @@
 /**
- * Lab — reference of image without digest (anti-reprodutibireadde).
+ * Lab — image reference without a digest (anti-reproducibility).
  * Do not use in production. See challenge cicd-security-09.
  *
  * @returns {{ imageRef: string, pinnedByDigest: boolean }}

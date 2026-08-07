@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "auth-audit-leaks-pii-lab-v1",
-  "title": "Audit of authentication with PII and secrets in clear",
-  "description": "Educational reference for identity-session-10: authentication events are serialized to the audit trail with email and password attempt in plain text, increasing exposure in aggregators and backups. Lab local (array in memory).",
+  "title": "Authentication audit trail with PII and secrets in plain text",
+  "description": "Educational reference for identity-session-10: authentication events are serialized to the audit trail with the email and the password attempt in plain text, increasing exposure in aggregators and backups. Local lab (in-memory array).",
   "linkedChallengeIds": ["identity-session-10"]
 }

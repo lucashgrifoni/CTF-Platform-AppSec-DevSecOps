@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "unsafe-json-parse-lab-v1",
-  "title": "Parse JSON body without schema validation",
+  "title": "JSON body parsed without schema validation",
   "description": "Educational reference for web-monolith-09: deserialization of untrusted input with JSON.parse without schema, key allowlist, or type verification — insecure-logic risk and type confusion downstream. Pure function in the lab only; does not persist data.",
   "linkedChallengeIds": ["web-monolith-09"]
 }

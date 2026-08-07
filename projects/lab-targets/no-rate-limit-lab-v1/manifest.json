@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "no-rate-limit-lab-v1",
-  "title": "API without runtil limiting (contagem only)",
-  "description": "Educational reference for api-security-03: log of orders without quota, window or response 429. Controlled local environment only.",
+  "title": "API without rate limiting (counting only)",
+  "description": "Educational reference for api-security-03: request logging without quota, window or 429 response. Controlled local environment only.",
   "linkedChallengeIds": ["api-security-03"]
 }

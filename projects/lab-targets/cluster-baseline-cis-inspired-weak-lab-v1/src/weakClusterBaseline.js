@@ -7,8 +7,8 @@ const clusterBaselineConfig = {
   podSecurityStandards: 'disabled',   // CIS 5.2 FAIL
   kubeDashboardAuth: false,           // dashboard exposed
   nodeAuthorizationMode: 'AlwaysAllow', // CIS 1.2.7 FAIL
-  admissionPlugins: [],               // in the admission plugins
-  tlsCertRoutetion: false,
+  admissionPlugins: [],               // no admission plugins
+  tlsCertRotation: false,
 };
 
 module.exports = { clusterBaselineConfig };

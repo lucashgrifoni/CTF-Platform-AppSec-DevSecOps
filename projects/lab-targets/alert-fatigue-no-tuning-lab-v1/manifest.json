@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "alert-fatigue-no-tuning-lab-v1",
-  "title": "Alert fatigue: without tuning baseline (weak reference)",
-  "description": "Educational reference for observability-04: system of alerts without tuning — generic thresholds geram alert fatigue, alerts real are ignoreds. Mitigation: definir baseline of noise, ajustar thresholds per severidade, documentar SLA of response per level.",
+  "title": "Alert fatigue: no tuning baseline (weak reference)",
+  "description": "Educational reference for observability-04: an alerting system without tuning — generic thresholds generate alert fatigue and real alerts get ignored. Mitigation: define a noise baseline, tune thresholds per severity, document a response SLA per level.",
   "linkedChallengeIds": ["observability-04"]
 }

@@ -1,6 +1,6 @@
 # detection-as-code-workflow-weak-lab-v1
 
-Scenario **lab-only**: rules of **detection** managed manually without **code** of **workflow** — without versioning, tests or CI/CD for the rules.
+Lab-only scenario: **detection** rules managed manually, with no **workflow code** — no versioning, tests or CI/CD for the rules.
 
 ## Usage
 
@@ -9,4 +9,4 @@ Scenario **lab-only**: rules of **detection** managed manually without **code** 
 
 ## Files
 
-- `src/weakDetectionAsCode.js` — baseline intentionally weak for discussion.
+- `src/weakDetectionAsCode.js` — intentionally weak baseline for discussion.

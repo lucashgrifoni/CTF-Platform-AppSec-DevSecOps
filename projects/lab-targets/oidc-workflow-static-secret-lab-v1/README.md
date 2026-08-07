@@ -1,6 +1,6 @@
 # oidc-workflow-static-secret-lab-v1
 
-Example where the workflow **does not** use **OIDC** to obtain **short**-**lived** **tokens**, but instead uses a shared static secret — larger blast radius and prolonged leakage.
+Example of a workflow that **does not** use **OIDC** to obtain **short-lived tokens** and instead relies on a shared static secret — larger blast radius and prolonged exposure.
 
 ## Usage
 

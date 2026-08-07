@@ -1,12 +1,12 @@
 /**
- * Lab — payload of API = entidade internal without filtrar fields.
- * Do does not send response HTTP. See challenge api-security-06.
+ * Lab — API payload = the internal entity with no field filtering.
+ * Does not send an HTTP response. See challenge api-security-06.
  *
- * @param {Record<string, unknown>} userEntity log “rich” (lab)
+ * @param {Record<string, unknown>} userEntity “rich” record (lab)
  * @returns {{ jsonBody: Record<string, unknown> }}
  */
 function buildUserDetailResponse(userEntity) {
-  // Intentional: without pick() of fields safe; client ve the same that the repositorio.
+  // Intentional: no pick() of safe fields; the client sees the same thing the repository does.
   return { jsonBody: { ...userEntity } };
 }
 

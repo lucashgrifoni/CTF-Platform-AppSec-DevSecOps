@@ -2,6 +2,6 @@
   "schemaVersion": 1,
   "id": "open-redirect-query-lab-v1",
   "title": "Redirect to URL from query parameter without allowlist",
-  "description": "Educational reference for web-monolith-08: redirect destination taken from a request parameter without host validation, scheme, or allowed path. Only resolution logic in the lab; does not emit HTTP headers.",
+  "description": "Educational reference for web-monolith-08: the redirect destination is taken from a request parameter without validating the host, the scheme, or the allowed path. Pure resolution logic in the lab; it does not emit HTTP headers.",
   "linkedChallengeIds": ["web-monolith-08"]
 }

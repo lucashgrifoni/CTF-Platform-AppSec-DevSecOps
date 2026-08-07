@@ -1,7 +1,7 @@
 'use strict';
 // Weak: AI code review triage not explainable
 const codeReviewConfig = {
-  explicitvelOutput: false,        // in the rationale provided
+  explicitavelOutput: false,        // no rationale provided
   confidenceScores: false,
   triageReasoning: null,
   evidenceAttached: false,

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "request-log-no-redaction-lab-v1",
-  "title": "Observability without redaction of orders",
-  "description": "Educational reference for api-security-10: serialization of order (headers/body) for log without removing PII, tokens, or secrets. Pure function in the lab; does not write to disk or send to real sinks.",
+  "title": "Observability without request redaction",
+  "description": "Educational reference for api-security-10: the request (headers/body) is serialized into a log without removing PII, tokens, or secrets. Pure function in the lab; it does not write to disk or send to real sinks.",
   "linkedChallengeIds": ["api-security-10"]
 }

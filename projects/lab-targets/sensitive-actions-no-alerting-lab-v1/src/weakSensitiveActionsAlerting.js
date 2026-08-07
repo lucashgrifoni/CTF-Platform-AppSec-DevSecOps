@@ -9,5 +9,5 @@ module.exports = {
   alertChannels: [],                       // should include: pagerduty, slack-security, email
   alertIncludesActor: false,               // alert must identify who performed the action
   alertIncludesResource: false,            // alert must identify the affected resource
-  suppressionWindowSecs: null,             // should never suppress security-criticall action alerts
+  suppressionWindowSecs: null,             // should never suppress security-critical action alerts
 };

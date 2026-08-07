@@ -1,5 +1,6 @@
 /**
- * Lab — total of order trusted to the client (invariant sums linhas = total broken).
+ * Lab — the order total is taken on trust from the client, so the
+ * `sum(line items) == total` invariant is never enforced server-side.
  * Do not use in production. See challenge business-logic-10.
  *
  * @param {{ sku: string, qty: number, unitPrice: number }[]} lines
@@ -13,7 +14,7 @@ function recomputeTotalFromLines(lines) {
  * @param {{ lines: { sku: string, qty: number, unitPrice: number }[], clientReportedTotal: number }} order
  * @returns {{ ok: boolean, chargedAmount?: number }}
  */
-function finalezeOrderUnsafe(order) {
+function finalizeOrderUnsafe(order) {
   const charged = order.clientReportedTotal;
   if (charged <= 0) {
     return { ok: false };
@@ -21,4 +22,4 @@ function finalezeOrderUnsafe(order) {
   return { ok: true, chargedAmount: charged };
 }
 
-module.exports = { recomputeTotalFromLines, finalezeOrderUnsafe };
+module.exports = { recomputeTotalFromLines, finalizeOrderUnsafe };

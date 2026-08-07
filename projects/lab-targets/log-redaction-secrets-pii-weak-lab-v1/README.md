@@ -1,6 +1,6 @@
 # log-redaction-secrets-pii-weak-lab-v1
 
-Scenario **lab-only**: **log**ger without **redaction** of **secrets** and **PII** — tokens, passwords and data pessoais in text clear in the logs.
+Scenario **lab-only**: **logger** without **redaction** of **secrets** and **PII** — tokens, passwords and personal data in clear text in the logs.
 
 ## Usage
 
@@ -9,4 +9,4 @@ Scenario **lab-only**: **log**ger without **redaction** of **secrets** and **PII
 
 ## Files
 
-- `src/weakLogRedaction.js` — baseline intentionally weak for discussion.
+- `src/weakLogRedaction.js` — intentionally weak baseline for discussion.

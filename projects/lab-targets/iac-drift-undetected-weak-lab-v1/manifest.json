@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "iac-drift-undetected-weak-lab-v1",
-  "title": "IaC without detection active of drift (weak reference)",
-  "description": "Educational reference for iac-security-05: baseline where changes in the cloud not are compareds to the code declared. Mitigation: scans periodic, plan/apply disciplined, remediation and gates that negam divergence critical.",
+  "title": "IaC with no active drift detection (weak reference)",
+  "description": "Educational reference for iac-security-05: a baseline where changes made in the cloud are never compared against the declared code. Mitigation: periodic scans, disciplined plan/apply, remediation and gates that reject critical divergence.",
   "linkedChallengeIds": ["iac-security-05"]
 }

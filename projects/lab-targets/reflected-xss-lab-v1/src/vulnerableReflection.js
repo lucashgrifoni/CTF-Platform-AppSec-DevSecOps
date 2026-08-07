@@ -1,5 +1,5 @@
 /**
- * Lab — XSS reflected: input echo in HTML without escape.
+ * Lab — reflected XSS: input echoed into HTML without escaping.
  * Do not use in production. See challenge web-monolith-03.
  *
  * @param {string} userQuery value from query string / input (lab)

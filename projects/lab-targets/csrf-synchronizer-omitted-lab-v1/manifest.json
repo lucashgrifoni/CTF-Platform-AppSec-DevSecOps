@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "csrf-synchronizer-omitted-lab-v1",
-  "title": "Mutation of state with session per cookie without anti-CSRF",
-  "description": "Educational reference for identity-session-05: orders that altersm state are accepted when existe cookie of the session, without validating token synchronizer or pattern double-submit. Environment of lab local.",
+  "title": "State mutation with a cookie-based session and no anti-CSRF control",
+  "description": "Educational reference for identity-session-05: state-changing requests are accepted whenever a session cookie is present, without validating a synchronizer token or the double-submit pattern. Local lab environment.",
   "linkedChallengeIds": ["identity-session-05"]
 }
