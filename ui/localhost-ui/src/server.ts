@@ -277,8 +277,12 @@ async function main() {
     if (!requireUiMutationToken(req, res)) return;
     const outPath = asString(req.body?.outPath);
     if (!outPath) return res.status(400).json({ error: "body.outPath is required." });
-    const ex = await workshopExport({ outPath });
-    res.json({ ok: true, exportedAt: ex.exportedAt, outPath });
+    try {
+      const ex = await workshopExport({ outPath });
+      res.json({ ok: true, exportedAt: ex.exportedAt, outPath });
+    } catch (e: unknown) {
+      res.status(500).json({ error: e instanceof Error ? e.message : "Workshop export failed." });
+    }
   }));
 
   // Per-project workshop - sequential checkpoints
@@ -323,8 +327,12 @@ async function main() {
     const profile = await requireProfile(res);
     if (!profile) return;
     const challengeId = resolveSingleParam(req.params.challengeId);
-    const { workspacePath } = await startChallenge({ profileId: profile.profileId, challengeId });
-    return res.json({ workspacePath });
+    try {
+      const { workspacePath } = await startChallenge({ profileId: profile.profileId, challengeId });
+      return res.json({ workspacePath });
+    } catch (e: unknown) {
+      return res.status(422).json({ error: e instanceof Error ? e.message : "Failed to start challenge." });
+    }
   }));
 
   app.post("/api/workshop/:challengeId/validate", route(async (req: Request, res: Response) => {
@@ -332,8 +340,12 @@ async function main() {
     const profile = await requireProfile(res);
     if (!profile) return;
     const challengeId = resolveSingleParam(req.params.challengeId);
-    const { report, points } = await validateChallenge({ profileId: profile.profileId, challengeId });
-    return res.json({ report, points });
+    try {
+      const { report, points } = await validateChallenge({ profileId: profile.profileId, challengeId });
+      return res.json({ report, points });
+    } catch (e: unknown) {
+      return res.status(422).json({ error: e instanceof Error ? e.message : "Failed to validate challenge." });
+    }
   }));
 
   app.post("/api/submission/validate", route(async (req: Request, res: Response) => {
@@ -342,8 +354,12 @@ async function main() {
     if (!bundlePath) return res.status(400).json({ error: "body.bundlePath is required." });
     const safe = resolveInsideStateDir(stateDir, bundlePath);
     if (!safe) return res.status(400).json({ error: "bundlePath must point inside the lab state directory." });
-    const out = await validateSubmissionBundle({ bundlePath: safe });
-    return res.json(out);
+    try {
+      const out = await validateSubmissionBundle({ bundlePath: safe });
+      return res.json(out);
+    } catch (e: unknown) {
+      return res.status(422).json({ error: e instanceof Error ? e.message : "Failed to validate submission bundle." });
+    }
   }));
 
   app.post("/api/submission/score", route(async (req: Request, res: Response) => {
@@ -352,8 +368,12 @@ async function main() {
     if (!bundlePath) return res.status(400).json({ error: "body.bundlePath is required." });
     const safe = resolveInsideStateDir(stateDir, bundlePath);
     if (!safe) return res.status(400).json({ error: "bundlePath must point inside the lab state directory." });
-    const out = await scoreSubmissionBundle({ bundlePath: safe });
-    return res.json(out);
+    try {
+      const out = await scoreSubmissionBundle({ bundlePath: safe });
+      return res.json(out);
+    } catch (e: unknown) {
+      return res.status(422).json({ error: e instanceof Error ? e.message : "Failed to score submission bundle." });
+    }
   }));
 
   // Challenge actions (REST-style under /api/challenges/:id)

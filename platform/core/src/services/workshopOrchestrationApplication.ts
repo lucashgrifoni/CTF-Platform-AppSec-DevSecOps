@@ -137,7 +137,7 @@ export async function workshopProjectNext(params: {
   const completed = nextIndex >= current.checkpoints.length;
   const updated = WorkshopProjectSessionSchema.parse({
     ...current,
-    currentIndex: completed ? current.currentIndex : nextIndex,
+    currentIndex: nextIndex,
     updatedAt: nowIso(),
   });
   store.sessions[idx] = updated;

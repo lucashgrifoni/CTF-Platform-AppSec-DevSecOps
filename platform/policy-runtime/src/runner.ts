@@ -47,7 +47,27 @@ function finding(params: Omit<PolicyFinding, "packId" | "policyId" | "ruleId"> &
   return PolicyFindingSchema.parse(params);
 }
 
+function isSafeRegex(pattern: string): boolean {
+  const MAX_PATTERN_LENGTH = 512;
+  if (pattern.length > MAX_PATTERN_LENGTH) return false;
+  const dangerous = /(.)\1{4,}|\(\?[^)]*\)\{[^}]*,[^}]*\}|\(\.\*\)\+|\(\.\+\)\*/;
+  return !dangerous.test(pattern);
+}
+
 async function evalForbiddenRegex(rule: Extract<PolicyRule, { type: "forbidden_regex" }>, ctx: { packId: string; policyId: string; workspacePath: string }): Promise<PolicyFinding[]> {
+  if (!isSafeRegex(rule.pattern)) {
+    return [
+      finding({
+        packId: ctx.packId,
+        policyId: ctx.policyId,
+        ruleId: rule.ruleId,
+        category: rule.category,
+        severity: "low",
+        message: `Regex pattern rejected as potentially unsafe (ReDoS risk): ${rule.pattern}`,
+        filePath: "",
+      }),
+    ];
+  }
   const rx = new RegExp(rule.pattern, "i");
   const files = await listFilesRecursive(ctx.workspacePath);
   const out: PolicyFinding[] = [];

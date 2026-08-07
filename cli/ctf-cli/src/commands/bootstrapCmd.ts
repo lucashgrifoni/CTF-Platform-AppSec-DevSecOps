@@ -7,7 +7,7 @@ import { createWriter } from "../output";
 export function registerBootstrap(parent: Command) {
   parent
     .command("bootstrap")
-    .description("Inicializa estado local, directorios e cache do master matrix")
+    .description("Initialize local state, directories, and master matrix cache")
     .action(async function (this: Command) {
       const w = createWriter(this);
       const res = await bootstrapLab();
