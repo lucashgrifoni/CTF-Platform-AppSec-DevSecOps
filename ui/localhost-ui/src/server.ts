@@ -410,8 +410,12 @@ async function main() {
     const challengeId = resolveSingleParam(req.params.challengeId);
     const evidenceBundlePath = asString(req.body?.evidenceBundlePath);
     if (!evidenceBundlePath) return res.status(400).json({ error: "body.evidenceBundlePath is required." });
+    const safeBundle = resolveInsideStateDir(stateDir, evidenceBundlePath);
+    if (!safeBundle) {
+      return res.status(400).json({ error: "evidenceBundlePath must point inside the lab state directory." });
+    }
     try {
-      const result = await submitEvidence({ profileId: profile.profileId, challengeId, evidenceBundlePath });
+      const result = await submitEvidence({ profileId: profile.profileId, challengeId, evidenceBundlePath: safeBundle });
       return res.json({ ok: true, points: result.points, leaderboardVersion: result.leaderboard.version });
     } catch (err) {
       return res.status(422).json({ error: err instanceof Error ? err.message : String(err) });

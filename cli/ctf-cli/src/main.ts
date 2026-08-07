@@ -31,16 +31,39 @@ async function main() {
   await program.parseAsync(process.argv);
 }
 
+/**
+ * Last-resort handler. It previously special-cased DomainError and dumped
+ * `err.stack` for everything else, so any plain Error escaping a command — a
+ * service throwing, a ZodError — printed a raw stack trace with absolute paths,
+ * and under `--json` wrote nothing at all to stdout, leaving a caller that
+ * followed the documented contract with an empty string to parse.
+ *
+ * The contract is in docs/CLI_GUIDE.md: a failure prints an actionable message,
+ * never a stack trace, and with `--json` emits {"ok": false, "error": "..."} on
+ * stdout. The stack is still available behind --verbose / CTF_DEBUG=1.
+ */
 main().catch((err: unknown) => {
+  const wantsJson = process.argv.includes("--json");
+  const verbose = process.argv.includes("--verbose") || process.env.CTF_DEBUG === "1";
+
+  let message: string;
+  let hint: string | undefined;
   if (err instanceof DomainError) {
-    console.error(`Error: ${err.message}`);
-    if (err.hint) console.error(`Hint: ${err.hint}`);
-    process.exit(1);
-  }
-  if (err instanceof Error) {
-    console.error("Unexpected error:", err.stack ?? err.message);
+    message = err.message;
+    hint = err.hint;
+  } else if (err instanceof Error) {
+    message = err.message;
   } else {
-    console.error(String(err));
+    message = String(err);
   }
+
+  if (wantsJson) {
+    console.log(JSON.stringify(hint ? { ok: false, error: message, hint } : { ok: false, error: message }));
+  } else {
+    console.error(`Error: ${message}`);
+    if (hint) console.error(`Hint: ${hint}`);
+  }
+
+  if (verbose && err instanceof Error && err.stack) console.error(err.stack);
   process.exit(1);
 });
