@@ -95,12 +95,13 @@ Open `http://127.0.0.1:3000`.
 
 - Do not expose the UI to the public Internet.
 - The bind is explicitly on loopback (`127.0.0.1`) to avoid accidental exposure.
-- Mutating endpoints (`POST`) accept optional hardening with `APPSEC_CTF_UI_TOKEN`; when set, the client must send `x-appsec-ui-token`.
+- Mutating endpoints (`POST`) accept optional hardening with `APPSEC_CTF_UI_TOKEN`; when set, the client must send `x-appsec-ui-token`. **When the variable is unset or empty the guard allows every mutation** — it is opt-in hardening, not a default control.
 - The frontend automatically sends `x-appsec-ui-token` if `localStorage.appsecUiToken` exists.
+- **Known limitation — filesystem paths from the request body.** `POST /api/workshop/export` writes to the `outPath` it receives, and `POST /api/submission/validate` and `/api/submission/score` read the `bundlePath` they receive. Neither is constrained to a base directory. A browser on another origin cannot reach these (the JSON content type forces a CORS preflight, which the loopback origin allowlist rejects), but **any other process or user on the same machine can**, using a plain HTTP client. Set `APPSEC_CTF_UI_TOKEN` on any shared or multi-user machine.
 - In shared environments, stop the process after the lab.
 
 ## Cross-platform notes
 
-- Works on Linux/macOS/Windows with Node 18+.
+- Works on Linux/macOS/Windows with Node 22+ (`package.json` `engines`; `ctf doctor` enforces the same floor).
 - Paths with spaces are supported because the UI uses Node/Express APIs and not shell commands for domain logic.
 - When local paths are needed (e.g., bundle validation), use absolute paths to reduce ambiguity between shells.
