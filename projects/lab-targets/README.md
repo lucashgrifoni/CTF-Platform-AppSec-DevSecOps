@@ -3,7 +3,7 @@
 **Fictional / educational** code projects used as the target of local reading or exploitation, linked to challenges via `labTargetProjectId` in the matrix and `manifest.json` in each folder.
 
 - **Scope:** localhost, lab; these are not production applications.
-- **Contract:** see `docs/V5_TARGET_PROJECT_MODEL.md` and `docs/V5_LINKING_STRATEGY.md`.
+- **Contract:** `labTargetProjectId` on each challenge links to the directory of the same name here; see [`docs/contracts/SCHEMAS.md`](../../docs/contracts/SCHEMAS.md). Consistency is enforced by `npm run quality:check`.
 - **Verification:** `npm run quality:check` validates the matrix ↔ `challenge.json` ↔ `manifest.json` links.
 
 ## Current examples
@@ -18,7 +18,7 @@
 | `session-cookie-flags-lab-v1` | `identity-session-01` |
 | `no-rate-limit-lab-v1` | `api-security-03` |
 | `ssrf-unsafe-fetch-lab-v1` | `web-monolith-04` |
-| `session-fixation-no-routete-lab-v1` | `identity-session-02` |
+| `session-fixation-no-rotate-lab-v1` | `identity-session-02` |
 | `csrf-missing-token-lab-v1` | `web-monolith-05` |
 | `unsafe-upload-filename-lab-v1` | `web-monolith-06` |
 | `sql-string-concat-lab-v1` | `web-monolith-07` |
@@ -80,10 +80,10 @@
 | `terraform-state-secrets-plaintext-weak-lab-v1` | `iac-security-08` |
 | `iac-policy-pack-noop-weak-lab-v1` | `iac-security-09` |
 | `tls-min-version-ciphers-weak-lab-v1` | `iac-security-10` |
-| `secrets-manager-no-routetion-weak-lab-v1` | `iac-security-11` |
+| `secrets-manager-no-rotation-weak-lab-v1` | `iac-security-11` |
 | `breakglass-no-expiry-weak-lab-v1` | `iac-security-12` |
 | `log-redaction-secrets-pii-weak-lab-v1` | `observability-01` |
-| `audit-logging-criticall-events-weak-lab-v1` | `observability-02` |
+| `audit-logging-critical-events-weak-lab-v1` | `observability-02` |
 | `detection-rule-brute-force-missing-lab-v1` | `observability-03` |
 | `alert-fatigue-no-tuning-lab-v1` | `observability-04` |
 | `structured-logging-no-correlation-ids-lab-v1` | `observability-05` |
@@ -119,15 +119,15 @@
 | `third-party-code-review-baseline-weak-lab-v1` | `supply-chain-11` |
 | `incident-response-dependency-compromise-weak-lab-v1` | `supply-chain-12` |
 | `prompt-hygiene-leakage-secrets-weak-lab-v1` | `ai-security-01` |
-| `ai-code-review-triage-explainable-weak-lab-v1` | `ai-security-02` |
+| `ai-code-review-triage-explicavel-weak-lab-v1` | `ai-security-02` |
 | `ai-policy-uso-sdlc-weak-lab-v1` | `ai-security-03` |
 | `threat-modeling-ai-assisted-weak-lab-v1` | `ai-security-04` |
 | `secure-coding-ai-guardrails-weak-lab-v1` | `ai-security-05` |
 | `data-governance-classification-redaction-weak-lab-v1` | `ai-security-06` |
 | `model-output-injection-sanitization-weak-lab-v1` | `ai-security-07` |
 | `human-in-the-loop-approvals-logs-weak-lab-v1` | `ai-security-08` |
-| `ai-cicd-risks-gates-weak-lab-v1` | `ai-security-09` |
+| `ai-cicd-riscos-gates-weak-lab-v1` | `ai-security-09` |
 | `secure-prompt-templates-baseline-weak-lab-v1` | `ai-security-10` |
 | `ai-remediation-qa-verification-weak-lab-v1` | `ai-security-11` |
-| `ai-governance-traceability-auditing-weak-lab-v1` | `ai-security-12` |
+| `ai-governance-rastreabilidade-auditoria-weak-lab-v1` | `ai-security-12` |
 

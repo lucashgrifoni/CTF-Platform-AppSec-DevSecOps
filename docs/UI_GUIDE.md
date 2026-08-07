@@ -18,7 +18,7 @@
 - **Chromium installation (one-off per machine/CI):** `npm run test:e2e:install`.
 - **Interactive UI mode:** `npm run test:e2e:ui`.
 - **CORS:** the server accepts the `Origin` matching the effective port (`PORT`); required for the browser to talk to the API on the same origin on ports ≠ 3000.
-- **Validation / report:** `docs/UI_REFINEMENT_VALIDATION.md`.
+- **Validation:** [`e2e/ui-localhost.spec.ts`](../e2e/ui-localhost.spec.ts) (Playwright) and [`docs/RELEASE_SMOKE_POLICY.md`](./RELEASE_SMOKE_POLICY.md) for the manual smoke rule.
 
 ## Principle
 
@@ -33,7 +33,7 @@ Every UI action must map to the **same** application layer as the CLI (`@appsec/
 - `ui/localhost-ui/src/public/views.js` centralizes views extracted by domain (currently: `home`, `health`, `projects`, `challenges`, `challenge details`, `dashboard`, `leaderboard`, `workshop`).
 - `ui/localhost-ui/src/public/app.js` remains the orchestrator for routing/rendering and wiring (workshop actions, tabs, title).
 - Goal: reduce coupling without changing the public behavior of the UI.
-- Light QoL / accessibility (skip link, visible focus, `aria-busy` / `aria-current`, per-route title): see `docs/PA018_UI_QOL_ACCESSIBILITY.md`.
+- Light QoL / accessibility: skip link, visible focus, `aria-busy` / `aria-current`, per-route title.
 
 ## v1 views
 

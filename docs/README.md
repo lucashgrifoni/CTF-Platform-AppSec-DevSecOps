@@ -46,9 +46,6 @@
 | [DECISIONS.md](./DECISIONS.md) | Lightweight ADRs |
 | [01-foundation/DELIVERABLE-1-ARCHITECTURE.md](./01-foundation/DELIVERABLE-1-ARCHITECTURE.md) | First-delivery history |
 
-## Compatibility
-
-[COMPATIBILITY.md](./COMPATIBILITY.md) redirects to [COMPATIBILITY_GUIDE.md](./COMPATIBILITY_GUIDE.md).
 
 ## Challenges
 
