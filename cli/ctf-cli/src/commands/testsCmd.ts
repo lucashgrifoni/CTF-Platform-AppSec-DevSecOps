@@ -15,8 +15,10 @@ export function registerTests(parent: Command) {
     .action(async function (this: Command) {
       const w = createWriter(this);
       const extra = argvAfterSubcommands(["tests", "run"]);
-      w.emitJson({ ok: true, vitestArgs: extra });
+      // The result document has to follow the run, not precede it: emitting
+      // ok:true up front reported success even when the suite failed.
       const code = await runVitestSuite(extra);
+      w.emitJson({ ok: code === 0, exitCode: code, vitestArgs: extra });
       process.exit(code);
     });
 }
