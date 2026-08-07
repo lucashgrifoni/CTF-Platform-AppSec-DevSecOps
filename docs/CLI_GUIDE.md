@@ -19,6 +19,24 @@ npm run ctf -- <command> [subcommand] [options]
 - **`CTF_LANG`**: interface language; `en` (default) or `pt`. Auto-detects via the system `LANG` if not set.
 - **`NO_COLOR=1`**: disables color in CLI output.
 
+## Exit codes
+
+The CLI is scriptable, so the exit status is part of its public contract. Every
+command follows the same convention:
+
+| Code | Meaning                    | Typical cause                                                                             |
+| ---- | -------------------------- | ----------------------------------------------------------------------------------------- |
+| `0`  | Success                    | The command completed. With `--json`, stdout holds the result document.                    |
+| `1`  | Operation failed at runtime | The command was accepted and attempted, but the underlying service threw — for example `challenge start` on an id that is not in the catalog, or `challenge validate` on a challenge that was never started. |
+| `2`  | Precondition not met       | The command was rejected before doing any work — no active profile, unknown catalog id, evidence file not found, no active workshop session. |
+
+A non-zero exit always prints an actionable message and never a stack trace. With
+`--json`, failures are emitted on stdout as `{"ok": false, "error": "<message>"}`
+so a script can parse the reason without scraping stderr.
+
+Use `--verbose` (or `CTF_DEBUG=1`) to add diagnostic detail; it does not change
+the exit code.
+
 ## Commands
 
 ### State and diagnostics
@@ -26,7 +44,7 @@ npm run ctf -- <command> [subcommand] [options]
 | Command                           | Description                                                              |
 | --------------------------------- | ------------------------------------------------------------------------ |
 | `bootstrap`                       | Creates/updates local state and master matrix cache.                     |
-| `doctor`                          | Health check (Node 18+, folders, matrix integrity, cache vs repo).       |
+| `doctor`                          | Health check (Node 22+, folders, matrix integrity, cache vs repo).       |
 | `health-check` / `health`         | Alias for `doctor`.                                                      |
 | `matrix validate [--file <path>]` | Deterministic validation of the matrix file (Zod + invariants).          |
 
