@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -21,6 +21,12 @@ async function copyDirRecursive(params: { src: string; dst: string }): Promise<v
   }
 }
 
+/** Temp dirs created by the cases below, removed so runs do not accumulate. */
+const createdDirs: string[] = [];
+
+afterAll(async () => {
+  await Promise.allSettled(createdDirs.map((d) => fs.rm(d, { recursive: true, force: true })));
+});
 describe("validation-runtime", () => {
   it("detects vulnerability and accepts remediation on the first challenge", async () => {
     const repoRoot = path.resolve(__dirname, "../../../");
@@ -30,6 +36,7 @@ describe("validation-runtime", () => {
     const starterPath = path.join(challengePackagePath, "starter");
 
     const workspaceRoot = await fs.mkdtemp(path.join(os.tmpdir(), "appsec-ctf-"));
+    createdDirs.push(workspaceRoot);
     const workspacePath = path.join(workspaceRoot, "workspace");
     await copyDirRecursive({ src: starterPath, dst: workspacePath });
 
@@ -58,6 +65,7 @@ describe("validation-runtime", () => {
 
   it("does not approve when plugin returns ok=true with findings", async () => {
     const workspaceRoot = await fs.mkdtemp(path.join(os.tmpdir(), "appsec-ctf-"));
+    createdDirs.push(workspaceRoot);
     const workspacePath = path.join(workspaceRoot, "workspace");
     const challengePackagePath = path.join(workspaceRoot, "challenge");
     await fs.mkdir(workspacePath, { recursive: true });
@@ -85,6 +93,7 @@ describe("validation-runtime", () => {
 
   it("fails explicitly when plugin returns invalid contract", async () => {
     const workspaceRoot = await fs.mkdtemp(path.join(os.tmpdir(), "appsec-ctf-"));
+    createdDirs.push(workspaceRoot);
     const workspacePath = path.join(workspaceRoot, "workspace");
     const challengePackagePath = path.join(workspaceRoot, "challenge");
     await fs.mkdir(workspacePath, { recursive: true });

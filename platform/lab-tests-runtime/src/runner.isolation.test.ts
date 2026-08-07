@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import { describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
 
 import type { ChallengeManifest } from "@appsec/contracts";
 
@@ -34,10 +34,18 @@ function manifest(id: string): ChallengeManifest {
   };
 }
 
+/** Temp dirs created by fixturePackage, removed in afterAll so runs do not accumulate. */
+const createdDirs: string[] = [];
+
+afterAll(async () => {
+  await Promise.allSettled(createdDirs.map((d) => fs.rm(d, { recursive: true, force: true })));
+});
+
 /** Writes a throwaway challenge package whose lab-tests/run.js has the given body. */
 async function fixturePackage(runJs: string): Promise<{ pkgDir: string; workspacePath: string }> {
   const pkgDir = await fs.mkdtemp(path.join(os.tmpdir(), "appsec-ctf-iso-pkg-"));
   const workspacePath = await fs.mkdtemp(path.join(os.tmpdir(), "appsec-ctf-iso-ws-"));
+  createdDirs.push(pkgDir, workspacePath);
   await fs.mkdir(path.join(pkgDir, "lab-tests"), { recursive: true });
   await fs.writeFile(path.join(pkgDir, "lab-tests", "run.js"), runJs, "utf8");
   return { pkgDir, workspacePath };
