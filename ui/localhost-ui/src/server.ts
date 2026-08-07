@@ -2,7 +2,7 @@ import cors from "cors";
 import express from "express";
 import fs from "node:fs";
 import path from "node:path";
-import type { Request, Response } from "express";
+import type { NextFunction, Request, RequestHandler, Response } from "express";
 
 const _pkgPath = path.resolve(__dirname, "../../../package.json");
 const _pkg = JSON.parse(fs.readFileSync(_pkgPath, "utf-8")) as { version: string };
@@ -83,6 +83,39 @@ function requireUiMutationToken(req: Request, res: Response): boolean {
   return false;
 }
 
+/**
+ * Express 4 does not forward a rejected promise from an async handler to the
+ * error middleware; the rejection becomes an unhandled one and the request
+ * hangs until it times out. Wrapping every async route restores the contract.
+ */
+function route(handler: (req: Request, res: Response) => Promise<unknown>): RequestHandler {
+  return (req, res, next) => {
+    handler(req, res).catch(next);
+  };
+}
+
+/**
+ * The loopback bind and the CORS allowlist do not stop DNS rebinding: an
+ * attacker-controlled name that resolves to 127.0.0.1 produces a same-origin
+ * request, which carries no cross-origin Origin header and is therefore
+ * accepted by the origin callback below. Pinning the Host header closes that.
+ */
+function requireLoopbackHost(port: number): RequestHandler {
+  const allowed = new Set([
+    `127.0.0.1:${port}`,
+    `localhost:${port}`,
+    `[::1]:${port}`,
+    "127.0.0.1",
+    "localhost",
+    "[::1]",
+  ]);
+  return (req, res, next) => {
+    const host = req.headers.host;
+    if (!host || allowed.has(host.toLowerCase())) return next();
+    res.status(403).json({ error: "This UI only accepts requests addressed to localhost." });
+  };
+}
+
 async function ensureBootstrapped() {
   try {
     await bootstrapLab();
@@ -97,6 +130,8 @@ async function main() {
 
   const port = Number(process.env.PORT ?? "3000");
   const app = express();
+  app.disable("x-powered-by");
+  app.use(requireLoopbackHost(port));
   // The browser origin must match the effective port (default 3000 or alternate E2E/PORT).
   const allowedOrigins = new Set([`http://127.0.0.1:${port}`, `http://localhost:${port}`]);
   app.use(
@@ -113,7 +148,7 @@ async function main() {
   const publicDir = path.join(__dirname, "public");
   app.use(express.static(publicDir));
 
-  app.get("/api/system/health", async (_req: Request, res: Response) => {
+  app.get("/api/system/health", route(async (_req: Request, res: Response) => {
     const doctor = await runLabDoctor();
     const activeProfile = await getActiveProfile();
     res.json({
@@ -124,9 +159,9 @@ async function main() {
       checks: doctor.checks,
       activeProfile,
     });
-  });
+  }));
 
-  app.get("/api/overview", async (_req: Request, res: Response) => {
+  app.get("/api/overview", route(async (_req: Request, res: Response) => {
     const profile = await getActiveProfile();
     const catalog = await queryCatalogList({});
     const leaderboard = await getLeaderboardSnapshot();
@@ -143,14 +178,14 @@ async function main() {
       payload.dashboard = await buildDashboardAggregateForProfile({ profileId: profile.profileId });
     }
     res.json(payload);
-  });
+  }));
 
-  app.get("/api/catalog/projects", async (_req: Request, res: Response) => {
+  app.get("/api/catalog/projects", route(async (_req: Request, res: Response) => {
     const catalog = await queryCatalogList({});
     res.json({ projects: catalog.projects });
-  });
+  }));
 
-  app.get("/api/catalog/challenges", async (req: Request, res: Response) => {
+  app.get("/api/catalog/challenges", route(async (req: Request, res: Response) => {
     const severity = asString(req.query.severity);
     const difficulty = asString(req.query.difficulty);
     const status = asString(req.query.status);
@@ -168,35 +203,35 @@ async function main() {
     };
     const catalog = await queryCatalogList(filter);
     res.json(catalog);
-  });
+  }));
 
-  app.get("/api/challenges/:challengeId", async (req: Request, res: Response) => {
+  app.get("/api/challenges/:challengeId", route(async (req: Request, res: Response) => {
     const challengeId = resolveSingleParam(req.params.challengeId);
     const detail = await queryChallengeShow(challengeId);
     if (!detail) return res.status(404).json({ error: `Challenge not found: ${challengeId}` });
     return res.json(detail);
-  });
+  }));
 
-  app.get("/api/progress", async (_req: Request, res: Response) => {
+  app.get("/api/progress", route(async (_req: Request, res: Response) => {
     const profile = await requireProfile(res);
     if (!profile) return;
     const progress = await listProgressForProfile({ profileId: profile.profileId });
     res.json({ profile, progress });
-  });
+  }));
 
-  app.get("/api/dashboard", async (_req: Request, res: Response) => {
+  app.get("/api/dashboard", route(async (_req: Request, res: Response) => {
     const profile = await requireProfile(res);
     if (!profile) return;
     const dashboard = await buildDashboardAggregateForProfile({ profileId: profile.profileId });
     res.json({ profile, dashboard });
-  });
+  }));
 
-  app.get("/api/dashboard/cohort", async (_req: Request, res: Response) => {
+  app.get("/api/dashboard/cohort", route(async (_req: Request, res: Response) => {
     const view = await buildDashboardCohortView();
     res.json(view);
-  });
+  }));
 
-  app.get("/api/leaderboard", async (req: Request, res: Response) => {
+  app.get("/api/leaderboard", route(async (req: Request, res: Response) => {
     const { buildLocalLeaderboardView } = await import("@appsec/platform-core");
     const view = await buildLocalLeaderboardView();
     const includeDemo = String(req.query.include_demo ?? "").toLowerCase() === "true";
@@ -204,37 +239,37 @@ async function main() {
       ? view.entries
       : view.entries.filter((e) => !DEMO_PROFILE_IDS.has(e.profileId) && !DEMO_DISPLAY_NAMES.has(e.displayName));
     res.json({ ...view, entries });
-  });
+  }));
 
-  app.get("/api/workshop", async (_req: Request, res: Response) => {
+  app.get("/api/workshop", route(async (_req: Request, res: Response) => {
     const profile = await requireProfile(res);
     if (!profile) return;
     const rows = await listProgressForProfile({ profileId: profile.profileId });
     res.json({ profile, sessions: rows.map(workshopSessionFromProgress) });
-  });
+  }));
 
-  app.get("/api/workshop/status", async (_req: Request, res: Response) => {
+  app.get("/api/workshop/status", route(async (_req: Request, res: Response) => {
     const st = await workshopStatus();
     res.json(st);
-  });
+  }));
 
-  app.post("/api/workshop/export", async (req: Request, res: Response) => {
+  app.post("/api/workshop/export", route(async (req: Request, res: Response) => {
     if (!requireUiMutationToken(req, res)) return;
     const outPath = asString(req.body?.outPath);
     if (!outPath) return res.status(400).json({ error: "body.outPath is required." });
     const ex = await workshopExport({ outPath });
     res.json({ ok: true, exportedAt: ex.exportedAt, outPath });
-  });
+  }));
 
   // Per-project workshop - sequential checkpoints
-  app.get("/api/workshop/project/sessions", async (_req: Request, res: Response) => {
+  app.get("/api/workshop/project/sessions", route(async (_req: Request, res: Response) => {
     const profile = await requireProfile(res);
     if (!profile) return;
     const sessions = await workshopProjectList({ profileId: profile.profileId });
     return res.json({ sessions });
-  });
+  }));
 
-  app.get("/api/workshop/project/:projectId/status", async (req: Request, res: Response) => {
+  app.get("/api/workshop/project/:projectId/status", route(async (req: Request, res: Response) => {
     const profile = await requireProfile(res);
     if (!profile) return;
     const projectId = resolveSingleParam(req.params.projectId);
@@ -252,53 +287,53 @@ async function main() {
       completed,
       progress: { position, total, checkpoints: session.checkpoints },
     });
-  });
+  }));
 
-  app.get("/api/workshop/:challengeId", async (req: Request, res: Response) => {
+  app.get("/api/workshop/:challengeId", route(async (req: Request, res: Response) => {
     const profile = await requireProfile(res);
     if (!profile) return;
     const challengeId = resolveSingleParam(req.params.challengeId);
     const state = await getWorkshopState({ profileId: profile.profileId, challengeId });
     if (!state) return res.status(404).json({ error: "Challenge not started for this profile." });
     return res.json({ state, session: workshopSessionFromProgress(state) });
-  });
+  }));
 
-  app.post("/api/workshop/:challengeId/start", async (req: Request, res: Response) => {
+  app.post("/api/workshop/:challengeId/start", route(async (req: Request, res: Response) => {
     if (!requireUiMutationToken(req, res)) return;
     const profile = await requireProfile(res);
     if (!profile) return;
     const challengeId = resolveSingleParam(req.params.challengeId);
     const { workspacePath } = await startChallenge({ profileId: profile.profileId, challengeId });
     return res.json({ workspacePath });
-  });
+  }));
 
-  app.post("/api/workshop/:challengeId/validate", async (req: Request, res: Response) => {
+  app.post("/api/workshop/:challengeId/validate", route(async (req: Request, res: Response) => {
     if (!requireUiMutationToken(req, res)) return;
     const profile = await requireProfile(res);
     if (!profile) return;
     const challengeId = resolveSingleParam(req.params.challengeId);
     const { report, points } = await validateChallenge({ profileId: profile.profileId, challengeId });
     return res.json({ report, points });
-  });
+  }));
 
-  app.post("/api/submission/validate", async (req: Request, res: Response) => {
+  app.post("/api/submission/validate", route(async (req: Request, res: Response) => {
     if (!requireUiMutationToken(req, res)) return;
     const bundlePath = asString(req.body?.bundlePath);
     if (!bundlePath) return res.status(400).json({ error: "body.bundlePath is required." });
     const out = await validateSubmissionBundle({ bundlePath });
     return res.json(out);
-  });
+  }));
 
-  app.post("/api/submission/score", async (req: Request, res: Response) => {
+  app.post("/api/submission/score", route(async (req: Request, res: Response) => {
     if (!requireUiMutationToken(req, res)) return;
     const bundlePath = asString(req.body?.bundlePath);
     if (!bundlePath) return res.status(400).json({ error: "body.bundlePath is required." });
     const out = await scoreSubmissionBundle({ bundlePath });
     return res.json(out);
-  });
+  }));
 
   // Challenge actions (REST-style under /api/challenges/:id)
-  app.post("/api/challenges/:challengeId/start", async (req: Request, res: Response) => {
+  app.post("/api/challenges/:challengeId/start", route(async (req: Request, res: Response) => {
     if (!requireUiMutationToken(req, res)) return;
     const profile = await requireProfile(res);
     if (!profile) return;
@@ -309,9 +344,9 @@ async function main() {
     } catch (err) {
       return res.status(422).json({ error: err instanceof Error ? err.message : String(err) });
     }
-  });
+  }));
 
-  app.post("/api/challenges/:challengeId/validate", async (req: Request, res: Response) => {
+  app.post("/api/challenges/:challengeId/validate", route(async (req: Request, res: Response) => {
     if (!requireUiMutationToken(req, res)) return;
     const profile = await requireProfile(res);
     if (!profile) return;
@@ -322,9 +357,9 @@ async function main() {
     } catch (err) {
       return res.status(422).json({ error: err instanceof Error ? err.message : String(err) });
     }
-  });
+  }));
 
-  app.post("/api/challenges/:challengeId/submit", async (req: Request, res: Response) => {
+  app.post("/api/challenges/:challengeId/submit", route(async (req: Request, res: Response) => {
     if (!requireUiMutationToken(req, res)) return;
     const profile = await requireProfile(res);
     if (!profile) return;
@@ -337,10 +372,10 @@ async function main() {
     } catch (err) {
       return res.status(422).json({ error: err instanceof Error ? err.message : String(err) });
     }
-  });
+  }));
 
   // Workshop project sequential flow
-  app.post("/api/workshop/project/:projectId/start", async (req: Request, res: Response) => {
+  app.post("/api/workshop/project/:projectId/start", route(async (req: Request, res: Response) => {
     if (!requireUiMutationToken(req, res)) return;
     const profile = await requireProfile(res);
     if (!profile) return;
@@ -351,9 +386,9 @@ async function main() {
     } catch (err) {
       return res.status(422).json({ error: err instanceof Error ? err.message : String(err) });
     }
-  });
+  }));
 
-  app.post("/api/workshop/project/:projectId/next", async (req: Request, res: Response) => {
+  app.post("/api/workshop/project/:projectId/next", route(async (req: Request, res: Response) => {
     if (!requireUiMutationToken(req, res)) return;
     const profile = await requireProfile(res);
     if (!profile) return;
@@ -364,10 +399,10 @@ async function main() {
     } catch (err) {
       return res.status(422).json({ error: err instanceof Error ? err.message : String(err) });
     }
-  });
+  }));
 
   // Profile creation
-  app.post("/api/profiles", async (req: Request, res: Response) => {
+  app.post("/api/profiles", route(async (req: Request, res: Response) => {
     if (!requireUiMutationToken(req, res)) return;
     const displayName = asString(req.body?.displayName);
     if (!displayName) return res.status(400).json({ error: "body.displayName is required." });
@@ -377,7 +412,7 @@ async function main() {
     } catch (err) {
       return res.status(422).json({ error: err instanceof Error ? err.message : String(err) });
     }
-  });
+  }));
 
   app.all("/api/*", (req: Request, res: Response) => {
     res.status(404).json({ error: `API route not found: ${req.method} ${req.path}` });
@@ -385,6 +420,17 @@ async function main() {
 
   app.get("*", (_req: Request, res: Response) => {
     res.sendFile(path.join(publicDir, "index.html"));
+  });
+
+  // Terminal error handler. Without it Express falls back to its default,
+  // which renders the stack trace into the response outside production —
+  // leaking absolute filesystem paths to whatever made the request.
+  app.use((err: unknown, req: Request, res: Response, _next: NextFunction) => {
+    const message = err instanceof Error ? err.message : String(err);
+    // eslint-disable-next-line no-console
+    console.error(`[ui] ${req.method} ${req.path} failed:`, message);
+    if (res.headersSent) return;
+    res.status(500).json({ error: message });
   });
 
   app.listen(port, host, () => {

@@ -89,4 +89,19 @@ test.describe("UI localhost (hash router)", () => {
     const body = (await res.json()) as { error?: string };
     expect(body.error).toMatch(/not found/i);
   });
+
+  test("security: a rebound Host header is rejected", async ({ request }) => {
+    // DNS rebinding produces a request that reaches 127.0.0.1 but carries the
+    // attacker's name in Host and no cross-origin Origin header, so neither the
+    // loopback bind nor the CORS allowlist would stop it.
+    const res = await request.get("/api/system/health", { headers: { Host: "attacker.example.com" } });
+    expect(res.status()).toBe(403);
+    const body = (await res.json()) as { error?: string };
+    expect(body.error).toMatch(/localhost/i);
+  });
+
+  test("security: responses do not advertise the server framework", async ({ request }) => {
+    const res = await request.get("/api/system/health");
+    expect(res.headers()["x-powered-by"]).toBeUndefined();
+  });
 });

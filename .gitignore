@@ -7,6 +7,15 @@ build/
 *.log
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# Local secrets and registry credentials — never version these.
+# The repo has a public origin, so an untracked-but-unignored .env would be
+# swept up by `git add .`.
+.env
+.env.*
+!.env.example
+.npmrc
 
 # Playwright (E2E UI localhost)
 /test-results/
