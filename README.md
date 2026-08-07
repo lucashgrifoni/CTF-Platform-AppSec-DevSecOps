@@ -22,6 +22,7 @@ See [QUICKSTART.md](./QUICKSTART.md).
 | Architecture | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | Roadmap | [docs/ROADMAP.md](docs/ROADMAP.md) |
 | `docs/` index | [docs/README.md](docs/README.md) |
+| Azure DevOps pipeline | [pipelines/README.md](pipelines/README.md) |
 | Contributing | [CONTRIBUTING.md](./CONTRIBUTING.md) |
 | Security | [SECURITY.md](./SECURITY.md) |
 | Code of conduct | [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) |
@@ -44,6 +45,7 @@ scripts/        Local automation and validation
 policies/       Policy packs (IaC, CI/CD, Kubernetes, config)
 local-data/     Optional local state; defaults to ~/.appsec-ctf
 .github/        CI/CD workflows
+pipelines/      Azure DevOps pipeline definitions
 ```
 
 ## Common commands

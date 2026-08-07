@@ -1,3 +1,10 @@
+#
+# Azure DevOps pipeline for the AppSec & DevSecOps CTF Platform.
+#
+# Expected runner: a self-hosted Ubuntu/Linux Azure DevOps agent registered in
+# the "Default" pool. The pipeline intentionally performs quality, test,
+# security-audit, and package artifact checks only; it does not deploy.
+#
 trigger:
   branches:
     include:
@@ -33,6 +40,7 @@ stages:
           - checkout: self
             clean: true
             fetchDepth: 1
+            persistCredentials: false
 
           - script: |
               mkdir -p test-results playwright-report security-results
@@ -92,10 +100,11 @@ stages:
           - script: npm run format:check
             displayName: Prettier format check
 
-          - script: npm run test:e2e
-            displayName: Playwright e2e tests
+          - script: npm run test:e2e -- --reporter=line,html
+            displayName: Playwright e2e tests with HTML report
             env:
               PLAYWRIGHT_BROWSERS_PATH: $(playwrightBrowsersPath)
+              PLAYWRIGHT_HTML_REPORT: playwright-report
               CI: "true"
 
           - script: |
@@ -149,9 +158,10 @@ stages:
           - checkout: self
             clean: true
             fetchDepth: 1
+            persistCredentials: false
 
           - script: |
-              mkdir -p gitpage/dist
+              mkdir -p gitpage/dist security-results-gitpage
               if ! command -v node >/dev/null 2>&1; then
                 echo "Node.js not found on self-hosted agent." >&2
                 echo "Install Node.js $(nodeVersion) on the agent and expose it on PATH." >&2
@@ -189,10 +199,19 @@ stages:
             displayName: Build gitpage for GitHub Pages
 
           - script: |
-              npm audit --audit-level=low --json > ../security-results-gitpage.json || true
+              mkdir -p ../security-results-gitpage
+              npm audit --audit-level=low --json > ../security-results-gitpage/npm-audit-gitpage.json || true
             workingDirectory: gitpage
             displayName: npm audit gitpage (informational)
             continueOnError: true
+
+          - task: PublishPipelineArtifact@1
+            displayName: Publish gitpage security scan artifacts
+            condition: succeededOrFailed()
+            inputs:
+              targetPath: security-results-gitpage
+              artifact: security-results-gitpage
+              publishLocation: pipeline
 
           - task: PublishPipelineArtifact@1
             displayName: Publish gitpage dist artifact
