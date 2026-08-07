@@ -104,4 +104,18 @@ test.describe("UI localhost (hash router)", () => {
     const res = await request.get("/api/system/health");
     expect(res.headers()["x-powered-by"]).toBeUndefined();
   });
+
+  test("security: bundlePath outside the state directory is refused", async ({ request }) => {
+    // Previously this returned the JSON parse error, which embeds the first
+    // characters of the file — a read oracle for anything the process can open.
+    const probes = ["/etc/passwd", "C:\\Windows\\win.ini", "../../../../package.json"];
+    for (const bundlePath of probes) {
+      const res = await request.post("/api/submission/validate", { data: { bundlePath } });
+      expect(res.status(), `probe ${bundlePath}`).toBe(400);
+      const body = (await res.json()) as { error?: string };
+      expect(body.error).toMatch(/state directory/i);
+      // Nothing from the target file may appear in the response.
+      expect(JSON.stringify(body)).not.toMatch(/root:|\[fonts\]|"name":/);
+    }
+  });
 });

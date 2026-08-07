@@ -116,17 +116,37 @@ function requireLoopbackHost(port: number): RequestHandler {
   };
 }
 
-async function ensureBootstrapped() {
+async function ensureBootstrapped(): Promise<string | null> {
   try {
-    await bootstrapLab();
+    const { stateDir } = await bootstrapLab();
+    return stateDir;
   } catch (e: unknown) {
     // eslint-disable-next-line no-console
     console.warn("bootstrapLab failed/partially executed:", e instanceof Error ? e.message : String(e));
+    return null;
   }
 }
 
+/**
+ * Confines a request-supplied filesystem path to the lab state directory.
+ *
+ * The CLI may legitimately read a bundle from anywhere the user points it at —
+ * that is the user's own shell. The HTTP surface may not: without this, POST
+ * /api/submission/validate with any path returned the JSON parse error, and
+ * that error embeds the first characters of the file, turning the endpoint
+ * into a read oracle for anything the process can open. `workshopExport`
+ * already applies the same rule to its write path.
+ */
+function resolveInsideStateDir(stateDir: string | null, candidate: string): string | null {
+  if (!stateDir) return null;
+  const root = path.resolve(stateDir);
+  const resolved = path.resolve(path.isAbsolute(candidate) ? candidate : path.join(root, candidate));
+  if (resolved === root || resolved.startsWith(root + path.sep)) return resolved;
+  return null;
+}
+
 async function main() {
-  await ensureBootstrapped();
+  const stateDir = await ensureBootstrapped();
 
   const port = Number(process.env.PORT ?? "3000");
   const app = express();
@@ -320,7 +340,9 @@ async function main() {
     if (!requireUiMutationToken(req, res)) return;
     const bundlePath = asString(req.body?.bundlePath);
     if (!bundlePath) return res.status(400).json({ error: "body.bundlePath is required." });
-    const out = await validateSubmissionBundle({ bundlePath });
+    const safe = resolveInsideStateDir(stateDir, bundlePath);
+    if (!safe) return res.status(400).json({ error: "bundlePath must point inside the lab state directory." });
+    const out = await validateSubmissionBundle({ bundlePath: safe });
     return res.json(out);
   }));
 
@@ -328,7 +350,9 @@ async function main() {
     if (!requireUiMutationToken(req, res)) return;
     const bundlePath = asString(req.body?.bundlePath);
     if (!bundlePath) return res.status(400).json({ error: "body.bundlePath is required." });
-    const out = await scoreSubmissionBundle({ bundlePath });
+    const safe = resolveInsideStateDir(stateDir, bundlePath);
+    if (!safe) return res.status(400).json({ error: "bundlePath must point inside the lab state directory." });
+    const out = await scoreSubmissionBundle({ bundlePath: safe });
     return res.json(out);
   }));
 
