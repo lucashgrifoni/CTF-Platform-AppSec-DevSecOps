@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import { Command } from "commander";
 
 import {
+  InvalidEvidenceBundleError,
   getActiveProfile,
   queryChallengeShow,
   resetChallengeWorkspace,
@@ -113,23 +114,40 @@ export function registerChallenge(parent: Command) {
         return cliExitFail(this, msg.EVIDENCE_NOT_FOUND(evidencePath));
       }
       if (opts.dryRun) {
-        let preview: Awaited<ReturnType<typeof scoreSubmissionBundle>>;
+        // Route through the real submit path in dry mode. This used to call
+        // scoreSubmissionBundle, which checks only the schema and the bundle's own hash,
+        // so a bundle whose verdict was forged and whose keyless hash was recomputed got
+        // a confident points=79/exit 0 here and was then refused by the real submit. A
+        // simulation that does not run the gate it simulates is worse than none.
+        let preview: Awaited<ReturnType<typeof submitEvidence>>;
         try {
-          preview = await scoreSubmissionBundle({ bundlePath: evidencePath });
+          preview = await submitEvidence({
+            profileId: profile.profileId,
+            challengeId,
+            evidenceBundlePath: evidencePath,
+            dryRun: true,
+          });
         } catch (err) {
-          if (err instanceof Error) return cliExitFail(this, err.message, 1);
+          // A schema-invalid bundle carries per-field detail; keep it, in one document.
+          if (err instanceof InvalidEvidenceBundleError) {
+            w.emitJson({ ok: false, error: msg.BUNDLE_INVALID, errors: err.issues, dryRun: true });
+            for (const e of err.issues) w.line(fmt.fail(`error: ${e}`));
+            return w.fail(msg.BUNDLE_INVALID, 1);
+          }
+          if (err instanceof Error) return w.fail(err.message, 1);
           throw err;
         }
-        if (!preview.ok) {
+        if (!preview.score.ok) {
           // One document, carrying the documented `error` envelope key alongside the
           // per-field detail. Exiting through `w.fail` keeps the writer's single-document
           // guarantee; `cliExitFail` does not share that state.
-          w.emitJson({ ok: false, error: msg.BUNDLE_INVALID, errors: preview.errors });
-          for (const e of preview.errors) w.line(fmt.fail(`error: ${e}`));
+          const errors = preview.score.explanation ?? [];
+          w.emitJson({ ok: false, error: msg.BUNDLE_INVALID, errors, dryRun: true });
+          for (const e of errors) w.line(fmt.fail(`error: ${e}`));
           return w.fail(msg.BUNDLE_INVALID, 1);
         }
-        w.emitJson({ ok: true, dryRun: true, points: preview.score.totalPoints });
-        w.line(`${fmt.warn(msg.DRY_RUN_SCORE(preview.score.totalPoints))}`);
+        w.emitJson({ ok: true, dryRun: true, points: preview.points });
+        w.line(`${fmt.warn(msg.DRY_RUN_SCORE(preview.points))}`);
         w.line(fmt.muted(msg.DRY_RUN_HINT));
         return;
       }

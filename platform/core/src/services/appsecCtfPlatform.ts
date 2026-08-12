@@ -32,7 +32,13 @@ import {
   listProgressForProfile as listProgressForProfileFromService,
   upsertProgress,
 } from "./internal/progressService";
-import { submitEvidence as submitEvidenceOrchestration } from "./internal/submissionOrchestrationService";
+import {
+  InvalidEvidenceBundleError,
+  submitEvidence as submitEvidenceOrchestration,
+} from "./internal/submissionOrchestrationService";
+
+/** Thrown when an evidence bundle does not match the schema; carries per-field issues. */
+export { InvalidEvidenceBundleError };
 import { validateChallenge as validateChallengeOrchestration } from "./internal/validationOrchestrationService";
 import {
   createProfile,
@@ -184,10 +190,12 @@ export async function validateChallenge(params: {
   });
 }
 
+/** `dryRun` runs every submit gate and computes the score without writing anything. */
 export async function submitEvidence(params: {
   profileId: string;
   challengeId: string;
   evidenceBundlePath: string;
+  dryRun?: boolean;
 }): Promise<{ points: number; leaderboard: Leaderboard; score: import("@appsec/contracts").ScoreResult }> {
   const stateDir = getStateDir();
   return submitEvidenceOrchestration({
@@ -195,6 +203,7 @@ export async function submitEvidence(params: {
     profileId: params.profileId,
     challengeId: params.challengeId,
     evidenceBundlePath: params.evidenceBundlePath,
+    dryRun: params.dryRun,
     nowIso,
   });
 }

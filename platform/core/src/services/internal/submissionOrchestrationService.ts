@@ -9,12 +9,50 @@ import { hashJsonDeterministic } from "../../infrastructure/crypto/hash";
 import { getChallengeManifest } from "./catalogService";
 import { getProgress, upsertProgress } from "./progressService";
 
+/**
+ * A bundle that does not match the schema, with the per-field detail preserved.
+ *
+ * This used to be `new Error("Invalid evidence bundle: " + zodError.message)`, and that
+ * message is a multi-line JSON dump of every issue. Under `--json` it was embedded whole
+ * inside the `error` string, which is unreadable for a human and useless to a script.
+ * Keeping the issues as a list lets the CLI print one line per field and still honour the
+ * documented single-document envelope.
+ */
+export class InvalidEvidenceBundleError extends Error {
+  readonly issues: string[];
+
+  constructor(issues: string[]) {
+    super(`Invalid evidence bundle: ${issues.join("; ")}`);
+    this.name = "InvalidEvidenceBundleError";
+    this.issues = issues;
+  }
+
+  static fromZod(error: { issues: Array<{ path: PropertyKey[]; message: string }> }): InvalidEvidenceBundleError {
+    return new InvalidEvidenceBundleError(
+      error.issues.map((i) => `${i.path.map(String).join(".") || "(root)"}: ${i.message}`),
+    );
+  }
+}
+
+/**
+ * Records an evidence bundle, or — with `dryRun` — runs every check and computes the
+ * score without writing anything.
+ *
+ * `--dry-run` is documented as "simulate submission", but it used to route to
+ * `scoreSubmissionBundle`, which checks only the schema and the bundle's self-consistent
+ * hash. A bundle with `finalDecision` flipped to "pass" and the keyless hash recomputed —
+ * precisely the forgery this service is hardened against — was answered with
+ * `points=79, ok=true, exit 0` by the dry run and then rejected by the real submit. The
+ * simulation has to run the same gate it is simulating, or it is worse than useless: it
+ * gives confidence exactly where the platform means to refuse.
+ */
 export async function submitEvidence(params: {
   stateDir: string;
   profileId: string;
   challengeId: string;
   evidenceBundlePath: string;
   nowIso: () => string;
+  dryRun?: boolean;
 }): Promise<{ points: number; leaderboard: Leaderboard; score: import("@appsec/contracts").ScoreResult }> {
   const progress = await getProgress({
     stateDir: params.stateDir,
@@ -26,7 +64,7 @@ export async function submitEvidence(params: {
   const manifest = await getChallengeManifest(params.stateDir, params.challengeId);
   const raw = await fs.readFile(params.evidenceBundlePath, "utf8");
   const parsed = validateEvidenceBundle(JSON.parse(raw));
-  if (!parsed.success) throw new Error(`Invalid evidence bundle: ${parsed.error.message}`);
+  if (!parsed.success) throw InvalidEvidenceBundleError.fromZod(parsed.error);
   const evidence: EvidenceBundleT = parsed.data;
 
   if (evidence.challengeId !== params.challengeId) throw new Error("Evidence bundle challengeId mismatch.");
@@ -58,17 +96,24 @@ export async function submitEvidence(params: {
   const score = calculateScore({ manifest, result: recorded, evidence });
 
   const submissionDir = path.join(params.stateDir, "submissions");
-  await fs.mkdir(submissionDir, { recursive: true });
 
   // Defence in depth behind SubmissionIdSchema: the id names the file, so confirm the
   // resolved path really is inside submissions/ before writing. The schema is the control;
-  // this is what holds if a future edit loosens it.
+  // this is what holds if a future edit loosens it. Checked on a dry run too, so the
+  // simulation reports the same refusal the real submit would.
   const storedPath = path.join(submissionDir, `${evidence.submissionId}.json`);
   const resolvedDir = path.resolve(submissionDir);
   const resolvedTarget = path.resolve(storedPath);
   if (!resolvedTarget.startsWith(resolvedDir + path.sep)) {
     throw new Error(`Refusing to write a submission outside ${resolvedDir}: submissionId "${evidence.submissionId}"`);
   }
+
+  if (params.dryRun) {
+    // Every gate above has passed. Report what a real submit would score, and touch nothing.
+    return { points: score.totalPoints, leaderboard: await loadLeaderboard(params.stateDir), score };
+  }
+
+  await fs.mkdir(submissionDir, { recursive: true });
   await fs.writeFile(storedPath, JSON.stringify(evidence, null, 2), "utf8");
 
   await upsertProgress(params.stateDir, {

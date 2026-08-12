@@ -113,13 +113,16 @@ describe("ctf cli (smoke)", () => {
    */
   describe("--json single document contract", () => {
     it("emits one parseable document when a dry-run bundle is invalid", () => {
-      // Its own state dir with a profile, so the case does not depend on whether the
-      // profile-setup block below has run yet.
+      // Its own state dir, taken far enough that the bundle itself is what fails.
+      // `--dry-run` now runs the real submit gate, and that gate checks preconditions
+      // first, so a challenge that was never started is refused before the bundle is
+      // ever parsed — correct, but not the path under test here.
       const home = fs.mkdtempSync(path.join(os.tmpdir(), "appsec-ctf-json-"));
       const bogus = path.join(home, "bogus-bundle.json");
       fs.writeFileSync(bogus, JSON.stringify({ not: "a valid bundle" }), "utf8");
       expect(runCli(["bootstrap"], { APPSEC_CTF_HOME: home }).status).toBe(0);
       expect(runCli(["profile", "set", "JsonTester"], { APPSEC_CTF_HOME: home }).status).toBe(0);
+      expect(runCli(["challenge", "start", "fix-path-traversal-01"], { APPSEC_CTF_HOME: home }).status).toBe(0);
 
       const r = runCli(
         ["--json", "challenge", "submit", "fix-path-traversal-01", "--evidence", bogus, "--dry-run"],

@@ -125,7 +125,12 @@ describe("published challenges e2e loop", () => {
       else process.env.APPSEC_CTF_HOME = prevHome;
       await fs.rm(tempHome, { recursive: true, force: true }).catch(() => undefined);
     }
-  });
+    // This drives all 120 published challenges through start -> validate -> validate-full
+    // -> score -> submit. Measured at 3.7-4.5s on an idle developer machine, against
+    // vitest's 5s default -- which was never a deliberate budget for this test, just the
+    // default it happened to sit under. It flaked the moment the machine was busy. The
+    // assertions are unchanged; only the clock gets room proportional to the work.
+  }, 60_000);
 
   it("covers invalid submission variations (hash and challengeId mismatch)", async () => {
     const prevHome = process.env.APPSEC_CTF_HOME;
