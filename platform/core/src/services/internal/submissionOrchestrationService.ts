@@ -59,7 +59,16 @@ export async function submitEvidence(params: {
 
   const submissionDir = path.join(params.stateDir, "submissions");
   await fs.mkdir(submissionDir, { recursive: true });
+
+  // Defence in depth behind SubmissionIdSchema: the id names the file, so confirm the
+  // resolved path really is inside submissions/ before writing. The schema is the control;
+  // this is what holds if a future edit loosens it.
   const storedPath = path.join(submissionDir, `${evidence.submissionId}.json`);
+  const resolvedDir = path.resolve(submissionDir);
+  const resolvedTarget = path.resolve(storedPath);
+  if (!resolvedTarget.startsWith(resolvedDir + path.sep)) {
+    throw new Error(`Refusing to write a submission outside ${resolvedDir}: submissionId "${evidence.submissionId}"`);
+  }
   await fs.writeFile(storedPath, JSON.stringify(evidence, null, 2), "utf8");
 
   await upsertProgress(params.stateDir, {
