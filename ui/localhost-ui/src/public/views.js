@@ -207,7 +207,14 @@ ${card("Submission / evidence", `<p class="muted">In the lab, validation operate
 
     async function renderChallenges(params) {
       const q = new URLSearchParams();
-      Object.entries(params).forEach(([k, v]) => q.append(k, v));
+      // `tag` is repeatable (docs/UI_GUIDE.md). Appending the array itself let
+      // URLSearchParams stringify it, so two tags went out as the single value
+      // "appsec,devsecops" — which matches no challenge, and the filter that should have
+      // widened the result set silently emptied it. Append one entry per value.
+      Object.entries(params).forEach(([k, v]) => {
+        if (Array.isArray(v)) v.forEach((item) => q.append(k, item));
+        else if (v !== undefined && v !== null) q.append(k, v);
+      });
       const data = await api(`/api/catalog/challenges?${q.toString()}`);
       const current = { ...params, tags: (Array.isArray(params.tag) ? params.tag : params.tag ? [params.tag] : []).join(", ") };
       const cards = data.challenges
