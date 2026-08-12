@@ -139,6 +139,36 @@ describe("ctf cli (smoke)", () => {
       fs.rmSync(home, { recursive: true, force: true });
     });
 
+    /**
+     * Regression: Commander wrote its own parse errors to stderr and called process.exit
+     * itself, so they never reached the CLI's error handler. Under --json that left
+     * stdout completely empty for the commonest failure class there is — a typo'd flag,
+     * a forgotten required option, an unknown subcommand — while docs/CLI_GUIDE.md
+     * promises a document "so a script can parse the reason without scraping stderr".
+     */
+    it.each([
+      [["--json", "catalog", "list", "--bogus"], "unknown option"],
+      [["--json", "catalog", "show"], "missing required argument"],
+      [["--json", "nosuchcommand"], "unknown command"],
+      [["--json", "submission", "validate"], "missing required option"],
+      [["--json", "completions", "powershell"], "rejected argument value"],
+    ])("emits one parseable document for %j (%s)", (args, _why) => {
+      const r = runCli(args as string[]);
+
+      expect(r.stdout.length, "stdout must not be empty").toBeGreaterThan(0);
+      const parsed = JSON.parse(r.stdout) as { ok: boolean; error?: string };
+      expect(parsed.ok).toBe(false);
+      expect(typeof parsed.error).toBe("string");
+      expect(parsed.error!.length).toBeGreaterThan(0);
+      // Rejected before any work is attempted — docs/CLI_GUIDE.md defines that as 2.
+      expect(r.status).toBe(2);
+    });
+
+    it("does not treat --help as a failure", () => {
+      expect(runCli(["--help"]).status).toBe(0);
+      expect(runCli(["catalog", "--help"]).status).toBe(0);
+    });
+
     it("keeps stdout parseable when the nested test runner writes a report", () => {
       // Pointed at a path with no tests so Vitest exits quickly; the point is only that
       // its human report must not land on stdout next to the result document.

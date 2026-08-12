@@ -19,7 +19,13 @@ export function registerTests(parent: Command) {
       // ok:true up front reported success even when the suite failed.
       // Under --json Vitest's report goes to stderr, so stdout holds only this document.
       const code = await runVitestSuite(extra, { keepStdoutClean: wantsJsonOutput(this) });
-      w.emitJson({ ok: code === 0, exitCode: code, vitestArgs: extra });
+      // Carry the documented `error` key when the run failed, so a script reading
+      // `.error` gets a reason instead of undefined.
+      w.emitJson(
+        code === 0
+          ? { ok: true, exitCode: code, vitestArgs: extra }
+          : { ok: false, error: `Test suite failed (exit ${code}).`, exitCode: code, vitestArgs: extra },
+      );
       process.exit(code);
     });
 }

@@ -16,7 +16,9 @@ export function registerMatrix(parent: Command) {
       const { file } = this.opts<{ file?: string }>();
       const r = await validateMasterMatrixFile({ filePath: file });
       if (!r.ok) {
-        w.emitJson({ ok: false, errors: r.errors });
+        // `error` is the envelope key docs/CLI_GUIDE.md promises on every failure; the
+        // per-item `errors` list is extra detail, not a replacement for it.
+        w.emitJson({ ok: false, error: "Invalid master challenge matrix.", errors: r.errors });
         for (const e of r.errors) w.line(`error: ${e}`);
         process.exit(1);
       }

@@ -2,6 +2,8 @@ import { Command } from "commander";
 
 import { queryCatalogList } from "@appsec/platform-core";
 
+import { createWriter } from "../output";
+
 const SUBCOMMANDS = [
   "bootstrap",
   "catalog",
@@ -244,7 +246,8 @@ Installation examples:
   fish:  ctf completions fish > ~/.config/fish/completions/ctf.fish
 `,
     )
-    .action(async (shell: string) => {
+    .action(async function (this: Command, shell: string) {
+      const w = createWriter(this);
       const normalised = shell.toLowerCase().trim();
       const [challengeIds, projectIds] = await Promise.all([getChallengeIds(), getProjectIds()]);
 
@@ -255,8 +258,9 @@ Installation examples:
       } else if (normalised === "fish") {
         process.stdout.write(generateFishCompletion(challengeIds, projectIds));
       } else {
-        console.error(`Unsupported shell: "${shell}". Accepted values: bash, zsh, fish`);
-        process.exit(1);
+        // Was a bare console.error + process.exit(1), which ignored --json entirely and
+        // used exit 1 for what is a rejected argument.
+        return w.fail(`Unsupported shell: "${shell}". Accepted values: bash, zsh, fish`, 2);
       }
     });
 }
