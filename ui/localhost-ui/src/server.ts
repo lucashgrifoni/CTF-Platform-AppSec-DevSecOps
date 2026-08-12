@@ -281,7 +281,12 @@ async function main() {
       const ex = await workshopExport({ outPath });
       res.json({ ok: true, exportedAt: ex.exportedAt, outPath });
     } catch (e: unknown) {
-      res.status(500).json({ error: e instanceof Error ? e.message : "Workshop export failed." });
+      const message = e instanceof Error ? e.message : "Workshop export failed.";
+      // A path outside the export directory is the caller's mistake, not a server fault.
+      // It answered 500, unlike the sibling bundlePath guards below which answer 400, so
+      // the UI reported an internal error for ordinary bad input.
+      const rejectedPath = /outside allowed area/i.test(message);
+      res.status(rejectedPath ? 400 : 500).json({ error: message });
     }
   }));
 

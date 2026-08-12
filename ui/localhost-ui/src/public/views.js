@@ -308,7 +308,10 @@ ${card("Submission / evidence", `<p class="muted">In the lab, validation operate
         "Export",
         `<p class="muted">Writes a local JSON with the active track, cohort and leaderboard.</p>
      <label class="field-label" for="wsExportPath">Output path (outPath)</label>
-     <input id="wsExportPath" name="wsExportPath" type="text" autocomplete="off" placeholder="C:\\temp\\workshop-export.json" />
+     <!-- The server confines the export to <stateDir>/exports, so a placeholder pointing
+          anywhere else (it used to suggest C:\temp\...) only teaches a path that is refused. -->
+     <input id="wsExportPath" name="wsExportPath" type="text" autocomplete="off" placeholder="workshop-export.json" />
+     <p class="muted">Relative names land in the lab state directory's <span class="mono">exports/</span> folder.</p>
      <div class="inline-actions" style="margin-top:var(--space-3)">
        <button type="button" class="primary" id="wsExportBtn">Export</button>
      </div>
