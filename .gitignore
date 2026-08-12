@@ -85,3 +85,9 @@ docs/GITHUB_RELEASE*TEMPLATE*.md
 # Optional gitpage subsite — deps and build output are local-only
 gitpage/node_modules/
 gitpage/dist/
+
+# Evidence bundles. `ctf submission init --out <relative>` resolves against the current
+# directory, so running it from the repo root drops a participant bundle here. These are
+# local run artifacts and one was committed by accident during a validation campaign.
+/bundle.json
+/*.bundle.json
