@@ -156,15 +156,25 @@ Actions (start, validate, submit) are performed via the CLI.
 
 ## Tab completion (autocompletion)
 
+The generated script completes a command named `ctf`, and this package declares no `bin`,
+so first give yourself one — from the repository root:
+
+```bash
+alias ctf='npm run --silent ctf --'
+```
+
+`--silent` matters: without it `npm run` prints its own two-line banner on stdout, which
+lands inside the `eval` (or inside the redirected fish file) and is not shell syntax.
+
 ```bash
 # bash — add to ~/.bashrc
-eval "$(npm run ctf -- completions bash)"
+eval "$(npm run --silent ctf -- completions bash)"
 
 # zsh — add to ~/.zshrc
-eval "$(npm run ctf -- completions zsh)"
+eval "$(npm run --silent ctf -- completions zsh)"
 
 # fish
-npm run ctf -- completions fish > ~/.config/fish/completions/ctf.fish
+npm run --silent ctf -- completions fish > ~/.config/fish/completions/ctf.fish
 ```
 
 ## Interface language

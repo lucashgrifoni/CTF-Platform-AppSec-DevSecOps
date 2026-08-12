@@ -106,12 +106,20 @@ Minimal flow (assisted bundle → submit): `challenge start` → `challenge vali
 | -------------------- | ------------------------------------------------------------ |
 | `completions [shell]` | Generates an autocompletion script; `shell`: `bash`, `zsh`, `fish`. |
 
+The script completes a command named `ctf`. This package declares no `bin`, so that name
+does not exist until you make it — `alias ctf='npm run --silent ctf --'` from the
+repository root. The forms below assume that alias.
+
+Without an alias, invoke through npm and keep `--silent`: `npm run` otherwise prints a
+two-line banner on stdout that ends up inside the `eval`, producing
+`bash: line 2: ctf: command not found` and two stray files in the working directory.
+
 Installation:
 ```bash
 # bash: add to ~/.bashrc
-eval "$(ctf completions bash)"
+eval "$(ctf completions bash)"          # or: eval "$(npm run --silent ctf -- completions bash)"
 # zsh: add to ~/.zshrc
-eval "$(ctf completions zsh)"
+eval "$(ctf completions zsh)"           # or: eval "$(npm run --silent ctf -- completions zsh)"
 # fish
 ctf completions fish > ~/.config/fish/completions/ctf.fish
 ```

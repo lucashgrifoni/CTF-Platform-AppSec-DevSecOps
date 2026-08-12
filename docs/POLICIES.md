@@ -37,7 +37,8 @@ Each pack has:
 
 ## The `policyPackIds` field in the challenge manifest
 
-Challenges in the IaC, CI/CD, and Kubernetes categories explicitly declare which packs to run via `policyPackIds` in `challenge.json`:
+Challenges in the IaC, CI/CD, and Kubernetes categories declare `policyPackIds` in
+`challenge.json`:
 
 ```json
 {
@@ -46,10 +47,29 @@ Challenges in the IaC, CI/CD, and Kubernetes categories explicitly declare which
 }
 ```
 
-Integrity rules:
+**This field is declarative metadata today; it does not select the pack that runs.**
+Nothing in the platform reads it for selection — `resolvePolicyPackDir`
+(`platform/core/src/services/submissionValidationApplication.ts`) picks the pack by
+location, in this order:
+
+1. an explicit pack directory passed by the caller;
+2. the challenge's own `policy/` directory, when it contains a `pack.json`;
+3. otherwise the default pack, `policies/packs/secure-config-baselines`.
+
+Two consequences follow, and both are the opposite of what this page used to claim:
+
+- Adding a `packId` here does **not** cause that pack to execute. To make a specific pack
+  run for a challenge, give the challenge a `policy/` directory containing its `pack.json`.
+- A challenge **without** `policyPackIds` does **not** skip the policy layer. Step 3 always
+  resolves, because the default pack exists, so the policy phase runs for it too.
+
+Integrity rules that do hold:
 - Each `packId` in `policyPackIds` must exist in `policies/packs/` with a valid `pack.json`.
-- Verified by `npm run validate-catalog` on every `ci:check`.
-- Challenges without `policyPackIds` use only the static validator (`validator.js`).
+- Verified by `npm run validate-catalog` on every `ci:check` (`scripts/validate-catalog.ts`).
+
+Wiring `policyPackIds` into selection would change which rules run for the challenges that
+declare it, so it is a deliberate product decision rather than a documentation fix, and is
+left open here.
 
 ## Run via the CLI
 

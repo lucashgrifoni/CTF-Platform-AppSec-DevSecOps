@@ -7,7 +7,7 @@ import { getChallengePackagePath } from "../../infrastructure/repo/repoPaths";
 import { workspacePath } from "../../infrastructure/state/statePaths";
 import { copyDirRecursive } from "../../infrastructure/fileUtils/copyDir";
 import { getChallengeManifest } from "./catalogService";
-import { listAllProgress, upsertInto, writeProgressRows } from "./progressService";
+import { listAllProgress, upsertInto, withProgressLock, writeProgressRows } from "./progressService";
 
 async function resolveStarter(params: { stateDir: string; profileId: string; challengeId: string }) {
   const manifest = await getChallengeManifest(params.stateDir, params.challengeId);
@@ -52,35 +52,38 @@ export async function startChallenge(params: {
 }): Promise<{ workspacePath: string; created: boolean }> {
   const { manifest, starterDir, resolvedWorkspacePath } = await resolveStarter(params);
 
-  // Read the rows once and write them back once. Fetching the row through getProgress and
-  // then calling upsertProgress read the whole file twice per start, which on the
-  // 120-challenge sweep was enough to push that suite past its timeout.
-  const rows = await listAllProgress(params.stateDir);
-  const existing =
-    rows.find((r) => r.profileId === params.profileId && r.challengeId === manifest.id) ?? null;
+  // Under the progress lock, and using the non-locking primitives inside it so this does
+  // not deadlock against itself. Read the rows once and write them back once: fetching
+  // the row through getProgress and then calling upsertProgress read the whole file twice
+  // per start, which on the 120-challenge sweep pushed that suite past its timeout.
+  return withProgressLock(params.stateDir, async () => {
+    const rows = await listAllProgress(params.stateDir);
+    const existing =
+      rows.find((r) => r.profileId === params.profileId && r.challengeId === manifest.id) ?? null;
 
-  if (existing && (await exists(resolvedWorkspacePath))) {
-    return { workspacePath: resolvedWorkspacePath, created: false };
-  }
+    if (existing && (await exists(resolvedWorkspacePath))) {
+      return { workspacePath: resolvedWorkspacePath, created: false };
+    }
 
-  await fs.mkdir(resolvedWorkspacePath, { recursive: true });
-  await copyDirRecursive({ src: starterDir, dst: resolvedWorkspacePath });
+    await fs.mkdir(resolvedWorkspacePath, { recursive: true });
+    await copyDirRecursive({ src: starterDir, dst: resolvedWorkspacePath });
 
-  const startedAt = params.nowIso();
-  const record = ProgressStateSchema.parse({
-    ...(existing ?? {}),
-    profileId: params.profileId,
-    challengeId: manifest.id,
-    workspacePath: resolvedWorkspacePath,
-    workshopStep: existing?.workshopStep ?? "workspace",
-    attempts: existing?.attempts ?? 0,
-    startedAt: existing?.startedAt ?? startedAt,
-    updatedAt: startedAt,
+    const startedAt = params.nowIso();
+    const record = ProgressStateSchema.parse({
+      ...(existing ?? {}),
+      profileId: params.profileId,
+      challengeId: manifest.id,
+      workspacePath: resolvedWorkspacePath,
+      workshopStep: existing?.workshopStep ?? "workspace",
+      attempts: existing?.attempts ?? 0,
+      startedAt: existing?.startedAt ?? startedAt,
+      updatedAt: startedAt,
+    });
+
+    await writeProgressRows(params.stateDir, upsertInto(rows, record));
+
+    return { workspacePath: resolvedWorkspacePath, created: true };
   });
-
-  await writeProgressRows(params.stateDir, upsertInto(rows, record));
-
-  return { workspacePath: resolvedWorkspacePath, created: true };
 }
 
 /**
@@ -101,29 +104,31 @@ export async function resetChallengeWorkspace(params: {
 }): Promise<{ workspacePath: string }> {
   const { manifest, starterDir, resolvedWorkspacePath } = await resolveStarter(params);
 
-  const rows = await listAllProgress(params.stateDir);
-  const existing =
-    rows.find((r) => r.profileId === params.profileId && r.challengeId === manifest.id) ?? null;
+  return withProgressLock(params.stateDir, async () => {
+    const rows = await listAllProgress(params.stateDir);
+    const existing =
+      rows.find((r) => r.profileId === params.profileId && r.challengeId === manifest.id) ?? null;
 
-  await fs.rm(resolvedWorkspacePath, { recursive: true, force: true }).catch(() => undefined);
-  await fs.mkdir(resolvedWorkspacePath, { recursive: true });
-  await copyDirRecursive({ src: starterDir, dst: resolvedWorkspacePath });
+    await fs.rm(resolvedWorkspacePath, { recursive: true, force: true }).catch(() => undefined);
+    await fs.mkdir(resolvedWorkspacePath, { recursive: true });
+    await copyDirRecursive({ src: starterDir, dst: resolvedWorkspacePath });
 
-  const now = params.nowIso();
-  const kept = params.keepProgress && existing !== null;
+    const now = params.nowIso();
+    const kept = params.keepProgress && existing !== null;
 
-  const record = ProgressStateSchema.parse({
-    ...(kept ? existing : {}),
-    profileId: params.profileId,
-    challengeId: manifest.id,
-    workspacePath: resolvedWorkspacePath,
-    workshopStep: kept ? existing!.workshopStep : "workspace",
-    attempts: kept ? existing!.attempts : 0,
-    startedAt: kept ? existing!.startedAt : now,
-    updatedAt: now,
+    const record = ProgressStateSchema.parse({
+      ...(kept ? existing : {}),
+      profileId: params.profileId,
+      challengeId: manifest.id,
+      workspacePath: resolvedWorkspacePath,
+      workshopStep: kept ? existing!.workshopStep : "workspace",
+      attempts: kept ? existing!.attempts : 0,
+      startedAt: kept ? existing!.startedAt : now,
+      updatedAt: now,
+    });
+
+    await writeProgressRows(params.stateDir, upsertInto(rows, record));
+
+    return { workspacePath: resolvedWorkspacePath };
   });
-
-  await writeProgressRows(params.stateDir, upsertInto(rows, record));
-
-  return { workspacePath: resolvedWorkspacePath };
 }

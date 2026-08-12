@@ -230,6 +230,14 @@ export function registerCompletions(parent: Command) {
     .addHelpText(
       "after",
       `
+The script completes a command named 'ctf'. This package declares no bin, so make the
+name first, from the repository root:
+
+  alias ctf='npm run --silent ctf --'
+
+Keep --silent when going through npm: without it 'npm run' prints a two-line banner on
+stdout, which lands inside the eval and is not shell syntax.
+
 Installation examples:
   bash:  eval "$(ctf completions bash)"
   zsh:   eval "$(ctf completions zsh)"
