@@ -121,9 +121,12 @@ export function registerChallenge(parent: Command) {
           throw err;
         }
         if (!preview.ok) {
-          w.emitJson({ ok: false, errors: preview.errors });
+          // One document, carrying the documented `error` envelope key alongside the
+          // per-field detail. Exiting through `w.fail` keeps the writer's single-document
+          // guarantee; `cliExitFail` does not share that state.
+          w.emitJson({ ok: false, error: msg.BUNDLE_INVALID, errors: preview.errors });
           for (const e of preview.errors) w.line(fmt.fail(`error: ${e}`));
-          return cliExitFail(this, msg.BUNDLE_INVALID, 1);
+          return w.fail(msg.BUNDLE_INVALID, 1);
         }
         w.emitJson({ ok: true, dryRun: true, points: preview.score.totalPoints });
         w.line(`${fmt.warn(msg.DRY_RUN_SCORE(preview.score.totalPoints))}`);

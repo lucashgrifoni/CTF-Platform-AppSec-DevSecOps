@@ -21,7 +21,7 @@ import {
 } from "@appsec/platform-core";
 import type { CatalogListFilter } from "@appsec/platform-core";
 
-import { catalogFilterFromOptions, collectOption } from "../commandUtils";
+import { catalogFilterFromOptionsOrExit, collectOption } from "../commandUtils";
 import { cliExitFail, createWriter } from "../output";
 import { fmt } from "../format.js";
 import { msg } from "../messages/index.js";
@@ -70,7 +70,7 @@ export function registerWorkshop(parent: Command) {
     .action(async function (this: Command) {
       const w = createWriter(this);
       const o = this.opts<WorkshopTrackCreateOptions>();
-      const filter = catalogFilterFromOptions({
+      const filter = catalogFilterFromOptionsOrExit(this, {
         project: o.project,
         severity: o.severity,
         difficulty: o.difficulty,

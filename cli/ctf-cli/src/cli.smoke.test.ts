@@ -103,6 +103,87 @@ describe("ctf cli (smoke)", () => {
   });
 
   /**
+   * docs/CLI_GUIDE.md: with `--json`, stdout carries one document, and a failure is
+   * `{"ok": false, "error": "<message>"}` "so a script can parse the reason".
+   *
+   * Regression: the dry-run error path emitted its own document and then fell through to
+   * the shared exit helper, which emitted a second one. stdout was neither valid JSON nor
+   * valid JSON-lines, so any wrapper piping it into a parser crashed. Only the error path
+   * was affected, so it survived happy-path testing.
+   */
+  describe("--json single document contract", () => {
+    it("emits one parseable document when a dry-run bundle is invalid", () => {
+      // Its own state dir with a profile, so the case does not depend on whether the
+      // profile-setup block below has run yet.
+      const home = fs.mkdtempSync(path.join(os.tmpdir(), "appsec-ctf-json-"));
+      const bogus = path.join(home, "bogus-bundle.json");
+      fs.writeFileSync(bogus, JSON.stringify({ not: "a valid bundle" }), "utf8");
+      expect(runCli(["bootstrap"], { APPSEC_CTF_HOME: home }).status).toBe(0);
+      expect(runCli(["profile", "set", "JsonTester"], { APPSEC_CTF_HOME: home }).status).toBe(0);
+
+      const r = runCli(
+        ["--json", "challenge", "submit", "fix-path-traversal-01", "--evidence", bogus, "--dry-run"],
+        { APPSEC_CTF_HOME: home },
+      );
+
+      expect(r.status).toBe(1);
+      const parsed = JSON.parse(r.stdout) as { ok: boolean; error?: string; errors?: string[] };
+      expect(parsed.ok).toBe(false);
+      // The documented envelope key must be present, not just the per-field detail.
+      expect(typeof parsed.error).toBe("string");
+      expect(Array.isArray(parsed.errors)).toBe(true);
+
+      fs.rmSync(home, { recursive: true, force: true });
+    });
+
+    it("keeps stdout parseable when the nested test runner writes a report", () => {
+      // Pointed at a path with no tests so Vitest exits quickly; the point is only that
+      // its human report must not land on stdout next to the result document.
+      const r = runCli(["--json", "tests", "run", "no/such/path/nothing.test.ts"]);
+
+      const parsed = JSON.parse(r.stdout) as { ok: boolean; exitCode: number };
+      expect(typeof parsed.ok).toBe("boolean");
+      expect(typeof parsed.exitCode).toBe("number");
+    });
+  });
+
+  /**
+   * Regression: the filter parsers returned `undefined` for any unrecognised value, and
+   * `undefined` means "no filter" downstream — so `--severity BOGUS` and `--severity HIGH`
+   * silently returned all 120 challenges with exit 0 where `--severity high` returned 40.
+   * An operator filtering for critical work was handed the whole catalog.
+   */
+  describe("catalog filter validation", () => {
+    function challengeCount(args: string[]): number {
+      const r = runCli(["--json", "catalog", "list", ...args]);
+      expect(r.status).toBe(0);
+      return (JSON.parse(r.stdout) as { challenges: unknown[] }).challenges.length;
+    }
+
+    it("still applies a valid filter", () => {
+      const all = challengeCount([]);
+      const high = challengeCount(["--severity", "high"]);
+      expect(high).toBeGreaterThan(0);
+      expect(high).toBeLessThan(all);
+    });
+
+    it.each([
+      ["--severity", "BOGUS"],
+      ["--severity", "HIGH"],
+      ["--difficulty", "xyz"],
+      ["--status", "bogus"],
+    ])("rejects %s %s with exit 2 instead of widening the query", (flag, value) => {
+      const r = runCli(["catalog", "list", flag, value]);
+
+      expect(r.status).toBe(2);
+      const output = r.stdout + r.stderr;
+      expect(output).toContain(flag);
+      expect(output).toMatch(/expected one of/i);
+      expect(output).not.toMatch(/at Object\./);
+    });
+  });
+
+  /**
    * Locale contract (see docs/CLI_GUIDE.md and README.md): English is the unconditional
    * default and only `CTF_LANG` changes it.
    *

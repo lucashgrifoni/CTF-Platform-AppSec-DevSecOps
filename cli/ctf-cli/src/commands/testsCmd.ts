@@ -3,7 +3,7 @@ import { Command } from "commander";
 import { runVitestSuite } from "@appsec/platform-core";
 
 import { argvAfterSubcommands } from "../commandUtils";
-import { createWriter } from "../output";
+import { createWriter, wantsJsonOutput } from "../output";
 
 export function registerTests(parent: Command) {
   const tests = parent.command("tests").description("Monorepo automation tests (Vitest)");
@@ -17,7 +17,8 @@ export function registerTests(parent: Command) {
       const extra = argvAfterSubcommands(["tests", "run"]);
       // The result document has to follow the run, not precede it: emitting
       // ok:true up front reported success even when the suite failed.
-      const code = await runVitestSuite(extra);
+      // Under --json Vitest's report goes to stderr, so stdout holds only this document.
+      const code = await runVitestSuite(extra, { keepStdoutClean: wantsJsonOutput(this) });
       w.emitJson({ ok: code === 0, exitCode: code, vitestArgs: extra });
       process.exit(code);
     });

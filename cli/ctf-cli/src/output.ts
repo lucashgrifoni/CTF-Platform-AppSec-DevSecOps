@@ -37,14 +37,30 @@ export type CliWriter = {
 export function createWriter(cmd: Command): CliWriter {
   const json = wantsJsonOutput(cmd);
   const verbose = isVerboseMode(cmd);
+
+  /**
+   * docs/CLI_GUIDE.md promises that `--json` puts a single parseable document on stdout,
+   * and cli.smoke.test.ts pins that for the error path. A command that emitted its own
+   * failure document and then fell through to `fail` printed two, leaving stdout that
+   * JSON.parse rejects with "Unexpected non-whitespace character after JSON". Once a
+   * document has gone out, `fail` stays quiet and only sets the exit code — the document
+   * already carried `ok: false`.
+   */
+  let emitted = false;
+
   const fail = (message: string, exitCode = 2): never => {
-    if (json) console.log(JSON.stringify({ ok: false, error: message }));
-    else console.error(message);
+    if (json) {
+      if (!emitted) console.log(JSON.stringify({ ok: false, error: message }));
+    } else {
+      console.error(message);
+    }
     process.exit(exitCode);
   };
   return {
     emitJson(data: unknown) {
-      if (json) console.log(JSON.stringify(data, null, 2));
+      if (!json) return;
+      console.log(JSON.stringify(data, null, 2));
+      emitted = true;
     },
     line(...args: unknown[]) {
       if (!json) console.log(...args);

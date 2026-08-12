@@ -19,19 +19,27 @@ const severityValues = ["low", "medium", "high", "critical"] as const;
 const difficultyValues = ["easy", "medium", "advanced"] as const;
 const statusValues = ["draft", "published", "deprecated"] as const;
 
-function parseSeverity(value?: string): CatalogListFilter["severity"] | undefined {
-  if (!value) return undefined;
-  return (severityValues as readonly string[]).includes(value) ? (value as CatalogListFilter["severity"]) : undefined;
+/** Raised for a filter value outside its allowed set. Carries the flag and the choices. */
+export class InvalidFilterValueError extends Error {
+  constructor(flag: string, value: string, allowed: readonly string[]) {
+    super(`Invalid value for ${flag}: "${value}". Expected one of: ${allowed.join(", ")}.`);
+    this.name = "InvalidFilterValueError";
+  }
 }
 
-function parseDifficulty(value?: string): CatalogListFilter["difficulty"] | undefined {
-  if (!value) return undefined;
-  return (difficultyValues as readonly string[]).includes(value) ? (value as CatalogListFilter["difficulty"]) : undefined;
-}
-
-function parseStatus(value?: string): CatalogListFilter["status"] | undefined {
-  if (!value) return undefined;
-  return (statusValues as readonly string[]).includes(value) ? (value as CatalogListFilter["status"]) : undefined;
+/**
+ * These used to return `undefined` for anything they did not recognise, and `undefined`
+ * means "no filter" downstream. A typo or a case mismatch therefore widened the query
+ * instead of failing it: `--severity BOGUS` and `--severity HIGH` both returned all 120
+ * challenges, exit 0, while `--severity high` returned 40. An operator filtering for
+ * critical work silently received the whole catalog. The same three parsers feed
+ * `lab-tests run` and `workshop tracks create`, so a track could be built from a filter
+ * that was never applied.
+ */
+function parseEnum<T extends string>(flag: string, allowed: readonly T[], value?: string): T | undefined {
+  if (value === undefined) return undefined;
+  if ((allowed as readonly string[]).includes(value)) return value as T;
+  throw new InvalidFilterValueError(flag, value, allowed);
 }
 
 export function catalogFilterFromOptions(opts: {
@@ -45,11 +53,27 @@ export function catalogFilterFromOptions(opts: {
   return {
     projectId: opts.project,
     challengeId: opts.challenge,
-    severity: parseSeverity(opts.severity),
-    difficulty: parseDifficulty(opts.difficulty),
-    status: parseStatus(opts.status),
+    severity: parseEnum("--severity", severityValues, opts.severity),
+    difficulty: parseEnum("--difficulty", difficultyValues, opts.difficulty),
+    status: parseEnum("--status", statusValues, opts.status),
     technicalTagsAny: opts.tag?.length ? opts.tag : undefined,
   };
+}
+
+/**
+ * Same as `catalogFilterFromOptions`, but turns a rejected value into the documented
+ * exit 2 ("command rejected before doing any work") instead of an unhandled throw.
+ */
+export function catalogFilterFromOptionsOrExit(
+  cmd: Command,
+  opts: Parameters<typeof catalogFilterFromOptions>[0],
+): CatalogListFilter {
+  try {
+    return catalogFilterFromOptions(opts);
+  } catch (e: unknown) {
+    if (e instanceof InvalidFilterValueError) return cliExitFail(cmd, e.message, 2);
+    throw e;
+  }
 }
 
 /**
