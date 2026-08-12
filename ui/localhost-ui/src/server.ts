@@ -136,13 +136,28 @@ async function ensureBootstrapped(): Promise<string | null> {
  * that error embeds the first characters of the file, turning the endpoint
  * into a read oracle for anything the process can open. `workshopExport`
  * already applies the same rule to its write path.
+ *
+ * Containment is decided with `path.relative` rather than by comparing the resolved
+ * strings. The string form was correct about traversal but wrong about case: Windows
+ * paths differing only in case — `c:\users\...` for `C:\Users\...`, which is what a user
+ * gets from typing or pasting — resolved to a string that did not `startsWith` the root,
+ * so a legitimate path inside the state directory was answered with 400. `path.relative`
+ * applies the platform's own comparison rules and still refuses both traversal and the
+ * classic sibling-prefix case (`<root>-evil`).
+ *
+ * Not handled: a symlink inside the state directory pointing outside it still resolves as
+ * contained, because this check is lexical. Doing better means realpath on an async path,
+ * which the surrounding routes are not shaped for. On a loopback-only UI where the link
+ * would have to be planted by the same local user this is recorded as residual risk
+ * rather than fixed here.
  */
 function resolveInsideStateDir(stateDir: string | null, candidate: string): string | null {
   if (!stateDir) return null;
   const root = path.resolve(stateDir);
   const resolved = path.resolve(path.isAbsolute(candidate) ? candidate : path.join(root, candidate));
-  if (resolved === root || resolved.startsWith(root + path.sep)) return resolved;
-  return null;
+  const relative = path.relative(root, resolved);
+  const inside = relative === "" || (!relative.startsWith("..") && !path.isAbsolute(relative));
+  return inside ? resolved : null;
 }
 
 async function main() {
