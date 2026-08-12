@@ -4,7 +4,15 @@ import path from "node:path";
 import { checkMasterMatrixIntegrity } from "@appsec/contracts";
 
 import { getMasterMatrixPath, getRepoRootDir } from "../infrastructure/repo/repoPaths";
-import { catalogCachePath, getStateDir } from "../infrastructure/state/statePaths";
+import {
+  catalogCachePath,
+  getStateDir,
+  profilesPath,
+  progressPath,
+  settingsPath,
+  workshopProjectSessionsPath,
+  workshopTracksPath,
+} from "../infrastructure/state/statePaths";
 import { jsonFileStore } from "../infrastructure/state/jsonFileStore";
 
 export type DoctorCheck = { id: string; ok: boolean; detail: string };
@@ -58,6 +66,30 @@ export async function runLabDoctor(): Promise<{ checks: DoctorCheck[]; allOk: bo
     }
   } catch (e: unknown) {
     push("catalog-cache", false, e instanceof Error ? e.message : String(e));
+  }
+
+  /**
+   * Parse every state file the CLI reads.
+   *
+   * `doctor` is the command the docs point users at when something is wrong, but it
+   * used to check only the catalog cache. A corrupt `profiles.json`, `progress.json`
+   * or `settings.json` left doctor reporting a clean bill of health while every real
+   * command died on a JSON parse error — the opposite of what a triage command is for.
+   * A missing file is normal (it is created on demand); an unparseable one is not.
+   */
+  for (const [id, filePath] of [
+    ["state-file:profiles.json", profilesPath(stateDir)],
+    ["state-file:progress.json", progressPath(stateDir)],
+    ["state-file:settings.json", settingsPath(stateDir)],
+    ["state-file:workshop-tracks.json", workshopTracksPath(stateDir)],
+    ["state-file:workshop-project-sessions.json", workshopProjectSessionsPath(stateDir)],
+  ] as const) {
+    try {
+      const parsed = await jsonFileStore.readJsonFile<unknown>(filePath);
+      push(id, true, parsed === null ? "Not created yet (normal)." : `Valid JSON: ${filePath}`);
+    } catch (e: unknown) {
+      push(id, false, e instanceof Error ? e.message : String(e));
+    }
   }
 
   const repo = getRepoRootDir();

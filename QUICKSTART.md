@@ -35,7 +35,10 @@ npm run ctf -- profile set "Your Name"
 npm run ctf -- doctor
 ```
 
-14/14 checks should pass. If there are failures, run `npm run ctf -- bootstrap` again.
+Every check should report `[OK]`; the command exits non-zero if any fails. Each failure
+names the file or directory at fault. For a stale or missing catalog cache, run
+`npm run ctf -- bootstrap` again; for a `state-file:*` failure the message tells you which
+state file is unreadable.
 
 ## Step 5 — Explore the catalog
 

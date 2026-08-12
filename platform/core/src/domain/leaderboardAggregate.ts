@@ -23,10 +23,22 @@ export function buildLeaderboardViewFromSubmissions(params: {
 
   const byParticipant = new Map<string, LeaderboardParticipantAggregate & { _bestByChallenge: Map<string, { points: number; submittedAt: string }> }>();
 
-  let generatedAt = "1970-01-01T00:00:00.000Z";
+  /**
+   * Timestamp the data is current through: the newest submission that feeds the view.
+   *
+   * This used to be seeded with the epoch and returned as-is when there was nothing to
+   * compare against, so a brand-new user running `ctf leaderboard show` straight after
+   * `bootstrap` was shown "1970-01-01T00:00:00.000Z" on their very first command. With
+   * no submissions there is no data to be current through, so the honest answer is the
+   * moment the view was built.
+   */
+  let newestSubmissionAt: string | null = null;
   for (const s of params.submissions) {
-    if (s.bundle.createdAt > generatedAt) generatedAt = s.bundle.createdAt;
+    if (newestSubmissionAt === null || s.bundle.createdAt > newestSubmissionAt) {
+      newestSubmissionAt = s.bundle.createdAt;
+    }
   }
+  const generatedAt = newestSubmissionAt ?? new Date().toISOString();
 
   for (const s of params.submissions) {
     const b = s.bundle;

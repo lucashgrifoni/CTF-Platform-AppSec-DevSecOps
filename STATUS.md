@@ -54,7 +54,7 @@ cd CTF-Platform-AppSec-DevSecOps
 npm install
 npm run ctf -- bootstrap
 npm run ctf -- profile set "Name"
-npm run ctf -- doctor          # 14/14 checks should pass
+npm run ctf -- doctor          # every check should report [OK]
 npm run ctf -- catalog list
 npm run ui                      # http://127.0.0.1:3000
 ```
