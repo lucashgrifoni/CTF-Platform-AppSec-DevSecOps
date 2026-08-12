@@ -16,7 +16,7 @@ npm run ctf -- <command> [subcommand] [options]
 - **`--verbose`** (global flag): enables detailed debugging output. Equivalent to `CTF_DEBUG=1`.
 - **`APPSEC_CTF_HOME`**: local state directory (defaults to `~/.appsec-ctf`).
 - **`CTF_DEBUG=1`**: enables debugging output (equivalent to `--verbose`).
-- **`CTF_LANG`**: interface language; `en` (default) or `pt` (European Portuguese). Auto-detects via the system `LANG` if not set. **Partial coverage:** messages the CLI owns are translated; errors raised by the platform services (for example "Challenge not found" from `challenge start`) are surfaced verbatim and are English-only, because service errors carry a message rather than a code. `challenge show` and `catalog show` reject an unknown id through the CLI's own message and therefore do translate.
+- **`CTF_LANG`**: interface language; `en` (default) or `pt` (European Portuguese). The default is unconditional — the ambient `LANG`/`LC_ALL` is deliberately ignored, so the same command produces the same output on every machine. **Partial coverage:** messages the CLI owns are translated; errors raised by the platform services (for example "Challenge not found" from `challenge start`) are surfaced verbatim and are English-only, because service errors carry a message rather than a code. `challenge show` and `catalog show` reject an unknown id through the CLI's own message and therefore do translate.
 - **`NO_COLOR=1`**: disables color in CLI output.
 
 ## Exit codes

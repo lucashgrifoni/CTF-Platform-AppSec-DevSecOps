@@ -20,10 +20,30 @@ let stateDir: string;
 type CliResult = { status: number | null; stdout: string; stderr: string };
 
 function runCli(args: string[], env: Record<string, string | undefined> = {}): CliResult {
+  /**
+   * Hermetic locale, for the same reason `APPSEC_CTF_HOME` is pinned above: the
+   * assertions below are written in English, so any ambient `LANG`/`LC_ALL`/`CTF_LANG`
+   * inherited from the developer's shell must not be allowed to decide the result.
+   * Tests that care about the locale set it explicitly via `env`.
+   */
+  const base: Record<string, string | undefined> = { ...process.env };
+  delete base.LANG;
+  delete base.LC_ALL;
+  delete base.LANGUAGE;
+  delete base.CTF_LANG;
+
+  const merged: Record<string, string | undefined> = {
+    ...base,
+    APPSEC_CTF_HOME: stateDir,
+    NO_COLOR: "1",
+    ...env,
+  };
+  for (const [k, v] of Object.entries(merged)) if (v === undefined) delete merged[k];
+
   const r = spawnSync(process.execPath, [tsx, main, ...args], {
     cwd: repoRoot,
     encoding: "utf-8",
-    env: { ...process.env, APPSEC_CTF_HOME: stateDir, NO_COLOR: "1", ...env },
+    env: merged as NodeJS.ProcessEnv,
   });
   return { status: r.status, stdout: r.stdout ?? "", stderr: r.stderr ?? "" };
 }
@@ -79,6 +99,51 @@ describe("ctf cli (smoke)", () => {
       expect(output).toMatch(/challenge-that-does-not-exist-xyz-smoke|not found/i);
       expect(output).not.toMatch(/at Object\./);
       expect(output).not.toMatch(/at async /);
+    });
+  });
+
+  /**
+   * Locale contract (see docs/CLI_GUIDE.md and README.md): English is the unconditional
+   * default and only `CTF_LANG` changes it.
+   *
+   * Regression guard: the resolver used to fall back to the system `LANG`, so on a
+   * `LANG=pt_BR.UTF-8` host the CLI answered in Portuguese to a user who never asked for
+   * it, contradicting README/QUICKSTART/STATUS and making this suite's result depend on
+   * the developer's shell rather than on the code.
+   */
+  describe("locale contract", () => {
+    /** Runs a command guaranteed to hit a CLI-owned (translated) message. */
+    function noProfileOutput(env: Record<string, string | undefined>): string {
+      const emptyHome = fs.mkdtempSync(path.join(os.tmpdir(), "appsec-ctf-locale-"));
+      try {
+        const r = runCli(["challenge", "start", "fix-path-traversal-01"], {
+          APPSEC_CTF_HOME: emptyHome,
+          ...env,
+        });
+        expect(r.status).toBe(2);
+        return r.stdout + r.stderr;
+      } finally {
+        fs.rmSync(emptyHome, { recursive: true, force: true });
+      }
+    }
+
+    it("defaults to English when nothing is set", () => {
+      expect(noProfileOutput({})).toMatch(/no active profile/i);
+    });
+
+    it("ignores the ambient system locale", () => {
+      // The exact configuration that used to flip the CLI to Portuguese.
+      const output = noProfileOutput({ LANG: "pt_BR.UTF-8", LC_ALL: "pt_BR.UTF-8" });
+      expect(output).toMatch(/no active profile/i);
+      expect(output).not.toMatch(/nenhum perfil/i);
+    });
+
+    it("still switches to Portuguese on explicit CTF_LANG=pt", () => {
+      expect(noProfileOutput({ CTF_LANG: "pt" })).toMatch(/nenhum perfil ativo/i);
+    });
+
+    it("CTF_LANG wins over a conflicting system locale", () => {
+      expect(noProfileOutput({ CTF_LANG: "pt", LANG: "en_US.UTF-8" })).toMatch(/nenhum perfil ativo/i);
     });
   });
 
