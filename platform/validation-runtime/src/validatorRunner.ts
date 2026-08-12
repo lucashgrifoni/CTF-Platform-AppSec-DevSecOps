@@ -1,10 +1,14 @@
 import path from "node:path";
 import { z } from "zod";
 
+import { runChallengeLabTests } from "@appsec/lab-tests-runtime";
+
 import {
   buildValidationResultFromChallengePhase,
+  emptySkippedPhase,
   SeveritySchema,
   type ChallengeManifest,
+  type PhaseValidationBlock,
   type Severity,
   type ValidationFinding,
   type ValidationResult,
@@ -166,5 +170,65 @@ export async function runChallengeValidator(params: {
     findings,
     evidenceHints: result.evidenceHints ?? [],
     executedAt,
+    executableTest: await runLabTestPhase({ manifest, challengePackagePath, workspacePath }),
   });
+}
+
+/**
+ * Runs the challenge's executable lab test, if it ships one.
+ *
+ * `challenge validate` used to record this phase as "skipped" unconditionally, so the
+ * static validator's opinion was the whole verdict. The static validator is pattern
+ * matching — for fix-path-traversal-01 it looks for `path.resolve` and a `startsWith`
+ * boundary check in the source — and a workspace can satisfy the pattern while still
+ * being traversable. The lab test calls the function and observes what it returns, which
+ * is why the two disagreed and why the behavioural one has to be in the loop.
+ *
+ * 5 of the 120 published challenges ship a lab test (exactly the 5 with code to fix); for
+ * the rest the runtime reports "skipped" without spawning anything, so the cost is
+ * confined to the challenges that need it.
+ */
+async function runLabTestPhase(params: {
+  manifest: ChallengeManifest;
+  challengePackagePath: string;
+  workspacePath: string;
+}): Promise<PhaseValidationBlock> {
+  const executedAt = new Date().toISOString();
+  try {
+    const r = await runChallengeLabTests({
+      manifest: params.manifest,
+      challengePackagePath: params.challengePackagePath,
+      workspacePath: params.workspacePath,
+    });
+    if (r.kind === "skipped") return emptySkippedPhase();
+
+    const findings: ValidationFinding[] = r.result.cases
+      .filter((c) => !c.ok)
+      .map((c) => ({
+        code: c.id,
+        message: c.message ?? `Lab test failed: ${c.title || c.id}`,
+        severity: coerceSeverity(c.severity),
+      }));
+
+    return {
+      phaseStatus: findings.length === 0 ? "passed" : "failed",
+      validatorId: "lab-tests:package",
+      findings,
+      executedAt,
+    };
+  } catch (e: unknown) {
+    // A lab test that cannot run is not evidence that the workspace is fixed.
+    return {
+      phaseStatus: "failed",
+      validatorId: "lab-tests:package",
+      findings: [
+        {
+          code: "lab-tests-execution-failed",
+          message: e instanceof Error ? e.message : "Failed to execute lab-tests runtime.",
+          severity: "high",
+        },
+      ],
+      executedAt,
+    };
+  }
 }

@@ -54,13 +54,89 @@ describe("validation-runtime", () => {
     expect(isValidationSuccess(reportVuln)).toBe(false);
     expect(reportVuln.challengeSpecific.findings.some((f) => f.code === "unsafe-path-join")).toBe(true);
 
-    const fixed = `const path = require("node:path");\n+\n+function resolvePath(baseDir, userPath) {\n+  const resolved = path.resolve(baseDir, userPath);\n+  const canonicalBase = path.resolve(baseDir);\n+\n+  if (!resolved.startsWith(canonicalBase + path.sep) && resolved !== canonicalBase) {\n+    throw new Error("Invalid path: outside of baseDir boundary");\n+  }\n+\n+  return resolved;\n+}\n+\n+module.exports = { resolvePath };\n+`;
+    /**
+     * This fixture used to carry diff-style "+" prefixes on every line ("\n+  const ..."),
+     * so what it wrote was not valid JavaScript and could never have run. The test still
+     * passed, because the only grader was the static validator matching text — it saw
+     * `path.resolve` and `startsWith` and was satisfied. Now that `runChallengeValidator`
+     * also executes the lab test, the fixture has to be real code, which is the point.
+     */
+    const fixed = [
+      'const path = require("node:path");',
+      "",
+      "function resolvePath(baseDir, userPath) {",
+      "  const canonicalBase = path.resolve(baseDir);",
+      "  const resolved = path.resolve(canonicalBase, userPath);",
+      "",
+      "  if (!resolved.startsWith(canonicalBase + path.sep) && resolved !== canonicalBase) {",
+      '    throw new Error("Invalid path: outside of baseDir boundary");',
+      "  }",
+      "",
+      "  return resolved;",
+      "}",
+      "",
+      "module.exports = { resolvePath };",
+      "",
+    ].join("\n");
 
     await fs.writeFile(path.join(workspacePath, "lib", "pathResolver.js"), fixed, "utf8");
 
     const reportFixed = await runChallengeValidator({ workspacePath, manifest, challengePackagePath });
     expect(isValidationSuccess(reportFixed)).toBe(true);
     expect(reportFixed.finalDecision).toBe("pass");
+    // The behavioural grader must have actually run and agreed, not been skipped.
+    expect(reportFixed.executableTest.phaseStatus).toBe("passed");
+  });
+
+  /**
+   * `challenge validate` recorded executableTest as "skipped" unconditionally, so the
+   * static validator's opinion was the whole verdict. Since that validator matches text,
+   * a workspace could satisfy it while remaining exploitable — and `validate` paid points
+   * for it while the platform's own lab test said the opposite.
+   */
+  it("fails a workspace that satisfies the static patterns but is still exploitable", async () => {
+    const repoRoot = path.resolve(__dirname, "../../../");
+    const challengeId = "fix-path-traversal-01";
+    const challengePackagePath = path.join(repoRoot, "projects", "challenges", challengeId);
+
+    const workspaceRoot = await fs.mkdtemp(path.join(os.tmpdir(), "appsec-ctf-"));
+    createdDirs.push(workspaceRoot);
+    const workspacePath = path.join(workspaceRoot, "workspace");
+    await copyDirRecursive({ src: path.join(challengePackagePath, "starter"), dst: workspacePath });
+
+    const manifest: ChallengeManifest = ChallengeManifestInputSchema.parse({
+      id: challengeId,
+      projectId: "web-monolith-security",
+      title: "Fix Path Traversal (Fix-it)",
+      difficulty: "easy",
+      severity: "high",
+      tags: ["appsec"],
+      validator: { entry: "validator.js", validatorId: "static-path-traversal-check" },
+    });
+
+    // Mentions path.resolve and computes a startsWith boundary — then ignores it and
+    // returns the escaped path anyway.
+    const looksFixed = [
+      'const path = require("node:path");',
+      "",
+      "function resolvePath(baseDir, userPath) {",
+      "  const canonicalBase = path.resolve(baseDir);",
+      "  const resolved = path.resolve(canonicalBase, userPath);",
+      "  const inside = resolved.startsWith(canonicalBase + path.sep);",
+      "  return resolved;",
+      "}",
+      "",
+      "module.exports = { resolvePath };",
+      "",
+    ].join("\n");
+    await fs.writeFile(path.join(workspacePath, "lib", "pathResolver.js"), looksFixed, "utf8");
+
+    const report = await runChallengeValidator({ workspacePath, manifest, challengePackagePath });
+
+    expect(report.challengeSpecific.findings).toHaveLength(0);
+    expect(report.executableTest.phaseStatus).toBe("failed");
+    expect(report.finalDecision).toBe("fail");
+    expect(isValidationSuccess(report)).toBe(false);
   });
 
   it("does not approve when plugin returns ok=true with findings", async () => {

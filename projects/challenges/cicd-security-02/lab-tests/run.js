@@ -1,6 +1,10 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
+// Same detection the static validator uses, so the two graders cannot disagree about the
+// same workspace. They previously shared a copy-pasted rule that was wrong in both.
+const { findExcessivePermissions, findSecretLogLeaks } = require("../validator/secretLogDetection");
+
 function runLabTests({ workspacePath }) {
   const findings = [];
   const target = path.join(workspacePath, ".github", "workflows", "ci.yml");
@@ -14,15 +18,19 @@ function runLabTests({ workspacePath }) {
     };
   }
 
-  if (/permissions:\s*write-all/i.test(raw) || /contents:\s*write/i.test(raw)) {
+  if (findExcessivePermissions(raw)) {
     findings.push({ code: "lab-permissions", message: "Excessive permissions still present.", severity: "high" });
   }
-  if (/secrets\./i.test(raw) && /echo/i.test(raw)) {
-    findings.push({ code: "lab-secrets-echo", message: "Secrets are still referenced in logs/echo.", severity: "critical" });
+
+  for (const leak of findSecretLogLeaks(raw)) {
+    findings.push({
+      code: "lab-secrets-echo",
+      message: `Line ${leak.line} still writes a credential to the build log: ${leak.text}`,
+      severity: "critical",
+    });
   }
 
   return { ok: findings.length === 0, findings };
 }
 
 module.exports = { runLabTests };
-

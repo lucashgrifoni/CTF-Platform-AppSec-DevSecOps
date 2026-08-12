@@ -38,7 +38,20 @@ function findingsToFeedback(
   }));
 }
 
-/** Builds a complete result when only the challenge-specific phase runs (current runtime). */
+/**
+ * Builds a complete result from the challenge-specific phase, optionally including the
+ * executable lab-test phase.
+ *
+ * `executableTest` used to be hard-coded to "skipped" here, which meant `ctf challenge
+ * validate` — the step QUICKSTART.md documents before `submit` — recorded a pass without
+ * the behavioural check ever running. On fix-path-traversal-01 that certified a workspace
+ * whose `resolvePath("/srv/data","../../etc/passwd")` still returned `C:\etc\passwd`:
+ * `validate` said pass and paid 70 points while the platform's own lab test said
+ * `1/1 failed` and `validate-full` said `finalDecision=fail`. Two graders disagreeing
+ * about one workspace, with the paying one blind.
+ *
+ * Passing the block in keeps the verdict honest: a failed lab test fails the result.
+ */
 export function buildValidationResultFromChallengePhase(params: {
   challengeId: string;
   aggregateValidatorId: string;
@@ -46,6 +59,7 @@ export function buildValidationResultFromChallengePhase(params: {
   findings: ValidationFinding[];
   evidenceHints?: string[];
   executedAt: string;
+  executableTest?: PhaseValidationBlock;
 }): ValidationResult {
   const challengeBlock: PhaseValidationBlock = {
     phaseStatus: params.ok ? "passed" : "failed",
@@ -54,8 +68,11 @@ export function buildValidationResultFromChallengePhase(params: {
     executedAt: params.executedAt,
   };
 
+  const executableTest = params.executableTest ?? emptySkippedPhase();
+
   const feedback = [
     ...findingsToFeedback(params.findings, "challenge_specific"),
+    ...findingsToFeedback(executableTest.findings ?? [], "executable_test"),
     ...(params.evidenceHints ?? []).map((hint, i) => ({
       code: `hint-${i}`,
       message: hint,
@@ -64,14 +81,17 @@ export function buildValidationResultFromChallengePhase(params: {
     })),
   ];
 
+  // A skipped lab test cannot fail the result; a failed one must.
+  const passed = params.ok && executableTest.phaseStatus !== "failed";
+
   return {
     contractVersion: CONTRACT_SCHEMA_VERSION,
     challengeId: params.challengeId,
-    finalDecision: params.ok ? "pass" : "fail",
+    finalDecision: passed ? "pass" : "fail",
     structural: emptySkippedPhase(),
     challengeSpecific: challengeBlock,
     policy: emptySkippedPhase(),
-    executableTest: emptySkippedPhase(),
+    executableTest,
     feedback,
     aggregateValidatorId: params.aggregateValidatorId,
     executedAt: params.executedAt,
