@@ -13,6 +13,8 @@ export const PT = {
 
   // Challenge lifecycle
   WORKSPACE_READY: (path: string) => `Área de trabalho pronta: ${path}`,
+  WORKSPACE_KEPT: (id: string) =>
+    `  → Já iniciado: os seus ficheiros e o progresso foram preservados. Para recomeçar do zero: ctf challenge reset ${id}`,
   NEXT_EDIT: (path: string) => `  → Edite os ficheiros em: ${path}`,
   NEXT_VALIDATE: (id: string) => `  → Depois valide: ctf challenge validate ${id}`,
   CHALLENGE_NOT_FOUND: (id: string) => `Desafio não encontrado: ${id}`,

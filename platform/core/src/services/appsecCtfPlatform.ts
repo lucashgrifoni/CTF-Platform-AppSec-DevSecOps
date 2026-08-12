@@ -22,7 +22,10 @@ import {
 import { jsonFileStore } from "../infrastructure/state/jsonFileStore";
 import { ensureOfficialCatalogScaffold } from "./officialCatalogScaffold";
 import { getCatalogMatrixView, getChallengeManifest, readMasterCatalogMatrix } from "./internal/catalogService";
-import { startChallenge as startChallengeLifecycle } from "./internal/challengeLifecycleService";
+import {
+  resetChallengeWorkspace as resetChallengeWorkspaceLifecycle,
+  startChallenge as startChallengeLifecycle,
+} from "./internal/challengeLifecycleService";
 import {
   getProgress,
   listAllProgress as listAllProgressFromService,
@@ -134,12 +137,36 @@ export async function getActiveProfile(params?: { stateDir?: string }): Promise<
   return profiles.find((p) => p.profileId === profileId) ?? null;
 }
 
-export async function startChallenge(params: { profileId: string; challengeId: string }): Promise<{ workspacePath: string }> {
+/**
+ * Opens the workspace, creating it from the starter on first use. Idempotent: an
+ * existing workspace and its progress are preserved. Use `resetChallengeWorkspace` to
+ * discard modifications.
+ */
+export async function startChallenge(params: {
+  profileId: string;
+  challengeId: string;
+}): Promise<{ workspacePath: string; created: boolean }> {
   const stateDir = getStateDir();
   return startChallengeLifecycle({
     stateDir,
     profileId: params.profileId,
     challengeId: params.challengeId,
+    nowIso,
+  });
+}
+
+/** Discards the workspace and rebuilds it from the starter. Honours `keepProgress`. */
+export async function resetChallengeWorkspace(params: {
+  profileId: string;
+  challengeId: string;
+  keepProgress?: boolean;
+}): Promise<{ workspacePath: string }> {
+  const stateDir = getStateDir();
+  return resetChallengeWorkspaceLifecycle({
+    stateDir,
+    profileId: params.profileId,
+    challengeId: params.challengeId,
+    keepProgress: params.keepProgress ?? false,
     nowIso,
   });
 }

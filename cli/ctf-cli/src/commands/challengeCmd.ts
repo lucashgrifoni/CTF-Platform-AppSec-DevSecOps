@@ -4,7 +4,7 @@ import { Command } from "commander";
 import {
   getActiveProfile,
   queryChallengeShow,
-  resetChallengeProgress,
+  resetChallengeWorkspace,
   scoreSubmissionBundle,
   startChallenge,
   submitEvidence,
@@ -57,11 +57,14 @@ export function registerChallenge(parent: Command) {
         if (err instanceof Error) return cliExitFail(this, err.message, 1);
         throw err;
       }
-      w.emitJson({ ok: true, workspacePath: res.workspacePath });
+      w.emitJson({ ok: true, workspacePath: res.workspacePath, created: res.created });
       w.line(`${fmt.success(msg.WORKSPACE_READY(res.workspacePath))}`);
+      // Starting an already-started challenge keeps the participant's edits. Say so,
+      // rather than leaving them to wonder whether their work survived.
+      if (!res.created) w.line(fmt.muted(msg.WORKSPACE_KEPT(challengeId)));
       w.line(fmt.muted(msg.NEXT_EDIT(res.workspacePath)));
       w.line(fmt.muted(msg.NEXT_VALIDATE(challengeId)));
-      w.debug(`workspacePath=${res.workspacePath}`);
+      w.debug(`workspacePath=${res.workspacePath} created=${res.created}`);
     });
 
   ch.command("validate")
@@ -162,12 +165,9 @@ export function registerChallenge(parent: Command) {
       if (!profile) return cliExitFail(this, msg.NO_ACTIVE_PROFILE);
       const keepProgress = this.opts<{ keepProgress?: boolean }>().keepProgress ?? false;
       w.debug(`profileId=${profile.profileId} challengeId=${challengeId} keepProgress=${keepProgress}`);
-      let res: Awaited<ReturnType<typeof startChallenge>>;
+      let res: Awaited<ReturnType<typeof resetChallengeWorkspace>>;
       try {
-        res = await startChallenge({ profileId: profile.profileId, challengeId });
-        if (!keepProgress) {
-          await resetChallengeProgress({ profileId: profile.profileId, challengeId });
-        }
+        res = await resetChallengeWorkspace({ profileId: profile.profileId, challengeId, keepProgress });
       } catch (err) {
         if (err instanceof Error) return cliExitFail(this, err.message, 1);
         throw err;
