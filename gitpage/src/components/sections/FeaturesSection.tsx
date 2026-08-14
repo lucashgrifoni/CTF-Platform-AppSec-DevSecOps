@@ -38,7 +38,7 @@ export function FeaturesSection() {
                   className="pointer-events-none absolute inset-0 opacity-0 transition group-hover:opacity-100"
                   style={{
                     background:
-                      'radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(8,185,139,0.12), transparent 45%)',
+                      'radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgb(var(--color-accent-solid-rgb) / 0.12), transparent 45%)',
                   }}
                 />
                 <div className="mb-4 inline-flex rounded-xl border border-accent/30 bg-accent/10 p-3 text-accent shadow-glow-sm transition group-hover:scale-105 group-hover:rotate-3">

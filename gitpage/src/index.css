@@ -1,3 +1,9 @@
+/*
+ * Design tokens first, then Tailwind. The token sheet only declares custom
+ * properties, so it adds no specificity and nothing here has to fight it.
+ */
+@import './generated/tokens.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -6,12 +12,38 @@
   html {
     scroll-behavior: smooth;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
     @apply bg-deep text-mist antialiased;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
+
   ::selection {
     @apply bg-accent/30 text-mist;
+  }
+
+  /*
+   * A single focus style for the whole site, using the three-layer ring token.
+   * Applied via :focus-visible so pointer users never see it, and never removed
+   * without a replacement.
+   */
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring-shadow);
+    border-radius: var(--radius-sm);
+  }
+
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline: 3px solid Highlight;
+      outline-offset: 2px;
+    }
   }
 }
 
@@ -19,15 +51,22 @@
   .text-balance {
     text-wrap: balance;
   }
+
   .glass-panel {
     @apply border border-white/10 bg-white/[0.04] backdrop-blur-xl;
   }
+
   .skip-link {
     @apply sr-only;
   }
+
   .skip-link:focus {
-    @apply fixed left-4 top-4 z-[100] m-0 block h-auto w-auto overflow-visible whitespace-normal rounded-lg bg-accent px-4 py-2 font-mono text-sm font-semibold text-deep shadow-lg outline-none ring-2 ring-white/40;
+    @apply fixed left-4 top-4 z-[100] m-0 block h-auto w-auto overflow-visible whitespace-normal rounded-lg bg-accent px-4 py-2 font-mono text-sm font-semibold shadow-lg outline-none;
     clip: auto;
     clip-path: none;
+    /* Measured pair: ink on amber is 7.93:1, so the skip link stays legible
+       against the accent fill rather than inheriting the page's light text. */
+    color: var(--color-accent-on-solid);
+    box-shadow: var(--focus-ring-shadow);
   }
 }
