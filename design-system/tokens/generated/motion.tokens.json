@@ -1,0 +1,36 @@
+{
+  "duration": {
+    "$type": "duration",
+    "$description": "Every duration here has a prefers-reduced-motion fallback of 1ms emitted by the CSS builder. Easing curves follow the Material 3 emphasis guidance: decelerate on entry, accelerate on exit.",
+    "instant": {
+      "$value": "0ms"
+    },
+    "fast": {
+      "$value": "120ms"
+    },
+    "normal": {
+      "$value": "200ms"
+    },
+    "slow": {
+      "$value": "320ms"
+    },
+    "deliberate": {
+      "$value": "480ms"
+    }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "standard": {
+      "$value": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    "decelerate": {
+      "$value": "cubic-bezier(0, 0, 0, 1)"
+    },
+    "accelerate": {
+      "$value": "cubic-bezier(0.3, 0, 1, 1)"
+    },
+    "emphasized": {
+      "$value": "cubic-bezier(0.2, 0, 0, 1)"
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "space": {
+    "0": {
+      "$value": "0px"
+    },
+    "1": {
+      "$value": "4px"
+    },
+    "2": {
+      "$value": "8px"
+    },
+    "3": {
+      "$value": "12px"
+    },
+    "4": {
+      "$value": "16px"
+    },
+    "5": {
+      "$value": "20px"
+    },
+    "6": {
+      "$value": "24px"
+    },
+    "7": {
+      "$value": "28px"
+    },
+    "8": {
+      "$value": "32px"
+    },
+    "10": {
+      "$value": "40px"
+    },
+    "12": {
+      "$value": "48px"
+    },
+    "16": {
+      "$value": "64px"
+    },
+    "20": {
+      "$value": "80px"
+    },
+    "24": {
+      "$value": "96px"
+    },
+    "$type": "dimension",
+    "$description": "4px base grid.",
+    "px": {
+      "$value": "1px"
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "none": {
+      "$value": "0px"
+    },
+    "sm": {
+      "$value": "6px"
+    },
+    "md": {
+      "$value": "10px"
+    },
+    "lg": {
+      "$value": "14px"
+    },
+    "xl": {
+      "$value": "20px"
+    },
+    "full": {
+      "$value": "9999px"
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "$description": "control.* are minimum interactive heights. WCAG 2.2 SC 2.5.8 requires 24x24 CSS px; SC 2.5.5 (AAA) asks for 44x44. This system targets 44 for primary controls and never ships below 24.",
+    "control-sm": {
+      "$value": "32px"
+    },
+    "control-md": {
+      "$value": "40px"
+    },
+    "control-lg": {
+      "$value": "44px"
+    },
+    "touch-min": {
+      "$value": "24px"
+    },
+    "touch-comfortable": {
+      "$value": "44px"
+    },
+    "focusRing-width": {
+      "$value": "2px"
+    },
+    "focusRing-offset": {
+      "$value": "2px"
+    },
+    "border-hairline": {
+      "$value": "1px"
+    }
+  }
+}
