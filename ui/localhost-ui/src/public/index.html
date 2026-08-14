@@ -3,16 +3,56 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
-    <title>AppSec & DevSecOps CTF Platform - Local UI</title>
+    <meta name="color-scheme" content="light dark" />
+    <title>AppSec &amp; DevSecOps CTF Platform - Local UI</title>
+    <!--
+      Theme applied before first paint.
+
+      This runs inline and synchronously on purpose: reading the stored
+      preference from an external script would let the default light theme paint
+      first, producing a white flash for dark-theme users on every navigation.
+    -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('ctf-theme');
+          if (stored === 'light' || stored === 'dark') {
+            document.documentElement.setAttribute('data-theme', stored);
+          }
+          var density = localStorage.getItem('ctf-density');
+          if (density === 'compact' || density === 'spacious') {
+            document.documentElement.setAttribute('data-density', density);
+          }
+        } catch (e) {
+          /* localStorage unavailable (private mode, file://) - fall back to the
+             OS preference, which the stylesheet already handles. */
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="./tokens.css" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <a class="skip-link" href="#app">Skip to content</a>
     <header class="topbar">
       <div class="topbar__inner">
-        <h1>AppSec & DevSecOps CTF Platform</h1>
-        <p class="topbar__sub">Operational dashboard on <code>127.0.0.1</code> · local lab only</p>
+        <div class="topbar__row">
+          <div class="topbar__titles">
+            <h1>AppSec &amp; DevSecOps CTF Platform</h1>
+            <p class="topbar__sub">
+              Operational dashboard on <code>127.0.0.1</code> · local lab only
+            </p>
+          </div>
+          <!--
+            Label and aria-label are written by theme.js so they always describe
+            the action ("Switch to dark theme"), never the current state - a
+            button labelled with its state is the classic screen-reader trap.
+          -->
+          <button type="button" id="themeToggle" class="theme-toggle">
+            <span class="theme-toggle__icon" aria-hidden="true"></span>
+            <span class="theme-toggle__label">Theme</span>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -23,6 +63,7 @@
       <div class="loading-state" role="status" aria-live="polite">Loading content…</div>
     </template>
 
+    <script src="./theme.js"></script>
     <script src="./apiClient.js"></script>
     <script src="./router.js"></script>
     <script src="./formWiring.js"></script>
