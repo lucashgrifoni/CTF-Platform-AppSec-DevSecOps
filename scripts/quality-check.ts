@@ -14,15 +14,6 @@ const docsDir = path.join(repoRoot, "docs");
 const officialDistributionDoc = path.join(docsDir, "OFFICIAL_CATALOG_DISTRIBUTION.md");
 const challengePackagesRoot = path.join(repoRoot, "projects", "challenges");
 
-// Temporary compatibility: existing challenges in legacy format.
-const legacyLabTestsAllowList = new Set([
-  "fix-path-traversal-01",
-  "api-security-01",
-  "cicd-security-02",
-  "iac-security-02",
-  "k8s-container-01",
-]);
-
 function readJson(p: string): unknown {
   return JSON.parse(fs.readFileSync(p, "utf8"));
 }
@@ -269,19 +260,18 @@ function checkDocsConsistency(matrix: MasterChallengeMatrix | null, issues: Chec
   }
 }
 
-function checkLabTestsContractForNewChallenges(issues: CheckIssue[]): void {
+function checkLabTestsContract(issues: CheckIssue[]): void {
   const files = listFilesRecursive(challengePackagesRoot).filter((f) => f.endsWith(path.join("lab-tests", "run.js")));
   for (const filePath of files) {
     const rel = path.relative(repoRoot, filePath).split(path.sep).join("/");
     const challengeId = path.basename(path.dirname(path.dirname(filePath)));
-    if (legacyLabTestsAllowList.has(challengeId)) continue;
 
     const raw = fs.readFileSync(filePath, "utf8");
     const appearsNewContract = raw.includes("contractVersion") && raw.includes("cases") && raw.includes("summary");
     if (!appearsNewContract) {
       issues.push({
         code: "lab-tests-legacy-not-allowed",
-        message: `Challenge ${challengeId} uses legacy lab-tests. New challenges must return LabTestRunResult (${rel}).`,
+        message: `Challenge ${challengeId} must return LabTestRunResult (${rel}).`,
       });
     }
   }
@@ -299,7 +289,7 @@ async function main(): Promise<void> {
     }
   }
   checkDocsConsistency(matrix, issues);
-  checkLabTestsContractForNewChallenges(issues);
+  checkLabTestsContract(issues);
 
   if (issues.length > 0) {
     console.error(`[quality-check] Failed: ${issues.length} issue(s) found.`);

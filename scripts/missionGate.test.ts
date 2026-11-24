@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { ChallengeManifestSchema } from "@appsec/contracts";
-import { checkMissionPackage, checkMissionStarter, missionsPendingTemplate } from "./missionGate";
+import { checkMissionPackage, checkMissionStarter } from "./missionGate";
 
 describe("mission package quality gate", () => {
   let pkg: string;
@@ -76,14 +76,13 @@ describe("mission package quality gate", () => {
     },
   );
 
-  it("retains starter checks for exactly the five pending missions", async () => {
-    expect([...missionsPendingTemplate].sort()).toEqual([
-      "api-security-01", "cicd-security-02", "fix-path-traversal-01", "iac-security-02", "k8s-container-01",
-    ]);
-    fs.rmSync(path.join(pkg, "hints"), { recursive: true });
+  it.each([
+    "api-security-01", "cicd-security-02", "fix-path-traversal-01", "iac-security-02", "k8s-container-01",
+  ])("checks both the starter and the template for %s", async id => {
+    fs.unlinkSync(path.join(pkg, "hints", "1.md"));
     fs.cpSync(path.join(pkg, "solution", "fixed"), path.join(pkg, "starter"), { recursive: true });
-    const result = await checkMissionPackage({ ...manifest(), id: "api-security-01" }, pkg);
-    expect(result.map(issue => issue.code)).toEqual(["mission-passes-untouched"]);
+    const result = await checkMissionPackage({ ...manifest(), id }, pkg);
+    expect(result.map(issue => issue.code)).toEqual(["mission-passes-untouched", "mission-hint-missing"]);
   });
 });
 

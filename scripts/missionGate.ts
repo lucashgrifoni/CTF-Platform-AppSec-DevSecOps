@@ -5,11 +5,6 @@ import { isValidationSuccess, type ChallengeManifest } from "@appsec/contracts";
 import { runChallengeValidator } from "@appsec/validation-runtime";
 import { runChallengeLabTests } from "@appsec/lab-tests-runtime";
 
-// The next step migrates these five packages and removes this exemption.
-export const missionsPendingTemplate: ReadonlySet<string> = new Set([
-  "fix-path-traversal-01", "api-security-01", "cicd-security-02", "iac-security-02", "k8s-container-01",
-]);
-
 // The runtime also returns a failing decision when the validator itself is broken.
 const runtimeErrors = new Set([
   "validator-path-traversal", "validator-load-failed", "validator-missing-entrypoint",
@@ -57,7 +52,7 @@ function readMarkdown(file: string): string {
 
 export async function checkMissionPackage(manifest: ChallengeManifest, challengePackagePath: string) {
   const issues = await checkMissionStarter(manifest, challengePackagePath);
-  if (manifest.format !== "mission" || missionsPendingTemplate.has(manifest.id)) return issues;
+  if (manifest.format !== "mission") return issues;
 
   function report(code: string, detail: string) {
     issues.push({ code, message: `${manifest.id}: ${detail}` });
