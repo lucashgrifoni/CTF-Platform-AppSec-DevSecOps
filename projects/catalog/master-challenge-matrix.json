@@ -60,7 +60,8 @@
         "identity-session-09",
         "identity-session-10",
         "identity-session-11",
-        "identity-session-12"
+        "identity-session-12",
+        "identity-session-13"
       ]
     },
     {
@@ -1123,6 +1124,34 @@
         "entry": "validator.js"
       },
       "labTargetProjectId": "sso-role-claim-default-admin-lab-v1"
+    },
+    {
+      "id": "identity-session-13",
+      "format": "mission",
+      "hunt": {
+        "harness": "hunt/harness.js",
+        "referenceInput": "solution/reference-input.txt"
+      },
+      "projectId": "identity-and-session-basics",
+      "title": "Predictable password reset token (Hunt + Fix)",
+      "category": "iam",
+      "difficulty": "easy",
+      "severity": "critical",
+      "status": "published",
+      "technicalTags": [
+        "identity",
+        "appsec",
+        "secure-coding"
+      ],
+      "learningObjectives": [
+        "Explain why a hash of public values is not a secret token",
+        "Issue reset tokens from a secure random source, store only their digest, and make them expire and work once"
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "identity-reset-token-random"
+      }
     },
     {
       "id": "business-logic-01",
