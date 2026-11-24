@@ -207,7 +207,8 @@
         "ai-security-10",
         "ai-security-11",
         "ai-security-12",
-        "ai-security-13"
+        "ai-security-13",
+        "ai-security-14"
       ]
     }
   ],
@@ -3543,6 +3544,30 @@
       "validator": {
         "entry": "validator.js",
         "validatorId": "ai-agent-tool-scope"
+      }
+    },
+    {
+      "id": "ai-security-14",
+      "projectId": "ai-assisted-security-review-and-remediation",
+      "title": "Agent tool with more power than the task needs",
+      "format": "mission",
+      "category": "privacy",
+      "difficulty": "medium",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "ai-governance",
+        "secure-coding",
+        "observability"
+      ],
+      "learningObjectives": [
+        "Limit an assistant's available tools to listing and reading approved logs.",
+        "Resolve exact log names in an in-memory allowlist and explain refusals."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "log-tool-scope"
       }
     }
   ]
