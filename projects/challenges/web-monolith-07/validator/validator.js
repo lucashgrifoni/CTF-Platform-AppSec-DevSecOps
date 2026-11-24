@@ -1,18 +1,34 @@
-const fs = require("node:fs/promises");
 const path = require("node:path");
-async function safeRead(filePath) { try { return await fs.readFile(filePath, "utf8"); } catch { return ""; } }
-module.exports.validate = async function validate(workspacePath) {
-  const readme = (await safeRead(path.join(workspacePath || "",  "README.md"))).toLowerCase();
+const { isDeepStrictEqual } = require("node:util");
+
+const EXPECTED_SHAPE = /^\s*SELECT\s+id\s*,\s*display_name\s+FROM\s+users\s+WHERE\s+id\s*=\s*\?\s*;?\s*$/i;
+
+exports.validate = function validate(workspacePath) {
+  let buildUserLookup;
+  try {
+    ({ buildUserLookup } = require(path.join(workspacePath, "lookup.cjs")));
+  } catch {
+    return {
+      ok: false,
+      findings: [{ code: "invalid-artifact", severity: "medium", message: "Restore a loadable lookup.cjs that exports buildUserLookup." }],
+    };
+  }
+
   const findings = [];
-  if (!readme.includes("sql")) findings.push({ code: "missing-keyword-sql", message: "Starter must mention 'sql' in the challenge context.", severity: "medium" });
-  if (!readme.includes("injection")) findings.push({ code: "missing-keyword-injection", message: "Starter must mention 'injection' in the challenge context.", severity: "medium" });
-  if (!readme.includes("parameteriz")) findings.push({ code: "missing-keyword-parameteriz", message: "Starter must mention 'parameteriz' in the challenge context.", severity: "medium" });
-  if (!readme.includes("least")) findings.push({ code: "missing-keyword-least", message: "Starter must mention 'least' in the challenge context.", severity: "medium" });
-  if (!readme.includes("privilege")) findings.push({ code: "missing-keyword-privilege", message: "Starter must mention 'privilege' in the challenge context.", severity: "medium" });
-  return {
-    ok: findings.length === 0,
-    findings,
-    evidenceHints: findings.length ? ["Update the starter README with the challenge context and mitigation."] : [],
-    details: { challengeId: "web-monolith-07", check: "starter-readme-keywords" },
-  };
+  try {
+    const first = buildUserLookup("u-1");
+    const second = buildUserLookup("u-2'x");
+    if (!first || !second || first.sql !== second.sql || second.sql.includes("u-2'x")) {
+      findings.push({ code: "id-in-sql-text", severity: "medium", message: "The SQL text still changes with the requested ID." });
+    }
+    if (!isDeepStrictEqual(second?.params, ["u-2'x"])) {
+      findings.push({ code: "id-not-bound", severity: "medium", message: "The requested ID must reach the data layer unchanged as a bound value." });
+    }
+    if (typeof first?.sql !== "string" || !EXPECTED_SHAPE.test(first.sql)) {
+      findings.push({ code: "lookup-contract", severity: "low", message: "Select only id and display_name, filtered by one placeholder." });
+    }
+  } catch {
+    findings.push({ code: "lookup-throws", severity: "medium", message: "buildUserLookup must describe a query for ordinary IDs." });
+  }
+  return { ok: findings.length === 0, findings };
 };
