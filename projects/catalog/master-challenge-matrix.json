@@ -19,7 +19,8 @@
         "web-monolith-09",
         "web-monolith-10",
         "web-monolith-11",
-        "web-monolith-12"
+        "web-monolith-12",
+        "web-monolith-13"
       ]
     },
     {
@@ -478,6 +479,34 @@
         "entry": "validator.js"
       },
       "labTargetProjectId": "dependency-audit-gate-weak-lab-v1"
+    },
+    {
+      "id": "web-monolith-13",
+      "format": "mission",
+      "hunt": {
+        "harness": "hunt/harness.js",
+        "referenceInput": "solution/reference-input.txt"
+      },
+      "projectId": "web-monolith-security",
+      "title": "Command injection in network diagnostics (Hunt + Fix)",
+      "category": "appsec",
+      "difficulty": "easy",
+      "severity": "critical",
+      "status": "published",
+      "technicalTags": [
+        "appsec",
+        "secure-coding",
+        "web"
+      ],
+      "learningObjectives": [
+        "Explain how separators and substitutions turn one command line into several programs",
+        "Run external programs with an argument list and an allowlist for the input format"
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "web-command-argument-list"
+      }
     },
     {
       "id": "api-security-01",
