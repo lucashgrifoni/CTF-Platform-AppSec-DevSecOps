@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "eventFilter": "failure",
+  "groupBy": "account",
+  "failureThreshold": 5,
+  "windowSeconds": 60
+}
