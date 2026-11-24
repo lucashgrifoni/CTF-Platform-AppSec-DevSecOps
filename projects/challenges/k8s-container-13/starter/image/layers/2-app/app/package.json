@@ -1,0 +1,1 @@
+{ "name": "status-page", "version": "1.4.0", "main": "src/server.js", "dependencies": { "express": "4.21.2" } }

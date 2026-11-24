@@ -1,0 +1,10 @@
+{
+  "image": "registry.lab.local/status-page:1.4.0",
+  "exportedWith": "docker save, unpacked one folder per layer",
+  "layers": [
+    { "dir": "layers/1-base", "createdBy": "FROM node:22-slim" },
+    { "dir": "layers/2-app", "createdBy": "COPY . ." },
+    { "dir": "layers/3-deps", "createdBy": "RUN npm ci --omit=dev (package list summarised in installed-packages.txt)" },
+    { "dir": "layers/4-cleanup", "createdBy": "RUN rm -f deploy.env" }
+  ]
+}

@@ -157,7 +157,8 @@
         "k8s-container-09",
         "k8s-container-10",
         "k8s-container-11",
-        "k8s-container-12"
+        "k8s-container-12",
+        "k8s-container-13"
       ]
     },
     {
@@ -2673,6 +2674,34 @@
       "policyPackIds": [
         "edu.k8s.security-context"
       ]
+    },
+    {
+      "id": "k8s-container-13",
+      "format": "mission",
+      "hunt": {
+        "harness": "hunt/harness.js",
+        "referenceInput": "solution/reference-input.txt"
+      },
+      "projectId": "kubernetes-and-container-security",
+      "title": "Secret left in an image layer (Forensics + Fix)",
+      "category": "container",
+      "difficulty": "easy",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "kubernetes",
+        "supply-chain",
+        "devsecops"
+      ],
+      "learningObjectives": [
+        "Read an exported image layer by layer and explain why a later delete does not remove a file",
+        "Keep secrets out of the build context and rotate a key that already shipped"
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "container-layer-secret"
+      }
     },
     {
       "id": "supply-chain-01",
