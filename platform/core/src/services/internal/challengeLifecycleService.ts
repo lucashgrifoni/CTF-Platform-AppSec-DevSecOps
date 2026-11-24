@@ -5,6 +5,7 @@ import { ProgressStateSchema } from "@appsec/contracts";
 
 import { getChallengePackagePath } from "../../infrastructure/repo/repoPaths";
 import { workspacePath } from "../../infrastructure/state/statePaths";
+import { newDiscoveryNonce } from "../../infrastructure/crypto/discovery";
 import { copyDirRecursive } from "../../infrastructure/fileUtils/copyDir";
 import { getChallengeManifest } from "./catalogService";
 import { listAllProgress, upsertInto, withProgressLock, writeProgressRows } from "./progressService";
@@ -62,6 +63,11 @@ export async function startChallenge(params: {
       rows.find((r) => r.profileId === params.profileId && r.challengeId === manifest.id) ?? null;
 
     if (existing && (await exists(resolvedWorkspacePath))) {
+      if (manifest.hunt && !existing.huntNonce) {
+        await writeProgressRows(params.stateDir, upsertInto(rows, {
+          ...existing, huntNonce: newDiscoveryNonce(), updatedAt: params.nowIso(),
+        }));
+      }
       return { workspacePath: resolvedWorkspacePath, created: false };
     }
 
@@ -71,6 +77,7 @@ export async function startChallenge(params: {
     const startedAt = params.nowIso();
     const record = ProgressStateSchema.parse({
       ...(existing ?? {}),
+      huntNonce: manifest.hunt ? existing?.huntNonce ?? newDiscoveryNonce() : undefined,
       profileId: params.profileId,
       challengeId: manifest.id,
       workspacePath: resolvedWorkspacePath,
@@ -118,6 +125,7 @@ export async function resetChallengeWorkspace(params: {
 
     const record = ProgressStateSchema.parse({
       ...(kept ? existing : {}),
+      huntNonce: manifest.hunt ? (kept ? existing?.huntNonce : undefined) ?? newDiscoveryNonce() : undefined,
       profileId: params.profileId,
       challengeId: manifest.id,
       workspacePath: resolvedWorkspacePath,

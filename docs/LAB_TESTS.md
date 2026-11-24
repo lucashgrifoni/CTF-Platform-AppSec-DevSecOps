@@ -110,3 +110,39 @@ Isolated mode uses only native Node APIs (`child_process.spawn`, `fs`, `os.tmpdi
 2. Implement small, focused checks (cases).
 3. Return a `LabTestRunResult` with explicit cases, severity, and educational messages.
 4. Keep determinism (no randomness, no time, no network).
+
+## Discovery contract
+
+A mission may declare the following metadata. Concepts with this field fail schema validation.
+
+```json
+{
+  "hunt": {
+    "harness": "hunt/harness.js",
+    "referenceInput": "solution/reference-input.txt"
+  }
+}
+```
+
+The author interface is `run({ targetDir, input, token })`, returning
+`{ output: string }`. Simulate the lesson in plain JavaScript, in process.
+Use local exercise data only. Exclude child processes, shell commands, `eval`,
+`vm`, network calls and filesystem writes. The template shows a fictional note
+whose visibility is controlled by one JSON field.
+
+The platform runs the harness in a separate `node` process with an empty environment,
+no shell and a 3 s timeout; the token reaches it on stdin and the output is capped at 8 KB.
+`targetDir` is the package's original `starter/` in the hunt step and the player's workspace
+when validation replays the captured request.
+
+The mission gate (`scripts/missionGate.ts`) checks, for every package that declares `hunt`:
+
+| Code | Meaning |
+|---|---|
+| `hunt-harness-missing` | the declared harness file does not exist |
+| `hunt-reference-input-missing` | the declared reference input does not exist |
+| `hunt-token-literal` | a file in the package contains a literal `CTF{<32 hex>}` |
+| `hunt-reference-misses` | the reference input does not reveal a random test token on `starter/` |
+| `hunt-fix-still-reveals` | the reference input still reveals it with `solution/fixed/` overlaid |
+
+The pilot is `projects/challenges/api-security-13/`.

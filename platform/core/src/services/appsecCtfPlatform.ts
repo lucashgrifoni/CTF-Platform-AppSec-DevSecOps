@@ -1,5 +1,7 @@
 import fs from "node:fs/promises";
+import path from "node:path";
 
+import { runDiscoveryHarness } from "@appsec/validation-runtime";
 import {
   type ChallengeManifest,
   type Leaderboard,
@@ -20,6 +22,8 @@ import {
   workspacesRootPath,
 } from "../infrastructure/state/statePaths";
 import { jsonFileStore } from "../infrastructure/state/jsonFileStore";
+import { discoveryFlag, loadInstallKey, matchesDiscoveryFlag, newDiscoveryNonce } from "../infrastructure/crypto/discovery";
+import { getChallengePackagePath } from "../infrastructure/repo/repoPaths";
 import { ensureOfficialCatalogScaffold } from "./officialCatalogScaffold";
 import { getCatalogMatrixView, getChallengeManifest, readMasterCatalogMatrix } from "./internal/catalogService";
 import {
@@ -30,6 +34,7 @@ import {
   getProgress,
   listAllProgress as listAllProgressFromService,
   listProgressForProfile as listProgressForProfileFromService,
+  mutateProgressRow,
   upsertProgress,
 } from "./internal/progressService";
 import {
@@ -222,14 +227,77 @@ export async function resetChallengeProgress(params: { profileId: string; challe
   const stateDir = getStateDir();
   const existing = await getProgress({ stateDir, profileId: params.profileId, challengeId: params.challengeId });
   if (!existing) return;
+  const discovery = existing.huntNonce || (await getCatalogMatrix({ stateDir })).challenges
+    .find(challenge => challenge.id === params.challengeId)?.hunt;
   await upsertProgress(stateDir, {
     profileId: params.profileId,
     challengeId: params.challengeId,
     workspacePath: existing.workspacePath,
     workshopStep: "plan",
     attempts: 0,
+    huntNonce: discovery ? newDiscoveryNonce() : undefined,
     startedAt: existing.startedAt,
     lastValidation: undefined,
     updatedAt: nowIso(),
   });
+}
+
+export type DiscoveryOutcome =
+  | { ok: true; output: string }
+  | { ok: false; reason: "not-started" | "input-too-large" | "input-has-token" | "timeout" | "harness-error" };
+
+/**
+ * Discovery step: runs the challenge harness against the package's original starter with the
+ * player's input, as a separate process. The input is stored as the row's `huntLastInput`.
+ */
+export async function runDiscovery(params: {
+  profileId: string;
+  challengeId: string;
+  input: string;
+}): Promise<DiscoveryOutcome> {
+  const stateDir = getStateDir();
+  const manifest = await getChallengeManifest(stateDir, params.challengeId);
+  if (!manifest.hunt) throw new Error("This challenge has no discovery step.");
+  if (Buffer.byteLength(params.input, "utf8") > 8192) return { ok: false, reason: "input-too-large" };
+  if (/CTF\{[0-9a-f]{32}\}/.test(params.input)) return { ok: false, reason: "input-has-token" };
+  const existing = await getProgress({ stateDir, profileId: params.profileId, challengeId: params.challengeId });
+  if (!existing?.huntNonce) return { ok: false, reason: "not-started" };
+  const row = await mutateProgressRow(stateDir, params, current => ({
+    ...current, huntLastInput: params.input, updatedAt: nowIso(),
+  }));
+  const packagePath = getChallengePackagePath(manifest.id);
+  const run = runDiscoveryHarness({
+    harnessPath: path.join(packagePath, manifest.hunt.harness),
+    targetDir: path.join(packagePath, "starter"),
+    input: params.input,
+    token: discoveryFlag(await loadInstallKey(stateDir), row),
+  });
+  return run.ok ? { ok: true, output: run.output } : { ok: false, reason: run.reason };
+}
+
+type FlagOutcome = "miss" | "captured" | "input-required";
+
+export async function submitDiscoveryFlag(params: {
+  profileId: string;
+  challengeId: string;
+  value: string;
+}): Promise<FlagOutcome> {
+  const stateDir = getStateDir();
+  const manifest = await getChallengeManifest(stateDir, params.challengeId);
+  if (!manifest.hunt) throw new Error("This challenge has no discovery step.");
+  const key = await loadInstallKey(stateDir);
+  let outcome: FlagOutcome = "miss";
+  await mutateProgressRow(stateDir, params, row => {
+    const updatedAt = nowIso();
+    const next = { ...row, updatedAt, huntAttempts: (row.huntAttempts ?? 0) + 1 };
+    if (!matchesDiscoveryFlag(key, row, params.value)) return next;
+    if (row.huntLastInput === undefined) {
+      outcome = "input-required";
+      return next;
+    }
+    outcome = "captured";
+    if (row.huntCapturedAt) return next;
+    return { ...next, huntCapturedAt: updatedAt, huntPayload: row.huntLastInput, lastValidation: undefined };
+  });
+  return outcome;
 }

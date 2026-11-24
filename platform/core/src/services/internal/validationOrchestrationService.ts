@@ -1,8 +1,11 @@
-import { runChallengeValidator } from "@appsec/validation-runtime";
+import path from "node:path";
+
+import { runChallengeValidator, runDiscoveryHarness } from "@appsec/validation-runtime";
 import { calculateScore } from "@appsec/scoring-engine";
 import type { ValidationResult } from "@appsec/contracts";
 
 import { getChallengePackagePath } from "../../infrastructure/repo/repoPaths";
+import { discoveryFlag, loadInstallKey } from "../../infrastructure/crypto/discovery";
 import { getChallengeManifest } from "./catalogService";
 import { getProgress, mutateProgressRow } from "./progressService";
 
@@ -28,6 +31,34 @@ export async function validateChallenge(params: {
     challengePackagePath,
   });
 
+  if (manifest.hunt) {
+    report.huntCapturedAt = progress.huntCapturedAt;
+    // Replay the input that revealed the token against the player's edited workspace.
+    const token = progress.huntPayload === undefined
+      ? null : discoveryFlag(await loadInstallKey(params.stateDir), progress);
+    const replay = token === null || progress.huntPayload === undefined ? null : runDiscoveryHarness({
+      harnessPath: path.join(challengePackagePath, manifest.hunt.harness),
+      targetDir: progress.workspacePath,
+      input: progress.huntPayload,
+      token,
+    });
+    const finding = !replay || token === null ? null : !replay.ok ? {
+      code: "hunt-replay-error",
+      severity: "high" as const,
+      message: "Replaying your discovery input against the workspace failed to run. Check that the module still loads and answers.",
+    } : replay.output.includes(token) ? {
+      code: "hunt-replay-reveals",
+      severity: "high" as const,
+      message: "The input that revealed the token in the discovery step still reveals it in your workspace.",
+    } : null;
+    if (finding) {
+      report.finalDecision = "fail";
+      report.challengeSpecific.phaseStatus = "failed";
+      report.challengeSpecific.executedAt ??= report.executedAt;
+      report.challengeSpecific.findings.push(finding);
+      report.feedback.push({ ...finding, phase: "challenge_specific" });
+    }
+  }
   const score = calculateScore({ manifest, result: report });
 
   // `progress` above was read before the validator ran, which can take seconds. Deriving
@@ -36,13 +67,18 @@ export async function validateChallenge(params: {
   const updated = await mutateProgressRow(
     params.stateDir,
     { profileId: params.profileId, challengeId: params.challengeId },
-    (current) => ({
-      ...current,
-      workshopStep: "validate",
-      attempts: current.attempts + 1,
-      lastValidation: report,
-      updatedAt: params.nowIso(),
-    }),
+    (current) => {
+      if (manifest.hunt && (current.huntNonce !== progress.huntNonce || current.huntCapturedAt !== progress.huntCapturedAt)) {
+        throw new Error("Discovery progress changed during validation. Run validation again.");
+      }
+      return {
+        ...current,
+        workshopStep: "validate",
+        attempts: current.attempts + 1,
+        lastValidation: report,
+        updatedAt: params.nowIso(),
+      };
+    },
   );
 
   return { report, points: score.totalPoints, attempts: updated.attempts };

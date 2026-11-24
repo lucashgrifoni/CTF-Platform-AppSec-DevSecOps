@@ -3,6 +3,10 @@ import { ChallengeIdSchema } from "./ids";
 import { ValidationResultSchema } from "./validation-result";
 import { WorkshopStepSchema } from "./workshop";
 
+const discoveryInput = z.string().max(8192)
+  .refine(value => new TextEncoder().encode(value).length <= 8192, "Discovery input exceeds 8 KiB")
+  .refine(value => !/CTF\{[0-9a-f]{32}\}/.test(value), "Discovery input contains a token");
+
 export const ProgressStateSchema = z.object({
   profileId: z.string().min(1).max(96),
   challengeId: ChallengeIdSchema,
@@ -10,6 +14,11 @@ export const ProgressStateSchema = z.object({
   workshopStep: WorkshopStepSchema.default("plan"),
   attempts: z.number().int().min(0).default(0),
   startedAt: z.string().min(1).optional(),
+  huntNonce: z.string().regex(/^[0-9a-f]{32}$/).optional(),
+  huntLastInput: discoveryInput.optional(),
+  huntPayload: discoveryInput.optional(),
+  huntCapturedAt: z.string().datetime().optional(),
+  huntAttempts: z.number().int().nonnegative().optional(),
   lastValidation: z
     .preprocess((v) => {
       if (!v) return undefined;

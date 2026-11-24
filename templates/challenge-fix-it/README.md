@@ -17,3 +17,8 @@ Keep the exercise lab-only and deterministic. Use fictional values and local fil
 Tag at least three invalid-input cases as `malicious` and one valid-input case as
 `legitimate` in the `LabTestRunResult`. The starter should fail validation and the
 reference overlay should pass.
+
+The optional note example in `hunt/harness.js` reads `note.json` and answers a
+single lookup word from `solution/reference-input.txt`. The fixed data makes the
+note private. The default score exercise does not enable discovery. To enable it, add `"hunt": { "harness": "hunt/harness.js", "referenceInput": "solution/reference-input.txt" }`
+to `challenge.json`; see [the discovery contract](../../docs/LAB_TESTS.md#discovery-contract).

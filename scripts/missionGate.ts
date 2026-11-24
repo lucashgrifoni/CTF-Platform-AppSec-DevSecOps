@@ -1,8 +1,9 @@
+import { randomBytes } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { isValidationSuccess, type ChallengeManifest } from "@appsec/contracts";
-import { runChallengeValidator } from "@appsec/validation-runtime";
+import { runChallengeValidator, runDiscoveryHarness } from "@appsec/validation-runtime";
 import { runChallengeLabTests } from "@appsec/lab-tests-runtime";
 
 // The runtime also returns a failing decision when the validator itself is broken.
@@ -46,6 +47,39 @@ export async function checkMissionStarter(
   }
 }
 
+// The reference input must reveal a random test token on the original starter and must not
+// reveal it once `solution/fixed/` is overlaid.
+function checkDiscoveryReference(
+  manifest: ChallengeManifest,
+  challengePackagePath: string,
+  report: (code: string, detail: string) => void,
+) {
+  const hunt = manifest.hunt!;
+  const harnessPath = path.join(challengePackagePath, hunt.harness);
+  const input = fs.readFileSync(path.join(challengePackagePath, hunt.referenceInput), "utf8");
+  const token = `CTF{${randomBytes(16).toString("hex")}}`;
+  const starter = path.join(challengePackagePath, "starter");
+
+  const original = runDiscoveryHarness({ harnessPath, targetDir: starter, input, token });
+  if (!original.ok || !original.output.includes(token)) {
+    report("hunt-reference-misses", `reference input does not reveal the token on the starter${original.ok ? "" : ` (${original.reason})`}`);
+  }
+
+  const fixed = path.join(challengePackagePath, "solution", "fixed");
+  if (!fs.existsSync(fixed)) return;
+  const overlay = fs.mkdtempSync(path.join(os.tmpdir(), "ctf-mission-discovery-"));
+  try {
+    fs.cpSync(starter, overlay, { recursive: true });
+    fs.cpSync(fixed, overlay, { recursive: true });
+    const after = runDiscoveryHarness({ harnessPath, targetDir: overlay, input, token });
+    if (!after.ok || after.output.includes(token)) {
+      report("hunt-fix-still-reveals", `reference input ${after.ok ? "still reveals the token" : `fails to run (${after.reason})`} on the reference fix`);
+    }
+  } finally {
+    fs.rmSync(overlay, { recursive: true, force: true });
+  }
+}
+
 function readMarkdown(file: string): string {
   return fs.statSync(file, { throwIfNoEntry: false })?.isFile() ? fs.readFileSync(file, "utf8").trim() : "";
 }
@@ -56,6 +90,20 @@ export async function checkMissionPackage(manifest: ChallengeManifest, challenge
 
   function report(code: string, detail: string) {
     issues.push({ code, message: `${manifest.id}: ${detail}` });
+  }
+
+  if (manifest.hunt) {
+    const files = fs.readdirSync(challengePackagePath, { recursive: true, withFileTypes: true })
+      .filter(entry => entry.isFile()).map(entry => path.join(entry.parentPath, entry.name));
+    const names = new Set(files.map(file => path.relative(challengePackagePath, file).split(path.sep).join("/")));
+    if (!names.has(manifest.hunt.harness)) report("hunt-harness-missing", "Discovery harness is missing.");
+    if (!names.has(manifest.hunt.referenceInput)) report("hunt-reference-input-missing", "Reference input is missing.");
+    if (files.some(file => /CTF\{[0-9a-f]{32}\}/.test(fs.readFileSync(file, "latin1")))) {
+      report("hunt-token-literal", "Package contains a literal discovery token.");
+    }
+    if (names.has(manifest.hunt.harness) && names.has(manifest.hunt.referenceInput)) {
+      checkDiscoveryReference(manifest, challengePackagePath, report);
+    }
   }
 
   for (const n of [1, 2, 3]) {

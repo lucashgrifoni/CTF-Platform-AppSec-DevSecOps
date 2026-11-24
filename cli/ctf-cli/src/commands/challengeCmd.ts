@@ -8,8 +8,10 @@ import {
   readChallengeHint,
   readChallengeWriteup,
   resetChallengeWorkspace,
+  runDiscovery,
   scoreSubmissionBundle,
   startChallenge,
+  submitDiscoveryFlag,
   submitEvidence,
   validateChallenge,
 } from "@appsec/platform-core";
@@ -67,6 +69,63 @@ export function registerChallenge(parent: Command) {
       if (!result.ok) return w.fail(msg[result.reason](challengeId));
       w.emitJson({ ok: true, challengeId, writeup: result.text });
       w.line(result.text.trimEnd());
+    });
+
+  ch.command("hunt")
+    .description("Send one request to the original mission module and read the answer (Hunt missions)")
+    .argument("<challengeId>", "Challenge ID")
+    .requiredOption("--input <file>", "File with the request, in the format the briefing describes")
+    .action(async function (this: Command, challengeId: string) {
+      const w = createWriter(this);
+      const profile = await getActiveProfile();
+      if (!profile) return cliExitFail(this, msg.NO_ACTIVE_PROFILE);
+      const file = this.opts<{ input: string }>().input;
+      let input: string;
+      try {
+        input = await fs.readFile(file, "utf8");
+      } catch {
+        return w.fail(msg.HUNT_INPUT_NOT_FOUND(file));
+      }
+      let res: Awaited<ReturnType<typeof runDiscovery>>;
+      try {
+        res = await runDiscovery({ profileId: profile.profileId, challengeId, input });
+      } catch (err) {
+        if (err instanceof Error) return cliExitFail(this, err.message, 1);
+        throw err;
+      }
+      if (!res.ok) {
+        const reasons = {
+          "not-started": () => msg.HUNT_NOT_STARTED(challengeId),
+          "input-too-large": () => msg.HUNT_INPUT_TOO_LARGE(),
+          "input-has-token": () => msg.HUNT_INPUT_HAS_TOKEN(),
+          timeout: () => msg.HUNT_TIMEOUT(),
+          "harness-error": () => msg.HUNT_HARNESS_ERROR(),
+        } as const;
+        return w.fail(reasons[res.reason]());
+      }
+      w.emitJson({ ok: true, challengeId, output: res.output });
+      w.line(res.output.trimEnd());
+    });
+
+  ch.command("flag")
+    .description("Submit the flag found in the hunt step (Hunt missions)")
+    .argument("<challengeId>", "Challenge ID")
+    .argument("<flag>", "The flag, CTF{...}")
+    .action(async function (this: Command, challengeId: string, flag: string) {
+      const w = createWriter(this);
+      const profile = await getActiveProfile();
+      if (!profile) return cliExitFail(this, msg.NO_ACTIVE_PROFILE);
+      let outcome: Awaited<ReturnType<typeof submitDiscoveryFlag>>;
+      try {
+        outcome = await submitDiscoveryFlag({ profileId: profile.profileId, challengeId, value: flag.trim() });
+      } catch (err) {
+        if (err instanceof Error) return cliExitFail(this, err.message, 1);
+        throw err;
+      }
+      if (outcome === "miss") return w.fail(msg.FLAG_MISS());
+      if (outcome === "input-required") return w.fail(msg.FLAG_INPUT_REQUIRED(challengeId));
+      w.emitJson({ ok: true, challengeId, captured: true });
+      w.line(fmt.success(msg.FLAG_CAPTURED(challengeId)));
     });
 
   ch.command("start")

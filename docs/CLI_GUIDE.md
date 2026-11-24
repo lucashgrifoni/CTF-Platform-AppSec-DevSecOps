@@ -171,6 +171,23 @@ cli/ctf-cli/
 
 All `technicalTags` in challenge.json and master-challenge-matrix.json use **kebab-case** (e.g. `api-security`, `secure-coding`). Filtering is case-insensitive. The `scripts/validate-catalog.ts` gate rejects tags outside the convention.
 
+## Hunt + Fix missions
+
+Missions whose `challenge.json` declares `hunt` have a first step before the fix:
+
+```bash
+ctf challenge hunt <id> --input request.json   # run one request against the original module
+ctf challenge flag <id> 'CTF{...}'             # submit the flag found in the answer
+```
+
+`hunt` reads a file of up to 8 KB, runs the mission's own harness against the package's original
+`starter/` in a separate `node` process (empty environment, no shell, 3 s timeout) and prints the
+answer, capped at 8 KB. It also records the request. `flag` accepts the flag only for the active
+profile and the current reset, and stores the recorded request. On `ctf challenge validate`, that
+request is replayed against your workspace and must no longer reveal the flag
+(`hunt-replay-reveals`). Exit codes: 0 on success, 2 for a wrong flag or a rejected input.
+`ctf doctor` reports only whether the installation key exists, never its value.
+
 ## Related documentation
 
 - [QUICKSTART.md](../QUICKSTART.md)

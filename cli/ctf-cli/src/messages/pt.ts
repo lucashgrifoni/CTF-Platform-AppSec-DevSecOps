@@ -22,8 +22,20 @@ export const PT = {
   MISSION_ONLY: (id: string) => `${id} é um conceito. Escolha uma missão para consultar pistas e explicações.`,
   HINT_NUMBER_INVALID: () => "Escolha uma pista de 1 a 3.",
   HINT_MISSING: (id: string, n: number) => `A missão ${id} não inclui a pista ${n}.`,
-  WRITEUP_LOCKED: (id: string) => `Primeiro, passe na validação com o perfil ativo: ctf challenge validate ${id}`,
+  WRITEUP_LOCKED: (id: string) =>
+    `Primeiro, passe na validação com o perfil ativo (nas missões Hunt, capture também a flag): ctf challenge validate ${id}`,
   WRITEUP_MISSING: (id: string) => `A missão ${id} não inclui a explicação.`,
+
+  // Hunt step
+  HUNT_INPUT_NOT_FOUND: (file: string) => `Ficheiro de entrada não encontrado: ${file}`,
+  HUNT_NOT_STARTED: (id: string) => `Inicie primeiro a missão: ctf challenge start ${id}`,
+  HUNT_INPUT_TOO_LARGE: () => "O ficheiro de entrada tem mais de 8 KB.",
+  HUNT_INPUT_HAS_TOKEN: () => "A entrada já contém uma flag. Envie o pedido, não a flag.",
+  HUNT_TIMEOUT: () => "O módulo da missão não respondeu em 3 segundos.",
+  HUNT_HARNESS_ERROR: () => "O módulo da missão não conseguiu tratar essa entrada. Confira o formato no briefing.",
+  FLAG_CAPTURED: (id: string) => `Flag capturada. Agora corrija o código e execute: ctf challenge validate ${id}`,
+  FLAG_MISS: () => "Essa não é a flag desta missão para este perfil.",
+  FLAG_INPUT_REQUIRED: (id: string) => `Execute primeiro a etapa de caça, para registar o pedido que encontrou a flag: ctf challenge hunt ${id} --input <ficheiro>`,
 
   // Validation
   ATTEMPTS: (n: number) => `tentativa n.º ${n}`,

@@ -19,6 +19,10 @@ export function settingsPath(stateDir: string): string {
   return path.join(stateDir, "settings.json");
 }
 
+export function installKeyPath(stateDir: string): string {
+  return path.join(stateDir, "secrets", "install.key");
+}
+
 export function progressPath(stateDir: string): string {
   return path.join(stateDir, "progress.json");
 }

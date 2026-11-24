@@ -14,8 +14,20 @@ export const EN = {
   MISSION_ONLY: (id: string) => `${id} is a concept. Choose a mission to use hints and write-ups.`,
   HINT_NUMBER_INVALID: () => "Choose a hint number from 1 to 3.",
   HINT_MISSING: (id: string, n: number) => `Hint ${n} is missing from mission ${id}.`,
-  WRITEUP_LOCKED: (id: string) => `Pass validation with your active profile first: ctf challenge validate ${id}`,
+  WRITEUP_LOCKED: (id: string) =>
+    `Pass validation with your active profile first (Hunt missions also need the captured flag): ctf challenge validate ${id}`,
   WRITEUP_MISSING: (id: string) => `The write-up is missing from mission ${id}.`,
+
+  // Hunt step
+  HUNT_INPUT_NOT_FOUND: (file: string) => `Input file not found: ${file}`,
+  HUNT_NOT_STARTED: (id: string) => `Start the mission first: ctf challenge start ${id}`,
+  HUNT_INPUT_TOO_LARGE: () => "The input file is larger than 8 KB.",
+  HUNT_INPUT_HAS_TOKEN: () => "The input already contains a flag. Send the request itself, not the flag.",
+  HUNT_TIMEOUT: () => "The mission module did not answer within 3 seconds.",
+  HUNT_HARNESS_ERROR: () => "The mission module could not handle that input. Check its format in the briefing.",
+  FLAG_CAPTURED: (id: string) => `Flag captured. Now fix the code and run: ctf challenge validate ${id}`,
+  FLAG_MISS: () => "That is not the flag for this mission and profile.",
+  FLAG_INPUT_REQUIRED: (id: string) => `Run the hunt step first so the request that found the flag is recorded: ctf challenge hunt ${id} --input <file>`,
 
   // Validation
   ATTEMPTS: (n: number) => `attempt #${n}`,

@@ -39,4 +39,10 @@ Optional: `npm run ui` and use **only** `http://127.0.0.1:<port>`. The UI delega
 
 ## Scoring
 
+In Hunt + Fix missions (see `ctf challenge hunt` in the CLI guide), capturing the
+flag earns 40% of the base points and a passing fix earns the other 60%. Bonuses and deductions apply to
+the edit. A discovery write-up requires both capture and a passing validation.
+Your installation key and code are on your own disk, so you can compute your
+own token. Local results carry no ranking value.
+
 Summary: [SCORING_MODEL.md](./SCORING_MODEL.md). Local leaderboard: [LEADERBOARD_GUIDE.md](./LEADERBOARD_GUIDE.md).

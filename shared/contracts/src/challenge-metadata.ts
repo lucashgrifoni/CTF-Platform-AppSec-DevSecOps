@@ -22,6 +22,10 @@ export const ChallengeManifestSchema = z
     severity: SeveritySchema,
     status: ChallengeStatusSchema.default("published"),
     format: ChallengeFormatSchema.default("concept"),
+    hunt: z.object({
+      harness: z.string().min(1),
+      referenceInput: z.string().min(1),
+    }).optional(),
     technicalTags: z.array(z.string().min(1).max(48)).default([]),
     learningObjectives: z.array(z.string().min(1).max(600)).default([]),
     validationType: ValidationTypeSchema.default("static_analysis"),
@@ -35,6 +39,9 @@ export const ChallengeManifestSchema = z
     policyPackIds: z.array(PolicyPackIdSchema).default([]).optional(),
   })
   .superRefine((v, ctx) => {
+    if (v.hunt && v.format !== "mission") {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Discovery requires a mission", path: ["hunt"] });
+    }
     if (v.technicalTags.length > 32) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,

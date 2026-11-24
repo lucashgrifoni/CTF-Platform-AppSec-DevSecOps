@@ -8,7 +8,7 @@ async function resolveMission(challengeId: string) {
   const entry = await queryChallengeShow(challengeId);
   if (!entry) return { ok: false, reason: "CHALLENGE_NOT_FOUND" } as const;
   if (entry.challenge.format !== "mission") return { ok: false, reason: "MISSION_ONLY" } as const;
-  return { ok: true, directory: getChallengePackagePath(entry.challenge.id) } as const;
+  return { ok: true, hunt: entry.challenge.hunt, directory: getChallengePackagePath(entry.challenge.id) } as const;
 }
 
 async function readContent<R extends "HINT_MISSING" | "WRITEUP_MISSING">(file: string, missing: R) {
@@ -34,6 +34,8 @@ export async function readChallengeWriteup(challengeId: string) {
   if (!mission.ok) return mission;
   const profile = await getActiveProfile();
   const progress = profile && await getWorkshopState({ profileId: profile.profileId, challengeId });
-  if (progress?.lastValidation?.finalDecision !== "pass") return { ok: false, reason: "WRITEUP_LOCKED" } as const;
+  if (progress?.lastValidation?.finalDecision !== "pass" || (mission.hunt && !progress.huntCapturedAt)) {
+    return { ok: false, reason: "WRITEUP_LOCKED" } as const;
+  }
   return readContent(path.join(mission.directory, "solution", "WRITEUP.md"), "WRITEUP_MISSING");
 }

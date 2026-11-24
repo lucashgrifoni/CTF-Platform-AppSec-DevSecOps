@@ -19,6 +19,61 @@ describe("mission package quality gate", () => {
   function issues() {
     return checkMissionPackage(manifest(), pkg);
   }
+
+  it("reports absent discovery files and literal tokens without disclosing their contents", async () => {
+    const hunt = { harness: "checks/custom.js", referenceInput: "solution/custom-input.txt" };
+    const fixture = { ...manifest(), hunt };
+    const literal = "CTF{" + "0".repeat(32) + "}";
+    await fs.promises.writeFile(path.join(pkg, "hints", "extra.txt"), literal);
+    const result = await checkMissionPackage(fixture, pkg);
+    const codes = result.map(issue => issue.code);
+    expect(codes).toContain("hunt-harness-missing");
+    expect(codes).toContain("hunt-reference-input-missing");
+    expect(codes).toContain("hunt-token-literal");
+    expect(JSON.stringify(result).includes(literal)).toBe(false);
+    fs.mkdirSync(path.join(pkg, "checks"));
+    fs.writeFileSync(path.join(pkg, hunt.harness), "// fixture");
+    fs.writeFileSync(path.join(pkg, hunt.referenceInput), "note");
+    fs.unlinkSync(path.join(pkg, "hints", "extra.txt"));
+    const remaining = (await checkMissionPackage(fixture, pkg)).map(issue => issue.code);
+    expect(remaining).toEqual(["hunt-reference-misses", "hunt-fix-still-reveals"]);
+  });
+
+  describe("discovery reference checks on the template example", () => {
+    const hunt = { harness: "hunt/harness.js", referenceInput: "solution/reference-input.txt" };
+    const codes = async () => (await checkMissionPackage({ ...manifest(), hunt }, pkg)).map(issue => issue.code);
+
+    it("accepts the example: the reference input reveals on the starter and not on the fix", async () => {
+      expect(await codes()).toEqual([]);
+    });
+
+    it("reports a reference input that reveals nothing on the starter", async () => {
+      fs.writeFileSync(path.join(pkg, hunt.referenceInput), "something else");
+      expect(await codes()).toContain("hunt-reference-misses");
+    });
+
+    it("reports a fix that still reveals the token", async () => {
+      fs.copyFileSync(path.join(pkg, "starter", "note.json"), path.join(pkg, "solution", "fixed", "note.json"));
+      expect(await codes()).toContain("hunt-fix-still-reveals");
+    });
+
+    it("reports a harness that never returns", async () => {
+      fs.writeFileSync(path.join(pkg, hunt.harness), "exports.run = () => { for (;;) {} };");
+      expect(await codes()).toEqual(["hunt-reference-misses", "hunt-fix-still-reveals"]);
+    }, 15000);
+  });
+
+  it("ships a note example with a distinct answer for the starter and the fixed data", () => {
+    const file = path.join(pkg, "hunt", "harness.js");
+    expect(fs.existsSync(file)).toBe(true);
+    const example = require(file);
+    const input = fs.readFileSync(path.join(pkg, "solution", "reference-input.txt"), "utf8");
+    const note = "classroom note";
+    const starter = path.join(pkg, "starter");
+    expect(example.run({ targetDir: starter, input, token: note }).output).toBe(note);
+    expect(example.run({ targetDir: starter, input: "other", token: note }).output).toBe("");
+    expect(example.run({ targetDir: path.join(pkg, "solution", "fixed"), input, token: note }).output).toBe("");
+  });
   it("accepts the runnable template and leaves the starter untouched", async () => {
     expect(manifest().format).toBe("mission");
     const file = path.join(pkg, "starter", "score.cjs");
