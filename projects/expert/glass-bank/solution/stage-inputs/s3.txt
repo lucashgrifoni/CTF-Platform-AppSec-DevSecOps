@@ -1,0 +1,1 @@
+{"method":"GET","path":"/staff-api/v2/admin/vault-report"}

@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { parseMasterChallengeMatrix } from "@appsec/contracts";
 
-import { getMasterMatrixPath, getRepoRootDir } from "../infrastructure/repo/repoPaths";
+import { getChallengePackagePath, getMasterMatrixPath } from "../infrastructure/repo/repoPaths";
 
 describe("challenge package consistency", () => {
   it("all published challenges have a consistent minimum package", async () => {
@@ -14,7 +14,8 @@ describe("challenge package consistency", () => {
     const published = matrix.challenges.filter((c) => c.status === "published");
 
     for (const ch of published) {
-      const pkgDir = path.join(getRepoRootDir(), "projects", "challenges", ch.id);
+      // Expert operations live in projects/expert/<id>/; the resolver checks there first.
+      const pkgDir = getChallengePackagePath(ch.id);
       const challengeJson = path.join(pkgDir, "challenge.json");
       const starterReadme = path.join(pkgDir, "starter", "README.md");
       const validatorEntry = path.join(pkgDir, "validator", ch.validator.entry);

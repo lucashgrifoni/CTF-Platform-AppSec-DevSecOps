@@ -1,0 +1,6 @@
+{
+  "entry": "src/client/api.js",
+  "outDir": "public",
+  "sourceMaps": "hidden",
+  "deploy": ["index.html", "app.js"]
+}

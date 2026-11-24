@@ -214,7 +214,9 @@
     {
       "id": "expert-operations",
       "title": "Expert Operations",
-      "challengeIds": []
+      "challengeIds": [
+        "glass-bank"
+      ]
     }
   ],
   "challenges": [
@@ -3573,6 +3575,88 @@
       "validator": {
         "entry": "validator.js",
         "validatorId": "log-tool-scope"
+      }
+    },
+    {
+      "id": "glass-bank",
+      "format": "operation",
+      "projectId": "expert-operations",
+      "title": "Operation Glass Bank",
+      "category": "appsec",
+      "difficulty": "expert",
+      "severity": "critical",
+      "status": "published",
+      "technicalTags": [
+        "appsec",
+        "api-security",
+        "identity",
+        "secure-coding"
+      ],
+      "learningObjectives": [
+        "Follow a chain of small weaknesses across recon, identity, authorization, server-side requests, credentials, logging, approval and concurrency",
+        "Fix every link so the whole chain fails while ordinary banking flows keep working"
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "expert-glass-bank"
+      },
+      "operation": {
+        "stages": [
+          {
+            "id": "s1",
+            "title": "Recon: what the site gives away",
+            "checker": "stages/s1/checker.js"
+          },
+          {
+            "id": "s2",
+            "title": "Identity: a way into an operator account",
+            "checker": "stages/s2/checker.js"
+          },
+          {
+            "id": "s3",
+            "title": "Authorization: a report for admins only",
+            "checker": "stages/s3/checker.js"
+          },
+          {
+            "id": "s4",
+            "title": "Server-side request: the report importer",
+            "checker": "stages/s4/checker.js"
+          },
+          {
+            "id": "s5",
+            "title": "Credentials: what the settlement service trusts",
+            "checker": "stages/s5/checker.js"
+          },
+          {
+            "id": "s6",
+            "title": "Audit trail: what the logs remember",
+            "checker": "stages/s6/checker.js"
+          },
+          {
+            "id": "s7",
+            "title": "Dual approval: two people, or two entries",
+            "checker": "stages/s7/checker.js"
+          },
+          {
+            "id": "s8",
+            "title": "The withdrawal: check, then act",
+            "checker": "stages/s8/checker.js"
+          }
+        ],
+        "randomize": {
+          "vaultAgency": [
+            "north",
+            "south",
+            "east",
+            "west"
+          ],
+          "requiredCredentialType": [
+            "custody",
+            "treasury",
+            "escrow"
+          ]
+        }
       }
     }
   ]
