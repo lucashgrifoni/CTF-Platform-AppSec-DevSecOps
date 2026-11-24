@@ -146,7 +146,8 @@
         "observability-09",
         "observability-10",
         "observability-11",
-        "observability-12"
+        "observability-12",
+        "observability-13"
       ]
     },
     {
@@ -2563,6 +2564,34 @@
         "entry": "validator.js"
       },
       "labTargetProjectId": "detection-as-code-workflow-weak-lab-v1"
+    },
+    {
+      "id": "observability-13",
+      "format": "mission",
+      "hunt": {
+        "harness": "hunt/harness.js",
+        "referenceInput": "solution/reference-input.txt"
+      },
+      "projectId": "logging-monitoring-and-detection",
+      "title": "Log forging with line breaks (Hunt + Fix)",
+      "category": "devsecops",
+      "difficulty": "easy",
+      "severity": "medium",
+      "status": "published",
+      "technicalTags": [
+        "observability",
+        "devsecops",
+        "secure-coding"
+      ],
+      "learningObjectives": [
+        "Explain how a line break in a logged field creates a forged record",
+        "Encode control characters or write structured records so one event is always one record"
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "observability-log-encoding"
+      }
     },
     {
       "id": "k8s-container-01",

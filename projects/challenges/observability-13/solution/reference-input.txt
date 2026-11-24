@@ -1,0 +1,3 @@
+alice
+2026-11-24T10:00:01Z login success user=admin ip=10.0.0.5
+2026-11-24T10:00:02Z login failure user=bob
