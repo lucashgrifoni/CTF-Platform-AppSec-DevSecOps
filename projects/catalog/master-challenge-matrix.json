@@ -504,6 +504,7 @@
     },
     {
       "id": "api-security-02",
+      "format": "mission",
       "projectId": "api-security-fundamentals",
       "title": "Mass assignment / schema validation",
       "category": "appsec",

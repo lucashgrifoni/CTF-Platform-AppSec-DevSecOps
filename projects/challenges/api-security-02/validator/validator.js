@@ -1,38 +1,14 @@
-const fs = require("node:fs/promises");
+const fs = require("node:fs");
 const path = require("node:path");
 
-async function safeRead(filePath) {
+exports.validate = function validate(workspacePath) {
   try {
-    return await fs.readFile(filePath, "utf8");
+    const raw = fs.readFileSync(path.join(workspacePath, "writable-fields.json"), "utf8");
+    const fields = JSON.parse(raw);
+    const ok = Array.isArray(fields) && fields.includes("name") && fields.every(key => key === "name");
+    if (ok) return { ok: true, findings: [] };
   } catch {
-    return "";
+    return { ok: false, findings: [{ code: "invalid-artifact", severity: "medium", message: "Restore a readable, valid writable-fields.json." }] };
   }
-}
-
-module.exports.validate = async function validate(workspacePath) {
-  const readme = await safeRead(path.join(workspacePath || "",  "README.md"));
-  const findings = [];
-
-  if (!readme.toLowerCase().includes("mass assignment")) {
-    findings.push({
-      code: "missing-mass-assignment-guidance",
-      message: "Starter must guide on the risk of mass assignment and impact on sensitive fields.",
-      severity: "medium",
-    });
-  }
-
-  if (!readme.toLowerCase().includes("schema")) {
-    findings.push({
-      code: "missing-schema-validation-guidance",
-      message: "Starter must guide on schema validation and field allowlist.",
-      severity: "high",
-    });
-  }
-
-  return {
-    ok: findings.length === 0,
-    findings,
-    evidenceHints: findings.length ? ["Describe the allowed fields and which must be denied by default."] : [],
-    details: { challengeId: "api-security-02", check: "starter-readme-guidance" },
-  };
+  return { ok: false, findings: [{ code: "profile-write-scope", severity: "medium", message: "Limit profile updates to the editable display name." }] };
 };

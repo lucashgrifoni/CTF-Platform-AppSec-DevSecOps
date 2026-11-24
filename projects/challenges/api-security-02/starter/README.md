@@ -1,19 +1,7 @@
-# Mass assignment / schema validation
+# Protect profile edits
 
-Challenge focused on protecting APIs against writes to unexpected fields.
+Members may change their display name. Their ID, role and any fields introduced by another feature belong to the server. The current profile editor merges more of the submitted patch than the form allows.
 
-## Reference code (lab target)
+Edit `writable-fields.json`, the field policy used by `profile.cjs`. Accept nonblank text names, preserve their spelling and leave the original profile untouched. A patch containing any other field must return `null` as a whole, even if it also contains a valid name.
 
-- Related target project: `projects/lab-targets/mass-assignment-lab-v1/` (read-only scenario; the main work remains in `starter/`).
-
-## Objective
-
-- Recognize the mass assignment risk.
-- Apply schema validation with an allowlist.
-- Ensure deny-by-default for unauthorized properties.
-
-## Expected evidence
-
-- Explanation of the vector (payload with extra fields).
-- Server-side remediation by schema.
-- Hardening strategy with API contract tests.
+Validate your workspace with `ctf challenge validate api-security-02`.
