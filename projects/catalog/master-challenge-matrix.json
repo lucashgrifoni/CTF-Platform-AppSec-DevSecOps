@@ -21,7 +21,8 @@
         "web-monolith-11",
         "web-monolith-12",
         "web-monolith-13",
-        "web-monolith-14"
+        "web-monolith-14",
+        "web-monolith-15"
       ]
     },
     {
@@ -536,6 +537,34 @@
       "validator": {
         "entry": "validator.js",
         "validatorId": "web-archive-entry-paths"
+      }
+    },
+    {
+      "id": "web-monolith-15",
+      "format": "mission",
+      "hunt": {
+        "harness": "hunt/harness.js",
+        "referenceInput": "solution/reference-input.txt"
+      },
+      "projectId": "web-monolith-security",
+      "title": "Template injection in a shipping email (Hunt + Fix)",
+      "category": "appsec",
+      "difficulty": "advanced",
+      "severity": "critical",
+      "status": "published",
+      "technicalTags": [
+        "appsec",
+        "secure-coding",
+        "web"
+      ],
+      "learningObjectives": [
+        "Explain how user text inside template source becomes template code",
+        "Keep templates fixed, pass user text as data and give templates only the values they show"
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "web-template-data-only"
       }
     },
     {
