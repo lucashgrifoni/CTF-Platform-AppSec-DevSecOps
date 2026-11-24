@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const DifficultySchema = z.enum(["easy", "medium", "advanced"]);
+export const DifficultySchema = z.enum(["easy", "medium", "advanced", "expert"]);
 export const SeveritySchema = z.enum(["low", "medium", "high", "critical"]);
 
 export const ChallengeCategorySchema = z.enum([
@@ -17,7 +17,7 @@ export const ChallengeCategorySchema = z.enum([
 ]);
 
 export const ChallengeStatusSchema = z.enum(["draft", "published", "deprecated"]);
-export const ChallengeFormatSchema = z.enum(["mission", "concept"]);
+export const ChallengeFormatSchema = z.enum(["mission", "concept", "operation"]);
 
 export const ValidationTypeSchema = z.enum([
   "static_analysis",

@@ -4,6 +4,7 @@ import path from "node:path";
 import { checkMasterMatrixIntegrity, type ChallengeManifest, type MasterChallengeMatrix } from "@appsec/contracts";
 
 import { collectLabTargetConsistencyIssues } from "./labTargetIntegrity";
+import { getChallengePackagePath } from "../platform/core/src/infrastructure/repo/repoPaths";
 import { checkMissionPackage } from "./missionGate";
 
 type CheckIssue = { code: string; message: string };
@@ -166,7 +167,7 @@ function checkArchitectureImports(issues: CheckIssue[]): void {
 }
 
 function validateChallengePackage(manifest: ChallengeManifest, issues: CheckIssue[]): void {
-  const pkgDir = path.join(repoRoot, "projects", "challenges", manifest.id);
+  const pkgDir = getChallengePackagePath(manifest.id);
   const challengeJsonPath = path.join(pkgDir, "challenge.json");
   const starterReadmePath = path.join(pkgDir, "starter", "README.md");
   const validatorPath = path.join(pkgDir, "validator", manifest.validator.entry);
@@ -261,7 +262,9 @@ function checkDocsConsistency(matrix: MasterChallengeMatrix | null, issues: Chec
 }
 
 function checkLabTestsContract(issues: CheckIssue[]): void {
-  const files = listFilesRecursive(challengePackagesRoot).filter((f) => f.endsWith(path.join("lab-tests", "run.js")));
+  const files = [...listFilesRecursive(challengePackagesRoot), ...listFilesRecursive(path.join(repoRoot, "projects", "expert"))].filter(
+    (f) => f.endsWith(path.join("lab-tests", "run.js")),
+  );
   for (const filePath of files) {
     const rel = path.relative(repoRoot, filePath).split(path.sep).join("/");
     const challengeId = path.basename(path.dirname(path.dirname(filePath)));
@@ -285,7 +288,7 @@ async function main(): Promise<void> {
   if (matrix) {
     for (const i of collectLabTargetConsistencyIssues(matrix)) issues.push(i);
     for (const challenge of matrix.challenges) {
-      issues.push(...(await checkMissionPackage(challenge, path.join(challengePackagesRoot, challenge.id))));
+      issues.push(...(await checkMissionPackage(challenge, getChallengePackagePath(challenge.id))));
     }
   }
   checkDocsConsistency(matrix, issues);
@@ -304,7 +307,10 @@ async function main(): Promise<void> {
   );
   if (matrix) {
     const missions = matrix.challenges.filter((challenge) => challenge.format === "mission").length;
-    console.log(`[quality-check] challenge content: ${missions} missions / ${challenges - missions} concepts`);
+    const operations = matrix.challenges.filter((challenge) => challenge.format === "operation").length;
+    console.log(
+      `[quality-check] challenge content: ${missions} missions / ${challenges - missions - operations} concepts / ${operations} operations`,
+    );
   }
 }
 

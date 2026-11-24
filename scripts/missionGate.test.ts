@@ -5,6 +5,60 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { ChallengeManifestSchema } from "@appsec/contracts";
 import { checkMissionPackage, checkMissionStarter } from "./missionGate";
 
+describe("operation package quality gate", () => {
+  const fixture = path.resolve(__dirname, "../platform/core/src/services/__tests__/fixtures/operation");
+  it.each([
+    ["stages/s1/checker.js", null, "operation-checker-missing"],
+    ["hints/s2/1.md", null, "operation-hint-missing"],
+    ["hints/s3/1.md", "A statement.", "operation-hint-not-question"],
+    ["solution/stage-inputs/s2.txt", null, "operation-reference-input-missing"],
+    ["solution/WRITEUP.md", null, "mission-writeup-missing"],
+    ["solution/fixed", null, "mission-solution-missing"],
+    ["literal.txt", "CTF{" + "0".repeat(32) + "}", "hunt-token-literal"],
+  ] as const)("reports a package issue at %s", async (file, replacement, code) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "operation-package-"));
+    try {
+      fs.cpSync(fixture, dir, { recursive: true });
+      if (replacement === null) fs.rmSync(path.join(dir, file), { recursive: true });
+      else fs.writeFileSync(path.join(dir, file), replacement);
+      const manifest = ChallengeManifestSchema.parse(JSON.parse(fs.readFileSync(path.join(dir, "challenge.json"), "utf8")));
+      const issues = await checkMissionPackage(manifest, dir);
+      expect(issues.map(i => i.code)).toContain(code);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  describe("reference chain", () => {
+    let dir: string;
+    const codes = async () => {
+      const manifest = ChallengeManifestSchema.parse(JSON.parse(fs.readFileSync(path.join(dir, "challenge.json"), "utf8")));
+      return (await checkMissionPackage(manifest, dir)).map(i => i.code);
+    };
+    beforeEach(() => {
+      dir = fs.mkdtempSync(path.join(os.tmpdir(), "operation-chain-"));
+      fs.cpSync(fixture, dir, { recursive: true });
+    });
+    afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+    it("accepts reference inputs that solve every stage on the starter and none on the fix", async () => {
+      const found = await codes();
+      expect(found).not.toContain("operation-reference-fails");
+      expect(found).not.toContain("operation-fix-still-solves");
+    });
+
+    it("reports a reference chain that stops before the last stage", async () => {
+      fs.writeFileSync(path.join(dir, "solution/stage-inputs/s1.txt"), "open east");
+      expect(await codes()).toContain("operation-reference-fails");
+    });
+
+    it("reports a fix that still lets a stage be solved", async () => {
+      fs.writeFileSync(path.join(dir, "solution/fixed/state.json"), '{"fixed": false}');
+      expect(await codes()).toContain("operation-fix-still-solves");
+    });
+  });
+});
+
 describe("mission package quality gate", () => {
   let pkg: string;
   beforeEach(() => {

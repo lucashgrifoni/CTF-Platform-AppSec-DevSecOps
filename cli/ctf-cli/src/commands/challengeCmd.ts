@@ -2,13 +2,16 @@ import fs from "node:fs/promises";
 import { Command } from "commander";
 
 import {
+  ExpertLockedError,
   InvalidEvidenceBundleError,
   getActiveProfile,
   queryChallengeShow,
+  readOperationProgress,
   readChallengeHint,
   readChallengeWriteup,
   resetChallengeWorkspace,
   runDiscovery,
+  runOperationStage,
   scoreSubmissionBundle,
   startChallenge,
   submitDiscoveryFlag,
@@ -51,13 +54,70 @@ export function registerChallenge(parent: Command) {
     .description("Read a free mission hint (1 to 3)")
     .argument("<challengeId>", "Challenge ID")
     .argument("[n]", "Hint number", "1")
+    .option("--stage <s>", msg.OPERATION_STAGE_OPTION)
     .action(async function (this: Command, challengeId: string, n: string) {
       const number = Number(n);
-      const result = await readChallengeHint(challengeId, number);
+      const { stage } = this.opts<{ stage?: string }>();
+      const result = await readChallengeHint(challengeId, number, stage === undefined ? undefined : Number(stage));
       const w = createWriter(this);
       if (!result.ok) return w.fail(msg[result.reason](challengeId, number));
       w.emitJson({ ok: true, challengeId, n: number, hint: result.text });
       w.line(result.text.trimEnd());
+    });
+
+  ch.command("progress")
+    .description(msg.OPERATION_PROGRESS_HELP)
+    .argument("<challengeId>", "Challenge ID")
+    .action(async function (this: Command, challengeId: string) {
+      const w = createWriter(this);
+      const profile = await getActiveProfile();
+      if (!profile) return w.fail(msg.NO_ACTIVE_PROFILE);
+      const result = await readOperationProgress(profile.profileId, challengeId);
+      if (!result.ok) return w.fail(msg[result.reason](challengeId));
+      w.emitJson({ ok: true, challengeId, stages: result.stages });
+      for (const stage of result.stages) {
+        w.line(`${stage.number}. ${stage.title} | ${msg.OPERATION_STAGE_STATUS(stage.solved, stage.runs)}${stage.solvedAt ? " | " + stage.solvedAt : ""}`);
+      }
+    });
+
+  ch.command("stage")
+    .description(msg.OPERATION_STAGE_HELP)
+    .argument("<challengeId>", "Challenge ID")
+    .argument("<stageNumber>", msg.OPERATION_STAGE_OPTION)
+    .requiredOption("--input <file>", "File with your input for this stage, in the format its briefing describes")
+    .action(async function (this: Command, challengeId: string, stageNumber: string) {
+      const w = createWriter(this);
+      const profile = await getActiveProfile();
+      if (!profile) return cliExitFail(this, msg.NO_ACTIVE_PROFILE);
+      const file = this.opts<{ input: string }>().input;
+      let input: string;
+      try {
+        input = await fs.readFile(file, "utf8");
+      } catch {
+        return w.fail(msg.HUNT_INPUT_NOT_FOUND(file));
+      }
+      let res: Awaited<ReturnType<typeof runOperationStage>>;
+      try {
+        res = await runOperationStage({ profileId: profile.profileId, challengeId, stageNumber: Number(stageNumber), input });
+      } catch (err) {
+        if (err instanceof Error) return cliExitFail(this, err.message, 1);
+        throw err;
+      }
+      if (!res.ok) {
+        const reasons = {
+          "not-started": () => msg.HUNT_NOT_STARTED(challengeId),
+          "no-such-stage": () => msg.OPERATION_STAGE_INVALID(),
+          "previous-missing": () => msg.OPERATION_PREVIOUS_MISSING(Number(stageNumber) - 1),
+          "input-too-large": () => msg.HUNT_INPUT_TOO_LARGE(),
+          "input-has-token": () => msg.HUNT_INPUT_HAS_TOKEN(),
+          timeout: () => msg.HUNT_TIMEOUT(),
+          "harness-error": () => msg.HUNT_HARNESS_ERROR(),
+        } as const;
+        return w.fail(reasons[res.reason]());
+      }
+      w.emitJson({ ok: true, challengeId, stage: Number(stageNumber), solved: res.solved, output: res.output, receipt: res.receipt });
+      w.line(res.output.trimEnd());
+      w.line(res.solved ? fmt.success(msg.OPERATION_STAGE_SOLVED(Number(stageNumber), res.receipt ?? "")) : fmt.muted(msg.OPERATION_STAGE_NOT_SOLVED));
     });
 
   ch.command("writeup")
@@ -122,6 +182,7 @@ export function registerChallenge(parent: Command) {
         if (err instanceof Error) return cliExitFail(this, err.message, 1);
         throw err;
       }
+      if (outcome === "stages-required") return w.fail(msg.OPERATION_STAGES_REQUIRED);
       if (outcome === "miss") return w.fail(msg.FLAG_MISS());
       if (outcome === "input-required") return w.fail(msg.FLAG_INPUT_REQUIRED(challengeId));
       w.emitJson({ ok: true, challengeId, captured: true });
@@ -140,6 +201,7 @@ export function registerChallenge(parent: Command) {
       try {
         res = await startChallenge({ profileId: profile.profileId, challengeId });
       } catch (err) {
+        if (err instanceof ExpertLockedError) return w.fail(msg.EXPERT_LOCKED(err.passed), 1);
         if (err instanceof Error) return cliExitFail(this, err.message, 1);
         throw err;
       }
@@ -275,6 +337,7 @@ export function registerChallenge(parent: Command) {
       try {
         res = await resetChallengeWorkspace({ profileId: profile.profileId, challengeId, keepProgress });
       } catch (err) {
+        if (err instanceof ExpertLockedError) return w.fail(msg.EXPERT_LOCKED(err.passed), 1);
         if (err instanceof Error) return cliExitFail(this, err.message, 1);
         throw err;
       }

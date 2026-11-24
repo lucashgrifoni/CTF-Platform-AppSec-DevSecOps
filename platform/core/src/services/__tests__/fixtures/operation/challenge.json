@@ -1,0 +1,13 @@
+{
+  "id": "classroom-operation", "projectId": "expert-operations", "title": "Classroom exercise",
+  "difficulty": "expert", "severity": "critical", "category": "appsec", "format": "operation",
+  "validator": { "entry": "check.cjs" },
+  "operation": {
+    "stages": [
+      { "id": "s1", "title": "Choose an agency", "checker": "stages/s1/checker.js" },
+      { "id": "s2", "title": "Match the agency", "checker": "stages/s2/checker.js" },
+      { "id": "s3", "title": "Finish", "checker": "stages/s3/checker.js" }
+    ],
+    "randomize": { "vaultAgency": ["north", "south"], "requiredCredentialType": ["custody", "treasury"] }
+  }
+}

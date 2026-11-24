@@ -1,29 +1,30 @@
 # Official catalog — projects and challenges distribution
 
-This document describes the official composition of the platform catalog: 10 logical projects with 120 published challenges.
+This document describes the official composition of the platform catalog: 10 logical projects with a base of 120 published challenges (`-01` to `-12` in each project), extra missions numbered from `-13`, and a separate project for expert operations.
 
 Source of truth: `projects/catalog/master-challenge-matrix.json`.
 
 ## Projects and counts
 
-| # | ID | Title | Challenges |
-|---|-----|--------|----------|
-| 1 | `web-monolith-security` | Web Monolith Security | 12 |
-| 2 | `api-security-fundamentals` | API Security Fundamentals | 12 |
-| 3 | `identity-and-session-basics` | Identity and Session Basics | 12 |
-| 4 | `business-logic-security` | Business Logic Security | 12 |
-| 5 | `cicd-security` | CI/CD Security | 12 |
-| 6 | `iac-security` | IaC Security | 12 |
-| 7 | `logging-monitoring-and-detection` | Logging, Monitoring and Detection | 12 |
-| 8 | `kubernetes-and-container-security` | Kubernetes and Container Security | 12 |
-| 9 | `software-supply-chain-security` | Software Supply Chain Security | 12 |
-| 10 | `ai-assisted-security-review-and-remediation` | AI-Assisted Security Review and Remediation | 12 |
+| # | ID | Title | Base | Extra missions |
+|---|-----|--------|------|----------------|
+| 1 | `web-monolith-security` | Web Monolith Security | 12 | 4 |
+| 2 | `api-security-fundamentals` | API Security Fundamentals | 12 | 5 |
+| 3 | `identity-and-session-basics` | Identity and Session Basics | 12 | 3 |
+| 4 | `business-logic-security` | Business Logic Security | 12 | 0 |
+| 5 | `cicd-security` | CI/CD Security | 12 | 1 |
+| 6 | `iac-security` | IaC Security | 12 | 0 |
+| 7 | `logging-monitoring-and-detection` | Logging, Monitoring and Detection | 12 | 1 |
+| 8 | `kubernetes-and-container-security` | Kubernetes and Container Security | 12 | 1 |
+| 9 | `software-supply-chain-security` | Software Supply Chain Security | 12 | 1 |
+| 10 | `ai-assisted-security-review-and-remediation` | AI-Assisted Security Review and Remediation | 12 | 2 |
+| 11 | `expert-operations` | Expert Operations | — | operations only |
 
-**Total: 120 challenges — all in `published` state.**
+**Total: 120 base challenges plus 18 extra missions — all in `published` state.** Extra missions are always playable missions. Expert operations are multi-stage exercises stored in `projects/expert/<id>/` and unlock after three advanced challenges pass validation.
 
 ## Distribution criteria
 
-Each project covers a self-contained security area and includes exactly 12 challenges. The distribution follows the models defined in:
+Each project covers a self-contained security area and includes exactly 12 base challenges, plus any extra missions. The distribution follows the models defined in:
 
 - [`DIFFICULTY_MODEL.md`](./DIFFICULTY_MODEL.md) — easy / medium / advanced
 - [`SEVERITY_MODEL.md`](./SEVERITY_MODEL.md) — low / medium / high / critical

@@ -14,6 +14,18 @@ export const ProgressStateSchema = z.object({
   workshopStep: WorkshopStepSchema.default("plan"),
   attempts: z.number().int().min(0).default(0),
   startedAt: z.string().min(1).optional(),
+  operation: z.object({
+    nonce: z.string().regex(/^[0-9a-f]{32}$/),
+    scenario: z.record(z.string()),
+    runs: z.record(z.number().int().nonnegative()),
+    records: z.record(z.object({
+      stamps: z.record(z.string()),
+      solvedAt: z.string().datetime(),
+      input: discoveryInput,
+      receipt: z.string().regex(/^[0-9a-f]{32}$/),
+    })),
+    flagCapturedAt: z.string().datetime().optional(),
+  }).refine(value => !/CTF\{[0-9a-f]{32}\}/.test(JSON.stringify(value)), "Operation progress contains a token").optional(),
   huntNonce: z.string().regex(/^[0-9a-f]{32}$/).optional(),
   huntLastInput: discoveryInput.optional(),
   huntPayload: discoveryInput.optional(),

@@ -210,6 +210,11 @@
         "ai-security-13",
         "ai-security-14"
       ]
+    },
+    {
+      "id": "expert-operations",
+      "title": "Expert Operations",
+      "challengeIds": []
     }
   ],
   "challenges": [

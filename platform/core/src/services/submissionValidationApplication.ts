@@ -4,7 +4,7 @@ import path from "node:path";
 import type { ChallengeManifest, ValidationResult } from "@appsec/contracts";
 import { validateSubmissionAllLayers } from "@appsec/validation-runtime";
 
-import { getRepoRootDir } from "../infrastructure/repo/repoPaths";
+import { getRepoRootDir, getChallengePackagePath } from "../infrastructure/repo/repoPaths";
 import { getStateDir, workspacePath as workspacePathFor } from "../infrastructure/state/statePaths";
 import { queryChallengeShow } from "./catalogApplication";
 import { getActiveProfile, listProgressForProfile } from "./appsecCtfPlatform";
@@ -22,10 +22,6 @@ function summarizeFailure(result: ValidationResult): string {
 function defaultPolicyPackDir(): string {
   // Operational fallback: valid baseline pack (avoids a template incompatible with the runtime).
   return path.join(getRepoRootDir(), "policies", "packs", "secure-config-baselines");
-}
-
-function challengePackagePathFromId(challengeId: string): string {
-  return path.join(getRepoRootDir(), "projects", "challenges", challengeId);
 }
 
 async function exists(filePath: string): Promise<boolean> {
@@ -103,9 +99,9 @@ export async function validateSubmissionFileAllLayers(params: {
   const result = await validateSubmissionAllLayers({
     rawBundle: raw,
     manifest,
-    challengePackagePath: challengePackagePathFromId(challengeId),
+    challengePackagePath: getChallengePackagePath(challengeId),
     workspacePath,
-    policyPackDir: await resolvePolicyPackDir(challengePackagePathFromId(challengeId), params.policyPackDir),
+    policyPackDir: await resolvePolicyPackDir(getChallengePackagePath(challengeId), params.policyPackDir),
     aggregateValidatorId: "submission-validator:v1",
   });
 

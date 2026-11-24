@@ -146,3 +146,15 @@ The mission gate (`scripts/missionGate.ts`) checks, for every package that decla
 | `hunt-fix-still-reveals` | the reference input still reveals it with `solution/fixed/` overlaid |
 
 The pilot is `projects/challenges/api-security-13/`.
+
+## Operations
+
+Expert Operations belong to the catalog project `expert-operations`. Each package lives in `projects/expert/<id>/`. Set `difficulty` to `expert` and `format` to `operation`. Supply an ordered `operation.stages` list with 2–12 unique IDs. Each entry has an `id`, a `title` and a package-relative `checker` path. An operation omits `hunt`. Each entry of `operation.randomize` names a scenario field and lists its possible string values.
+
+Include a question in `hints/<stageId>/1.md` for every stage. Questions 2 and 3 are optional. Put reference inputs in `solution/stage-inputs/<stageId>.txt`, the reference edits in `solution/fixed/`, and the explanation in `solution/WRITEUP.md`. The package check reports missing components and literal flags by stage or issue code.
+
+A stage checker exports `run({ targetDir, input, scenario, previous, token })` and returns `{ output, solved, stamps? }` (it may return a promise). `previous` is the previous stage's `{ stamps, solvedAt }` or `null`; `token` reaches the last stage only. The platform runs checkers in a separate `node` process with an empty environment, stdin input, a 3 s timeout and 8 KB caps. Checkers build their data in memory and use no `child_process`, `eval`, `vm`, network or file writes.
+
+The package gate runs the reference inputs in order against `starter/` with the first value of each `randomize` list: every stage must solve and the last must reveal a random test token (`operation-reference-fails`). The same inputs against `starter/` with `solution/fixed/` overlaid must solve no stage (`operation-fix-still-solves`). The validator must refuse the untouched starter and accept the reference fix, and the lab needs at least 3 malicious and 1 legitimate case.
+
+The test-only three-stage fixture is under `platform/core/src/services/__tests__/fixtures/operation/`.

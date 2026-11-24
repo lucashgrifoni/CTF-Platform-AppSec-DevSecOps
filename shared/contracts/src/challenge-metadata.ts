@@ -22,6 +22,14 @@ export const ChallengeManifestSchema = z
     severity: SeveritySchema,
     status: ChallengeStatusSchema.default("published"),
     format: ChallengeFormatSchema.default("concept"),
+    operation: z.object({
+      stages: z.array(z.object({
+        id: z.string().regex(/^[a-zA-Z0-9_-]+$/).refine(id => !(id in Object.prototype)),
+        title: z.string().min(1),
+        checker: z.string().regex(/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*\.js$/),
+      })).min(2).max(12).refine(stages => new Set(stages.map(s => s.id)).size === stages.length, "Duplicate stage id"),
+      randomize: z.record(z.array(z.string().min(1)).nonempty()),
+    }).optional(),
     hunt: z.object({
       harness: z.string().min(1),
       referenceInput: z.string().min(1),
@@ -39,6 +47,9 @@ export const ChallengeManifestSchema = z
     policyPackIds: z.array(PolicyPackIdSchema).default([]).optional(),
   })
   .superRefine((v, ctx) => {
+    if ((v.format === "operation") !== Boolean(v.operation)) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Operation metadata requires operation format and vice versa", path: ["operation"] });
+    }
     if (v.hunt && v.format !== "mission") {
       ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Discovery requires a mission", path: ["hunt"] });
     }

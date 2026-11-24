@@ -46,3 +46,11 @@ Your installation key and code are on your own disk, so you can compute your
 own token. Local results carry no ranking value.
 
 Summary: [SCORING_MODEL.md](./SCORING_MODEL.md). Local leaderboard: [LEADERBOARD_GUIDE.md](./LEADERBOARD_GUIDE.md).
+
+## Operations
+
+Pass three different advanced challenges with the same profile to unlock expert operations. Your most recent validation on each challenge counts. Start an operation to get your scenario. Read a free question with `ctf challenge hint <id> 1 --stage 1` and check your stage history with `ctf challenge progress <id>`.
+
+Run each stage with `ctf challenge stage <id> <n> --input <file>`. A solved stage gives a receipt and opens the next one; going back to an earlier stage clears the stages after it, so you redo them.
+
+With a critical expert operation, the base is 300 points. The stages share 40% of it (in an eight-stage operation, 15 points each). A passing edit is worth another 180 before adjustments; validation replays every input you used and fails if any still works. Local practice scores have no ranking value. A regular reset clears stage history and draws a fresh scenario. Use `--keep-progress` to restore the starter while keeping your history.
