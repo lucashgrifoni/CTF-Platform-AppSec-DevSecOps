@@ -197,7 +197,8 @@
         "ai-security-09",
         "ai-security-10",
         "ai-security-11",
-        "ai-security-12"
+        "ai-security-12",
+        "ai-security-13"
       ]
     }
   ],
@@ -3285,6 +3286,34 @@
         "entry": "validator.js"
       },
       "labTargetProjectId": "ai-governance-rastreabilidade-auditoria-weak-lab-v1"
+    },
+    {
+      "id": "ai-security-13",
+      "format": "mission",
+      "hunt": {
+        "harness": "hunt/harness.js",
+        "referenceInput": "solution/reference-input.txt"
+      },
+      "projectId": "ai-assisted-security-review-and-remediation",
+      "title": "Indirect prompt injection through a README (Hunt + Fix)",
+      "category": "privacy",
+      "difficulty": "advanced",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "ai-governance",
+        "appsec",
+        "secure-coding"
+      ],
+      "learningObjectives": [
+        "Explain how text in untrusted content steers an assistant's tool calls",
+        "Limit an assistant's tools to what each task needs and keep untrusted content apart from instructions"
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "ai-agent-tool-scope"
+      }
     }
   ]
 }
