@@ -1,0 +1,28 @@
+{
+  "id": "api-security-14",
+  "format": "mission",
+  "hunt": {
+    "harness": "hunt/harness.js",
+    "referenceInput": "solution/reference-input.txt"
+  },
+  "projectId": "api-security-fundamentals",
+  "title": "Prototype pollution in a preferences merge (Hunt + Fix)",
+  "category": "appsec",
+  "difficulty": "medium",
+  "severity": "high",
+  "status": "published",
+  "technicalTags": [
+    "api-security",
+    "appsec",
+    "secure-coding"
+  ],
+  "learningObjectives": [
+    "Explain how a __proto__ key in a merged body changes every object in a Node process",
+    "Merge only own, allowed keys and read authorization data as own properties"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "api-merge-own-keys"
+  }
+}
