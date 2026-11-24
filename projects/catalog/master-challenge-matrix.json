@@ -20,7 +20,8 @@
         "web-monolith-10",
         "web-monolith-11",
         "web-monolith-12",
-        "web-monolith-13"
+        "web-monolith-13",
+        "web-monolith-14"
       ]
     },
     {
@@ -511,6 +512,30 @@
       "validator": {
         "entry": "validator.js",
         "validatorId": "web-command-argument-list"
+      }
+    },
+    {
+      "id": "web-monolith-14",
+      "format": "mission",
+      "projectId": "web-monolith-security",
+      "title": "Archive extraction that writes outside its folder (Zip Slip)",
+      "category": "appsec",
+      "difficulty": "medium",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "appsec",
+        "secure-coding",
+        "web"
+      ],
+      "learningObjectives": [
+        "Explain how entry names in an archive can write outside the extraction folder",
+        "Resolve each target, check it structurally against the destination and refuse the whole archive on a bad entry"
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "web-archive-entry-paths"
       }
     },
     {
