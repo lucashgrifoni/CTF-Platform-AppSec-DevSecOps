@@ -2534,6 +2534,7 @@
     },
     {
       "id": "supply-chain-01",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "Lockfile hygiene and safe updates",
       "category": "devsecops",
