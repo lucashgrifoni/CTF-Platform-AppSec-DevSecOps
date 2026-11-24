@@ -96,7 +96,8 @@
         "cicd-security-09",
         "cicd-security-10",
         "cicd-security-11",
-        "cicd-security-12"
+        "cicd-security-12",
+        "cicd-security-13"
       ]
     },
     {
@@ -1657,6 +1658,29 @@
       "policyPackIds": [
         "edu.cicd.secrets-and-permissions"
       ]
+    },
+    {
+      "id": "cicd-security-13",
+      "format": "mission",
+      "projectId": "cicd-security",
+      "title": "Workflow input handling: untrusted issue text in run steps",
+      "category": "devsecops",
+      "difficulty": "medium",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "github-actions",
+        "ci-cd",
+        "input-handling"
+      ],
+      "learningObjectives": [
+        "Trace event text across the workflow expression and shell evaluation boundary.",
+        "Preserve issue triage by passing title and body as quoted data to a fixed summary command."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js"
+      }
     },
     {
       "id": "iac-security-01",

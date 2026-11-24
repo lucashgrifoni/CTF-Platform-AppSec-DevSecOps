@@ -1,0 +1,23 @@
+{
+  "id": "cicd-security-13",
+  "format": "mission",
+  "projectId": "cicd-security",
+  "title": "Workflow input handling: untrusted issue text in run steps",
+  "category": "devsecops",
+  "difficulty": "medium",
+  "severity": "high",
+  "status": "published",
+  "technicalTags": [
+    "github-actions",
+    "ci-cd",
+    "input-handling"
+  ],
+  "learningObjectives": [
+    "Trace event text across the workflow expression and shell evaluation boundary.",
+    "Preserve issue triage by passing title and body as quoted data to a fixed summary command."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js"
+  }
+}
