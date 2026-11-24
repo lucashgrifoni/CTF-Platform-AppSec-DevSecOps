@@ -12,6 +12,7 @@ describe("operation package quality gate", () => {
     ["hints/s2/1.md", null, "operation-hint-missing"],
     ["hints/s3/1.md", "A statement.", "operation-hint-not-question"],
     ["solution/stage-inputs/s2.txt", null, "operation-reference-input-missing"],
+    ["starter/notes/s2.md", null, "operation-layer-missing"],
     ["solution/WRITEUP.md", null, "mission-writeup-missing"],
     ["solution/fixed", null, "mission-solution-missing"],
     ["literal.txt", "CTF{" + "0".repeat(32) + "}", "hunt-token-literal"],

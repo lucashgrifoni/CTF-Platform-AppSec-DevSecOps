@@ -24,18 +24,87 @@
   },
   "operation": {
     "stages": [
-      { "id": "s1", "title": "Recon: what the site gives away", "checker": "stages/s1/checker.js" },
-      { "id": "s2", "title": "Identity: a way into an operator account", "checker": "stages/s2/checker.js" },
-      { "id": "s3", "title": "Authorization: a report for admins only", "checker": "stages/s3/checker.js" },
-      { "id": "s4", "title": "Server-side request: the report importer", "checker": "stages/s4/checker.js" },
-      { "id": "s5", "title": "Credentials: what the settlement service trusts", "checker": "stages/s5/checker.js" },
-      { "id": "s6", "title": "Audit trail: what the logs remember", "checker": "stages/s6/checker.js" },
-      { "id": "s7", "title": "Dual approval: two people, or two entries", "checker": "stages/s7/checker.js" },
-      { "id": "s8", "title": "The withdrawal: check, then act", "checker": "stages/s8/checker.js" }
+      {
+        "id": "s1",
+        "title": "Recon: what the site gives away",
+        "checker": "stages/s1/checker.js"
+      },
+      {
+        "id": "s2",
+        "title": "Identity: a way into an operator account",
+        "checker": "stages/s2/checker.js",
+        "layer": [
+          "briefings/s2.md",
+          "src/resetTokens.cjs"
+        ]
+      },
+      {
+        "id": "s3",
+        "title": "Authorization: a report for admins only",
+        "checker": "stages/s3/checker.js",
+        "layer": [
+          "briefings/s3.md",
+          "src/adminRoutes.cjs"
+        ]
+      },
+      {
+        "id": "s4",
+        "title": "Server-side request: the report importer",
+        "checker": "stages/s4/checker.js",
+        "layer": [
+          "briefings/s4.md",
+          "src/importer.cjs"
+        ]
+      },
+      {
+        "id": "s5",
+        "title": "Credentials: what the settlement service trusts",
+        "checker": "stages/s5/checker.js",
+        "layer": [
+          "briefings/s5.md",
+          "src/credentials.cjs"
+        ]
+      },
+      {
+        "id": "s6",
+        "title": "Audit trail: what the logs remember",
+        "checker": "stages/s6/checker.js",
+        "layer": [
+          "briefings/s6.md",
+          "src/settlementLog.cjs"
+        ]
+      },
+      {
+        "id": "s7",
+        "title": "Dual approval: two people, or two entries",
+        "checker": "stages/s7/checker.js",
+        "layer": [
+          "briefings/s7.md",
+          "src/approvals.cjs"
+        ]
+      },
+      {
+        "id": "s8",
+        "title": "The withdrawal: check, then act",
+        "checker": "stages/s8/checker.js",
+        "layer": [
+          "briefings/s8.md",
+          "src/vault.cjs"
+        ]
+      }
     ],
     "randomize": {
-      "vaultAgency": ["north", "south", "east", "west"],
-      "requiredCredentialType": ["custody", "treasury", "escrow"]
+      "vaultAgency": [
+        "north",
+        "south",
+        "east",
+        "west"
+      ],
+      "requiredCredentialType": [
+        "custody",
+        "treasury",
+        "escrow"
+      ]
     }
   }
 }

@@ -194,6 +194,31 @@ describe("operation lifecycle", () => {
     expect(after.runs).toMatchObject({ s1: 3, s2: 2, s3: 1 });
     expect(await submitDiscoveryFlag({ ...args, value: token })).toBe("stages-required");
   });
+
+  it("keeps a later stage's layer encrypted until the stage before it is solved", async () => {
+    await pass(1); await pass(2); await pass(3);
+    const plain = await fs.readFile(path.join(pkg, "starter/notes/s2.md"), "utf8");
+    const { workspacePath } = await startChallenge(args);
+    const note = path.join(workspacePath, "notes/s2.md");
+    const exists = (file: string) => fs.stat(file).then(() => true, () => false);
+
+    expect(await exists(note)).toBe(false);
+    const sealed = await fs.readFile(note + ".locked", "utf8");
+    expect(sealed.includes("match the agency")).toBe(false);
+
+    expect(await runOperationStage({ ...args, stageNumber: 1, input: "open north" })).toMatchObject({ solved: true });
+    expect(await fs.readFile(note, "utf8")).toBe(plain);
+    expect(await exists(note + ".locked")).toBe(false);
+
+    // keep-progress rebuilds the workspace and reopens what the records have earned
+    await resetChallengeWorkspace({ ...args, keepProgress: true });
+    expect(await fs.readFile(note, "utf8")).toBe(plain);
+
+    // a regular reset locks it again, with a key from the new nonce
+    await resetChallengeWorkspace(args);
+    expect(await exists(note)).toBe(false);
+    expect((await fs.readFile(note + ".locked", "utf8")) === sealed).toBe(false);
+  });
 });
 
 it("grades the fixture words and rejects them on the fixed data", () => {

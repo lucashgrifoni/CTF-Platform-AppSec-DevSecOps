@@ -199,7 +199,7 @@ An expert operation unlocks after the active profile's latest validation passes 
 
 - `ctf challenge start <id>` initializes the workspace and draws the scenario.
 - `ctf challenge hint <id> [n] --stage <s>` reads a free question for stage `s`. Stage and hint numbers start at 1.
-- `ctf challenge stage <id> <n> --input <file>` runs stage `n` against the operation's original lab (separate `node` process, empty environment, 3 s timeout, 8 KB caps) and prints the answer. A solved stage prints a receipt and records the stage; solving an earlier stage again removes the records of every later stage. Stage `n` needs stage `n − 1` recorded. Exit 2 for a refused input or a missing previous stage.
+- `ctf challenge stage <id> <n> --input <file>` runs stage `n` against the operation's original lab (separate `node` process, empty environment, 3 s timeout, 8 KB caps) and prints the answer. A solved stage prints a receipt and records the stage; solving an earlier stage again removes the records of every later stage. Stage `n` needs stage `n − 1` recorded. A solved stage also opens the next stage's encrypted files (`.locked`) in the workspace. Exit 2 for a refused input or a missing previous stage.
 - `ctf challenge flag <id> <value>` verifies the flag for an existing set of signed stage records. A reset invalidates the previous attempt.
 - `ctf challenge progress <id> --json` returns stage titles, completion times and run counts.
 - `ctf challenge reset <id> --keep-progress` restores the starter while retaining the scenario and records. A regular reset draws again and clears progress.

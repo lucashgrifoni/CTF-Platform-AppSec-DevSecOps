@@ -26,6 +26,7 @@ import {
   discoveryFlag, loadInstallKey, matchesDiscoveryFlag, newDiscoveryNonce, operationFlag, operationReceipt, verifyOperationFlag,
 } from "../infrastructure/crypto/discovery";
 import { getChallengePackagePath } from "../infrastructure/repo/repoPaths";
+import { unlockLayer } from "../infrastructure/crypto/operationLayers";
 import { ensureOfficialCatalogScaffold } from "./officialCatalogScaffold";
 import { getCatalogMatrixView, getChallengeManifest, readMasterCatalogMatrix } from "./internal/catalogService";
 import {
@@ -342,6 +343,8 @@ export async function runOperationStage(params: {
   });
 
   if (!run.ok) return { ok: false, reason: run.reason };
+  // A solved stage opens the next stage's layer (briefing and code) in the workspace.
+  if (run.solved && receipt) await unlockLayer(row.workspacePath, manifest.operation, index + 1, state, key);
   return run.solved ? { ok: true, output: run.output, solved: true, receipt } : { ok: true, output: run.output, solved: false };
 }
 

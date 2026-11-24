@@ -27,6 +27,9 @@ export const ChallengeManifestSchema = z
         id: z.string().regex(/^[a-zA-Z0-9_-]+$/).refine(id => !(id in Object.prototype)),
         title: z.string().min(1),
         checker: z.string().regex(/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*\.js$/),
+        /** Workspace files kept encrypted until the previous stage is solved (ignored for the first stage). */
+        layer: z.array(z.string().regex(/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]*[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*$/)
+          .refine(p => !p.split("/").includes("..") && !p.endsWith(".locked"), "Unsafe layer path")).max(20).optional(),
       })).min(2).max(12).refine(stages => new Set(stages.map(s => s.id)).size === stages.length, "Duplicate stage id"),
       randomize: z.record(z.array(z.string().min(1)).nonempty()),
     }).optional(),

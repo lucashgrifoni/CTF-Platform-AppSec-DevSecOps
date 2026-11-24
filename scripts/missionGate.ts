@@ -98,6 +98,9 @@ function checkOperationFiles(operation: NonNullable<ChallengeManifest["operation
   const names = new Set(files.map(file => path.relative(directory, file).split(path.sep).join("/")));
   for (const stage of operation.stages) {
     if (!names.has(stage.checker)) report("operation-checker-missing", stage.id + ": missing checker");
+    for (const file of stage.layer ?? []) {
+      if (!names.has("starter/" + file)) report("operation-layer-missing", stage.id + ": layer file starter/" + file + " is missing");
+    }
     if (!names.has("solution/stage-inputs/" + stage.id + ".txt")) {
       report("operation-reference-input-missing", stage.id + ": missing reference input");
     }

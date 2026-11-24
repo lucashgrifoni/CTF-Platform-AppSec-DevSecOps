@@ -6,7 +6,8 @@ import { type ChallengeManifest, type ProgressState, ProgressStateSchema } from 
 
 import { getChallengePackagePath } from "../../infrastructure/repo/repoPaths";
 import { workspacePath } from "../../infrastructure/state/statePaths";
-import { newDiscoveryNonce } from "../../infrastructure/crypto/discovery";
+import { loadInstallKey, newDiscoveryNonce } from "../../infrastructure/crypto/discovery";
+import { lockLayers, unlockEarnedLayers } from "../../infrastructure/crypto/operationLayers";
 import { copyDirRecursive } from "../../infrastructure/fileUtils/copyDir";
 import { getChallengeManifest, loadCatalog } from "./catalogService";
 import { listAllProgress, upsertInto, withProgressLock, writeProgressRows } from "./progressService";
@@ -40,6 +41,17 @@ async function resolveStarter(params: { stateDir: string; profileId: string; cha
       challengeId: manifest.id,
     }),
   };
+}
+
+/**
+ * For an operation, a freshly copied workspace gets every later stage's layer encrypted, then
+ * the layers already earned by recorded stages (kept progress) are opened again.
+ */
+async function layerWorkspace(stateDir: string, manifest: ChallengeManifest, record: ProgressState, workspace: string) {
+  if (!manifest.operation || !record.operation) return;
+  const key = await loadInstallKey(stateDir);
+  await lockLayers(workspace, manifest.operation, record.operation, key);
+  await unlockEarnedLayers(workspace, manifest.operation, record.operation, key);
 }
 
 async function exists(target: string): Promise<boolean> {
@@ -111,6 +123,7 @@ export async function startChallenge(params: {
       updatedAt: startedAt,
     });
 
+    await layerWorkspace(params.stateDir, manifest, record, resolvedWorkspacePath);
     await writeProgressRows(params.stateDir, upsertInto(rows, record));
 
     return { workspacePath: resolvedWorkspacePath, created: true };
@@ -161,6 +174,7 @@ export async function resetChallengeWorkspace(params: {
       updatedAt: now,
     });
 
+    await layerWorkspace(params.stateDir, manifest, record, resolvedWorkspacePath);
     await writeProgressRows(params.stateDir, upsertInto(rows, record));
 
     return { workspacePath: resolvedWorkspacePath };

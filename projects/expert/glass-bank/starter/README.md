@@ -4,6 +4,8 @@ Glass Bank is a fictional retail bank with four agencies: north, south, east and
 
 Everything runs in memory on your machine; no real bank, network or credential is involved. This folder is the bank's code (`src/`, `public/`, `build.json`). The briefings for each stage are in `briefings/`.
 
+Only stage 1 is open at first. Each later stage's briefing and the part of the bank's code it involves are kept encrypted here (files ending in `.locked`) and open in this folder when you solve the stage before it.
+
 ## How an operation works
 
 - There are eight stages. Run one with `ctf challenge stage glass-bank <n> --input <file>`: the file holds what you send, in the format the stage's briefing describes.
