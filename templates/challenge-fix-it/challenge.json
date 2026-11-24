@@ -1,0 +1,13 @@
+{
+  "id": "score-range-01",
+  "projectId": "demo-project",
+  "title": "Validate a practice score",
+  "format": "mission",
+  "category": "appsec",
+  "difficulty": "easy",
+  "severity": "low",
+  "status": "published",
+  "technicalTags": ["input-validation", "lab-only"],
+  "learningObjectives": ["Accept only whole-number practice scores from 0 through 10."],
+  "validator": { "entry": "validator.js", "validatorId": "score-range:v1" }
+}

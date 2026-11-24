@@ -21,6 +21,23 @@ It can return:
 > Evolution rule: for **new challenges**, use only the new contract (`LabTestRunResult`).
 > The legacy format is kept temporarily only for compatibility with already-existing packages.
 
+### Mission packages
+
+A mission declares `"format": "mission"` in `challenge.json`. Its `starter/`
+contains runnable code and a briefing, `validator/` contains the package
+validator, and `lab-tests/run.js` exercises the workspace code. Each new
+mission reports at least three cases with `kind: "malicious"` (inputs the fix
+must reject) and one with `kind: "legitimate"` (behavior the fix must preserve).
+`kind` is optional when reading older results. Each case's `ok` describes
+whether the observed behavior met the expectation, including for rejected inputs.
+
+Place three free question-style hints in `hints/1.md` through `hints/3.md`.
+Put replacement files in `solution/fixed/` at their starter-relative paths.
+The quality gate validates a temporary starter copy with these files overlaid.
+Put the root cause, fix, rationale and regression guidance in `solution/WRITEUP.md`.
+Players use `ctf challenge hint <challengeId> [n]` and, after their latest
+validation passes, `ctf challenge writeup <challengeId>`.
+
 ## Reusable runner
 
 `@appsec/lab-tests-runtime` (`platform/lab-tests-runtime`) loads and normalizes the result:
@@ -30,7 +47,7 @@ It can return:
 
 ### Execution modes
 
-**Default mode (same process):**
+**Default mode (isolated child process):**
 
 ```typescript
 const result = await runChallengeLabTests({
@@ -40,7 +57,7 @@ const result = await runChallengeLabTests({
 });
 ```
 
-**Isolated mode (child process — recommended for untrusted tests):**
+**Explicit timeout for isolated mode:**
 
 ```typescript
 const result = await runChallengeLabTests({

@@ -1,5 +1,6 @@
 # Template: hint
 
-**Optional** hints per challenge — progressive levels so the solution is not revealed all at once.
+For a mission, put one free question in each of `hints/1.md`, `hints/2.md` and
+`hints/3.md`. Start with the rule, then a boundary case, then a more specific check.
 
 See `hint.example.md`.

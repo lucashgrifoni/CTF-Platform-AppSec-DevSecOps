@@ -1,4 +1,4 @@
-import { mkdir, readdir, readFile, rename, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { getRepoRootDir } from "../infrastructure/repo/repoPaths";
@@ -50,20 +50,13 @@ export async function generateChallengeFixItTemplate(params: ChallengeFixItTempl
   await mkdir(params.outDir, { recursive: true });
   await copyDirRecursive({ src, dst: params.outDir });
 
-  const manifestOld = path.join(params.outDir, "challenge.manifest.example.json");
-  const manifestNew = path.join(params.outDir, "challenge.json");
-  try {
-    await rename(manifestOld, manifestNew);
-  } catch {
-    /* already renamed or missing */
-  }
-
-  const raw = await readFile(manifestNew, "utf8");
+  const manifestPath = path.join(params.outDir, "challenge.json");
+  const raw = await readFile(manifestPath, "utf8");
   const manifest = JSON.parse(raw) as Record<string, unknown>;
   manifest.id = params.challengeId;
   manifest.projectId = params.projectId;
   manifest.title = params.title;
-  await writeFile(manifestNew, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+  await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
 
   return { outDir: params.outDir };
 }

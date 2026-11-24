@@ -60,6 +60,16 @@ the exit code.
 | `challenge submit <challengeId> --evidence <path>` | Evidence bundle + leaderboard (when applicable).                                                                                                        |
 | `challenge reset <challengeId>`                    | Resets the workspace to the starter's initial state. `--keep-progress` preserves attempt history.                                                       |
 
+For missions, `ctf challenge hint <challengeId> [n]` reads a free hint from
+`hints/<n>.md`. The number defaults to 1 and ranges from 1 to 3. No profile
+is required. With `--json`, the response includes `challengeId`, `n` and `hint`.
+
+`ctf challenge writeup <challengeId>` reads `solution/WRITEUP.md` when the active
+profile's latest validation for that mission has `finalDecision: "pass"`.
+With `--json`, the response includes `challengeId` and `writeup`. A locked
+write-up, unknown challenge, concept, invalid hint number or missing file exits 2.
+See [Lab-only executable tests](LAB_TESTS.md) for the mission layout and case kinds.
+
 ### Submission (without persisting to the leaderboard)
 
 | Command                                                        | Description                                                                                                                                                                                                                                                                                  |

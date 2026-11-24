@@ -4,7 +4,7 @@ import path from "node:path";
 import { checkMasterMatrixIntegrity, type ChallengeManifest, type MasterChallengeMatrix } from "@appsec/contracts";
 
 import { collectLabTargetConsistencyIssues } from "./labTargetIntegrity";
-import { checkMissionStarter } from "./missionGate";
+import { checkMissionPackage } from "./missionGate";
 
 type CheckIssue = { code: string; message: string };
 
@@ -295,7 +295,7 @@ async function main(): Promise<void> {
   if (matrix) {
     for (const i of collectLabTargetConsistencyIssues(matrix)) issues.push(i);
     for (const challenge of matrix.challenges) {
-      issues.push(...(await checkMissionStarter(challenge, path.join(challengePackagesRoot, challenge.id))));
+      issues.push(...(await checkMissionPackage(challenge, path.join(challengePackagesRoot, challenge.id))));
     }
   }
   checkDocsConsistency(matrix, issues);

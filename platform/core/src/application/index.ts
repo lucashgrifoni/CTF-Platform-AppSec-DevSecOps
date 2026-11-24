@@ -4,6 +4,7 @@
  */
 export * from "../services/appsecCtfPlatform";
 export * from "../services/catalogApplication";
+export * from "../services/missionContent";
 export * from "../services/submissionApplication";
 export * from "../services/submissionValidationApplication";
 export * from "../services/dashboardApplication";

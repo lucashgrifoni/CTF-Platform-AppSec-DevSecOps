@@ -111,8 +111,8 @@ export async function runLabDoctor(): Promise<{ checks: DoctorCheck[]; allOk: bo
 
   const requiredTemplateFiles = [
     path.join(repo, "templates", "policy", "policy.example.json"),
-    path.join(repo, "templates", "challenge-fix-it", "challenge.manifest.example.json"),
-    path.join(repo, "templates", "challenge-fix-it", "validator", "validator.example.js"),
+    path.join(repo, "templates", "challenge-fix-it", "challenge.json"),
+    path.join(repo, "templates", "challenge-fix-it", "validator", "validator.js"),
   ];
   for (const p of requiredTemplateFiles) {
     try {

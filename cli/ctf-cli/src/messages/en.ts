@@ -11,6 +11,12 @@ export const EN = {
   NEXT_VALIDATE: (id: string) => `  → Then validate: ctf challenge validate ${id}`,
   CHALLENGE_NOT_FOUND: (id: string) => `Challenge not found: ${id}`,
 
+  MISSION_ONLY: (id: string) => `${id} is a concept. Choose a mission to use hints and write-ups.`,
+  HINT_NUMBER_INVALID: () => "Choose a hint number from 1 to 3.",
+  HINT_MISSING: (id: string, n: number) => `Hint ${n} is missing from mission ${id}.`,
+  WRITEUP_LOCKED: (id: string) => `Pass validation with your active profile first: ctf challenge validate ${id}`,
+  WRITEUP_MISSING: (id: string) => `The write-up is missing from mission ${id}.`,
+
   // Validation
   ATTEMPTS: (n: number) => `attempt #${n}`,
   NEXT_CREATE_BUNDLE: (id: string) => `  → Create bundle: ctf submission init --challenge ${id} --out ~/.appsec-ctf/bundles/${id}.json`,

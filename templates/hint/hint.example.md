@@ -1,8 +1,11 @@
 ## Level 1
-Think about which user input traverses the path to the fictional file system.
+
+What values does the briefing allow?
 
 ## Level 2
-Compare `join` vs `resolve` and directory boundaries.
+
+Have you checked the values just outside each boundary?
 
 ## Level 3
-After fixing, verify that the canonical path stays within the base directory.
+
+How could you accept both endpoints while rejecting fractional values?

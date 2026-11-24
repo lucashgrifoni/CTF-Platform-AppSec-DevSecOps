@@ -19,6 +19,12 @@ export const PT = {
   NEXT_VALIDATE: (id: string) => `  → Depois valide: ctf challenge validate ${id}`,
   CHALLENGE_NOT_FOUND: (id: string) => `Desafio não encontrado: ${id}`,
 
+  MISSION_ONLY: (id: string) => `${id} é um conceito. Escolha uma missão para consultar pistas e explicações.`,
+  HINT_NUMBER_INVALID: () => "Escolha uma pista de 1 a 3.",
+  HINT_MISSING: (id: string, n: number) => `A missão ${id} não inclui a pista ${n}.`,
+  WRITEUP_LOCKED: (id: string) => `Primeiro, passe na validação com o perfil ativo: ctf challenge validate ${id}`,
+  WRITEUP_MISSING: (id: string) => `A missão ${id} não inclui a explicação.`,
+
   // Validation
   ATTEMPTS: (n: number) => `tentativa n.º ${n}`,
   NEXT_CREATE_BUNDLE: (id: string) =>

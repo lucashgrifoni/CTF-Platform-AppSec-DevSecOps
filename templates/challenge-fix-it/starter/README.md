@@ -1,5 +1,6 @@
-# Starter
+# Validate a practice score
 
-Initial files copied to the participant's workspace when running `start`.
-
-Describe here the defensive objective and what should be fixed (without exploiting real systems).
+A practice round awards a whole-number score between 0 and 10, inclusive.
+The current `acceptScore(value)` function in `score.cjs` admits invalid scores.
+Edit it to return a boolean for any input. Keep valid scores, including both endpoints.
+Run `ctf challenge validate <challengeId>` from the CLI to check your workspace.

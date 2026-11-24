@@ -3,7 +3,89 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { ChallengeManifestSchema } from "@appsec/contracts";
-import { checkMissionStarter } from "./missionGate";
+import { checkMissionPackage, checkMissionStarter, missionsPendingTemplate } from "./missionGate";
+
+describe("mission package quality gate", () => {
+  let pkg: string;
+  beforeEach(() => {
+    pkg = fs.mkdtempSync(path.join(os.tmpdir(), "ctf-template-test-"));
+    fs.cpSync(path.resolve(__dirname, "../templates/challenge-fix-it"), pkg, { recursive: true });
+  });
+  afterEach(() => fs.rmSync(pkg, { recursive: true, force: true }));
+
+  function manifest() {
+    return ChallengeManifestSchema.parse(JSON.parse(fs.readFileSync(path.join(pkg, "challenge.json"), "utf8")));
+  }
+  function issues() {
+    return checkMissionPackage(manifest(), pkg);
+  }
+  it("accepts the runnable template and leaves the starter untouched", async () => {
+    expect(manifest().format).toBe("mission");
+    const file = path.join(pkg, "starter", "score.cjs");
+    const before = fs.readFileSync(file);
+    expect(await issues()).toEqual([]);
+    expect(fs.readFileSync(file)).toEqual(before);
+  });
+
+  it.each([
+    ["hints/1.md", undefined, "mission-hint-missing"],
+    ["hints/2.md", "  ", "mission-hint-missing"],
+    ["hints/3.md", "Check the bounds.", "mission-hint-not-question"],
+    ["solution/WRITEUP.md", " ", "mission-writeup-missing"],
+    ["solution/fixed", undefined, "mission-solution-missing"],
+    ["solution/fixed/score.cjs", "exports.acceptScore = () => false;", "mission-solution-fails"],
+    ["lab-tests/run.js", undefined, "mission-lab-cases-insufficient"],
+  ] as const)("reports %s with %j as %s", async (file, replacement, code) => {
+    const target = path.join(pkg, file);
+    if (replacement === undefined) fs.rmSync(target, { recursive: true, force: true });
+    else fs.writeFileSync(target, replacement);
+    expect(await issues()).toContainEqual(expect.objectContaining({ code }));
+  });
+
+  it("reports a reference overlay that cannot be applied to the starter", async () => {
+    const file = path.join(pkg, "solution", "fixed", "score.cjs");
+    fs.unlinkSync(file);
+    fs.mkdirSync(file);
+    expect(await issues()).toContainEqual(expect.objectContaining({ code: "mission-solution-fails" }));
+  });
+
+  it("rejects a report that is one malicious case short", async () => {
+    const file = path.join(pkg, "lab-tests", "run.js");
+    fs.renameSync(file, path.join(pkg, "lab-tests", "original.cjs"));
+    fs.writeFileSync(file, `
+      exports.runLabTests = async args => {
+        const result = await require("./original.cjs").runLabTests(args);
+        const malicious = result.cases.filter(entry => entry.kind === "malicious");
+        for (const entry of malicious.slice(2)) delete entry.kind;
+        return result;
+      };`);
+    expect(await issues()).toContainEqual(expect.objectContaining({ code: "mission-lab-cases-insufficient" }));
+  });
+
+  it.each([["malicious", "legitimate"], ["legitimate", "malicious"]])(
+    "checks the count of %s cases independently", async (kind, other) => {
+      const file = path.join(pkg, "lab-tests", "run.js");
+      fs.renameSync(file, path.join(pkg, "lab-tests", "original.cjs"));
+      fs.writeFileSync(file, `
+        exports.runLabTests = async args => {
+          const result = await require("./original.cjs").runLabTests(args);
+          for (const entry of result.cases) if (entry.kind === "${kind}") entry.kind = "${other}";
+          return result;
+        };`);
+      expect(await issues()).toContainEqual(expect.objectContaining({ code: "mission-lab-cases-insufficient" }));
+    },
+  );
+
+  it("retains starter checks for exactly the five pending missions", async () => {
+    expect([...missionsPendingTemplate].sort()).toEqual([
+      "api-security-01", "cicd-security-02", "fix-path-traversal-01", "iac-security-02", "k8s-container-01",
+    ]);
+    fs.rmSync(path.join(pkg, "hints"), { recursive: true });
+    fs.cpSync(path.join(pkg, "solution", "fixed"), path.join(pkg, "starter"), { recursive: true });
+    const result = await checkMissionPackage({ ...manifest(), id: "api-security-01" }, pkg);
+    expect(result.map(issue => issue.code)).toEqual(["mission-passes-untouched"]);
+  });
+});
 
 describe("mission starter quality gate", () => {
   const manifest = ChallengeManifestSchema.parse({

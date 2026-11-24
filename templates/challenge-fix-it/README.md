@@ -1,17 +1,19 @@
-# Template: challenge fix-it (lab-only)
+# Fix-it mission template
 
-Use this template to create a new package in `projects/challenges/<challengeId>/`.
+Copy this package to `projects/challenges/<id>/` or use `ctf templates generate`.
+Set the ID, project and title in `challenge.json` and register matching metadata in the master matrix.
 
-## Steps
+| Path | Purpose |
+| --- | --- |
+| `challenge.json` | Mission metadata and validator entry point. |
+| `starter/` | Runnable code and the player's briefing in `README.md`. |
+| `validator/` | Package validator for the workspace artifact. |
+| `lab-tests/run.js` | Offline behavioral checks on the player's code. |
+| `hints/1.md`, `2.md`, `3.md` | Three free questions, from gentle to specific. |
+| `solution/fixed/` | Reference files at the same relative paths as the starter. |
+| `solution/WRITEUP.md` | Explanation unlocked by the CLI after this player's latest validation passes. |
 
-1. Copy this folder to `projects/challenges/<challengeId>/` (without the `challenge-fix-it` prefix in the final path).
-2. Rename and edit `challenge.manifest.example.json` → save as `challenge.json` in the package (the current repo also lists challenges in the master matrix — keep both aligned).
-3. Add `starter/`, `validator/`, `docs/` and `lab-tests/` as described in [CHALLENGE-PACKAGE-SPEC](../../docs/05-challenges/CHALLENGE-PACKAGE-SPEC.md).
-4. Use `lab-tests/run.js` on the **new contract** (`LabTestRunResult`), as described in `docs/LAB_TESTS.md`.
-5. Register the `challengeId` in `projects/catalog/master-challenge-matrix.json`.
-6. Run `npm run ctf -- bootstrap` and validate with `npm run ctf -- list`.
-
-## Security
-
-- No real secrets, no production domains, no offensive instructions.
-- Validators must be deterministic and **lab-only** (no network).
+Keep the exercise lab-only and deterministic. Use fictional values and local files.
+Tag at least three invalid-input cases as `malicious` and one valid-input case as
+`legitimate` in the `LabTestRunResult`. The starter should fail validation and the
+reference overlay should pass.

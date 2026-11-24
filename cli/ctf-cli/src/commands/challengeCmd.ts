@@ -5,6 +5,8 @@ import {
   InvalidEvidenceBundleError,
   getActiveProfile,
   queryChallengeShow,
+  readChallengeHint,
+  readChallengeWriteup,
   resetChallengeWorkspace,
   scoreSubmissionBundle,
   startChallenge,
@@ -41,6 +43,30 @@ export function registerChallenge(parent: Command) {
       w.line(`  ${fmt.difficulty(res.challenge.difficulty)} / ${fmt.severity(res.challenge.severity)} | ${res.challenge.status}`);
       w.line(`  tags: ${res.challenge.technicalTags.join(", ") || "(none)"}`);
       for (const o of res.challenge.learningObjectives) w.line(`  - ${o}`);
+    });
+
+  ch.command("hint")
+    .description("Read a free mission hint (1 to 3)")
+    .argument("<challengeId>", "Challenge ID")
+    .argument("[n]", "Hint number", "1")
+    .action(async function (this: Command, challengeId: string, n: string) {
+      const number = Number(n);
+      const result = await readChallengeHint(challengeId, number);
+      const w = createWriter(this);
+      if (!result.ok) return w.fail(msg[result.reason](challengeId, number));
+      w.emitJson({ ok: true, challengeId, n: number, hint: result.text });
+      w.line(result.text.trimEnd());
+    });
+
+  ch.command("writeup")
+    .description("Read the explanation after passing mission validation")
+    .argument("<challengeId>", "Challenge ID")
+    .action(async function (this: Command, challengeId: string) {
+      const result = await readChallengeWriteup(challengeId);
+      const w = createWriter(this);
+      if (!result.ok) return w.fail(msg[result.reason](challengeId));
+      w.emitJson({ ok: true, challengeId, writeup: result.text });
+      w.line(result.text.trimEnd());
     });
 
   ch.command("start")
