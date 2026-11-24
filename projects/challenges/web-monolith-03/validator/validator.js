@@ -1,18 +1,16 @@
-const fs = require("node:fs/promises");
+const fs = require("node:fs");
 const path = require("node:path");
 
-async function safeRead(filePath) {
+exports.validate = function validate(workspacePath) {
   try {
-    return await fs.readFile(filePath, "utf8");
+    const raw = fs.readFileSync(path.join(workspacePath, "result.html"), "utf8");
+    // This renderer recognizes raw and text slots. Only a text slot is valid in the search paragraph.
+    const paragraph = /^\s*<p>Searched: ([^<>]*)<\/p>\s*$/.exec(raw);
+    const slots = paragraph?.[1].match(/\{\{\{query\}\}\}|\{\{query\}\}/g) ?? [];
+    const ok = slots.length === 1 && slots[0] === "{{query}}";
+    if (ok) return { ok: true, findings: [] };
   } catch {
-    return "";
+    return { ok: false, findings: [{ code: "invalid-artifact", severity: "medium", message: "Restore a readable, valid result.html." }] };
   }
-}
-
-module.exports.validate = async function validate(workspacePath) {
-  const readme = await safeRead(path.join(workspacePath || "",  "README.md"));
-  const findings = [];
-  if (!readme.toLowerCase().includes("xss")) findings.push({ code: "missing-xss-guidance", message: "Starter must mention a reflected XSS scenario.", severity: "high" });
-  if (!readme.toLowerCase().includes("regression")) findings.push({ code: "missing-regression-guidance", message: "Starter must include guidance on anti-XSS regression tests.", severity: "medium" });
-  return { ok: findings.length === 0, findings, evidenceHints: findings.length ? ["Describe the test payload and the applied mitigation."] : [], details: { challengeId: "web-monolith-03" } };
+  return { ok: false, findings: [{ code: "search-text-context", severity: "medium", message: "Preserve the search paragraph and render its query slot as text." }] };
 };
