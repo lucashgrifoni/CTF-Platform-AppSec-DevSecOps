@@ -1,18 +1,17 @@
-const fs = require("node:fs/promises");
+const { execFileSync } = require("node:child_process");
 const path = require("node:path");
-async function safeRead(filePath) { try { return await fs.readFile(filePath, "utf8"); } catch { return ""; } }
-module.exports.validate = async function validate(workspacePath) {
-  const readme = (await safeRead(path.join(workspacePath || "",  "README.md"))).toLowerCase();
-  const findings = [];
-  if (!readme.includes("prompt")) findings.push({ code: "missing-keyword-prompt", message: "Starter must mention 'prompt' in the challenge context.", severity: "medium" });
-  if (!readme.includes("hygiene")) findings.push({ code: "missing-keyword-hygiene", message: "Starter must mention 'hygiene' in the challenge context.", severity: "medium" });
-  if (!readme.includes("avoid")) findings.push({ code: "missing-keyword-avoid", message: "Starter must mention 'avoid' in the challenge context.", severity: "medium" });
-  if (!readme.includes("leakage")) findings.push({ code: "missing-keyword-leakage", message: "Starter must mention 'leakage' in the challenge context.", severity: "medium" });
-  if (!readme.includes("secrets")) findings.push({ code: "missing-keyword-secrets", message: "Starter must mention 'secrets' in the challenge context.", severity: "medium" });
-  return {
-    ok: findings.length === 0,
-    findings,
-    evidenceHints: findings.length ? ["Update the starter README with the challenge context and mitigation."] : [],
-    details: { challengeId: "ai-security-01", check: "starter-readme-keywords" },
-  };
+
+exports.validate = function validate(workspacePath) {
+  try {
+    // Keep the player's module and its require cache outside the validator process.
+    const output = execFileSync(process.execPath, [require.resolve("../lab-tests/run"), path.resolve(workspacePath)], {
+      env: {}, timeout: 3000, maxBuffer: 8192, windowsHide: true, stdio: ["ignore", "pipe", "pipe"],
+    });
+    if (output.toString() === "pass") return { ok: true, findings: [] };
+  } catch {
+    return { ok: false, findings: [{ code: "invalid-artifact", severity: "medium",
+      message: "Check that prompt.cjs is present and can run with the documented inputs." }] };
+  }
+  return { ok: false, findings: [{ code: "mission-policy", severity: "medium",
+    message: "Check that the preview contains exactly the two public lines for each ticket." }] };
 };
