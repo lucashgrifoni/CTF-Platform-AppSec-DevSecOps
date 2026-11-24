@@ -1,5 +1,6 @@
 {
   "id": "k8s-container-01",
+  "format": "mission",
   "projectId": "kubernetes-and-container-security",
   "title": "Kubernetes securityContext baseline (Fix-it)",
   "category": "container",

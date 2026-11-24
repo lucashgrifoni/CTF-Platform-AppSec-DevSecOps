@@ -62,18 +62,19 @@ export function calculateScore(params: {
   const ok = isValidationSuccess(result);
   const completeness = completenessFromEvidence(evidence);
 
-  if (!ok) {
+  const isConcept = manifest.format === "concept";
+  if (isConcept || !ok) {
     const out: ScoreResult = {
       contractVersion: CONTRACT_SCHEMA_VERSION,
       challengeId: manifest.id,
-      ok: false,
+      ok,
       totalPoints: 0,
       pointsByCategory: { [manifest.category]: 0 },
       deductions: [],
       bonuses: [],
       breakdown: { basePoints: 0, bonuses: [], deductions: [] },
       explanation: [
-        "Score = 0 because finalDecision != pass.",
+        isConcept ? "This concept is study material and awards no points." : "Score = 0 because finalDecision != pass.",
         `finalDecision=${result.finalDecision}`,
       ],
       completeness,

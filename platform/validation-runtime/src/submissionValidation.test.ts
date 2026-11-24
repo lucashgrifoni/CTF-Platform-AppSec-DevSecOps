@@ -31,6 +31,7 @@ function manifestForFixture(): ChallengeManifest {
     difficulty: "easy",
     severity: "high",
     status: "published",
+    format: "mission",
     technicalTags: ["secure-by-default"],
     learningObjectives: [],
     validationType: "static_analysis",

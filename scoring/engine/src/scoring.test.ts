@@ -14,11 +14,48 @@ describe("scoring-engine", () => {
     difficulty: "easy",
     severity: "critical",
     status: "published",
+    format: "mission",
     technicalTags: [],
     learningObjectives: [],
     validationType: "static_analysis",
     validator: { entry: "validator.js" },
   };
+
+  it.each([
+    { ok: true, withEvidence: false },
+    { ok: true, withEvidence: true },
+    { ok: false, withEvidence: false },
+  ])("keeps concepts at zero (ok=$ok, evidence=$withEvidence)", ({ ok, withEvidence }) => {
+    const result = buildValidationResultFromChallengePhase({
+      challengeId: manifest.id,
+      aggregateValidatorId: "v1",
+      ok,
+      findings: [],
+      executedAt: new Date(0).toISOString(),
+    });
+    const evidence: EvidenceBundle | undefined = withEvidence ? {
+      contractVersion: CONTRACT_SCHEMA_VERSION,
+      challengeId: manifest.id,
+      submissionId: "sub-concept",
+      participant: { profileId: "reader" },
+      createdAt: result.executedAt,
+      evidence: "The recorded validation and regression test both show the boundary is enforced for the workspace.",
+      rootCauseExplanation: "The original join did not enforce the base directory.",
+      remediationProposal: "Resolve the path and check its boundary.",
+      hardeningProposal: "Keep a regression test.",
+      validationResult: result,
+      attachments: [{ label: "Test log", relativePath: "test.log" }],
+      references: [],
+      validationResultHash: "0".repeat(64),
+    } : undefined;
+
+    const score = calculateScore({ manifest: { ...manifest, format: "concept" }, result, evidence });
+    expect(score).toMatchObject({
+      ok, totalPoints: 0, pointsByCategory: { appsec: 0 }, deductions: [], bonuses: [],
+      breakdown: { basePoints: 0, deductions: [], bonuses: [] },
+    });
+    expect(score.explanation.some((line) => /\bconcept\b/i.test(line))).toBe(true);
+  });
 
   it("scores when finalDecision is pass", () => {
     const result: ValidationResult = buildValidationResultFromChallengePhase({

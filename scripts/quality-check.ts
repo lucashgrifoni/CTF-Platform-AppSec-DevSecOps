@@ -4,6 +4,7 @@ import path from "node:path";
 import { checkMasterMatrixIntegrity, type ChallengeManifest, type MasterChallengeMatrix } from "@appsec/contracts";
 
 import { collectLabTargetConsistencyIssues } from "./labTargetIntegrity";
+import { checkMissionStarter } from "./missionGate";
 
 type CheckIssue = { code: string; message: string };
 
@@ -199,6 +200,13 @@ function validateChallengePackage(manifest: ChallengeManifest, issues: CheckIssu
         message: `${manifest.id}: status differs from matrix (${raw.status} != ${manifest.status})`,
       });
     }
+    const packageFormat = raw.format === undefined ? "concept" : raw.format;
+    if (packageFormat !== manifest.format) {
+      issues.push({
+        code: "challenge-json-format-mismatch",
+        message: `${manifest.id}: format differs from matrix (${packageFormat} != ${manifest.format})`,
+      });
+    }
     const rawLab =
       raw && typeof raw === "object" && "labTargetProjectId" in raw
         ? (raw as { labTargetProjectId?: unknown }).labTargetProjectId
@@ -279,38 +287,16 @@ function checkLabTestsContractForNewChallenges(issues: CheckIssue[]): void {
   }
 }
 
-/**
- * Reports how many published challenges actually ship something to fix.
- *
- * A starter holding only README.md gives the participant nothing to change, and
- * the package validator passes on the untouched workspace — `challenge start`
- * followed immediately by `challenge validate` awards full points. This is not
- * treated as a build failure, because the catalog has shipped this way; it is
- * printed on every run so the number cannot quietly drift again, and so that
- * "120 published challenges" is never read as "120 solvable exercises".
- */
-function reportPlayableChallenges(matrix: MasterChallengeMatrix | null): void {
-  if (!matrix) return;
-  const scaffoldOnly: string[] = [];
-  for (const ch of matrix.challenges) {
-    const starterDir = path.join(challengePackagesRoot, ch.id, "starter");
-    const files = listFilesRecursive(starterDir).map((f) => path.basename(f));
-    if (files.filter((f) => f.toLowerCase() !== "readme.md").length === 0) scaffoldOnly.push(ch.id);
-  }
-  const playable = matrix.challenges.length - scaffoldOnly.length;
-  console.log(
-    `[quality-check] challenge content: ${playable}/${matrix.challenges.length} ship files to fix; ` +
-      `${scaffoldOnly.length} are scaffold-only (starter contains README.md alone and validates on an untouched workspace).`,
-  );
-}
-
-function main(): void {
+async function main(): Promise<void> {
   const issues: CheckIssue[] = [];
   checkTopLevelStructure(issues);
   checkArchitectureImports(issues);
   const matrix = checkMatrixAndPackages(issues);
   if (matrix) {
     for (const i of collectLabTargetConsistencyIssues(matrix)) issues.push(i);
+    for (const challenge of matrix.challenges) {
+      issues.push(...(await checkMissionStarter(challenge, path.join(challengePackagesRoot, challenge.id))));
+    }
   }
   checkDocsConsistency(matrix, issues);
   checkLabTestsContractForNewChallenges(issues);
@@ -326,7 +312,10 @@ function main(): void {
   console.log(
     `[quality-check] OK — structure, architecture, matrix/packages, lab-targets and docs consistent (${projects} projects / ${challenges} challenges).`,
   );
-  reportPlayableChallenges(matrix);
+  if (matrix) {
+    const missions = matrix.challenges.filter((challenge) => challenge.format === "mission").length;
+    console.log(`[quality-check] challenge content: ${missions} missions / ${challenges - missions} concepts`);
+  }
 }
 
 main();

@@ -17,6 +17,7 @@ export const ChallengeCategorySchema = z.enum([
 ]);
 
 export const ChallengeStatusSchema = z.enum(["draft", "published", "deprecated"]);
+export const ChallengeFormatSchema = z.enum(["mission", "concept"]);
 
 export const ValidationTypeSchema = z.enum([
   "static_analysis",
@@ -41,5 +42,6 @@ export type Difficulty = z.infer<typeof DifficultySchema>;
 export type Severity = z.infer<typeof SeveritySchema>;
 export type ChallengeCategory = z.infer<typeof ChallengeCategorySchema>;
 export type ChallengeStatus = z.infer<typeof ChallengeStatusSchema>;
+export type ChallengeFormat = z.infer<typeof ChallengeFormatSchema>;
 export type ValidationType = z.infer<typeof ValidationTypeSchema>;
 export type PhaseStatus = z.infer<typeof PhaseStatusSchema>;

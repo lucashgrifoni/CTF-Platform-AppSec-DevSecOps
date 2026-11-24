@@ -4,6 +4,7 @@ import { LabTargetProjectIdSchema } from "./lab-target";
 import { PolicyPackIdSchema } from "./policy";
 import {
   ChallengeCategorySchema,
+  ChallengeFormatSchema,
   ChallengeStatusSchema,
   DifficultySchema,
   SeveritySchema,
@@ -20,6 +21,7 @@ export const ChallengeManifestSchema = z
     difficulty: DifficultySchema,
     severity: SeveritySchema,
     status: ChallengeStatusSchema.default("published"),
+    format: ChallengeFormatSchema.default("concept"),
     technicalTags: z.array(z.string().min(1).max(48)).default([]),
     learningObjectives: z.array(z.string().min(1).max(600)).default([]),
     validationType: ValidationTypeSchema.default("static_analysis"),

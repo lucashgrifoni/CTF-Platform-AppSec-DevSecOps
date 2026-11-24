@@ -1,5 +1,6 @@
 {
   "id": "api-security-01",
+  "format": "mission",
   "projectId": "api-security-fundamentals",
   "title": "BOLA: Object-level authorization (Fix-it)",
   "category": "appsec",

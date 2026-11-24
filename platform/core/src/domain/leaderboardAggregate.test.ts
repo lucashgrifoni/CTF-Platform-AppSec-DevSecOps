@@ -14,6 +14,7 @@ function manifest(id: string, projectId: string, severity: ChallengeManifest["se
     difficulty,
     severity,
     status: "published",
+    format: "mission",
     technicalTags: tags,
     learningObjectives: [],
     validationType: "static_analysis",
