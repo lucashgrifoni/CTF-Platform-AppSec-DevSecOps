@@ -1310,6 +1310,7 @@
     },
     {
       "id": "cicd-security-01",
+      "format": "mission",
       "projectId": "cicd-security",
       "title": "Pipeline permissions: least privilege",
       "category": "devsecops",

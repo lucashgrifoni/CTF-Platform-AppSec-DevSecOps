@@ -1,17 +1,15 @@
-const fs = require("node:fs/promises");
+const fs = require("node:fs");
 const path = require("node:path");
-async function safeRead(filePath) { try { return await fs.readFile(filePath, "utf8"); } catch { return ""; } }
-module.exports.validate = async function validate(workspacePath) {
-  const readme = (await safeRead(path.join(workspacePath || "",  "README.md"))).toLowerCase();
-  const findings = [];
-  if (!readme.includes("pipeline")) findings.push({ code: "missing-keyword-pipeline", message: "Starter must mention 'pipeline' in the challenge context.", severity: "medium" });
-  if (!readme.includes("permissions")) findings.push({ code: "missing-keyword-permissions", message: "Starter must mention 'permissions' in the challenge context.", severity: "medium" });
-  if (!readme.includes("least")) findings.push({ code: "missing-keyword-least", message: "Starter must mention 'least' in the challenge context.", severity: "medium" });
-  if (!readme.includes("privilege")) findings.push({ code: "missing-keyword-privilege", message: "Starter must mention 'privilege' in the challenge context.", severity: "medium" });
-  return {
-    ok: findings.length === 0,
-    findings,
-    evidenceHints: findings.length ? ["Update the starter README with the challenge context and mitigation."] : [],
-    details: { challengeId: "cicd-security-01", check: "starter-readme-keywords" },
-  };
+
+exports.validate = function validate(workspacePath) {
+  try {
+    const raw = fs.readFileSync(path.join(workspacePath, "permissions.json"), "utf8");
+    const grants = JSON.parse(raw);
+    const ok = grants?.contents === "read" &&
+      Object.entries(grants).every(([scope, level]) => scope === "contents" || level === "none");
+    if (ok) return { ok: true, findings: [] };
+  } catch {
+    return { ok: false, findings: [{ code: "invalid-artifact", severity: "medium", message: "Restore a readable, valid permissions.json." }] };
+  }
+  return { ok: false, findings: [{ code: "excessive-job-permissions", severity: "medium", message: "The verification job needs source read access and no other grants." }] };
 };
