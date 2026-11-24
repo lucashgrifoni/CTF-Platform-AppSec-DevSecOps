@@ -1060,6 +1060,7 @@
     },
     {
       "id": "business-logic-02",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Abuse case: coupon stacking",
       "category": "other",
