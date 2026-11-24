@@ -1,0 +1,23 @@
+{
+  "id": "identity-session-15",
+  "projectId": "identity-and-session-basics",
+  "title": "Migrating MD5 password hashes without locking users out",
+  "format": "mission",
+  "category": "iam",
+  "difficulty": "medium",
+  "severity": "high",
+  "status": "published",
+  "technicalTags": [
+    "identity",
+    "secure-coding"
+  ],
+  "learningObjectives": [
+    "Store new passwords as salted scrypt records with explicit derivation parameters.",
+    "Upgrade a legacy MD5 record only after successful verification and preserve subsequent logins."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "password-hash-migration"
+  }
+}
