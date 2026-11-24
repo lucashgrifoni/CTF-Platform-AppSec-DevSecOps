@@ -1,13 +1,7 @@
-# Cookies: flags and scope
+# Scope the account session cookie
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+The account page uses a first-party session. The cookie should work on HTTPS under `/account` on the issuing host. Scripts, cross-site navigations and unrelated paths should have no access to it.
 
-## Reference code (lab target)
+Edit `session.json`, the policy read by `cookie.cjs`. Keep issuing the supplied session value, including values containing spaces or punctuation. Limit its transport, browser visibility, site context and scope. The serializer returns a header string for local inspection.
 
-- Related target project: `projects/lab-targets/session-cookie-flags-lab-v1/` (read-only scenario; the main work remains in `starter/`).
-
-## Expected evidence
-
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- Hardening strategy with regression test.
+Validate your workspace with `ctf challenge validate identity-session-01`.
