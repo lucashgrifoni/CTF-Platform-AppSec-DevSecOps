@@ -44,7 +44,8 @@
         "api-security-11",
         "api-security-12",
         "api-security-13",
-        "api-security-14"
+        "api-security-14",
+        "api-security-15"
       ]
     },
     {
@@ -927,6 +928,30 @@
       "validator": {
         "entry": "validator.js",
         "validatorId": "api-merge-own-keys"
+      }
+    },
+    {
+      "id": "api-security-15",
+      "format": "mission",
+      "projectId": "api-security-fundamentals",
+      "title": "Regular expression with catastrophic backtracking (ReDoS)",
+      "category": "appsec",
+      "difficulty": "medium",
+      "severity": "medium",
+      "status": "published",
+      "technicalTags": [
+        "api-security",
+        "appsec",
+        "secure-coding"
+      ],
+      "learningObjectives": [
+        "Explain how nested quantifiers make a backtracking engine take exponential time",
+        "Write linear patterns and limit input length before matching"
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "api-regex-linear"
       }
     },
     {
