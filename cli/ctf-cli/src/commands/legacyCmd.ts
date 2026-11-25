@@ -55,8 +55,14 @@ export function registerLegacyAliases(program: Command) {
       const w = createWriter(this);
       w.line(deprecated("ctf challenge start"));
       const profile = await getActiveProfile();
-      if (!profile) return cliExitFail(this, "No active profile. Run: ctf profile set <name>");
-      const res = await startChallenge({ profileId: profile.profileId, challengeId });
+      if (!profile) return cliExitFail(this, msg.NO_ACTIVE_PROFILE);
+      let res: Awaited<ReturnType<typeof startChallenge>>;
+      try {
+        res = await startChallenge({ profileId: profile.profileId, challengeId });
+      } catch (err) {
+        if (err instanceof Error) return cliExitFail(this, err.message, 1);
+        throw err;
+      }
       w.emitJson({ workspacePath: res.workspacePath });
       w.line(`Workspace ready: ${res.workspacePath}`);
     });
@@ -69,8 +75,14 @@ export function registerLegacyAliases(program: Command) {
       const w = createWriter(this);
       w.line(deprecated("ctf challenge validate"));
       const profile = await getActiveProfile();
-      if (!profile) return cliExitFail(this, "No active profile.");
-      const res = await validateChallenge({ profileId: profile.profileId, challengeId });
+      if (!profile) return cliExitFail(this, msg.NO_ACTIVE_PROFILE);
+      let res: Awaited<ReturnType<typeof validateChallenge>>;
+      try {
+        res = await validateChallenge({ profileId: profile.profileId, challengeId });
+      } catch (err) {
+        if (err instanceof Error) return cliExitFail(this, err.message, 1);
+        throw err;
+      }
       w.emitJson({ report: res.report, points: res.points });
       w.line(`Validation: ${res.report.finalDecision} | points=${res.points}`);
       if (res.report.finalDecision !== "pass") {
@@ -89,18 +101,24 @@ export function registerLegacyAliases(program: Command) {
       const w = createWriter(this);
       w.line(deprecated("ctf challenge submit"));
       const profile = await getActiveProfile();
-      if (!profile) return cliExitFail(this, "No active profile.");
+      if (!profile) return cliExitFail(this, msg.NO_ACTIVE_PROFILE);
       const evidencePath = (this.opts() as { evidence: string }).evidence;
       try {
         await fs.stat(evidencePath);
       } catch {
-        return cliExitFail(this, `Evidence bundle not found: ${evidencePath}`);
+        return cliExitFail(this, msg.EVIDENCE_NOT_FOUND(evidencePath));
       }
-      const res = await submitEvidence({
-        profileId: profile.profileId,
-        challengeId,
-        evidenceBundlePath: evidencePath,
-      });
+      let res: Awaited<ReturnType<typeof submitEvidence>>;
+      try {
+        res = await submitEvidence({
+          profileId: profile.profileId,
+          challengeId,
+          evidenceBundlePath: evidencePath,
+        });
+      } catch (err) {
+        if (err instanceof Error) return cliExitFail(this, err.message, 1);
+        throw err;
+      }
       w.emitJson({ points: res.points });
       w.line(`Submission recorded. points=${res.points}`);
     });

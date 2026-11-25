@@ -1,6 +1,6 @@
 # order-total-invariant-bypass-lab-v1
 
-Example of **business** with **invariants** of montante violadas: `finalezeOrderUnsafe` cobra `clientReportedTotal` without **consistency** between linhas and total — missing of **validation** server-side deterministic.
+Example of **business logic** with violated amount **invariants**: `finalizeOrderUnsafe` charges `clientReportedTotal` without **consistency** between the line items and the total — missing deterministic server-side **validation**.
 
 ## Usage
 

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "dependency-review-policy-pack-weak-lab-v1",
-  "title": "Review of dependencies: policy pack (weak reference)",
-  "description": "Without policy pack of review of dependencies. Mitigation: definir and enforcar policy pack.",
+  "title": "Dependency review: policy pack (weak reference)",
+  "description": "No dependency review policy pack. Mitigation: define and enforce the policy pack.",
   "linkedChallengeIds": [
     "supply-chain-06"
   ]

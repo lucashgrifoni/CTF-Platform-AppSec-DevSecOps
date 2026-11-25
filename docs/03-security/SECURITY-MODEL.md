@@ -24,7 +24,7 @@ This project is educational and **defensive** by design.
 - parts of the runtime still execute in the same Node process;
 - legacy lab-tests bridge remains for compatibility.
 
-See operational details in `docs/PA011_VALIDATOR_PLUGIN_SECURITY_MODEL.md`.
+See the current execution posture and its stated non-guarantees under "Known architectural debt" in [`docs/ARCHITECTURE.md`](../ARCHITECTURE.md).
 
 ## Evidence
 

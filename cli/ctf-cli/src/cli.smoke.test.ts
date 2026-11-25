@@ -1,19 +1,60 @@
 import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 const repoRoot = path.resolve(__dirname, "../../..");
 const tsx = path.join(repoRoot, "node_modules", "tsx", "dist", "cli.mjs");
 const main = path.join(repoRoot, "cli", "ctf-cli", "src", "main.ts");
 
-function runCli(args: string[]): { status: number | null; stdout: string; stderr: string } {
+/**
+ * Hermetic state dir: the CLI resolves state via `APPSEC_CTF_HOME` (see
+ * platform/core/src/infrastructure/state/statePaths.ts). Without this the smoke
+ * tests read the developer's real `~/.appsec-ctf`, so their result depends on
+ * whether that machine happens to have an active profile — the suite then
+ * passes locally and fails on a clean CI runner (or vice versa).
+ */
+let stateDir: string;
+
+type CliResult = { status: number | null; stdout: string; stderr: string };
+
+function runCli(args: string[], env: Record<string, string | undefined> = {}): CliResult {
+  /**
+   * Hermetic locale, for the same reason `APPSEC_CTF_HOME` is pinned above: the
+   * assertions below are written in English, so any ambient `LANG`/`LC_ALL`/`CTF_LANG`
+   * inherited from the developer's shell must not be allowed to decide the result.
+   * Tests that care about the locale set it explicitly via `env`.
+   */
+  const base: Record<string, string | undefined> = { ...process.env };
+  delete base.LANG;
+  delete base.LC_ALL;
+  delete base.LANGUAGE;
+  delete base.CTF_LANG;
+
+  const merged: Record<string, string | undefined> = {
+    ...base,
+    APPSEC_CTF_HOME: stateDir,
+    NO_COLOR: "1",
+    ...env,
+  };
+  for (const [k, v] of Object.entries(merged)) if (v === undefined) delete merged[k];
+
   const r = spawnSync(process.execPath, [tsx, main, ...args], {
     cwd: repoRoot,
     encoding: "utf-8",
-    env: process.env,
+    env: merged as NodeJS.ProcessEnv,
   });
   return { status: r.status, stdout: r.stdout ?? "", stderr: r.stderr ?? "" };
 }
+
+beforeAll(() => {
+  stateDir = fs.mkdtempSync(path.join(os.tmpdir(), "appsec-ctf-smoke-"));
+});
+
+afterAll(() => {
+  fs.rmSync(stateDir, { recursive: true, force: true });
+});
 
 describe("ctf cli (smoke)", () => {
   it("--help lists main commands", () => {
@@ -31,20 +72,312 @@ describe("ctf cli (smoke)", () => {
     expect(j.version).toBeGreaterThanOrEqual(1);
   });
 
-  it("challenge start with non-existent id exits with code 1 and clean message without stack trace", () => {
-    const r = runCli(["challenge", "start", "challenge-that-does-not-exist-xyz-smoke"]);
-    expect(r.status).toBe(1);
-    const output = r.stdout + r.stderr;
-    expect(output).toMatch(/not found|challenge-that-does-not-exist-xyz-smoke/i);
-    expect(output).not.toMatch(/at Object\./);
-    expect(output).not.toMatch(/at async /);
+  // Exit-code contract (see docs/CLI_GUIDE.md "Exit codes"):
+  //   2 = precondition / user error (missing profile, unknown id, missing file)
+  //   1 = operation attempted and failed at runtime
+  describe("exit-code contract", () => {
+    it("challenge start without an active profile exits 2 with an actionable message", () => {
+      // Deliberately runs against a state dir that has no profile yet.
+      const emptyHome = fs.mkdtempSync(path.join(os.tmpdir(), "appsec-ctf-noprofile-"));
+      try {
+        const r = runCli(["challenge", "start", "fix-path-traversal-01"], { APPSEC_CTF_HOME: emptyHome });
+        expect(r.status).toBe(2);
+        const output = r.stdout + r.stderr;
+        expect(output).toMatch(/no active profile/i);
+        expect(output).toMatch(/profile set/i);
+        expect(output).not.toMatch(/at Object\./);
+        expect(output).not.toMatch(/at async /);
+      } finally {
+        fs.rmSync(emptyHome, { recursive: true, force: true });
+      }
+    });
+
+    it("challenge show with a non-existent id exits 2 without a stack trace", () => {
+      const r = runCli(["challenge", "show", "challenge-that-does-not-exist-xyz-smoke"]);
+      expect(r.status).toBe(2);
+      const output = r.stdout + r.stderr;
+      expect(output).toMatch(/challenge-that-does-not-exist-xyz-smoke|not found/i);
+      expect(output).not.toMatch(/at Object\./);
+      expect(output).not.toMatch(/at async /);
+    });
   });
 
-  it("challenge validate with non-existent id exits with code 1 without stack trace", () => {
-    const r = runCli(["challenge", "validate", "challenge-never-started-xyz-smoke"]);
-    expect(r.status).toBe(1);
-    const output = r.stdout + r.stderr;
-    expect(output).not.toMatch(/at Object\./);
-    expect(output).not.toMatch(/at async /);
+  /**
+   * docs/CLI_GUIDE.md: with `--json`, stdout carries one document, and a failure is
+   * `{"ok": false, "error": "<message>"}` "so a script can parse the reason".
+   *
+   * Regression: the dry-run error path emitted its own document and then fell through to
+   * the shared exit helper, which emitted a second one. stdout was neither valid JSON nor
+   * valid JSON-lines, so any wrapper piping it into a parser crashed. Only the error path
+   * was affected, so it survived happy-path testing.
+   */
+  describe("--json single document contract", () => {
+    it("emits one parseable document when a dry-run bundle is invalid", () => {
+      // Its own state dir, taken far enough that the bundle itself is what fails.
+      // `--dry-run` now runs the real submit gate, and that gate checks preconditions
+      // first, so a challenge that was never started is refused before the bundle is
+      // ever parsed — correct, but not the path under test here.
+      const home = fs.mkdtempSync(path.join(os.tmpdir(), "appsec-ctf-json-"));
+      const bogus = path.join(home, "bogus-bundle.json");
+      fs.writeFileSync(bogus, JSON.stringify({ not: "a valid bundle" }), "utf8");
+      expect(runCli(["bootstrap"], { APPSEC_CTF_HOME: home }).status).toBe(0);
+      expect(runCli(["profile", "set", "JsonTester"], { APPSEC_CTF_HOME: home }).status).toBe(0);
+      expect(runCli(["challenge", "start", "fix-path-traversal-01"], { APPSEC_CTF_HOME: home }).status).toBe(0);
+
+      const r = runCli(
+        ["--json", "challenge", "submit", "fix-path-traversal-01", "--evidence", bogus, "--dry-run"],
+        { APPSEC_CTF_HOME: home },
+      );
+
+      expect(r.status).toBe(1);
+      const parsed = JSON.parse(r.stdout) as { ok: boolean; error?: string; errors?: string[] };
+      expect(parsed.ok).toBe(false);
+      // The documented envelope key must be present, not just the per-field detail.
+      expect(typeof parsed.error).toBe("string");
+      expect(Array.isArray(parsed.errors)).toBe(true);
+
+      fs.rmSync(home, { recursive: true, force: true });
+    });
+
+    /**
+     * Regression: Commander wrote its own parse errors to stderr and called process.exit
+     * itself, so they never reached the CLI's error handler. Under --json that left
+     * stdout completely empty for the commonest failure class there is — a typo'd flag,
+     * a forgotten required option, an unknown subcommand — while docs/CLI_GUIDE.md
+     * promises a document "so a script can parse the reason without scraping stderr".
+     */
+    it.each([
+      [["--json", "catalog", "list", "--bogus"], "unknown option"],
+      [["--json", "catalog", "show"], "missing required argument"],
+      [["--json", "nosuchcommand"], "unknown command"],
+      [["--json", "submission", "validate"], "missing required option"],
+      [["--json", "completions", "powershell"], "rejected argument value"],
+    ])("emits one parseable document for %j (%s)", (args, _why) => {
+      const r = runCli(args as string[]);
+
+      expect(r.stdout.length, "stdout must not be empty").toBeGreaterThan(0);
+      const parsed = JSON.parse(r.stdout) as { ok: boolean; error?: string };
+      expect(parsed.ok).toBe(false);
+      expect(typeof parsed.error).toBe("string");
+      expect(parsed.error!.length).toBeGreaterThan(0);
+      // Rejected before any work is attempted — docs/CLI_GUIDE.md defines that as 2.
+      expect(r.status).toBe(2);
+    });
+
+    it("does not treat --help as a failure", () => {
+      expect(runCli(["--help"]).status).toBe(0);
+      expect(runCli(["catalog", "--help"]).status).toBe(0);
+    });
+
+    it("keeps stdout parseable when the nested test runner writes a report", () => {
+      // Pointed at a path with no tests so Vitest exits quickly; the point is only that
+      // its human report must not land on stdout next to the result document.
+      const r = runCli(["--json", "tests", "run", "no/such/path/nothing.test.ts"]);
+
+      const parsed = JSON.parse(r.stdout) as { ok: boolean; exitCode: number };
+      expect(typeof parsed.ok).toBe("boolean");
+      expect(typeof parsed.exitCode).toBe("number");
+    });
+  });
+
+  /**
+   * Regression: the filter parsers returned `undefined` for any unrecognised value, and
+   * `undefined` means "no filter" downstream — so `--severity BOGUS` and `--severity HIGH`
+   * silently returned all 120 challenges with exit 0 where `--severity high` returned 40.
+   * An operator filtering for critical work was handed the whole catalog.
+   */
+  describe("catalog filter validation", () => {
+    function challengeCount(args: string[]): number {
+      const r = runCli(["--json", "catalog", "list", ...args]);
+      expect(r.status).toBe(0);
+      return (JSON.parse(r.stdout) as { challenges: unknown[] }).challenges.length;
+    }
+
+    it("still applies a valid filter", () => {
+      const all = challengeCount([]);
+      const high = challengeCount(["--severity", "high"]);
+      expect(high).toBeGreaterThan(0);
+      expect(high).toBeLessThan(all);
+    });
+
+    it.each([
+      ["--severity", "BOGUS"],
+      ["--severity", "HIGH"],
+      ["--difficulty", "xyz"],
+      ["--status", "bogus"],
+    ])("rejects %s %s with exit 2 instead of widening the query", (flag, value) => {
+      const r = runCli(["catalog", "list", flag, value]);
+
+      expect(r.status).toBe(2);
+      const output = r.stdout + r.stderr;
+      expect(output).toContain(flag);
+      expect(output).toMatch(/expected one of/i);
+      expect(output).not.toMatch(/at Object\./);
+    });
+  });
+
+  /**
+   * Locale contract (see docs/CLI_GUIDE.md and README.md): English is the unconditional
+   * default and only `CTF_LANG` changes it.
+   *
+   * Regression guard: the resolver used to fall back to the system `LANG`, so on a
+   * `LANG=pt_BR.UTF-8` host the CLI answered in Portuguese to a user who never asked for
+   * it, contradicting README/QUICKSTART/STATUS and making this suite's result depend on
+   * the developer's shell rather than on the code.
+   */
+  describe("locale contract", () => {
+    /** Runs a command guaranteed to hit a CLI-owned (translated) message. */
+    function noProfileOutput(env: Record<string, string | undefined>): string {
+      const emptyHome = fs.mkdtempSync(path.join(os.tmpdir(), "appsec-ctf-locale-"));
+      try {
+        const r = runCli(["challenge", "start", "fix-path-traversal-01"], {
+          APPSEC_CTF_HOME: emptyHome,
+          ...env,
+        });
+        expect(r.status).toBe(2);
+        return r.stdout + r.stderr;
+      } finally {
+        fs.rmSync(emptyHome, { recursive: true, force: true });
+      }
+    }
+
+    it("defaults to English when nothing is set", () => {
+      expect(noProfileOutput({})).toMatch(/no active profile/i);
+    });
+
+    it("ignores the ambient system locale", () => {
+      // The exact configuration that used to flip the CLI to Portuguese.
+      const output = noProfileOutput({ LANG: "pt_BR.UTF-8", LC_ALL: "pt_BR.UTF-8" });
+      expect(output).toMatch(/no active profile/i);
+      expect(output).not.toMatch(/nenhum perfil/i);
+    });
+
+    it("still switches to Portuguese on explicit CTF_LANG=pt", () => {
+      expect(noProfileOutput({ CTF_LANG: "pt" })).toMatch(/nenhum perfil ativo/i);
+    });
+
+    it("CTF_LANG wins over a conflicting system locale", () => {
+      expect(noProfileOutput({ CTF_LANG: "pt", LANG: "en_US.UTF-8" })).toMatch(/nenhum perfil ativo/i);
+    });
+  });
+
+  describe("with an active profile", () => {
+    beforeAll(() => {
+      const boot = runCli(["bootstrap"]);
+      expect(boot.status).toBe(0);
+      const prof = runCli(["profile", "set", "SmokeTester"]);
+      expect(prof.status).toBe(0);
+    });
+
+    it("challenge start with a non-existent id exits 1 with a clean message and no stack trace", () => {
+      const r = runCli(["challenge", "start", "challenge-that-does-not-exist-xyz-smoke"]);
+      expect(r.status).toBe(1);
+      const output = r.stdout + r.stderr;
+      expect(output).toMatch(/challenge-that-does-not-exist-xyz-smoke|not found/i);
+      expect(output).not.toMatch(/at Object\./);
+      expect(output).not.toMatch(/at async /);
+    });
+
+    it("challenge validate on a challenge never started exits 1 without a stack trace", () => {
+      const r = runCli(["challenge", "validate", "challenge-never-started-xyz-smoke"]);
+      expect(r.status).toBe(1);
+      const output = r.stdout + r.stderr;
+      expect(output).not.toMatch(/at Object\./);
+      expect(output).not.toMatch(/at async /);
+    });
+
+    it("--json emits machine-readable failure on the error path", () => {
+      const r = runCli(["--json", "challenge", "show", "challenge-that-does-not-exist-xyz-smoke"]);
+      expect(r.status).toBe(2);
+      const parsed = JSON.parse(r.stdout) as { ok: boolean; error: string };
+      expect(parsed.ok).toBe(false);
+      expect(typeof parsed.error).toBe("string");
+      expect(parsed.error.length).toBeGreaterThan(0);
+    });
+
+    // The top-level handler used to special-case DomainError and dump err.stack
+    // for anything else, so a service throwing produced a raw stack trace and,
+    // under --json, an empty stdout that no caller could parse.
+    it("an unhandled service error still prints a clean message, not a stack trace", () => {
+      const r = runCli(["submission", "init", "--challenge", "api-security-01", "--out", path.join(stateDir, "x.json")]);
+      expect(r.status).toBe(1);
+      const output = r.stdout + r.stderr;
+      expect(output).toMatch(/challenge start api-security-01/i);
+      expect(output).not.toMatch(/at Object\./);
+      expect(output).not.toMatch(/at async /);
+      expect(output).not.toMatch(/node_modules/);
+    });
+
+    it("an unhandled service error under --json is a single parseable document", () => {
+      const r = runCli([
+        "--json",
+        "submission",
+        "init",
+        "--challenge",
+        "api-security-01",
+        "--out",
+        path.join(stateDir, "x.json"),
+      ]);
+      expect(r.status).toBe(1);
+      const parsed = JSON.parse(r.stdout) as { ok: boolean; error: string };
+      expect(parsed.ok).toBe(false);
+      expect(parsed.error).toMatch(/challenge start/i);
+    });
+  });
+
+  describe("templates generate destination safety", () => {
+    it("rejects an empty --out instead of resolving it to the working directory", () => {
+      const r = runCli(["templates", "generate", "--out", "", "--challenge-id", "x", "--project-id", "p", "--title", "t"]);
+      expect(r.status).toBe(2);
+      expect(r.stdout + r.stderr).toMatch(/--out must not be empty/i);
+    });
+
+    it("refuses a destination that already has entries and leaves them untouched", () => {
+      const dest = fs.mkdtempSync(path.join(os.tmpdir(), "appsec-ctf-tpl-"));
+      const guarded = path.join(dest, "README.md");
+      const original = "# Do not clobber me\n";
+      fs.writeFileSync(guarded, original, "utf8");
+      try {
+        const r = runCli([
+          "templates",
+          "generate",
+          "--out",
+          dest,
+          "--challenge-id",
+          "x",
+          "--project-id",
+          "p",
+          "--title",
+          "t",
+        ]);
+        expect(r.status).toBe(1);
+        expect(r.stdout + r.stderr).toMatch(/not empty/i);
+        expect(fs.readFileSync(guarded, "utf8")).toBe(original);
+      } finally {
+        fs.rmSync(dest, { recursive: true, force: true });
+      }
+    });
+
+    it("still writes into an empty destination", () => {
+      const dest = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "appsec-ctf-tpl-")), "new-challenge");
+      try {
+        const r = runCli([
+          "templates",
+          "generate",
+          "--out",
+          dest,
+          "--challenge-id",
+          "my-challenge-01",
+          "--project-id",
+          "web-monolith-security",
+          "--title",
+          "My Challenge",
+        ]);
+        expect(r.status).toBe(0);
+        expect(fs.existsSync(path.join(dest, "challenge.json"))).toBe(true);
+      } finally {
+        fs.rmSync(path.dirname(dest), { recursive: true, force: true });
+      }
+    });
   });
 });

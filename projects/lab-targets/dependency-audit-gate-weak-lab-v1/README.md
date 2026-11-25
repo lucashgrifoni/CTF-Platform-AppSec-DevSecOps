@@ -1,8 +1,8 @@
 # dependency-audit-gate-weak-lab-v1
 
-Minimal example of **triagem weak** in cadeia of supply: a function of decision **rebaixa or ignores** severidades that deveriam block the pipeline until haver patch validdo.
+Minimal example of **weak triage** in the supply chain: a decision function **downgrades or ignores** severities that should block the pipeline until a validated patch exists.
 
-This module **not** runs `npm audit` or modifies dependencies real; only models the anti-pattern for lab discussion.
+This module does **not** run `npm audit` and does not modify real dependencies; it only models the anti-pattern for lab discussion.
 
 ## Usage
 

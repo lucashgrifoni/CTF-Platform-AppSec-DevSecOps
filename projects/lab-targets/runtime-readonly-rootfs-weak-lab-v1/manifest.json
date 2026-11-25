@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "runtime-readonly-rootfs-weak-lab-v1",
   "title": "Runtime: readOnlyRootFilesystem (weak reference)",
-  "description": "readOnlyRootFilesystem not active. Mitigation: activer readOnlyRootFilesystem and usesr emptyDir/tmpfs.",
+  "description": "readOnlyRootFilesystem is not enabled. Mitigation: enable readOnlyRootFilesystem and use emptyDir/tmpfs.",
   "linkedChallengeIds": [
     "k8s-container-08"
   ]

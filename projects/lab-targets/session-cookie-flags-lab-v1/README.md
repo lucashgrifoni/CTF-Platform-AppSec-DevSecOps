@@ -1,6 +1,6 @@
 # session-cookie-flags-lab-v1
 
-Minimal example of **Set-Cookie** intentionally weak: value of the session issued **without** `HttpOnly`, **without** `Secure` and **without** `SameSite` appropriate to the context — only for reading and discussion in the lab.
+Minimal example of an intentionally weak **Set-Cookie**: the session value is issued **without** `HttpOnly`, **without** `Secure` and **without** a `SameSite` value appropriate to the context — for reading and discussion in the lab only.
 
 ## Usage
 

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "openapi-drift-ignored-lab-v1",
-  "title": "Contract OpenAPI without verification of drift",
-  "description": "Educational reference for api-security-09: gate of consistency between implementation and specification OpenAPI is no-op (never reporta divergence). Pure function in the lab; not parseia YAML/Swagger real or runs linters of contract.",
+  "title": "OpenAPI contract with no drift check",
+  "description": "Educational reference for api-security-09: the consistency gate between the implementation and the OpenAPI specification is a no-op (it never reports a divergence). Pure function in the lab; it does not parse real YAML/Swagger and does not run contract linters.",
   "linkedChallengeIds": ["api-security-09"]
 }

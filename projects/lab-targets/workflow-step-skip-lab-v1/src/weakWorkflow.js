@@ -1,21 +1,21 @@
 /**
- * Lab — step advancement without correct server-side state machine (step skipping).
+ * Lab — step advancement without a proper server-side state machine (step skipping).
  * Do not use in production. See challenge business-logic-03.
  */
 
-/** Pedagogical order of the flow (not enforced securely below). */
+/** Intended flow order, for teaching purposes (not securely enforced below). */
 const ORDER = ["draft", "review", "approved", "shipped"];
 
 /**
- * @param {{ id: string; step: string }} order persisted state (ignored in the insecure logic)
- * @param {string} requestedStep intended step (from the client)
+ * @param {{ id: string; step: string }} order persisted order state (ignored by the insecure logic)
+ * @param {string} requestedStep the step the client wants to move to
  * @returns {{ ok: boolean; order: { id: string; step: string } }}
  */
 function advanceOrderUnsafe(order, requestedStep) {
   if (!ORDER.includes(requestedStep)) {
     return { ok: false, order };
   }
-  // Intentional failure: does not check whether `requestedStep` is legal successor of `order.step`.
+  // Intentional flaw: it does not check whether `requestedStep` is a legal successor of `order.step`.
   return { ok: true, order: { ...order, step: requestedStep } };
 }
 

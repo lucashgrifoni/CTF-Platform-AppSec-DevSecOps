@@ -1,6 +1,6 @@
 # private-networking-missing-baseline-weak-lab-v1
 
-Scenario **lab-only**: **networking** without **baseline** of isolation — workloads in subnets not **private**.
+**Lab-only** scenario: **networking** without an isolation **baseline** — workloads sit in subnets that are not **private**.
 
 ## Usage
 
@@ -9,4 +9,4 @@ Scenario **lab-only**: **networking** without **baseline** of isolation — work
 
 ## Files
 
-- `src/weakPrivateNetworkingBaseline.js` — topologia intentionally weak for discussion.
+- `src/weakPrivateNetworkingBaseline.js` — intentionally weak topology for discussion.

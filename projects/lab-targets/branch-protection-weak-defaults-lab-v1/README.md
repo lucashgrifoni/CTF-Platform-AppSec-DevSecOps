@@ -1,6 +1,6 @@
 # branch-protection-weak-defaults-lab-v1
 
-Example of **branch** without **protections** uteis and without **required** **checks** in the flow of integration — merge direct and pipelines ignoreds.
+Example of a **branch** with no useful **protections** and no **required checks** in the integration flow — direct merges and ignored pipelines.
 
 ## Usage
 

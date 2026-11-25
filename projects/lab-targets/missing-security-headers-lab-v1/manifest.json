@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "missing-security-headers-lab-v1",
-  "title": "Baseline of headers of security incomplete",
-  "description": "Educational reference for web-monolith-10: set of headers HTTP omitindo defesas habituais (HSTS, CSP, frame control, MIME sniffing). Only object of reading in the lab; does not send response HTTP.",
+  "title": "Incomplete security header baseline",
+  "description": "Educational reference for web-monolith-10: a set of HTTP headers that omits the usual defenses (HSTS, CSP, frame control, MIME sniffing). Read-only object in the lab; it does not send an HTTP response.",
   "linkedChallengeIds": ["web-monolith-10"]
 }

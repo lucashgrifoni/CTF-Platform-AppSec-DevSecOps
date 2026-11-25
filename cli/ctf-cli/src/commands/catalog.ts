@@ -2,7 +2,7 @@ import { Command } from "commander";
 
 import { queryCatalogList, queryCatalogShow } from "@appsec/platform-core";
 
-import { catalogFilterFromOptions, collectOption } from "../commandUtils";
+import { catalogFilterFromOptionsOrExit, collectOption } from "../commandUtils";
 import { cliExitFail, createWriter } from "../output";
 import { fmt } from "../format.js";
 import { msg } from "../messages/index.js";
@@ -29,7 +29,7 @@ export function registerCatalog(parent: Command) {
         status?: string;
         tag: string[];
       }>();
-      const filter = catalogFilterFromOptions(opts);
+      const filter = catalogFilterFromOptionsOrExit(this, opts);
       const res = await queryCatalogList(filter);
       const payload = { projects: res.projects, challenges: res.challenges };
       w.emitJson(payload);

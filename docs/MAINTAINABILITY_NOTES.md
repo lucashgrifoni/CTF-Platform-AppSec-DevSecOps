@@ -38,10 +38,10 @@ Verified by `npm run quality:check`:
 
 ## Maintenance scripts
 
-| Script                     | Purpose                                   |
-| -------------------------- | ----------------------------------------- |
-| `npm run validate-catalog` | Catalog integrity + policyPackIds         |
+| Script                     | Purpose                                    |
+| -------------------------- | ------------------------------------------ |
+| `npm run validate-catalog` | Catalog integrity + policyPackIds          |
 | `npm run quality:check`    | Structure, architecture, docs, lab-targets |
-| `npm run typecheck`        | TypeScript without emit                   |
-| `npm run test`             | Vitest (52 tests)                         |
-| `npm run ci:check`         | Full gate (all of the above)              |
+| `npm run typecheck`        | TypeScript without emit                    |
+| `npm run test`             | Vitest unit and integration suite          |
+| `npm run ci:check`         | Full gate (all of the above)               |

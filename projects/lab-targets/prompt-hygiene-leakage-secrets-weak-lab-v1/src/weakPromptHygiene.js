@@ -4,7 +4,7 @@ const promptConfig = {
   sanitizeBeforeSend: false,
   secretsRedactionEnabled: false,
   piiFilterEnabled: false,
-  leakagePreventionPolicy: null,   // evitar sending secrets to AI
+  leakagePreventionPolicy: null,   // avoid sending secrets to AI
   logPromptContent: true,          // logs full prompt including secrets
   contextSizeLimit: null,
   sensitiveDataDetection: false,

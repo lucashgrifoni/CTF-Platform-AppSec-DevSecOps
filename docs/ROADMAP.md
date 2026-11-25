@@ -4,11 +4,23 @@ Items are **not claimed** as completed until they exist in code and are tested.
 
 **V6 boundaries vs medium/long-term themes:** [`ROADMAP_THEME_BOUNDARIES.md`](./ROADMAP_THEME_BOUNDARIES.md) — lab-target slices **do not** replace manifest policies, OS sandbox, advanced workshop, or CY3-003 without criteria.
 
-**Current release:** **v3.1.0** — OSS scaffolding, CLI help, README badges, CI hardening (Snyk optional), 97 root tests + 43 gitpage tests, Playwright E2E (9 tests) green.
+**Current release:** **v3.1.2** — validator starter-path fix across the 120 challenges, CLI score breakdown on `submit`, `workshop next` without arguments, enriched `catalog show`, structured `/api/*` 404. See [`CHANGELOG.md`](../CHANGELOG.md) for the full entry and for unreleased work.
 
-**Next planning:** backlog below (post v3.1.0) + ongoing stabilization.
+**Next planning:** backlog below + ongoing stabilization.
 
-## Improvement backlog (post v3.1.0)
+## Largest open item — challenge content
+
+115 of the 120 published packages are scaffolding: the `starter/` holds only a `README.md`, so `challenge start` followed by `challenge validate` passes with full points and there is nothing to solve. Only `fix-path-traversal-01`, `api-security-01`, `cicd-security-02`, `iac-security-02` and `k8s-container-01` ship a populated starter with executable `lab-tests/`.
+
+Each remaining package needs the same three pieces the five complete ones have:
+
+1. a `starter/` containing the deliberately flawed code, config or manifest the participant must change;
+2. a `validator/validator.js` that fails on that starter and passes only on a correct fix;
+3. `lab-tests/run.js` returning a `LabTestRunResult`, which the runtime executes in an isolated child process.
+
+Until then the catalog is accurate as *reading material* — metadata, learning objectives and the linked lab-target are real — but should not be described as 120 solvable exercises. `npm run quality:check` prints the split on every run so the number stays visible.
+
+## Improvement backlog
 
 Identified items without a committed release date. Resume when capacity or need arises.
 

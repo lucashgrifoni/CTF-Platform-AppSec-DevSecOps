@@ -1,6 +1,8 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
+const { findExcessivePermissions, findSecretLogLeaks } = require("./secretLogDetection");
+
 function validate(workspacePath) {
   const target = path.join(workspacePath, ".github", "workflows", "ci.yml");
   let raw = "";
@@ -15,7 +17,7 @@ function validate(workspacePath) {
   }
 
   const findings = [];
-  if (/permissions:\s*write-all/i.test(raw) || /contents:\s*write/i.test(raw)) {
+  if (findExcessivePermissions(raw)) {
     findings.push({
       code: "excessive-permissions",
       message: "Excessive permissions detected (write-all or contents: write). Reduce to least privilege.",
@@ -23,10 +25,14 @@ function validate(workspacePath) {
     });
   }
 
-  if (/secrets\./i.test(raw) && /echo/i.test(raw)) {
+  // See secretLogDetection.js for why this is no longer two substring tests over the file.
+  for (const leak of findSecretLogLeaks(raw)) {
     findings.push({
       code: "secret-in-logs",
-      message: "Reference to secrets in log/echo commands detected. Do not expose secrets in logs.",
+      message:
+        `Line ${leak.line} writes a credential to the build log: ${leak.text}. ` +
+        "Anyone who can read the run log can read the value — note that `github.token` is the " +
+        "same credential as `secrets.GITHUB_TOKEN`.",
       severity: "critical",
     });
   }
@@ -42,4 +48,3 @@ function validate(workspacePath) {
 }
 
 module.exports = { validate };
-

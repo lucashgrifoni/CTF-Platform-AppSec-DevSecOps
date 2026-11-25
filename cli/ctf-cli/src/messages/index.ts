@@ -1,11 +1,19 @@
 import { EN } from "./en.js";
 import { PT } from "./pt.js";
 
-function resolveLang(): string {
-  const explicit = process.env.CTF_LANG;
+/**
+ * Resolves the interface language from `CTF_LANG` alone.
+ *
+ * This deliberately ignores the ambient `LANG`/`LC_ALL`. README.md, QUICKSTART.md and
+ * STATUS.md all promise an unconditional English default, and the CLI's output is a
+ * declared public contract (exit codes plus `--json` documents). Sniffing the system
+ * locale made that contract machine-dependent: on a `LANG=pt_BR.UTF-8` host the CLI
+ * answered in Portuguese to a user who had asked for nothing, and the smoke suite
+ * passed or failed according to the developer's locale rather than the code.
+ */
+export function resolveLang(env: NodeJS.ProcessEnv = process.env): string {
+  const explicit = env.CTF_LANG?.trim();
   if (explicit) return explicit.toLowerCase().slice(0, 2);
-  const systemLang = process.env.LANG?.split("_")[0]?.toLowerCase();
-  if (systemLang) return systemLang;
   return "en";
 }
 

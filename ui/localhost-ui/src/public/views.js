@@ -207,7 +207,14 @@ ${card("Submission / evidence", `<p class="muted">In the lab, validation operate
 
     async function renderChallenges(params) {
       const q = new URLSearchParams();
-      Object.entries(params).forEach(([k, v]) => q.append(k, v));
+      // `tag` is repeatable (docs/UI_GUIDE.md). Appending the array itself let
+      // URLSearchParams stringify it, so two tags went out as the single value
+      // "appsec,devsecops" — which matches no challenge, and the filter that should have
+      // widened the result set silently emptied it. Append one entry per value.
+      Object.entries(params).forEach(([k, v]) => {
+        if (Array.isArray(v)) v.forEach((item) => q.append(k, item));
+        else if (v !== undefined && v !== null) q.append(k, v);
+      });
       const data = await api(`/api/catalog/challenges?${q.toString()}`);
       const current = { ...params, tags: (Array.isArray(params.tag) ? params.tag : params.tag ? [params.tag] : []).join(", ") };
       const cards = data.challenges
@@ -301,7 +308,10 @@ ${card("Submission / evidence", `<p class="muted">In the lab, validation operate
         "Export",
         `<p class="muted">Writes a local JSON with the active track, cohort and leaderboard.</p>
      <label class="field-label" for="wsExportPath">Output path (outPath)</label>
-     <input id="wsExportPath" name="wsExportPath" type="text" autocomplete="off" placeholder="C:\\temp\\workshop-export.json" />
+     <!-- The server confines the export to <stateDir>/exports, so a placeholder pointing
+          anywhere else (it used to suggest C:\temp\...) only teaches a path that is refused. -->
+     <input id="wsExportPath" name="wsExportPath" type="text" autocomplete="off" placeholder="workshop-export.json" />
+     <p class="muted">Relative names land in the lab state directory's <span class="mono">exports/</span> folder.</p>
      <div class="inline-actions" style="margin-top:var(--space-3)">
        <button type="button" class="primary" id="wsExportBtn">Export</button>
      </div>

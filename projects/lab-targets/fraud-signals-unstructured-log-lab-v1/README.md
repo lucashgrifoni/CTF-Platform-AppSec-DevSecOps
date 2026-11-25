@@ -1,6 +1,6 @@
 # fraud-signals-unstructured-log-lab-v1
 
-Example of poorly-implemented **fraud signals**: `logPaymentAttemptUnsafe` writes ad hoc messages (hard to aggregate) and `runVelocityChecksUnsafe` ignores history — there is no solid foundation for operational **logging** or for pattern **detection**.
+Example of poorly implemented **fraud signals**: `logPaymentAttemptUnsafe` writes ad hoc messages (hard to aggregate) and `runVelocityChecksUnsafe` ignores history — there is no solid foundation for operational **logging** or for pattern **detection**.
 
 ## Usage
 

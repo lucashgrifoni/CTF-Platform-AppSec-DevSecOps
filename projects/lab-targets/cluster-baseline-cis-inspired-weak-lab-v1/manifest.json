@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "cluster-baseline-cis-inspired-weak-lab-v1",
   "title": "Cluster baseline: CIS-inspired checks (weak reference)",
-  "description": "Multiple CIS-inspired checks the failurer: auth anonima, etcd not encrypted, audit logging desactivedo. Mitigation: apply cluster baseline hardening.",
+  "description": "Multiple CIS-inspired checks failing: anonymous authentication, etcd not encrypted, audit logging disabled. Mitigation: apply cluster baseline hardening.",
   "linkedChallengeIds": [
     "k8s-container-12"
   ]

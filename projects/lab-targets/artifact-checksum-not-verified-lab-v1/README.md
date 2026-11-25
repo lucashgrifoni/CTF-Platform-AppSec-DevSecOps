@@ -1,6 +1,6 @@
 # artifact-checksum-not-verified-lab-v1
 
-Example of pipeline that promove artifact without confirmar **checksum** — quebra of **integrity** face the troca or corruption (artifact swapping).
+Example of a pipeline that promotes an artifact without confirming its **checksum** — a break in **integrity** in the face of substitution or corruption (artifact swapping).
 
 ## Usage
 

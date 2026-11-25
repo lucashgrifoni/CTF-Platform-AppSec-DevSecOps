@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "mfa-enrollment-gap-lab-v1",
-  "title": "Operations sensitive without MFA until to the enrollment",
-  "description": "Educational reference for identity-session-06: actions of high risk are accepted without second factor while the user not completeu the enrollment MFA, opening bypass and fallback insecure per omissao. Environment of lab local.",
+  "title": "Sensitive operations without MFA until enrollment",
+  "description": "Educational reference for identity-session-06: high-risk actions are accepted without a second factor while the user has not completed MFA enrollment, opening up bypass and an insecure fallback by omission. Local lab environment.",
   "linkedChallengeIds": ["identity-session-06"]
 }

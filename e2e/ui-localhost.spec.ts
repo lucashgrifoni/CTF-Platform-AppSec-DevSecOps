@@ -19,22 +19,21 @@ test.describe("UI localhost (hash router)", () => {
 
   test("hash navigation: Challenges → catalog heading", async ({ page }) => {
     await page.goto("/#/home");
-    await page.getByRole("link", { name: "Challenge Catalog" }).click();
+    await page
+      .getByRole("navigation", { name: "Main navigation" })
+      .getByRole("link", { name: "Challenge Catalog", exact: true })
+      .click();
     await expect(page).toHaveURL(/#\/challenges/);
-    await expect(page.getByRole("heading", { name: "Challenges catalog" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Challenge catalog" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Catalog filters" })).toBeVisible();
   });
 
-  test("navigation: Projects → grid or empty state", async ({ page }) => {
+  test("navigation: Projects → grid renders the seeded catalog", async ({ page }) => {
     await page.goto("/#/projects");
-    await expect(page.getByRole("heading", { name: "Projects catalog" })).toBeVisible();
-    const hasCards = await page.locator(".project-card").count();
-    const empty = page.getByText("No projects in the local catalog.");
-    if (hasCards === 0) {
-      await expect(empty).toBeVisible();
-    } else {
-      expect(hasCards).toBeGreaterThan(0);
-    }
+    await expect(page.getByRole("heading", { name: "Project catalog" })).toBeVisible();
+    // global-setup bootstraps the official catalog, so the grid is never empty.
+    await expect(page.locator(".project-card").first()).toBeVisible();
+    expect(await page.locator(".project-card").count()).toBeGreaterThan(0);
   });
 
   test("submission: form and result region", async ({ page }) => {
@@ -57,25 +56,66 @@ test.describe("UI localhost (hash router)", () => {
     await expect(page.locator(".leaderboard")).toBeVisible();
   });
 
-  test("dashboard: view loads (metrics with profile or 401 error without profile)", async ({ page }) => {
+  // The seeded profile from global-setup makes these deterministic. Previously
+  // they branched on whether the developer's machine had an active profile,
+  // which meant a green run proved nothing in particular.
+  test("dashboard: renders profile metrics for the seeded profile", async ({ page }) => {
     await page.goto("/#/dashboard");
-    const okHead = page.getByRole("heading", { name: "Progress dashboard" });
-    const errAlert = page.getByRole("alert");
-    await expect(okHead.or(errAlert)).toBeVisible({ timeout: 30_000 });
-    if (await errAlert.isVisible()) {
-      await expect(page.getByText(/No active profile/i)).toBeVisible();
-    } else {
-      await expect(page.getByRole("heading", { name: "Profile summary" })).toBeVisible();
-    }
+    await expect(page.getByRole("heading", { name: "Progress dashboard" })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole("heading", { name: "Profile summary" })).toBeVisible();
+    await expect(page.getByRole("alert")).toHaveCount(0);
   });
 
-  test("workshop: view loads (track/sessions with profile or error without profile)", async ({ page }) => {
+  test("workshop: renders the workshop view for the seeded profile", async ({ page }) => {
     await page.goto("/#/workshop");
-    const okHead = page.getByRole("heading", { name: "Workshop" });
-    const errAlert = page.getByRole("alert");
-    await expect(okHead.or(errAlert)).toBeVisible({ timeout: 30_000 });
-    if (await errAlert.isVisible()) {
-      await expect(page.getByText(/No active profile|Failed to load view/i)).toBeVisible();
+    // level 2 disambiguates the view title from the "Workshop" card title.
+    await expect(page.getByRole("heading", { level: 2, name: "Workshop" })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole("alert")).toHaveCount(0);
+  });
+
+  test("API: mutating route is reachable and validates its body", async ({ request }) => {
+    // Contract check on the error path: a POST without the required field must
+    // be rejected with 400 and a JSON error, not a stack trace.
+    const res = await request.post("/api/submission/validate", { data: {} });
+    expect(res.status()).toBe(400);
+    const body = (await res.json()) as { error?: string };
+    expect(typeof body.error).toBe("string");
+    expect(body.error).not.toMatch(/at Object\.|at async /);
+  });
+
+  test("API: unknown /api route returns structured 404", async ({ request }) => {
+    const res = await request.get("/api/definitely-not-a-route");
+    expect(res.status()).toBe(404);
+    const body = (await res.json()) as { error?: string };
+    expect(body.error).toMatch(/not found/i);
+  });
+
+  test("security: a rebound Host header is rejected", async ({ request }) => {
+    // DNS rebinding produces a request that reaches 127.0.0.1 but carries the
+    // attacker's name in Host and no cross-origin Origin header, so neither the
+    // loopback bind nor the CORS allowlist would stop it.
+    const res = await request.get("/api/system/health", { headers: { Host: "attacker.example.com" } });
+    expect(res.status()).toBe(403);
+    const body = (await res.json()) as { error?: string };
+    expect(body.error).toMatch(/localhost/i);
+  });
+
+  test("security: responses do not advertise the server framework", async ({ request }) => {
+    const res = await request.get("/api/system/health");
+    expect(res.headers()["x-powered-by"]).toBeUndefined();
+  });
+
+  test("security: bundlePath outside the state directory is refused", async ({ request }) => {
+    // Previously this returned the JSON parse error, which embeds the first
+    // characters of the file — a read oracle for anything the process can open.
+    const probes = ["/etc/passwd", "C:\\Windows\\win.ini", "../../../../package.json"];
+    for (const bundlePath of probes) {
+      const res = await request.post("/api/submission/validate", { data: { bundlePath } });
+      expect(res.status(), `probe ${bundlePath}`).toBe(400);
+      const body = (await res.json()) as { error?: string };
+      expect(body.error).toMatch(/state directory/i);
+      // Nothing from the target file may appear in the response.
+      expect(JSON.stringify(body)).not.toMatch(/root:|\[fonts\]|"name":/);
     }
   });
 });

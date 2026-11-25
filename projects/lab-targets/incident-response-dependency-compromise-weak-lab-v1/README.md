@@ -1,6 +1,6 @@
 # incident-response-dependency-compromise-weak-lab-v1
 
-Weak incident response for dependency compromise: in the runbook or detection controls.
+Weak incident response for dependency compromise: no runbook or detection controls.
 
 ## What is weak
 - No incident response plan for dependency compromise

@@ -5,7 +5,7 @@
 
 module.exports = {
   bruteForceDetectionEnabled: false,  // should be true
-  failureThreshold: null,             // should be and.g. 5 failures in 60s
+  failureThreshold: null,             // should be e.g. 5 failures in 60s
   windowSeconds: null,                // detection time window
   blockOnThreshold: false,            // should lock account / require CAPTCHA
   alertOnThreshold: false,            // should notify security team

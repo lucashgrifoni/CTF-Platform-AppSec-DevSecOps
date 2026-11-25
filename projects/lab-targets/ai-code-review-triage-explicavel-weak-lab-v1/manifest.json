@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "ai-code-review-triage-explainable-weak-lab-v1",
-  "title": "AI code review: triage explainable (weak reference)",
-  "description": "Output of code review per IA without raciocinio explainable. Mitigation: exigir rationale, confidence score and evidence.",
+  "id": "ai-code-review-triage-explicavel-weak-lab-v1",
+  "title": "AI code review: explainable triage (weak reference)",
+  "description": "AI code review output without explainable reasoning. Mitigation: require rationale, confidence score, and evidence.",
   "linkedChallengeIds": [
     "ai-security-02"
   ]

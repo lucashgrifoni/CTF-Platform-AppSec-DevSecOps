@@ -1,6 +1,6 @@
 # debit-check-then-act-race-lab-v1
 
-Example of **race condition** in financial logic: `tryDebitUnsafe` implements **read → validate → write** in separate steps. With orders parallel, two flows can observe sufficient balance **before** of any write — **double spend** until the model becomes atomic (transactional DB, optimistic locking, idempotency keys, etc.).
+Example of a **race condition** in financial logic: `tryDebitUnsafe` performs **read → validate → write** as separate steps. With parallel requests, two flows can both observe a sufficient balance **before** either write happens — a **double spend** stays possible until the model is made atomic (transactional DB, optimistic locking, idempotency keys, and so on).
 
 ## Usage
 

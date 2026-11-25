@@ -1,6 +1,6 @@
 # ci-runner-weak-isolation-lab-v1
 
-Example of **baseline** of **runner** without **hardening** real: execution with privilegios and partilha of network with the host — increases surface of escape lateral.
+Example of a **runner** **baseline** without real **hardening**: execution with elevated privileges and network sharing with the host — this increases the surface for lateral escape.
 
 ## Usage
 

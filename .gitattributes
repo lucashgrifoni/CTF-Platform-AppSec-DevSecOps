@@ -1,0 +1,29 @@
+# Normalize line endings so the repository is byte-identical on every platform.
+#
+# Without this, Git for Windows' default core.autocrlf=true rewrites checked-out
+# text files to CRLF. Prettier's default endOfLine is "lf", so `npm run
+# format:check` — part of ci:check and ci:full — fails on a fresh Windows clone
+# while passing on the Linux CI runners. A Windows contributor could not get the
+# project's own gate green without knowing to change a global Git setting.
+* text=auto eol=lf
+
+# Shell scripts must keep LF or they will not execute on Linux/macOS agents.
+*.sh text eol=lf
+
+# Windows-only scripts keep CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary assets: never transform, never diff as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+
+# Generated lockfiles: keep them out of diff review noise.
+package-lock.json -diff

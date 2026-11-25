@@ -1,6 +1,6 @@
 # policies-as-code-gate-noop-lab-v1
 
-Example of **pack** **policies**-the-**code** **educacional** where violactions criticals are only listed — the gate **not** interrompe the merge.
+Example of an educational **policy-as-code pack** where critical violations are only listed — the gate does **not** stop the merge.
 
 ## Usage
 

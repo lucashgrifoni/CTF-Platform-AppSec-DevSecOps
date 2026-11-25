@@ -1,6 +1,6 @@
 # sast-gate-no-high-block-lab-v1
 
-Example of **config** of **SAST** where the gate **not** blocks in **high** — “resolve” **noise** to the custa of risk, instead of **focar** remediation where importa.
+Example of a **config** for **SAST** where the gate does **not** block on **high** — it “solves” **noise** at the cost of risk, instead of **focusing** remediation where it matters.
 
 ## Usage
 

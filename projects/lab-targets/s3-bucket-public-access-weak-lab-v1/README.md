@@ -1,6 +1,6 @@
 # s3-bucket-public-access-weak-lab-v1
 
-Example of **bucket** with blocks of **access** **public** desactivedos — not **block** reading anonima (**lic** / object exposure).
+Example of a **bucket** with **public access** blocks disabled — it does not **block** anonymous reads (**public** listing / object exposure).
 
 ## Usage
 

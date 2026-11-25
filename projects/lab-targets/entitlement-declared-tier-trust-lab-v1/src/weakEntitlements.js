@@ -1,5 +1,5 @@
 /**
- * Lab — access tiers deriveds of value declared by the client (escalation of entitlement).
+ * Lab — access tiers derived from a value declared by the client (entitlement escalation).
  * Do not use in production. See challenge business-logic-09.
  *
  * @param {{ serverResolvedTier?: string, clientDeclaredAccessTier?: string }} userLike

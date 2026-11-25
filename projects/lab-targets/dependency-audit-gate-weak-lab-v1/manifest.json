@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "dependency-audit-gate-weak-lab-v1",
-  "title": "Policy of gate that treats warnings of supply chain as noise",
-  "description": "Educational reference for web-monolith-12: logic ficticia of ‘triage’ that filtra or ignores achados of auditing without flow of remediation — risk of maintain CVEs knowns. Only pure function in the lab; not alters package.json or lockfile of the monorepo.",
+  "title": "Gate policy that treats supply chain warnings as noise",
+  "description": "Educational reference for web-monolith-12: fictitious ‘triage’ logic that filters or ignores audit findings with no remediation flow — the risk is keeping known CVEs. Pure function only in the lab; it does not alter the monorepo's package.json or lockfile.",
   "linkedChallengeIds": ["web-monolith-12"]
 }

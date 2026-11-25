@@ -2,7 +2,7 @@ import { Command } from "commander";
 
 import { runLabTestsForSelection, type CatalogListFilter } from "@appsec/platform-core";
 
-import { collectOption, catalogFilterFromOptions } from "../commandUtils";
+import { collectOption, catalogFilterFromOptionsOrExit } from "../commandUtils";
 import { createWriter } from "../output";
 import { fmt } from "../format.js";
 
@@ -27,7 +27,7 @@ export function registerLabTests(parent: Command) {
         status?: string;
         tag: string[];
       }>();
-      const filter = catalogFilterFromOptions(opts) as CatalogListFilter;
+      const filter = catalogFilterFromOptionsOrExit(this, opts) as CatalogListFilter;
       const res = await runLabTestsForSelection({ filter });
       w.emitJson(res);
       for (const row of res.challenges) {

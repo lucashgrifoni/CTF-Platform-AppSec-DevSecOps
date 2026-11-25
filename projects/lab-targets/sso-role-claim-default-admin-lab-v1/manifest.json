@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "sso-role-claim-default-admin-lab-v1",
-  "title": "Mapping SSO: default admin when roles in missing",
-  "description": "Educational reference for identity-session-12: the mapping of claims for papeis of the application atribui ['admin'] when claims of group/role are missings or vazias — escalation per omissao. Lab local (object plain; without validation cryptographic of token).",
+  "title": "SSO mapping: default admin when roles are missing",
+  "description": "Educational reference for identity-session-12: the mapping from claims to application roles assigns ['admin'] when group/role claims are missing or empty — escalation by omission. Local lab (plain object; no cryptographic token validation).",
   "linkedChallengeIds": ["identity-session-12"]
 }

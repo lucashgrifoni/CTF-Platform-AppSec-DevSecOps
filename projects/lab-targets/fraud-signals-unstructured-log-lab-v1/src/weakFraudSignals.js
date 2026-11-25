@@ -1,5 +1,5 @@
 /**
- * Lab — fraud signals without schema of logging or detection util.
+ * Lab — fraud signals with no logging schema and no useful detection.
  * Do not use in production. See challenge business-logic-06.
  */
 
@@ -7,18 +7,18 @@
  * @param {{ userId: string; amountCents: number; ip?: string }} attempt
  */
 function logPaymentAttemptUnsafe(attempt) {
-  // Intentional failure: string livre, without `eventType`, `severity`, correlation or allowlist of fields.
+  // Intentional flaw: free-text string, with no `eventType`, `severity`, correlation or field allowlist.
   const line = `payment try user=${attempt.userId} amt=${attempt.amountCents} ip=${attempt.ip ?? ""}`;
   if (typeof process !== "undefined" && process.stdout) process.stdout.write(`${line}\n`);
 }
 
 /**
  * @param {string} _userId
- * @param {number[]} _recentAmountsCents history expected (ignored)
+ * @param {number[]} _recentAmountsCents expected history (ignored)
  * @returns {{ suspicious: boolean; reasons: string[] }}
  */
 function runVelocityChecksUnsafe(_userId, _recentAmountsCents) {
-  // Intentional failure: does not implement sinais of velocidade / burst.
+  // Intentional flaw: does not implement velocity / burst signals.
   return { suspicious: false, reasons: [] };
 }
 

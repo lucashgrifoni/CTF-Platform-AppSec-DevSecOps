@@ -1,6 +1,6 @@
 # alert-fatigue-no-tuning-lab-v1
 
-Scenario **lab-only**: system of alerts without **tuning** — generic thresholds cause **alert** **fatigue** without **baseline** of noise defined.
+Lab-only scenario: an alerting system without **tuning** — generic thresholds cause **alert fatigue** with no defined noise **baseline**.
 
 ## Usage
 

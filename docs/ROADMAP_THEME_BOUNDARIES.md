@@ -43,10 +43,10 @@
 |----------|--------|
 | Why not V6? | It is not a lab target; it is a UI product criterion. |
 | Before code | Explicit checklist (routes, a11y, hash regressions). |
-| Vehicle | Criteria document + small UI slices; see `NEXT_CYCLE_DECISION.md`. |
+| Vehicle | Criteria document + small UI slices. |
 
 ## 3. Cross-reference
 
-- `docs/ROADMAP.md` — medium/long-term checkboxes.  
-- `docs/NEXT_ENGINEERING_CYCLE_PLAN_V6.md` — explicit out of scope.  
-- `docs/NEXT_CONTINUATION_POINT.md` — next operational step.
+- [`docs/ROADMAP.md`](./ROADMAP.md) — medium/long-term checkboxes and the current backlog.
+- [`docs/ROADMAP_PRIORITIZATION_RATIONALE.md`](./ROADMAP_PRIORITIZATION_RATIONALE.md) — why items sit where they sit.
+- [`docs/ROADMAP_DEPENDENCY_MAP.md`](./ROADMAP_DEPENDENCY_MAP.md) — what blocks what.

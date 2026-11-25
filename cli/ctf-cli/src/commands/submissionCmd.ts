@@ -3,6 +3,8 @@ import path from "node:path";
 
 import { Command } from "commander";
 
+import { SubmissionIdSchema } from "@appsec/contracts";
+
 import {
   generateEvidenceBundleTemplate,
   getActiveProfile,
@@ -11,6 +13,7 @@ import {
   validateSubmissionFileAllLayers,
 } from "@appsec/platform-core";
 
+import { msg } from "../messages/index.js";
 import { createWriter } from "../output";
 
 function printFeedbackSummary(
@@ -44,10 +47,21 @@ export function registerSubmission(parent: Command) {
       const w = createWriter(this);
       const o = this.opts<{ challenge: string; out: string; submissionId?: string; createdAt?: string; localAlias?: string }>();
       const profile = await getActiveProfile();
-      if (!profile) {
-        w.emitJson({ ok: false, error: 'No active profile. Run: ctf profile set "Your Name"' });
-        w.line('No active profile. Run: ctf profile set "Your Name"');
-        process.exit(2);
+      // emitJson() is a no-op without --json, so reporting the error that way
+      // made this exit 2 with no output at all in the default human mode.
+      if (!profile) return w.fail(msg.NO_ACTIVE_PROFILE, 2);
+      // Reject a malformed --submission-id here, with a sentence rather than the raw Zod
+      // dump the schema would otherwise surface, and with exit 2: the input is refused
+      // before any work is done. The id names the stored file, so it must not describe a
+      // path — see SubmissionIdSchema.
+      if (o.submissionId !== undefined) {
+        const parsed = SubmissionIdSchema.safeParse(o.submissionId);
+        if (!parsed.success) {
+          return w.fail(
+            `Invalid --submission-id "${o.submissionId}": ${parsed.error.issues[0]?.message ?? "not a valid submissionId"}`,
+            2,
+          );
+        }
       }
       const bundle = await generateEvidenceBundleTemplate({
         challengeId: o.challenge,
@@ -83,7 +97,9 @@ use: ctf submission validate-full --bundle <path>
       const { bundle } = this.opts<{ bundle: string }>();
       const r = await validateSubmissionBundle({ bundlePath: bundle });
       if (!r.ok) {
-        w.emitJson({ ok: false, errors: r.errors });
+        // `error` is the documented envelope key (docs/CLI_GUIDE.md); `errors`
+        // is kept alongside it so callers can still read the individual items.
+        w.emitJson({ ok: false, error: r.errors.join("; "), errors: r.errors });
         for (const e of r.errors) w.line(`error: ${e}`);
         process.exit(1);
       }
@@ -131,7 +147,9 @@ Use "submission validate" for a quick schema-only check.
       const { bundle } = this.opts<{ bundle: string }>();
       const r = await scoreSubmissionBundle({ bundlePath: bundle });
       if (!r.ok) {
-        w.emitJson({ ok: false, errors: r.errors });
+        // `error` is the documented envelope key (docs/CLI_GUIDE.md); `errors`
+        // is kept alongside it so callers can still read the individual items.
+        w.emitJson({ ok: false, error: r.errors.join("; "), errors: r.errors });
         for (const e of r.errors) w.line(`error: ${e}`);
         process.exit(1);
       }

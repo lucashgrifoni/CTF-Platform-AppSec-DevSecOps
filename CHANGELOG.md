@@ -6,6 +6,40 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and versionin
 
 ## [Unreleased]
 
+### Security
+
+- **Lab-tests now run isolated by default.** `runIsolated()` (child process, SIGKILL timeout, reduced environment, capped stdout) existed but no production caller ever requested it, so every challenge `lab-tests/run.js` — and the participant workspace code it `require()`s — executed inside the CLI or UI server process. The 30s `withTimeout()` wrapper is a `Promise.race` and cannot interrupt synchronous blocking code. `isolated` now defaults to `true`, with `isolated: false` kept as an explicit opt-out. Added `runner.isolation.test.ts` covering the properties in-process execution cannot provide.
+- **`npm audit` clean again in root and `gitpage/`.** Cleared 7 root advisories (1 critical, 2 high, 3 moderate, 1 low) and 5 in `gitpage/` (1 critical, 2 high, 2 low), which were failing the `npm audit --audit-level=low` gate in `security-ci-cd.yml`. Patch/minor bumps plus an `esbuild ^0.28.1` override for GHSA-g7r4-m6w7-qqqr (advisory covers `esbuild serve`, which this project never runs).
+
+- **Localhost UI hardening.** The server registered no Express error handler and 19 of its 25 routes awaited service calls with no `try/catch`; Express 4 does not forward async rejections, so those requests hung, and where an error did surface the default handler rendered the stack trace — with absolute filesystem paths — into the response. Added a route wrapper and a terminal error handler. Added `Host` validation (a rebound DNS name resolving to 127.0.0.1 produces a same-origin request that the loopback bind and CORS allowlist both accept) and disabled `x-powered-by`.
+- **`bundlePath` confined to the state directory.** `POST /api/submission/validate` and `/api/submission/score` passed the request-supplied path straight to `fs.readFile`, and the returned JSON parse error embeds the start of the file — a read oracle for anything the process could open, reachable by any local process because the mutation token is opt-in. `workshopExport` already constrained its write path; both submission endpoints now apply the same rule.
+- **`.gitignore` covers `.env`, `.env.*` and `.npmrc`** (with a `!.env.example` negation). The repository has a public origin, so such a file would previously have been untracked-but-not-ignored and picked up by `git add .`.
+
+### Fixed
+
+- **Machine-translation damage repaired across `projects/lab-targets/`.** Commit `f196874` ran a naive substring replacement that matched inside words and left much of the source untranslated. Identifiers and string literals were restored against `f196874^`: `criticall` → `critical` (21 sites), `finalezeOrderUnsafe`, the `Rotation`/`expiration` family, `explicitavelOutput`, `_implementationSnapshot`. One of these was functional, not cosmetic — `dependency-audit-gate-weak-lab-v1` compared `severity === 'criticall'`, which matches no real severity, so the fixture blocked on nothing and contradicted its own README. Prose was rewritten in context across 229 files, and four entries in the lab-targets index that pointed at non-existent directories were corrected.
+- **The Portuguese locale actually translates again.** `cli/ctf-cli/src/messages/pt.ts` was byte-identical to `en.ts`, so `CTF_LANG=pt` — advertised in README, QUICKSTART, STATUS and CLI_GUIDE — returned English for all 48 keys.
+- **CLI contract defects:** `submission init` with no profile exited 2 having printed nothing in human mode; `tests run --json` reported `ok:true` before awaiting the suite; the legacy `start`/`validate`/`submit` aliases printed raw stack traces where their canonical counterparts printed clean messages; `workshop` used exit code 2 for runtime failures while `challenge` used 1; `submission validate`/`score` emitted `errors` instead of the documented `error` envelope.
+- **Test suites no longer write an `undefined/` directory into the repository root.** Seven test files restored `process.env.APPSEC_CTF_HOME = prevHome` in a `finally` block; assigning `undefined` to a `process.env` property stores the string `"undefined"`, so `getStateDir()` resolved to `<cwd>/undefined` and subsequent tests shared that polluted state instead of the real default.
+- **CLI smoke tests are hermetic and assert the real contract.** They read the developer's actual `~/.appsec-ctf`, so the outcome depended on whether that machine had an active profile; two cases claimed to check exit code `1` for an unknown challenge id but stopped at the profile precondition, which exits `2` by design.
+- **Playwright specs are deterministic.** `e2e/global-setup.ts` seeds a disposable state directory and pins `APPSEC_CTF_HOME` for the UI server under test, so the dashboard, workshop and projects specs assert the populated view instead of branching on ambient machine state. Fixed two strict-mode locator violations and added coverage for the `/api` 400 and 404 error paths.
+- **Skipping lab-tests no longer costs a process spawn.** The runner resolves `lab-tests/run.js` before choosing a strategy, so the 115 challenges without lab-tests are skipped without launching Node.
+- `package.json` version aligned to `3.1.2`, matching the released tag and changelog.
+
+### Tests
+
+- Replaced tautological cases that could not fail: `workshopTracksApplication.test.ts` was named after a module it never imported; `policy-runtime/runner.test.ts` used one fixture that tripped both pack rules while asserting only `findings.length > 0`; the workshop export guard had no coverage of its accepted path. Added `locale.test.ts` (key parity, arity, and "PT is not a copy of EN") and `runner.isolation.test.ts`.
+- Temp directories are cleaned up: a full run previously left roughly twenty behind.
+
+### Documentation
+
+- `docs/CLI_GUIDE.md` documents the exit-code contract (`0` / `1` / `2`) and the `--json` failure shape, corrects the `doctor` Node baseline from 18 to 22, and records that `CTF_LANG` covers CLI-owned messages only — 16 call sites surface service errors verbatim, and those carry a message rather than a code.
+- Four documents advertised "Node 18+" against an enforced floor of 22 (`docs/UI_GUIDE.md`, `docs/LAB_TESTS.md`, `gitpage/README.md`).
+- Seven prose references in maintained documents pointed at internal reports purged in `3b61610` and now gitignored; each redirected to a document that exists. `docs/ROADMAP.md` and `docs/RELEASE_VERSIONING.md` were a release behind, and the versioning policy now spells out bump-then-tag ordering.
+- Removed `docs/COMPATIBILITY.md`, a stub whose only content was a redirect, along with the `docs/README.md` section that existed to explain it.
+- `pipelines/README.md` is now tracked; `README.md` already linked it.
+- Removed stale hard-coded counts and the resolved version-mismatch note from `STATUS.md` and `docs/MAINTAINABILITY_NOTES.md`.
+
 ## [3.1.2] — 2026-05-05
 
 Patch on the **v3.1.x** line with one important functional fix (validators for the 120 challenges) and a set of CLI/UX/i18n improvements. No breaking changes.

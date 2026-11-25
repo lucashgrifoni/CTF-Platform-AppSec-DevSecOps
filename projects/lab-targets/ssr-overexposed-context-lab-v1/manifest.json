@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "ssr-overexposed-context-lab-v1",
-  "title": "Context SSR with object of complete domain",
-  "description": "Educational reference for web-monolith-11: the context passed to the template engine includes the user record (or DTO) entire without projection or allowlist — risk of data leakage in HTML serialized. Only pure function in the lab; does not render templates.",
+  "title": "SSR context carrying the complete domain object",
+  "description": "Educational reference for web-monolith-11: the context passed to the template engine includes the entire user record (or DTO) with no projection or allowlist — a data-leakage risk in the serialized HTML. The lab contains only a pure function; it does not render templates.",
   "linkedChallengeIds": ["web-monolith-11"]
 }

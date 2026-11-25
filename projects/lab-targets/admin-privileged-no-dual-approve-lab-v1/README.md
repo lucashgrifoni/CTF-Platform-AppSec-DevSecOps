@@ -1,6 +1,6 @@
 # admin-privileged-no-dual-approve-lab-v1
 
-Example of **admin** **actions** of high impact without **dual** **control** (a so step) and without **logging** structured of auditing before/after the effect.
+Example of high-impact **admin actions** without **dual control** (a single step) and without structured audit **logging** before and after the effect.
 
 ## Usage
 

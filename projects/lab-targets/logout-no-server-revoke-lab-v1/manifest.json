@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "logout-no-server-revoke-lab-v1",
-  "title": "Logout without revocation of refresh token in the server",
-  "description": "Educational reference for identity-session-04: the flow of logout only clears state visible to the client; the refresh token remains valid in the server-side store until it expires or is explicitly revoked. Local controlled environment.",
+  "title": "Logout without server-side refresh token revocation",
+  "description": "Educational reference for identity-session-04: the logout flow only clears state visible to the client; the refresh token remains valid in the server-side store until it expires or is explicitly revoked. Local controlled environment.",
   "linkedChallengeIds": ["identity-session-04"]
 }

@@ -1,6 +1,6 @@
 import path from "node:path";
 import { spawn } from "node:child_process";
-import { writeFile, unlink } from "node:fs/promises";
+import { access, writeFile, unlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { randomBytes } from "node:crypto";
 
@@ -68,8 +68,13 @@ function toRunResultFromLegacy(params: {
 }
 
 /**
- * Runs lab-tests in the same Node process (original behavior).
- * Used when `isolated` is false (backwards-compatibility default).
+ * Runs lab-tests in the same Node process.
+ *
+ * Only used when the caller explicitly opts out of isolation with
+ * `isolated: false`. This path gives the challenge's `run.js` — and the
+ * participant's own workspace code that it `require()`s — full access to the
+ * parent process: a crash, an infinite loop, or an `process.exit()` inside it
+ * takes down the CLI or the UI server. Prefer the isolated runner.
  */
 async function runInProcess(params: {
   manifest: ChallengeManifest;
@@ -283,8 +288,13 @@ Promise.resolve(mod.runLabTests({ workspacePath: data.workspacePath, bundle: dat
 /**
  * Runs lab-tests for a challenge.
  *
- * @param params.isolated - When `true`, runs in an isolated child process with timeout and clean env.
- *   Default: `false` (backwards compatibility - same Node process).
+ * Isolation is the default: challenge `run.js` files load participant-edited
+ * workspace code, so they must not share the process that runs the CLI or the
+ * localhost UI. Opt out only in tests that specifically exercise the
+ * in-process path.
+ *
+ * @param params.isolated - Run in a child process with a hard timeout and a
+ *   reduced environment. Default: `true`.
  * @param params.timeoutMs - Timeout for isolated mode (ms). Default: `LAB_TESTS_DEFAULT_TIMEOUT_MS` (30s).
  */
 export async function runChallengeLabTests(params: {
@@ -293,14 +303,24 @@ export async function runChallengeLabTests(params: {
   workspacePath: string;
   bundle?: EvidenceBundle;
   runnerId?: string;
-  /** When true, runs in an isolated child process. Default: false. */
+  /** Run in an isolated child process. Default: true. */
   isolated?: boolean;
   /** Timeout in ms for isolated mode. Default: 30 000 ms. */
   timeoutMs?: number;
 }): Promise<{ kind: "ok"; result: LabTestRunResult } | { kind: "skipped"; reason: string }> {
   const runnerId = params.runnerId ?? "lab-tests-runtime:v1";
 
-  if (params.isolated) {
+  // Most challenges ship no lab-tests. Resolve that before choosing a runner:
+  // spawning a child process only to have it discover a missing file costs a
+  // full process launch per challenge, which dominates any catalog-wide loop.
+  const entry = path.join(params.challengePackagePath, "lab-tests", "run.js");
+  try {
+    await access(entry);
+  } catch {
+    return { kind: "skipped", reason: "lab-tests/run.js missing in package" };
+  }
+
+  if (params.isolated ?? true) {
     return runIsolated({
       manifest: params.manifest,
       challengePackagePath: params.challengePackagePath,

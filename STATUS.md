@@ -16,21 +16,21 @@
 
 ## What is implemented and stable
 
-- **Catalog:** 10 projects × 12 challenges = **120 `published` challenges** ([`projects/catalog/master-challenge-matrix.json`](./projects/catalog/master-challenge-matrix.json))
+- **Catalog:** 10 projects × 12 = **120 `published` challenge packages** ([`projects/catalog/master-challenge-matrix.json`](./projects/catalog/master-challenge-matrix.json)). **5 of them ship code to fix** (`fix-path-traversal-01`, `api-security-01`, `cicd-security-02`, `iac-security-02`, `k8s-container-01`); the other **115 are scaffolding** — the `starter/` holds only a `README.md`, so they validate and award full points on an untouched workspace. `quality:check` reports the split on every run. Authoring the missing exercises is the largest open item.
 - **Lab targets:** **100%** coverage (120/120 linked via `labTargetProjectId`)
 - **CLI (`ctf-cli`):** bootstrap, doctor, profile, catalog, challenge start/validate/submit/reset, submission init/validate/validate-full, workshop, leaderboard, completions (bash/zsh/fish), i18n EN/PT (default EN), `--verbose`, `chalk` honoring `NO_COLOR`
 - **Localhost UI:** dashboard, catalog, leaderboard, workshop at `http://127.0.0.1:3000`. POST endpoints protected by token (`APPSEC_CTF_UI_TOKEN`)
-- **Layered validation:** structural → challenge → policies (`policyPackIds[]` in 36 challenges) → executable lab tests in isolation (child process, timeout, clean env)
+- **Layered validation:** structural → challenge → policies (`policyPackIds[]` in 36 challenges) → executable lab tests in an isolated child process (hard SIGKILL timeout, reduced environment, capped output)
 - **Scoring + leaderboard:** local, JSON, with breakdown (base + bonuses + deductions) visible on `submit`
 - **Workshop mode:** tracks per project, sequential, with checkpoints
 
 ## Quality & CI
 
 - **Gates:** `validate-catalog → quality:check → typecheck → vitest → format:check → playwright e2e` (`npm run ci:full`)
-- **Tests:** 97 root + 43 gitpage + 9 E2E Playwright
+- **Tests:** 104 root + 43 gitpage + 11 E2E Playwright. The root and E2E suites are hermetic: they pin `APPSEC_CTF_HOME` to a disposable directory instead of reading the developer's `~/.appsec-ctf`
 - **Security in CI** ([`.github/workflows/security-ci-cd.yml`](./.github/workflows/security-ci-cd.yml)): Semgrep, Snyk Code, CodeQL, Snyk Open Source, Trivy (vuln/misconfig/secret), Gitleaks, Dependency Review, actionlint, `npm audit --audit-level=low`
 - **CTF-aware:** scanners exclude by design `projects/challenges/**`, `projects/lab-targets/**`, `templates/**` (intentional vulnerabilities). Real platform code remains under strict analysis
-- `npm audit` at **0 vulnerabilities** root + gitpage since v3.1.1
+- `npm audit --audit-level=low` at **0 vulnerabilities** in both root and `gitpage/`
 
 ## Recent work (summary)
 
@@ -54,7 +54,7 @@ cd CTF-Platform-AppSec-DevSecOps
 npm install
 npm run ctf -- bootstrap
 npm run ctf -- profile set "Name"
-npm run ctf -- doctor          # 14/14 checks should pass
+npm run ctf -- doctor          # every check should report [OK]
 npm run ctf -- catalog list
 npm run ui                      # http://127.0.0.1:3000
 ```
@@ -66,7 +66,7 @@ Full detail in [`QUICKSTART.md`](./QUICKSTART.md) and [`docs/`](./docs/) (`ARCHI
 - Language: docs/CHANGELOG in **English**, CLI default **EN** (switch with `CTF_LANG=pt`)
 - Optional state goes to `~/.appsec-ctf` (override via `APPSEC_CTF_HOME`)
 - Colors auto-disabled in pipes/CI or with `NO_COLOR=1`
-- **Known inconsistency:** `package.json` is still on `"version": "3.1.1"` despite the `v3.1.2` tag/changelog — to be aligned in a future bump
+- CLI exit codes are a public contract: `0` success, `2` precondition rejected, `1` operation failed at runtime — see [`docs/CLI_GUIDE.md`](./docs/CLI_GUIDE.md)
 
 ## Where to collaborate
 

@@ -47,11 +47,40 @@ function finding(params: Omit<PolicyFinding, "packId" | "policyId" | "ruleId"> &
   return PolicyFindingSchema.parse(params);
 }
 
+const MAX_PATTERN_LENGTH = 512;
+
+/**
+ * Largest amount of a file handed to a pack regex.
+ *
+ * Catastrophic backtracking blows up with input length, so bounding the input bounds the
+ * damage a pattern this heuristic misses can do. JavaScript regexes run synchronously and
+ * cannot be interrupted, so there is nothing else to hold on to short of a worker thread.
+ */
+const MAX_SCANNED_CHARS = 256 * 1024;
+
+/**
+ * Rejects patterns whose shape invites catastrophic backtracking.
+ *
+ * This is a heuristic and is documented as one. It previously carried `(.)\1{4,}`, which
+ * looks for a character repeated five times *in the pattern* — but a repeated literal is
+ * not a backtracking risk at all, and the rule fired on ordinary secret-detection rules:
+ * `-----BEGIN RSA PRIVATE KEY` was rejected for its five dashes. Meanwhile the classic
+ * dangerous shape, a quantified group that itself contains a quantifier — `(a+)+`, `(a*)*`,
+ * `([a-z]+)+` — passed straight through and was compiled and run.
+ *
+ * The check now looks for that nesting instead, which is the shape that actually matters.
+ */
 function isSafeRegex(pattern: string): boolean {
-  const MAX_PATTERN_LENGTH = 512;
   if (pattern.length > MAX_PATTERN_LENGTH) return false;
-  const dangerous = /(.)\1{4,}|\(\?[^)]*\)\{[^}]*,[^}]*\}|\(\.\*\)\+|\(\.\+\)\*/;
-  return !dangerous.test(pattern);
+
+  // A group containing a quantifier, itself quantified: (…+…)+ / (…*…)* / (…+…){2,}
+  const nestedQuantifier = /\((?:\?[:=!][^)]*|[^)]*)[+*}][^)]*\)\s*[+*]|\((?:\?[:=!])?[^)]*[+*][^)]*\)\s*\{\d*,\d*\}/;
+  if (nestedQuantifier.test(pattern)) return false;
+
+  // Unbounded repetition of a wildcard group, e.g. (.*)+ and (.+)*
+  if (/\(\.[*+]\)\s*[*+]/.test(pattern)) return false;
+
+  return true;
 }
 
 async function evalForbiddenRegex(rule: Extract<PolicyRule, { type: "forbidden_regex" }>, ctx: { packId: string; policyId: string; workspacePath: string }): Promise<PolicyFinding[]> {
@@ -64,7 +93,9 @@ async function evalForbiddenRegex(rule: Extract<PolicyRule, { type: "forbidden_r
         category: rule.category,
         severity: "low",
         message: `Regex pattern rejected as potentially unsafe (ReDoS risk): ${rule.pattern}`,
-        filePath: "",
+        // `filePath` is optional and declared `min(1)`, so passing "" made
+        // PolicyFindingSchema.parse throw a ZodError and took down the whole policy phase
+        // instead of reporting the rejected rule. There is no file to point at here.
       }),
     ];
   }
@@ -75,7 +106,10 @@ async function evalForbiddenRegex(rule: Extract<PolicyRule, { type: "forbidden_r
     const rel = relPosix(ctx.workspacePath, abs);
     if (!matchesTokens(rel, rule.pathTokensAny)) continue;
     if (!extensionAllowed(rel, rule.extensions)) continue;
-    const raw = await fs.readFile(abs, "utf8").catch(() => "");
+    const whole = await fs.readFile(abs, "utf8").catch(() => "");
+    // Bounded, because isSafeRegex is a heuristic and a pattern it misses runs
+    // synchronously with no way to interrupt it.
+    const raw = whole.length > MAX_SCANNED_CHARS ? whole.slice(0, MAX_SCANNED_CHARS) : whole;
     if (rx.test(raw)) {
       out.push(
         finding({

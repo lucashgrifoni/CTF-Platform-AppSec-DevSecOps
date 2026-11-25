@@ -24,7 +24,7 @@ High-impact landing page with:
 
 ## Requirements
 
-- Node.js 18+ (20 LTS recommended)
+- Node.js 22+ (matches `engines` in `gitpage/package.json` and the CI workflows)
 - npm (or pnpm/yarn with adjusted commands)
 
 ### Windows paths containing `&`

@@ -1,12 +1,12 @@
 'use strict';
-// Weak: dependency confusion mitiga not applied
+// Weak: dependency confusion mitigation not applied
 const dependencyConfig = {
   privateRegistryPriority: false,  // public registry resolves first
-  internalPackageScoped: false,    // in the @scope namespace
+  internalPackageScoped: false,    // not published under an @scope namespace
   namespaceReservationtion: false,
   confusionMitigaEnabled: false,
   registryPrecedenceConfig: null,
-  internalPackageList: [],         // in the inventory
+  internalPackageList: [],         // no inventory of internal package names
   publicRegistryBlocked: false,
 };
 

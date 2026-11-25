@@ -1,5 +1,5 @@
 /**
- * Lab-only: intentionally weak — in the active drift detection (educational).
+ * Lab-only: intentionally weak — no active drift detection (educational).
  * Contrast with iac-security-05: enable scheduled plan/diff, alerts, and remediation workflows.
  */
 

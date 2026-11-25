@@ -1,77 +1,89 @@
+/**
+ * European Portuguese locale (`CTF_LANG=pt`).
+ *
+ * Post-1990 orthography: "ativo", "projeto", "registada", "aceite".
+ * Keep every key in sync with `en.ts` — `messages/locale.test.ts` fails the
+ * build if a key is missing, and if this file ever becomes a copy of `en.ts`
+ * again (which is how the locale silently stopped translating anything).
+ */
 export const PT = {
   // Profile
-  NO_ACTIVE_PROFILE: 'No active profile. Run: ctf profile set "Your Name"',
-  PROFILE_ACTIVE: (name: string, id: string) => `Active profile: ${name} (${id})`,
+  NO_ACTIVE_PROFILE: 'Nenhum perfil ativo. Execute: ctf profile set "O Seu Nome"',
+  PROFILE_ACTIVE: (name: string, id: string) => `Perfil ativo: ${name} (${id})`,
 
   // Challenge lifecycle
-  WORKSPACE_READY: (path: string) => `Workspace ready: ${path}`,
-  NEXT_EDIT: (path: string) => `  → Edit files in: ${path}`,
-  NEXT_VALIDATE: (id: string) => `  → Then validate: ctf challenge validate ${id}`,
-  CHALLENGE_NOT_FOUND: (id: string) => `Challenge not found: ${id}`,
+  WORKSPACE_READY: (path: string) => `Área de trabalho pronta: ${path}`,
+  WORKSPACE_KEPT: (id: string) =>
+    `  → Já iniciado: os seus ficheiros e o progresso foram preservados. Para recomeçar do zero: ctf challenge reset ${id}`,
+  NEXT_EDIT: (path: string) => `  → Edite os ficheiros em: ${path}`,
+  NEXT_VALIDATE: (id: string) => `  → Depois valide: ctf challenge validate ${id}`,
+  CHALLENGE_NOT_FOUND: (id: string) => `Desafio não encontrado: ${id}`,
 
   // Validation
-  ATTEMPTS: (n: number) => `attempt #${n}`,
-  NEXT_CREATE_BUNDLE: (id: string) => `  → Create bundle: ctf submission init --challenge ${id} --out ~/.appsec-ctf/bundles/${id}.json`,
-  NEXT_SUBMIT: (id: string) => `  → Submit:         ctf challenge submit ${id} --evidence ~/.appsec-ctf/bundles/${id}.json`,
-  NEXT_FIX: "  → Fix the issues below and validate again",
+  ATTEMPTS: (n: number) => `tentativa n.º ${n}`,
+  NEXT_CREATE_BUNDLE: (id: string) =>
+    `  → Criar pacote: ctf submission init --challenge ${id} --out ~/.appsec-ctf/bundles/${id}.json`,
+  NEXT_SUBMIT: (id: string) =>
+    `  → Submeter:     ctf challenge submit ${id} --evidence ~/.appsec-ctf/bundles/${id}.json`,
+  NEXT_FIX: "  → Corrija os problemas abaixo e valide novamente",
 
   // Submission
-  EVIDENCE_NOT_FOUND: (path: string) => `Evidence bundle not found: ${path}`,
-  SUBMISSION_RECORDED: "Submission recorded.",
-  NEXT_LEADERBOARD: "  → View ranking: ctf leaderboard show",
-  DRY_RUN_SCORE: (pts: number) => `[dry-run] Score calculated: ${pts} pts`,
-  DRY_RUN_HINT: "  → Run without --dry-run to submit and record to leaderboard.",
-  BUNDLE_INVALID: "Invalid bundle — submission would not be accepted.",
+  EVIDENCE_NOT_FOUND: (path: string) => `Pacote de evidências não encontrado: ${path}`,
+  SUBMISSION_RECORDED: "Submissão registada.",
+  NEXT_LEADERBOARD: "  → Ver classificação: ctf leaderboard show",
+  DRY_RUN_SCORE: (pts: number) => `[dry-run] Pontuação calculada: ${pts} pts`,
+  DRY_RUN_HINT: "  → Execute sem --dry-run para submeter e registar na classificação.",
+  BUNDLE_INVALID: "Pacote inválido — a submissão não seria aceite.",
 
   // Reset
-  WORKSPACE_RESET: (path: string) => `Workspace reset: ${path}`,
-  PROGRESS_KEPT: "  → Progress kept (--keep-progress active)",
-  PROGRESS_RESET: "  → Progress reset",
-  NEXT_VALIDATE_AFTER_RESET: (id: string) => `  → Validate with: ctf challenge validate ${id}`,
+  WORKSPACE_RESET: (path: string) => `Área de trabalho reposta: ${path}`,
+  PROGRESS_KEPT: "  → Progresso mantido (--keep-progress ativo)",
+  PROGRESS_RESET: "  → Progresso reposto",
+  NEXT_VALIDATE_AFTER_RESET: (id: string) => `  → Valide com: ctf challenge validate ${id}`,
 
   // Legacy deprecation
-  DEPRECATED: (canonical: string, version: string) => `[DEPRECATED] This command will be removed in ${version}. Use: ${canonical}`,
+  DEPRECATED: (canonical: string, version: string) =>
+    `[OBSOLETO] Este comando será removido na versão ${version}. Utilize: ${canonical}`,
 
   // Catalog
-  CATALOG_HEADER: (projects: number, challenges: number) => `Projects: ${projects} | Challenges: ${challenges}`,
-  CATALOG_ID_NOT_FOUND: (id: string) => `ID not found in catalog: ${id}`,
-  CATALOG_PROJECT_LABEL: "Project",
-  CATALOG_CHALLENGE_LABEL: "Challenge",
-  CATALOG_TAGS_NONE: "(none)",
+  CATALOG_HEADER: (projects: number, challenges: number) => `Projetos: ${projects} | Desafios: ${challenges}`,
+  CATALOG_ID_NOT_FOUND: (id: string) => `ID não encontrado no catálogo: ${id}`,
+  CATALOG_PROJECT_LABEL: "Projeto",
+  CATALOG_CHALLENGE_LABEL: "Desafio",
+  CATALOG_TAGS_NONE: "(nenhuma)",
 
   // Progress
-  PROGRESS_NONE: "No progress records.",
+  PROGRESS_NONE: "Sem registos de progresso.",
   PROGRESS_ROW: (id: string, step: string, attempts: number, last: string) =>
-    `${id}: step=${step} attempts=${attempts} last=${last}`,
-  PROGRESS_NO_VALIDATION: "(not validated)",
+    `${id}: etapa=${step} tentativas=${attempts} última=${last}`,
+  PROGRESS_NO_VALIDATION: "(não validado)",
 
   // Workshop
-  WORKSHOP_INIT_OK: (path: string) => `Workshop started. Workspace: ${path}`,
-  WORKSHOP_NO_SESSIONS: "No workshop sessions recorded.",
-  WORKSHOP_NO_PROGRESS_FOR: (id: string) => `No progress for ${id}.`,
+  WORKSHOP_INIT_OK: (path: string) => `Workshop iniciado. Área de trabalho: ${path}`,
+  WORKSHOP_NO_SESSIONS: "Sem sessões de workshop registadas.",
+  WORKSHOP_NO_PROGRESS_FOR: (id: string) => `Sem progresso para ${id}.`,
   WORKSHOP_SESSION_ROW: (id: string, step: string, attempts: number) =>
-    `${id}: step=${step} attempts=${attempts}`,
-  WORKSHOP_TRACK_HEADER: (count: number, active: string) => `Tracks: ${count} | active=${active}`,
-  WORKSHOP_TRACK_NONE: "(none)",
-  WORKSHOP_TRACK_CREATED: "Track created:",
-  WORKSHOP_TRACK_ACTIVE: "Active track:",
-  WORKSHOP_PROJECT_STARTED: (id: string) => `Workshop started for project: ${id}`,
-  WORKSHOP_CHECKPOINT: (pos: number, total: number, id: string) => `Checkpoint ${pos}/${total}: ${id}`,
-  WORKSHOP_NEXT_HINT: (id: string) => `  → Use "ctf challenge start ${id}" to prepare the workspace.`,
-  WORKSHOP_PROJECT_DONE: (n: number) => `Project completed: all ${n} checkpoints done!`,
-  WORKSHOP_NO_ACTIVE_SESSION: "No active workshop session. Use: ctf workshop start <projectId>",
-  WORKSHOP_MULTI_ACTIVE: (ids: string) => `Multiple active sessions (${ids}). Specify projectId.`,
+    `${id}: etapa=${step} tentativas=${attempts}`,
+  WORKSHOP_TRACK_HEADER: (count: number, active: string) => `Percursos: ${count} | ativo=${active}`,
+  WORKSHOP_TRACK_NONE: "(nenhum)",
+  WORKSHOP_TRACK_CREATED: "Percurso criado:",
+  WORKSHOP_TRACK_ACTIVE: "Percurso ativo:",
+  WORKSHOP_PROJECT_STARTED: (id: string) => `Workshop iniciado para o projeto: ${id}`,
+  WORKSHOP_CHECKPOINT: (pos: number, total: number, id: string) => `Ponto de controlo ${pos}/${total}: ${id}`,
+  WORKSHOP_NEXT_HINT: (id: string) => `  → Utilize "ctf challenge start ${id}" para preparar a área de trabalho.`,
+  WORKSHOP_PROJECT_DONE: (n: number) => `Projeto concluído: os ${n} pontos de controlo estão terminados!`,
+  WORKSHOP_NO_ACTIVE_SESSION: "Sem sessão de workshop ativa. Utilize: ctf workshop start <projectId>",
+  WORKSHOP_MULTI_ACTIVE: (ids: string) => `Várias sessões ativas (${ids}). Indique o projectId.`,
   WORKSHOP_NO_PROJECT_SESSION: (id: string) =>
-    `No active session for ${id}. Use "ctf workshop start ${id}" to start.`,
+    `Sem sessão ativa para ${id}. Utilize "ctf workshop start ${id}" para iniciar.`,
   WORKSHOP_PROJECT_STATUS_LINE: (
     projectId: string,
     pos: number,
     total: number,
     completed: boolean,
     current: string,
-  ) =>
-    `Project: ${projectId} | ${pos}/${total} | ${completed ? "completed" : `current: ${current}`}`,
-  WORKSHOP_PROJECT_LIST_EMPTY: "No project sessions. Use: ctf workshop start <projectId>",
-  WORKSHOP_EXPORT_OK: "Export written to:",
-  WORKSHOP_COHORT_HEADER: (track: string, n: number) => `Track: ${track} | challenges: ${n}`,
+  ) => `Projeto: ${projectId} | ${pos}/${total} | ${completed ? "concluído" : `atual: ${current}`}`,
+  WORKSHOP_PROJECT_LIST_EMPTY: "Sem sessões de projeto. Utilize: ctf workshop start <projectId>",
+  WORKSHOP_EXPORT_OK: "Exportação escrita em:",
+  WORKSHOP_COHORT_HEADER: (track: string, n: number) => `Percurso: ${track} | desafios: ${n}`,
 } as const;

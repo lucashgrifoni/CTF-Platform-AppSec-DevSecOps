@@ -1,6 +1,6 @@
 # entitlement-declared-tier-trust-lab-v1
 
-Example of **entitlement failure** in **access tiers**: `resolveEffectiveTierUnsafe` accepts **prioridade** to the tier **declared** by the client — bypass of **checks** server-side and escalation to premium features.
+Example of an **entitlement failure** in **access tiers**: `resolveEffectiveTierUnsafe` gives **priority** to the tier **declared** by the client — bypassing server-side **checks** and escalating to premium features.
 
 ## Usage
 

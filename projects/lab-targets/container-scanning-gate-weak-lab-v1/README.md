@@ -4,8 +4,8 @@ Weak container scanning gate: in the vulnerability scanning enforced in the pipe
 
 ## What is weak
 - No container image scanning step in CI
-- Scanning gate not blocking on criticall CVEs
+- Scanning gate not blocking on critical CVEs
 - No SBOM generated from container layers
 
 ## Objective
-Add the container scanning gate that fails the pipeline on criticall/high vulnerabilities.
+Add the container scanning gate that fails the pipeline on critical/high vulnerabilities.

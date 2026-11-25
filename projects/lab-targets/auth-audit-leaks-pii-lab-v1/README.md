@@ -1,6 +1,6 @@
 # auth-audit-leaks-pii-lab-v1
 
-Example of a **dangerous audit trail**: each entry includes **direct identifiers** and, on login failures, the **password attempt** in clear. This violates PII minimization, aggravates **log leakage**, and generates **operational noise** (false positives in SIEM if poorly correlated).
+Example of a **dangerous audit trail**: each entry includes **direct identifiers** and, on login failures, the **password attempt** in plain text. This violates PII minimization, worsens **log leakage**, and generates **operational noise** (false positives in the SIEM if poorly correlated).
 
 ## Usage
 

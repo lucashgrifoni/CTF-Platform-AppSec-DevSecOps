@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "s3-bucket-public-access-weak-lab-v1",
-  "title": "IaC: object storage with access public not blocked",
-  "description": "Educational reference for iac-security-01: configuration that allows ACL/policy public in bucket style S3. Mitigation: Block Public Access (or equivalent); policies explicit deny; review of grants; principle least exposure.",
+  "title": "IaC: object storage with public access not blocked",
+  "description": "Educational reference for iac-security-01: configuration that allows public ACLs/policies on an S3-style bucket. Mitigation: Block Public Access (or equivalent); explicit deny policies; grant review; least-exposure principle.",
   "linkedChallengeIds": ["iac-security-01"]
 }

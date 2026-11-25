@@ -1,6 +1,6 @@
 # unsafe-nosql-filter-lab-v1
 
-Minimal example of **NoSQL injection via filter**: the object passed to the query engine **replicates** keys and values coming from the request **without** schema validation or operator allowlist.
+Minimal example of **NoSQL injection via filter**: the object passed to the query engine **replicates** the keys and values coming from the request **without** schema validation or an operator allowlist.
 
 This module **does not** contact MongoDB or any other backend; it only builds the filter for lab discussion.
 

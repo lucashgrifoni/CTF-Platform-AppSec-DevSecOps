@@ -1,6 +1,6 @@
 # sso-role-claim-default-admin-lab-v1
 
-Example of **misconfig in claims mapping**: if the IdP **not** sends `roles` / `groups` (or sends lista vazia), the application assume **`admin`** by default. This is the oposto of *fail closed* and allows **privilege escalation** when the mapping IdP failure or is incomplete.
+Example of a **claims mapping misconfig**: if the IdP does **not** send `roles` / `groups` (or sends an empty list), the application assumes **`admin`** by default. This is the opposite of *fail closed* and allows **privilege escalation** when the IdP mapping fails or is incomplete.
 
 ## Usage
 

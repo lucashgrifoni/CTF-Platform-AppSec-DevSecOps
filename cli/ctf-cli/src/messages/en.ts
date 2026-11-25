@@ -5,6 +5,8 @@ export const EN = {
 
   // Challenge lifecycle
   WORKSPACE_READY: (path: string) => `Workspace ready: ${path}`,
+  WORKSPACE_KEPT: (id: string) =>
+    `  → Already started: your existing files and progress were kept. To start over from the starter: ctf challenge reset ${id}`,
   NEXT_EDIT: (path: string) => `  → Edit files in: ${path}`,
   NEXT_VALIDATE: (id: string) => `  → Then validate: ctf challenge validate ${id}`,
   CHALLENGE_NOT_FOUND: (id: string) => `Challenge not found: ${id}`,

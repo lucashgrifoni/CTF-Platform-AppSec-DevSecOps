@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "inventory-oversell-check-then-act-lab-v1",
-  "title": "Stock: reservation check-then-act without atomicidade (oversell)",
-  "description": "Educational reference for business-logic-08: the available count is read, compared and and only then decremented in separate steps — under concurrent orders, two flows can reserve the same unit (oversell). Mitigation: single transaction, optimistic/pessimistic locking, or queue serialized of reservations.",
+  "title": "Stock: check-then-act reservation without atomicity (oversell)",
+  "description": "Educational reference for business-logic-08: the available count is read, compared and only then decremented in separate steps — under concurrent orders, two flows can reserve the same unit (oversell). Mitigation: a single transaction, optimistic/pessimistic locking, or a serialized reservation queue.",
   "linkedChallengeIds": ["business-logic-08"]
 }

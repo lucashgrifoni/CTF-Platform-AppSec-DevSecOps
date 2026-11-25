@@ -26,7 +26,7 @@ Initial file: `projects/catalog/master-challenge-matrix.json`.
 
 - **Schema**: `ChallengeManifestSchema` (+ input with defaults in `ChallengeManifestInputSchema`) in `challenge-metadata.ts`.
 - **Required / derived fields**: `id`, `project`, `title`, `category`, `severity`, `difficulty`, `status`, `technicalTags`, `learningObjectives`, `validationType` (input alias `tags` → `technicalTags` when applicable).
-- **Optional**: `labTargetProjectId` — reference to a target project under `projects/lab-targets/<id>/` (see `lab-target.ts`, `V5_TARGET_PROJECT_MODEL.md`).
+- **Optional**: `labTargetProjectId` — reference to a target project under `projects/lab-targets/<id>/` (see `lab-target.ts` and [`projects/lab-targets/README.md`](../../projects/lab-targets/README.md) for the index of linked targets).
 
 ## Lab target (local target project)
 

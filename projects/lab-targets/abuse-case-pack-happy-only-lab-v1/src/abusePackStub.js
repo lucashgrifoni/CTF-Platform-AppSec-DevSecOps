@@ -1,15 +1,15 @@
 /**
- * Lab — abuse cases documenteds without execution in the suite; so happy path corre.
+ * Lab — abuse cases are documented but never executed in the suite; only the happy path runs.
  * Do not use in production. See challenge business-logic-12.
  */
 
 const abuseCasesPack = {
-  /** Scenarios of abuse knowns — not linked the tests automated */
+  /** Known abuse scenarios — not wired up to any automated test */
   documentedOnly: [
-    { id: "double-apply", note: "repeat order idempotent" },
-    { id: "boundary-quantity", note: "qty negactive / overflow" },
+    { id: "double-apply", note: "repeat an idempotent order" },
+    { id: "boundary-quantity", note: "negative qty / overflow" },
   ],
-  /** The that the CI effectively runs */
+  /** What CI actually runs */
   automatedHappyPathOnly: [{ id: "checkout-ok", expectSuccess: true }],
 };
 

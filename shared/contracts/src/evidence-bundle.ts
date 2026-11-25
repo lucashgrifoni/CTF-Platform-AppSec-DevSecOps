@@ -20,9 +20,30 @@ export const EvidenceAttachmentSchema = z
     }
   });
 
+/**
+ * `submissionId` names the file the bundle is stored as, so it must not be able to
+ * describe a path. It was only length-constrained, and `ctf submission init` hands the
+ * value straight to the user via `--submission-id`: an id of `../../pwned-marker` wrote
+ * the bundle two directories above the state directory while `submissions/` stayed empty
+ * and the CLI reported success, and `../progress` overwrote `progress.json` and bricked
+ * the lab. Bundles are shared artifacts in a workshop, so the id is not always authored
+ * by the person importing it.
+ *
+ * Letters, digits, dot, underscore and hyphen only — which the generated `sub-<digest>`
+ * form already satisfies — and no leading dot, so `..` cannot be spelled at all.
+ */
+export const SubmissionIdSchema = z
+  .string()
+  .min(5)
+  .max(96)
+  .regex(
+    /^[A-Za-z0-9][A-Za-z0-9._-]*$/,
+    "submissionId may contain only letters, digits, '.', '_' and '-', and must not start with '.'",
+  );
+
 export const EvidenceBundleSchema = z.object({
   contractVersion: z.literal(CONTRACT_SCHEMA_VERSION),
-  submissionId: z.string().min(5).max(96),
+  submissionId: SubmissionIdSchema,
   challengeId: ChallengeIdSchema,
   participant: z.object({
     profileId: z.string().min(1).max(96),

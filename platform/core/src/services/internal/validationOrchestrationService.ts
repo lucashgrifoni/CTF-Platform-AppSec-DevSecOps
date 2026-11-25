@@ -4,7 +4,7 @@ import type { ValidationResult } from "@appsec/contracts";
 
 import { getChallengePackagePath } from "../../infrastructure/repo/repoPaths";
 import { getChallengeManifest } from "./catalogService";
-import { getProgress, upsertProgress } from "./progressService";
+import { getProgress, mutateProgressRow } from "./progressService";
 
 export async function validateChallenge(params: {
   stateDir: string;
@@ -30,14 +30,20 @@ export async function validateChallenge(params: {
 
   const score = calculateScore({ manifest, result: report });
 
-  const newAttempts = progress.attempts + 1;
-  await upsertProgress(params.stateDir, {
-    ...progress,
-    workshopStep: "validate",
-    attempts: newAttempts,
-    lastValidation: report,
-    updatedAt: params.nowIso(),
-  });
+  // `progress` above was read before the validator ran, which can take seconds. Deriving
+  // attempts from that copy meant concurrent validations all wrote the same number and
+  // clobbered each other's `lastValidation`. Increment from the freshest row instead.
+  const updated = await mutateProgressRow(
+    params.stateDir,
+    { profileId: params.profileId, challengeId: params.challengeId },
+    (current) => ({
+      ...current,
+      workshopStep: "validate",
+      attempts: current.attempts + 1,
+      lastValidation: report,
+      updatedAt: params.nowIso(),
+    }),
+  );
 
-  return { report, points: score.totalPoints, attempts: newAttempts };
+  return { report, points: score.totalPoints, attempts: updated.attempts };
 }

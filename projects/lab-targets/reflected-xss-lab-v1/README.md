@@ -1,6 +1,6 @@
 # reflected-xss-lab-v1
 
-Minimal example of **XSS reflected**: value provided by the “user” is embedded in the page **without** encoding contextual.
+Minimal example of **reflected XSS**: a value provided by the “user” is embedded in the page **without** contextual encoding.
 
 ## Usage
 

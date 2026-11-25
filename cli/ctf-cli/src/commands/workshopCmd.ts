@@ -21,7 +21,7 @@ import {
 } from "@appsec/platform-core";
 import type { CatalogListFilter } from "@appsec/platform-core";
 
-import { catalogFilterFromOptions, collectOption } from "../commandUtils";
+import { catalogFilterFromOptionsOrExit, collectOption } from "../commandUtils";
 import { cliExitFail, createWriter } from "../output";
 import { fmt } from "../format.js";
 import { msg } from "../messages/index.js";
@@ -70,7 +70,7 @@ export function registerWorkshop(parent: Command) {
     .action(async function (this: Command) {
       const w = createWriter(this);
       const o = this.opts<WorkshopTrackCreateOptions>();
-      const filter = catalogFilterFromOptions({
+      const filter = catalogFilterFromOptionsOrExit(this, {
         project: o.project,
         severity: o.severity,
         difficulty: o.difficulty,
@@ -101,7 +101,7 @@ export function registerWorkshop(parent: Command) {
           notes: o.notes,
         });
       } catch (err) {
-        if (err instanceof Error) return cliExitFail(this, err.message);
+        if (err instanceof Error) return cliExitFail(this, err.message, 1);
         throw err;
       }
       w.emitJson({ ok: true, track });
@@ -118,7 +118,7 @@ export function registerWorkshop(parent: Command) {
       try {
         t = await workshopTrackActivate({ trackId });
       } catch (err) {
-        if (err instanceof Error) return cliExitFail(this, err.message);
+        if (err instanceof Error) return cliExitFail(this, err.message, 1);
         throw err;
       }
       w.emitJson({ ok: true, activeTrackId: t.trackId });
@@ -136,7 +136,7 @@ export function registerWorkshop(parent: Command) {
       try {
         res = await startChallenge({ profileId: profile.profileId, challengeId });
       } catch (err) {
-        if (err instanceof Error) return cliExitFail(this, err.message);
+        if (err instanceof Error) return cliExitFail(this, err.message, 1);
         throw err;
       }
       w.emitJson({ ok: true, workspacePath: res.workspacePath });
@@ -195,7 +195,7 @@ export function registerWorkshop(parent: Command) {
       try {
         ex = await workshopExport({ outPath: o.out });
       } catch (err) {
-        if (err instanceof Error) return cliExitFail(this, err.message);
+        if (err instanceof Error) return cliExitFail(this, err.message, 1);
         throw err;
       }
       w.emitJson({ ok: true, out: o.out, exportedAt: ex.exportedAt });
@@ -218,7 +218,7 @@ export function registerWorkshop(parent: Command) {
       try {
         result = await workshopProjectStart({ profileId: profile.profileId, projectId });
       } catch (err) {
-        if (err instanceof Error) return cliExitFail(this, err.message);
+        if (err instanceof Error) return cliExitFail(this, err.message, 1);
         throw err;
       }
       const { session, currentChallengeId } = result;
@@ -253,7 +253,7 @@ export function registerWorkshop(parent: Command) {
       try {
         result = await workshopProjectNext({ profileId: profile.profileId, projectId: resolvedProjectId });
       } catch (err) {
-        if (err instanceof Error) return cliExitFail(this, err.message);
+        if (err instanceof Error) return cliExitFail(this, err.message, 1);
         throw err;
       }
       const { session, currentChallengeId, completed } = result;
@@ -281,7 +281,7 @@ export function registerWorkshop(parent: Command) {
         try {
           result = await workshopProjectStatus({ profileId: profile.profileId, projectId });
         } catch (err) {
-          if (err instanceof Error) return cliExitFail(this, err.message);
+          if (err instanceof Error) return cliExitFail(this, err.message, 1);
           throw err;
         }
         const { session, currentChallengeId, completed } = result;
@@ -306,7 +306,7 @@ export function registerWorkshop(parent: Command) {
         try {
           sessions = await workshopProjectList({ profileId: profile.profileId });
         } catch (err) {
-          if (err instanceof Error) return cliExitFail(this, err.message);
+          if (err instanceof Error) return cliExitFail(this, err.message, 1);
           throw err;
         }
         w.emitJson({ sessions });

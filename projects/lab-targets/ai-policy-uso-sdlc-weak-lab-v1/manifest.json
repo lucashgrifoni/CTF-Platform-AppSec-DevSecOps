@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "ai-policy-uso-sdlc-weak-lab-v1",
-  "title": "Policy: uso of IA in the SDLC (weak reference)",
-  "description": "Without policy defined for uso of IA in the SDLC. Mitigation: definir policy of uso with checkpoints and accountability.",
+  "title": "Policy: AI usage in the SDLC (weak reference)",
+  "description": "No defined policy for AI usage in the SDLC. Mitigation: define a usage policy with checkpoints and accountability.",
   "linkedChallengeIds": [
     "ai-security-03"
   ]

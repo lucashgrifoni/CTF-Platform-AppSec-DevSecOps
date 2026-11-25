@@ -1,6 +1,6 @@
 # release-no-provenance-attest-lab-v1
 
-Example of flow of **release** without **signing** and without **provenance** verifiesvel — **baseline** of supply chain weak.
+Example of a **release** flow without **signing** and without verifiable **provenance** — a weak supply-chain **baseline**.
 
 ## Usage
 

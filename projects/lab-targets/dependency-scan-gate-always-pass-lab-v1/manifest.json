@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "dependency-scan-gate-always-pass-lab-v1",
-  "title": "CI: gate of dependency scan that never blocks",
-  "description": "Educational reference for cicd-security-03: resultado of scan is ignored and the pipeline segue always verde. Mitigation: policy of gate per severidade/CVE, exceptions auditadas, failure explicit when above threshold.",
+  "title": "CI: dependency scan gate that never blocks",
+  "description": "Educational reference for cicd-security-03: the scan result is ignored and the pipeline always stays green. Mitigation: a gate policy by severity/CVE, audited exceptions, and an explicit failure when above the threshold.",
   "linkedChallengeIds": ["cicd-security-03"]
 }

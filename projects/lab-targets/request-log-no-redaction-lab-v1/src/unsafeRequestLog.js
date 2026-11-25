@@ -1,5 +1,5 @@
 /**
- * Lab — converts a request snapshot into the log string without redaction.
+ * Lab — converts a request snapshot into a log string with no redaction.
  * See challenge api-security-10.
  *
  * @param {{ headers?: Record<string, string>; body?: unknown }} requestLike

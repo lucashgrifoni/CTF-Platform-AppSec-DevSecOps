@@ -1,5 +1,5 @@
 /**
- * Lab — policy of password superficial and login without throttling (cred stuffing friendly).
+ * Lab — superficial password policy and login without throttling (credential-stuffing friendly).
  * Do not use in production. See challenge identity-session-07.
  */
 
@@ -14,8 +14,8 @@ function passwordMeetsPolicy(plainPassword) {
 }
 
 /**
- * @param {number} failedAttemptsInWindow failures recentes in the same account or IP (ignoreds intentionally)
- * @returns {boolean} sand the new POST /login should be processed without delay
+ * @param {number} failedAttemptsInWindow recent failures on the same account or IP (intentionally ignored)
+ * @returns {boolean} whether the new POST /login should be processed without delay
  */
 function allowLoginAttemptWithoutThrottle(failedAttemptsInWindow) {
   void failedAttemptsInWindow;

@@ -1,6 +1,6 @@
 # inventory-oversell-check-then-act-lab-v1
 
-Example of **inventory abuse** per race condition: `tryReserveUnitsUnsafe` faz **check-then-act** not atomic — risk of **oversell** when not ha **prevention** with transaction or lock in the armazem of stock.
+Example of **inventory abuse** through a race condition: `tryReserveUnitsUnsafe` performs a non-atomic **check-then-act** — risk of **oversell** when there is no **prevention** through a transaction or a lock on the stock store.
 
 ## Usage
 

@@ -2,9 +2,10 @@ import fs from "node:fs/promises";
 import { Command } from "commander";
 
 import {
+  InvalidEvidenceBundleError,
   getActiveProfile,
   queryChallengeShow,
-  resetChallengeProgress,
+  resetChallengeWorkspace,
   scoreSubmissionBundle,
   startChallenge,
   submitEvidence,
@@ -57,11 +58,14 @@ export function registerChallenge(parent: Command) {
         if (err instanceof Error) return cliExitFail(this, err.message, 1);
         throw err;
       }
-      w.emitJson({ ok: true, workspacePath: res.workspacePath });
+      w.emitJson({ ok: true, workspacePath: res.workspacePath, created: res.created });
       w.line(`${fmt.success(msg.WORKSPACE_READY(res.workspacePath))}`);
+      // Starting an already-started challenge keeps the participant's edits. Say so,
+      // rather than leaving them to wonder whether their work survived.
+      if (!res.created) w.line(fmt.muted(msg.WORKSPACE_KEPT(challengeId)));
       w.line(fmt.muted(msg.NEXT_EDIT(res.workspacePath)));
       w.line(fmt.muted(msg.NEXT_VALIDATE(challengeId)));
-      w.debug(`workspacePath=${res.workspacePath}`);
+      w.debug(`workspacePath=${res.workspacePath} created=${res.created}`);
     });
 
   ch.command("validate")
@@ -110,20 +114,40 @@ export function registerChallenge(parent: Command) {
         return cliExitFail(this, msg.EVIDENCE_NOT_FOUND(evidencePath));
       }
       if (opts.dryRun) {
-        let preview: Awaited<ReturnType<typeof scoreSubmissionBundle>>;
+        // Route through the real submit path in dry mode. This used to call
+        // scoreSubmissionBundle, which checks only the schema and the bundle's own hash,
+        // so a bundle whose verdict was forged and whose keyless hash was recomputed got
+        // a confident points=79/exit 0 here and was then refused by the real submit. A
+        // simulation that does not run the gate it simulates is worse than none.
+        let preview: Awaited<ReturnType<typeof submitEvidence>>;
         try {
-          preview = await scoreSubmissionBundle({ bundlePath: evidencePath });
+          preview = await submitEvidence({
+            profileId: profile.profileId,
+            challengeId,
+            evidenceBundlePath: evidencePath,
+            dryRun: true,
+          });
         } catch (err) {
-          if (err instanceof Error) return cliExitFail(this, err.message, 1);
+          // A schema-invalid bundle carries per-field detail; keep it, in one document.
+          if (err instanceof InvalidEvidenceBundleError) {
+            w.emitJson({ ok: false, error: msg.BUNDLE_INVALID, errors: err.issues, dryRun: true });
+            for (const e of err.issues) w.line(fmt.fail(`error: ${e}`));
+            return w.fail(msg.BUNDLE_INVALID, 1);
+          }
+          if (err instanceof Error) return w.fail(err.message, 1);
           throw err;
         }
-        if (!preview.ok) {
-          w.emitJson({ ok: false, errors: preview.errors });
-          for (const e of preview.errors) w.line(fmt.fail(`error: ${e}`));
-          return cliExitFail(this, msg.BUNDLE_INVALID, 1);
+        if (!preview.score.ok) {
+          // One document, carrying the documented `error` envelope key alongside the
+          // per-field detail. Exiting through `w.fail` keeps the writer's single-document
+          // guarantee; `cliExitFail` does not share that state.
+          const errors = preview.score.explanation ?? [];
+          w.emitJson({ ok: false, error: msg.BUNDLE_INVALID, errors, dryRun: true });
+          for (const e of errors) w.line(fmt.fail(`error: ${e}`));
+          return w.fail(msg.BUNDLE_INVALID, 1);
         }
-        w.emitJson({ ok: true, dryRun: true, points: preview.score.totalPoints });
-        w.line(`${fmt.warn(msg.DRY_RUN_SCORE(preview.score.totalPoints))}`);
+        w.emitJson({ ok: true, dryRun: true, points: preview.points });
+        w.line(`${fmt.warn(msg.DRY_RUN_SCORE(preview.points))}`);
         w.line(fmt.muted(msg.DRY_RUN_HINT));
         return;
       }
@@ -162,12 +186,9 @@ export function registerChallenge(parent: Command) {
       if (!profile) return cliExitFail(this, msg.NO_ACTIVE_PROFILE);
       const keepProgress = this.opts<{ keepProgress?: boolean }>().keepProgress ?? false;
       w.debug(`profileId=${profile.profileId} challengeId=${challengeId} keepProgress=${keepProgress}`);
-      let res: Awaited<ReturnType<typeof startChallenge>>;
+      let res: Awaited<ReturnType<typeof resetChallengeWorkspace>>;
       try {
-        res = await startChallenge({ profileId: profile.profileId, challengeId });
-        if (!keepProgress) {
-          await resetChallengeProgress({ profileId: profile.profileId, challengeId });
-        }
+        res = await resetChallengeWorkspace({ profileId: profile.profileId, challengeId, keepProgress });
       } catch (err) {
         if (err instanceof Error) return cliExitFail(this, err.message, 1);
         throw err;

@@ -1,6 +1,6 @@
-# audit-logging-criticall-events-weak-lab-v1
+# audit-logging-critical-events-weak-lab-v1
 
-Scenario **lab-only**: system without **audit** **logging** for **events** **criticall** — login, privilege escalation and admin actions not are logged.
+Lab-only scenario: a system with no **audit logging** for **critical events** — logins, privilege escalation and admin actions are not recorded.
 
 ## Usage
 
@@ -9,4 +9,4 @@ Scenario **lab-only**: system without **audit** **logging** for **events** **cri
 
 ## Files
 
-- `src/weakAuditLogging.js` — baseline intentionally weak for discussion.
+- `src/weakAuditLogging.js` — intentionally weak baseline for discussion.

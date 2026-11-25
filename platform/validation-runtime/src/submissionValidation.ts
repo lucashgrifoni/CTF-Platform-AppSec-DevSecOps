@@ -45,11 +45,18 @@ function nowIso(): string {
   return new Date().toISOString();
 }
 
+/**
+ * Must stay byte-for-byte identical to the copy in
+ * platform/core/src/infrastructure/crypto/hash.ts: this one backs the structural layer,
+ * that one backs submitEvidence, and a bundle only verifies if the two agree. Both used
+ * `localeCompare`, whose ordering depends on the host locale and the Node ICU build; a
+ * hash the contract calls deterministic cannot rest on that.
+ */
 function stableStringify(value: unknown): string {
   if (value === null || typeof value !== "object") return JSON.stringify(value);
   if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
   const obj = value as Record<string, unknown>;
-  const keys = Object.keys(obj).sort((a, b) => a.localeCompare(b));
+  const keys = Object.keys(obj).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
   const items = keys.map((k) => `${JSON.stringify(k)}:${stableStringify(obj[k])}`);
   return `{${items.join(",")}}`;
 }

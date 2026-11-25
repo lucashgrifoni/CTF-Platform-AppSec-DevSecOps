@@ -1,6 +1,6 @@
 # jwt-localstorage-store-lab-v1
 
-Example of **storage insecure** for JWT: the access token is written num map that **yesula** `localStorage` (same semantic of exposure the scripts). In production this easyita **exfiltration via XSS**; alternactives discutidas in the challenge incluem cookie **httpOnly**, **BFF**, or memoria of short duration.
+Example of **insecure storage** for a JWT: the access token is written to a map that **simulates** `localStorage` (the same exposure semantics towards scripts). In production this makes **exfiltration via XSS** easier; the alternatives discussed in the challenge include an **httpOnly** cookie, a **BFF**, or short-lived in-memory storage.
 
 ## Usage
 

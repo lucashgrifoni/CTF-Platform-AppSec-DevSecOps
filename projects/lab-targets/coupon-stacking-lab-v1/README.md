@@ -1,6 +1,6 @@
 # coupon-stacking-lab-v1
 
-Example of **abuse of rule of negocio** in checkout: `priceAfterCouponsUnsafe` accepts **varios** codes of coupon and **soma** the discounts about the subtotal **without** tecto maximum, **without** marcar coupons incompativeis and **without** imper a unique policy server-side of combination.
+Example of **business-rule abuse** in checkout: `priceAfterCouponsUnsafe` accepts **multiple** coupon codes and **sums** their discounts against the subtotal **without** a maximum cap, **without** flagging incompatible coupons and **without** enforcing a single server-side combination policy.
 
 ## Usage
 

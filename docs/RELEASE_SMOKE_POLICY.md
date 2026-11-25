@@ -22,7 +22,7 @@ Remove ambiguity: the historical **“strict GO”** language mixed **Git cleanl
 
 ## 3. What must be checked (manual)
 
-Use **`docs/UI_SMOKE_CHECKLIST_V0_2_0.md`** as the **baseline route list** (update title/profile names per version if desired). Minimum:
+The **baseline route list** is below; the automated equivalent lives in [`e2e/ui-localhost.spec.ts`](../e2e/ui-localhost.spec.ts). Minimum:
 
 - Home loads; **Challenge Catalog** loads; **Projects** loads; **Submission** form + result region; **Leaderboard** / **Dashboard** / **Workshop** at least **no hard error** on navigation.  
 - **Challenge detail** route matches documented hash pattern (`#/challenge?id=…`).

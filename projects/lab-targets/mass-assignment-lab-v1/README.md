@@ -1,10 +1,10 @@
 # mass-assignment-lab-v1
 
-Minimal example of **mass assignment**: the request body is applied to the user record **without** allowlist or schema that discards fields unexpected.
+Minimal example of **mass assignment**: the request body is applied to the user record **without** an allowlist or a schema that discards unexpected fields.
 
 ## Usage
 
-- Supporting reading for the challenge [`api-security-02`](../../challenges/api-security-02/).
+- Supporting reading for the [`api-security-02`](../../challenges/api-security-02/) challenge.
 - The expected fix is in this challenge's `starter/`.
 
 ## Files

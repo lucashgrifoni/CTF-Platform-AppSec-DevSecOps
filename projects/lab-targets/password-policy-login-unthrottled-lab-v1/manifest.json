@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "password-policy-login-unthrottled-lab-v1",
-  "title": "Policy of password minimal and login without runtil limit",
-  "description": "Educational reference for identity-session-07: validation of password only per length short and attempts of login always accepted without backoff or block — easyita credential stuffing. Lab local.",
+  "title": "Minimal password policy and login without rate limiting",
+  "description": "Educational reference for identity-session-07: password validation based only on a short length, and login attempts always accepted with no backoff or lockout — making credential stuffing easier. Local lab.",
   "linkedChallengeIds": ["identity-session-07"]
 }

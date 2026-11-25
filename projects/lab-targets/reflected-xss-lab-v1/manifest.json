@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "reflected-xss-lab-v1",
-  "title": "Response HTML with input reflected (lab XSS)",
+  "title": "HTML response with reflected input (XSS lab)",
   "description": "Educational reference for web-monolith-03. Controlled local environment only.",
   "linkedChallengeIds": ["web-monolith-03"]
 }

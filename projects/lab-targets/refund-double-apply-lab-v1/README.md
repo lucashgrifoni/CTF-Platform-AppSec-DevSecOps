@@ -1,6 +1,6 @@
 # refund-double-apply-lab-v1
 
-Example of **refund abuse**: `applyRefundUnsafe` sums creditos per `orderId` **without** imrequest repetition, **without** **rules** of elegibireadde and **without** event of **auditing** structured — the same order can be reprocessed varias vezes.
+Example of **refund abuse**: `applyRefundUnsafe` accumulates credits per `orderId` **without** preventing repetition, **without** eligibility **rules** and **without** a structured **audit** event — the same order can be reprocessed several times.
 
 ## Usage
 

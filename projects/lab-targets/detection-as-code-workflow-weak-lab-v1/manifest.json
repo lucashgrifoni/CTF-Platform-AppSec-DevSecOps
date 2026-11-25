@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "detection-as-code-workflow-weak-lab-v1",
-  "title": "Detection-the-code: workflow missing (weak reference)",
-  "description": "Educational reference for observability-12: rules of detection managed manually without pipeline of detection-the-code — without versioning, tests or CI/CD for the rules. Mitigation: versionar rules in repositorio, add tests of detection, integrar in CI/CD workflow.",
+  "title": "Detection-as-code: workflow missing (weak reference)",
+  "description": "Educational reference for observability-12: detection rules managed manually with no detection-as-code pipeline — no versioning, tests or CI/CD for the rules. Mitigation: version the rules in a repository, add detection tests, integrate them into a CI/CD workflow.",
   "linkedChallengeIds": ["observability-12"]
 }

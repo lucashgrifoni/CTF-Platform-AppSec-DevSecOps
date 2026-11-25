@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "private-networking-missing-baseline-weak-lab-v1",
-  "title": "Network without baseline of subnets privadas (weak reference)",
-  "description": "Educational reference for iac-security-07: topologia where workloads stay in segmentos public by default. Mitigation: baseline of privuntil networking, subnets privadas, egress controlled and deny policies for exposure indevida.",
+  "title": "Network without a private-subnet baseline (weak reference)",
+  "description": "Educational reference for iac-security-07: a topology where workloads sit in public segments by default. Mitigation: a private networking baseline, private subnets, controlled egress, and deny policies for improper exposure.",
   "linkedChallengeIds": ["iac-security-07"]
 }

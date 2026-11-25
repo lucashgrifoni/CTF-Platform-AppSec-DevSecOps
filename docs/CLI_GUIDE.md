@@ -16,8 +16,26 @@ npm run ctf -- <command> [subcommand] [options]
 - **`--verbose`** (global flag): enables detailed debugging output. Equivalent to `CTF_DEBUG=1`.
 - **`APPSEC_CTF_HOME`**: local state directory (defaults to `~/.appsec-ctf`).
 - **`CTF_DEBUG=1`**: enables debugging output (equivalent to `--verbose`).
-- **`CTF_LANG`**: interface language; `en` (default) or `pt`. Auto-detects via the system `LANG` if not set.
+- **`CTF_LANG`**: interface language; `en` (default) or `pt` (European Portuguese). The default is unconditional — the ambient `LANG`/`LC_ALL` is deliberately ignored, so the same command produces the same output on every machine. **Partial coverage:** messages the CLI owns are translated; errors raised by the platform services (for example "Challenge not found" from `challenge start`) are surfaced verbatim and are English-only, because service errors carry a message rather than a code. `challenge show` and `catalog show` reject an unknown id through the CLI's own message and therefore do translate.
 - **`NO_COLOR=1`**: disables color in CLI output.
+
+## Exit codes
+
+The CLI is scriptable, so the exit status is part of its public contract. Every
+command follows the same convention:
+
+| Code | Meaning                    | Typical cause                                                                             |
+| ---- | -------------------------- | ----------------------------------------------------------------------------------------- |
+| `0`  | Success                    | The command completed. With `--json`, stdout holds the result document.                    |
+| `1`  | Operation failed at runtime | The command was accepted and attempted, but the underlying service threw — for example `challenge start` on an id that is not in the catalog, or `challenge validate` on a challenge that was never started. |
+| `2`  | Precondition not met       | The command was rejected before doing any work — no active profile, unknown catalog id, evidence file not found, no active workshop session. |
+
+A non-zero exit always prints an actionable message and never a stack trace. With
+`--json`, failures are emitted on stdout as `{"ok": false, "error": "<message>"}`
+so a script can parse the reason without scraping stderr.
+
+Use `--verbose` (or `CTF_DEBUG=1`) to add diagnostic detail; it does not change
+the exit code.
 
 ## Commands
 
@@ -26,7 +44,7 @@ npm run ctf -- <command> [subcommand] [options]
 | Command                           | Description                                                              |
 | --------------------------------- | ------------------------------------------------------------------------ |
 | `bootstrap`                       | Creates/updates local state and master matrix cache.                     |
-| `doctor`                          | Health check (Node 18+, folders, matrix integrity, cache vs repo).       |
+| `doctor`                          | Health check (Node 22+, folders, matrix integrity, cache vs repo, state files parse). |
 | `health-check` / `health`         | Alias for `doctor`.                                                      |
 | `matrix validate [--file <path>]` | Deterministic validation of the matrix file (Zod + invariants).          |
 
@@ -88,12 +106,20 @@ Minimal flow (assisted bundle → submit): `challenge start` → `challenge vali
 | -------------------- | ------------------------------------------------------------ |
 | `completions [shell]` | Generates an autocompletion script; `shell`: `bash`, `zsh`, `fish`. |
 
+The script completes a command named `ctf`. This package declares no `bin`, so that name
+does not exist until you make it — `alias ctf='npm run --silent ctf --'` from the
+repository root. The forms below assume that alias.
+
+Without an alias, invoke through npm and keep `--silent`: `npm run` otherwise prints a
+two-line banner on stdout that ends up inside the `eval`, producing
+`bash: line 2: ctf: command not found` and two stray files in the working directory.
+
 Installation:
 ```bash
 # bash: add to ~/.bashrc
-eval "$(ctf completions bash)"
+eval "$(ctf completions bash)"          # or: eval "$(npm run --silent ctf -- completions bash)"
 # zsh: add to ~/.zshrc
-eval "$(ctf completions zsh)"
+eval "$(ctf completions zsh)"           # or: eval "$(npm run --silent ctf -- completions zsh)"
 # fish
 ctf completions fish > ~/.config/fish/completions/ctf.fish
 ```

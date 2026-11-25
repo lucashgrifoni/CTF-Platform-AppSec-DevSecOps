@@ -2,14 +2,22 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import { describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
 
 import type { ChallengeManifest } from "@appsec/contracts";
 
 import { runChallengeLabTests } from "./runner";
 
+const createdDirs: string[] = [];
+
+afterAll(async () => {
+  await Promise.allSettled(createdDirs.map((d) => fs.rm(d, { recursive: true, force: true })));
+});
+
 async function mkTmpDir(prefix: string) {
-  return fs.mkdtemp(path.join(os.tmpdir(), prefix));
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), prefix));
+  createdDirs.push(dir);
+  return dir;
 }
 
 function manifest(): ChallengeManifest {

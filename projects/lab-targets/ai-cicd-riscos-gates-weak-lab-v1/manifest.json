@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "ai-cicd-risks-gates-weak-lab-v1",
+  "id": "ai-cicd-riscos-gates-weak-lab-v1",
   "title": "AI in CI/CD: risks and gates (weak reference)",
   "description": "Steps of CI/CD generateds per IA executed without gates of validation. Mitigation: add gates for validate output of IA.",
   "linkedChallengeIds": [

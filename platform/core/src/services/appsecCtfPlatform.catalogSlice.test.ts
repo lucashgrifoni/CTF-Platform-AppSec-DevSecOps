@@ -24,7 +24,10 @@ describe("appsecCtfPlatform catalog slice", () => {
       const resolved = await resolveChallengeManifest({ challengeId: first.id });
       expect(resolved).toEqual(first);
     } finally {
-      process.env.APPSEC_CTF_HOME = prevHome;
+      // Assigning `undefined` to a process.env property stores the STRING
+      // "undefined", which would make getStateDir() resolve to <cwd>/undefined.
+      if (prevHome === undefined) delete process.env.APPSEC_CTF_HOME;
+      else process.env.APPSEC_CTF_HOME = prevHome;
       await fs.rm(tempHome, { recursive: true, force: true }).catch(() => undefined);
     }
   });

@@ -1,6 +1,6 @@
 # workflow-token-overprivileged-lab-v1
 
-Example of **pipeline** with **permissions** too broad relative to **least** **privilege** — typical in workflows generics or tokens by default "convenient".
+Example of a **pipeline** with **permissions** that are too broad for **least privilege** — typical of generic workflows or "convenient" default tokens.
 
 ## Usage
 

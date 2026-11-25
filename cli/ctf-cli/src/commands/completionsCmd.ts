@@ -2,6 +2,8 @@ import { Command } from "commander";
 
 import { queryCatalogList } from "@appsec/platform-core";
 
+import { createWriter } from "../output";
+
 const SUBCOMMANDS = [
   "bootstrap",
   "catalog",
@@ -230,13 +232,22 @@ export function registerCompletions(parent: Command) {
     .addHelpText(
       "after",
       `
+The script completes a command named 'ctf'. This package declares no bin, so make the
+name first, from the repository root:
+
+  alias ctf='npm run --silent ctf --'
+
+Keep --silent when going through npm: without it 'npm run' prints a two-line banner on
+stdout, which lands inside the eval and is not shell syntax.
+
 Installation examples:
   bash:  eval "$(ctf completions bash)"
   zsh:   eval "$(ctf completions zsh)"
   fish:  ctf completions fish > ~/.config/fish/completions/ctf.fish
 `,
     )
-    .action(async (shell: string) => {
+    .action(async function (this: Command, shell: string) {
+      const w = createWriter(this);
       const normalised = shell.toLowerCase().trim();
       const [challengeIds, projectIds] = await Promise.all([getChallengeIds(), getProjectIds()]);
 
@@ -247,8 +258,9 @@ Installation examples:
       } else if (normalised === "fish") {
         process.stdout.write(generateFishCompletion(challengeIds, projectIds));
       } else {
-        console.error(`Unsupported shell: "${shell}". Accepted values: bash, zsh, fish`);
-        process.exit(1);
+        // Was a bare console.error + process.exit(1), which ignored --json entirely and
+        // used exit 1 for what is a rejected argument.
+        return w.fail(`Unsupported shell: "${shell}". Accepted values: bash, zsh, fish`, 2);
       }
     });
 }

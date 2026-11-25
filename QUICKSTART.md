@@ -35,7 +35,10 @@ npm run ctf -- profile set "Your Name"
 npm run ctf -- doctor
 ```
 
-14/14 checks should pass. If there are failures, run `npm run ctf -- bootstrap` again.
+Every check should report `[OK]`; the command exits non-zero if any fails. Each failure
+names the file or directory at fault. For a stale or missing catalog cache, run
+`npm run ctf -- bootstrap` again; for a `state-file:*` failure the message tells you which
+state file is unreadable.
 
 ## Step 5 — Explore the catalog
 
@@ -153,15 +156,25 @@ Actions (start, validate, submit) are performed via the CLI.
 
 ## Tab completion (autocompletion)
 
+The generated script completes a command named `ctf`, and this package declares no `bin`,
+so first give yourself one — from the repository root:
+
+```bash
+alias ctf='npm run --silent ctf --'
+```
+
+`--silent` matters: without it `npm run` prints its own two-line banner on stdout, which
+lands inside the `eval` (or inside the redirected fish file) and is not shell syntax.
+
 ```bash
 # bash — add to ~/.bashrc
-eval "$(npm run ctf -- completions bash)"
+eval "$(npm run --silent ctf -- completions bash)"
 
 # zsh — add to ~/.zshrc
-eval "$(npm run ctf -- completions zsh)"
+eval "$(npm run --silent ctf -- completions zsh)"
 
 # fish
-npm run ctf -- completions fish > ~/.config/fish/completions/ctf.fish
+npm run --silent ctf -- completions fish > ~/.config/fish/completions/ctf.fish
 ```
 
 ## Interface language

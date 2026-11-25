@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "incident-response-dependency-compromise-weak-lab-v1",
   "title": "Incident response: dependency compromise (weak reference)",
-  "description": "Without plano of incident response for dependency compromise. Mitigation: definir plano and controls of detection and response.",
+  "description": "No incident response plan for dependency compromise. Mitigation: define a plan plus detection and response controls.",
   "linkedChallengeIds": [
     "supply-chain-12"
   ]

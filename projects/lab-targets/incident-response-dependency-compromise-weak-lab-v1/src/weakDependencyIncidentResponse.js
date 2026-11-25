@@ -1,5 +1,5 @@
 'use strict';
-// Weak: in the incident response plan for dependency compromise
+// Weak: no incident response plan for dependency compromise
 const incidentResponseConfig = {
   incidentRunbookDefined: false,
   dependencyMonitoringEnabled: false,
