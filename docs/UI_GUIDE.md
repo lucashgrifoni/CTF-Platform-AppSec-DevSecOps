@@ -9,7 +9,7 @@
 
 ## Design system (tokens and components)
 
-- **Documentation:** [`docs/DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) — palette, ramps, semantic tokens, severity, focus, theming, accessibility floor and governance. Covers this UI and `gitpage/`.
+- **Documentation:** [`docs/DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) — palette, ramps, semantic tokens, severity, focus, theming, accessibility floor and governance. Covers this UI.
 - **Source of truth:** `design-system/tokens/source.json` — the only hand-authored colour file. Regenerate with `npm run design:build`; verify with `npm run design:verify`.
 - **Generated tokens:** `ui/localhost-ui/src/public/tokens.css` — build output, do not edit.
 - **Implementation:** `ui/localhost-ui/src/public/styles.css` — component classes only, naming semantic tokens; no CSS framework.

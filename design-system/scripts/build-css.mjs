@@ -2,11 +2,8 @@
  * Emits the platform artefacts from the resolved tokens.
  *
  *   ui/localhost-ui/src/public/tokens.css   CSS custom properties (both themes)
- *   gitpage/src/generated/tokens.css        same, for the Vite/React surface
- *   gitpage/src/generated/tailwind-tokens.js  Tailwind colour scale
  *
- * Both surfaces are generated from one source so they cannot drift. Editing any
- * generated file by hand is a bug: the next build overwrites it.
+ * Editing the generated file by hand is a bug: the next build overwrites it.
  *
  * Run: node design-system/scripts/build-css.mjs
  */
@@ -52,9 +49,8 @@ const BANNER = `/*
  * The triplet is what lets Tailwind's opacity modifiers keep working. Tailwind 3
  * substitutes `<alpha-value>` inside `rgb(... / <alpha-value>)`, but it cannot
  * inject alpha into an opaque `var(--x)` - it silently drops the modifier
- * instead. gitpage has 40 such usages (`bg-accent/10`, `border-accent/40`, ...),
- * so without the triplets the retheme would quietly flatten every translucent
- * panel on the page.
+ * instead. The Tailwind surface that needed them (gitpage) was removed; the
+ * triplets stay so the generated stylesheet does not change.
  */
 function colorPair(name, hex, indent) {
   return `${indent}${name}-rgb: ${hexToRgb(hex).join(' ')};\n${indent}${name}: ${hex};`;
@@ -295,84 +291,11 @@ ${Object.keys(source.motion.duration)
 `;
 
 /* -------------------------------------------------------------------------- */
-/* Tailwind scale                                                             */
-/* -------------------------------------------------------------------------- */
-
-/**
- * Tailwind colours point at the CSS custom properties rather than baking hex in,
- * so the React surface follows the same runtime theme swap as the vanilla one.
- *
- * The five legacy aliases (deep / mist / accent / steel / slate) are preserved
- * because gitpage uses them across ~105 call sites. Keeping the names and
- * repointing the values is what turns a full retheme into a token-layer change.
- */
-function tailwindTokens() {
-  // `rgb(var(--x-rgb) / <alpha-value>)` is the form Tailwind 3 can inject alpha
-  // into, so `bg-accent/10` still produces a 10%-alpha fill while the base
-  // colour follows the runtime theme swap.
-  const alpha = (name) => `rgb(var(${name}-rgb) / <alpha-value>)`;
-
-  const ramp = {};
-  for (const hue of Object.keys(data.ramps.light)) {
-    ramp[hue] = {};
-    for (let s = 1; s <= 12; s += 1) ramp[hue][s] = alpha(`--ctf-${hue}-${s}`);
-  }
-
-  const semantic = {};
-  for (const token of Object.keys(data.semantic.light)) {
-    const [group, ...rest] = token.split('.');
-    semantic[group] = semantic[group] ?? {};
-    semantic[group][rest.join('-') || 'DEFAULT'] = alpha(cssName(token));
-  }
-
-  const legacy = {
-    deep: alpha('--color-surface-canvas'),
-    mist: alpha('--color-content-primary'),
-    accent: alpha('--color-accent-solid'),
-    steel: alpha('--color-content-tertiary'),
-    slate: alpha('--color-content-secondary'),
-  };
-
-  return { ramp, semantic, legacy };
-}
-
-const tw = tailwindTokens();
-const tailwindModule = `/*
- * CTF Platform Tailwind colour scale.
- *
- * GENERATED FILE - do not edit.
- * Source:    design-system/tokens/source.json
- * Generator: design-system/scripts/build-css.mjs
- *
- * Values are \`var(--...)\` references, not hex, so Tailwind utilities follow the
- * runtime theme swap defined in generated/tokens.css.
- */
-
-/** 12-step ramps: bg-amber-3, border-ink-7, text-crimson-11 ... */
-export const ramps = ${JSON.stringify(tw.ramp, null, 2)};
-
-/** Semantic tokens: bg-surface-raised, text-content-secondary, border-accent-border ... */
-export const semantic = ${JSON.stringify(tw.semantic, null, 2)};
-
-/**
- * Legacy aliases retained so the existing ~105 usages across gitpage keep
- * working. New code should prefer the semantic names above.
- * @deprecated since v1.0.0 - scheduled for removal in v2.0.0
- */
-export const legacy = ${JSON.stringify(tw.legacy, null, 2)};
-
-export const colors = { ...ramps, ...semantic, ...legacy };
-export default colors;
-`;
-
-/* -------------------------------------------------------------------------- */
 /* Write                                                                      */
 /* -------------------------------------------------------------------------- */
 
 const targets = [
   [resolve(REPO, 'ui/localhost-ui/src/public/tokens.css'), css],
-  [resolve(REPO, 'gitpage/src/generated/tokens.css'), css],
-  [resolve(REPO, 'gitpage/src/generated/tailwind-tokens.js'), tailwindModule],
 ];
 
 /**

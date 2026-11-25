@@ -2,9 +2,8 @@
 
 **Version 1.0.0** · Accessibility floor **WCAG 2.2 Level AA** · Palette source `Paleta_Cores_CTF_Plataform.png`
 
-One design system, two surfaces: the local operations UI (`ui/localhost-ui`, vanilla HTML/CSS/JS)
-and the public landing page (`gitpage`, React + Tailwind + Three.js). Both consume the same
-generated tokens, so they cannot drift apart.
+The design system for the local operations UI (`ui/localhost-ui`, vanilla HTML/CSS/JS), which
+consumes generated tokens rather than hand-written colours.
 
 ---
 
@@ -46,8 +45,6 @@ design-system/tokens/source.json          ← the ONLY hand-authored colour file
             │        └── tokens/generated/resolved.json   (flat, machine-readable)
             │
             ├── scripts/build-css.mjs     → ui/localhost-ui/src/public/tokens.css
-            │                              gitpage/src/generated/tokens.css
-            │                              gitpage/src/generated/tailwind-tokens.js
             │
             └── scripts/build-styleguide.mjs → ui/localhost-ui/src/public/styleguide.html
 ```
@@ -233,7 +230,6 @@ Theme is applied by an **inline, synchronous script in `<head>`** before first p
 stored preference from an external script would let the light theme paint first, producing a white
 flash for dark-theme users on every navigation.
 
-`gitpage` pins `data-theme="dark"`: it is a dark-first brand surface, not a themeable app.
 Note that `color-scheme: dark` alone does **not** select the dark token block — it only affects native
 form controls and scrollbars. The attribute is required.
 
@@ -309,10 +305,8 @@ Semantic versioning on `meta.version` in `source.json`.
 Renames ship **both names** for one minor version, with the old marked
 `@deprecated since vX.Y.Z — removed in v(X+1).0.0`. Removal only on a major.
 
-Currently deprecated:
-
-- `deep`, `mist`, `accent`, `steel`, `slate` (Tailwind legacy aliases) — retained so gitpage's ~105
-  existing usages keep compiling. **Removed in v2.0.0.** New code uses semantic names.
+Currently deprecated: nothing. The Tailwind legacy aliases (`deep`, `mist`, `accent`, `steel`,
+`slate`) went away with the `gitpage` surface that used them.
 
 ### Contribution checklist
 
@@ -321,9 +315,7 @@ Currently deprecated:
 3. `npm run design:verify` — must be 0 failing.
 4. `npm run design:report` — commit the regenerated evidence.
 5. Run `e2e/design-system-a11y.spec.ts`.
-6. If a ramp value moved, check `gitpage/.../hero-control-plane/palette.ts` — its contract test
-   will tell you.
-7. Classify the change against the table above and bump `meta.version`.
+6. Classify the change against the table above and bump `meta.version`.
 
 ### Rules for component CSS
 
@@ -362,7 +354,6 @@ before it ships.
 | `ui/localhost-ui/src/public/tokens.css` | Generated — do not edit |
 | `ui/localhost-ui/src/public/styles.css` | Component layer (hand-authored) |
 | `ui/localhost-ui/src/public/styleguide.html` | Generated living style guide |
-| `gitpage/src/generated/` | Generated tokens + Tailwind scale |
 | `e2e/design-system-a11y.spec.ts` | Rendered-DOM accessibility guard |
 
 **The style guide is the reference.** Run `npm run ui` and open

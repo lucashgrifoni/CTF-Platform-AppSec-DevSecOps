@@ -11,7 +11,6 @@ Checklist to verify before each release (tag + GitHub Release).
 - [ ] `npm run format:check` passes without errors
 - [ ] Full `npm run ci:check` passes (equivalent to all of the above run in sequence)
 - [ ] `npm run test:e2e` — 9 Playwright tests pass (or `npm run ci:full` for ci:check + e2e)
-- [ ] `gitpage/`: `npm run test` (43 tests) + `npm run build:gh` pass without errors
 
 ## Content and catalog
 
@@ -32,10 +31,9 @@ Checklist to verify before each release (tag + GitHub Release).
 
 - [ ] No secrets or credentials in code or history
 - [ ] No `.cursor`, `.env`, log, or local artifact files committed
-- [ ] Critical vulnerable dependencies resolved (check `npm audit` at root and `gitpage/`)
-- [ ] Correct CI/CD workflows (github-ci-cd, security-ci-cd, deploy-github-pages — the latter
-      builds `gitpage/` with `build:gh` and publishes `gitpage/dist`)
-- [ ] Consistent Node contract: `engines.node >= 22` in root `package.json` and `gitpage/`,
+- [ ] Critical vulnerable dependencies resolved (check `npm audit` at the root)
+- [ ] Correct CI/CD workflows (github-ci-cd, security-ci-cd)
+- [ ] Consistent Node contract: `engines.node >= 22` in root `package.json`,
       README badge, `NODE_VERSION: "22"` in workflows, and `doctor` with minimum 22
 
 ## Git
@@ -48,5 +46,4 @@ Checklist to verify before each release (tag + GitHub Release).
 ## After release
 
 - [ ] CI/CD green on GitHub Actions
-- [ ] GitHub Pages published (if applicable)
 - [ ] Version in root `package.json` updated

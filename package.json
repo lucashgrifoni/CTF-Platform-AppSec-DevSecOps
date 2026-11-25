@@ -8,8 +8,7 @@
     "platform/*",
     "scoring/*",
     "cli/*",
-    "ui/*",
-    "gitpage"
+    "ui/*"
   ],
   "scripts": {
     "ctf": "node \"node_modules/tsx/dist/cli.mjs\" cli/ctf-cli/src/main.ts",

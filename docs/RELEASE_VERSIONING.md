@@ -23,9 +23,9 @@
 
 ## Active gates and policies
 
-- **Release checklist:** [`RELEASE_READINESS_CHECKLIST.md`](./RELEASE_READINESS_CHECKLIST.md) — automated gates (`ci:check`, `ci:full`, gitpage tests/build), catalog content, documentation, security/hygiene and Git.
+- **Release checklist:** [`RELEASE_READINESS_CHECKLIST.md`](./RELEASE_READINESS_CHECKLIST.md) — automated gates (`ci:check`, `ci:full`), catalog content, documentation, security/hygiene and Git.
 - **Manual smoke for the localhost UI:** [`RELEASE_SMOKE_POLICY.md`](./RELEASE_SMOKE_POLICY.md) — **MAJOR/MINOR/PATCH** rule for when manual smoke is required, required with a waiver, or recommended.
-- **Dependency oversight:** `npm audit` (root and `gitpage/`) as an informative gate; GitHub Dependabot + the `security-ci-cd.yml` workflow for advisories and SAST/SCA/secrets scanning.
+- **Dependency oversight:** `npm audit` (root) as an informative gate; GitHub Dependabot for advisories; the `security-ci-cd.yml` workflow runs Gitleaks and actionlint.
 
 ## Next milestones
 

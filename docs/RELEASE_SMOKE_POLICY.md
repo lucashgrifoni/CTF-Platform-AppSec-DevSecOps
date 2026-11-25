@@ -47,7 +47,7 @@ The **baseline route list** is below; the automated equivalent lives in [`e2e/ui
 ## 7. Release decision rule
 
 - **Ship tag** only if: **`ci:full` green** on the **tagged commit** **and** **manual smoke policy** (§2) satisfied **or** **documented waiver** for allowed tiers.  
-- **Dependency red flag:** if `npm audit --audit-level=low` (root and `gitpage/`) reports unresolved findings, resolve them or attach an explicit waiver in the release notes before claiming a **security-conscious** release. The `security-ci-cd.yml` workflow enforces the same gate in CI.
+- **Dependency red flag:** if `npm audit --audit-level=low` (root) reports unresolved findings, resolve them or attach an explicit waiver in the release notes before claiming a **security-conscious** release. The `security-ci-cd.yml` workflow enforces the same gate in CI.
 
 ## 8. Maintainer responsibility
 

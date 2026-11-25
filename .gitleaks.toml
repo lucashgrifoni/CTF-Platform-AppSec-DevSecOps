@@ -7,7 +7,7 @@
 # secrets and must not gate the security CI.
 #
 # Real platform code (cli/, platform/, shared/, scoring/, ui/localhost-ui/,
-# scripts/, .github/, gitpage/) remains fully in scope.
+# scripts/, .github/) remains fully in scope.
 [extend]
 useDefault = true
 

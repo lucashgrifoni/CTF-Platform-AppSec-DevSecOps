@@ -82,9 +82,6 @@ docs/GENERAL_PROJECT*.md
 docs/ARCHITECTURE_VIOLATIONS.md
 docs/GITHUB_RELEASE*TEMPLATE*.md
 
-# Optional gitpage subsite — deps and build output are local-only
-gitpage/node_modules/
-gitpage/dist/
 
 # Evidence bundles. `ctf submission init --out <relative>` resolves against the current
 # directory, so running it from the repo root drops a participant bundle here. These are

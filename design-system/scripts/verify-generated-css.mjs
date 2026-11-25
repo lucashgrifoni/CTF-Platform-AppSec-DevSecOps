@@ -7,9 +7,7 @@
  * than trusted. If someone simplifies the focus token down to a single ring,
  * this fails and the accessibility claim stops being silently false.
  *
- * Also checks that every var() reference resolves and that both surfaces got
- * byte-identical token blocks, since drift between them is invisible until a
- * component looks wrong on one surface only.
+ * Also checks that every var() reference resolves.
  *
  * Run: node design-system/scripts/verify-generated-css.mjs
  */
@@ -23,7 +21,6 @@ const REPO = resolve(HERE, '../..');
 
 const SHEETS = [
   'ui/localhost-ui/src/public/tokens.css',
-  'gitpage/src/generated/tokens.css',
 ];
 
 /** @type {string[]} */
@@ -103,14 +100,6 @@ for (const rel of SHEETS) {
   const undef = [...new Set(referenced)].filter((v) => !declared.has(v));
   if (undef.length) fail(`undefined custom properties: ${undef.join(', ')}`);
   else pass(`all ${new Set(referenced).size} var() references resolve (${declared.size} declared)`);
-}
-
-/* --- both surfaces must carry identical token blocks --- */
-console.log('\ncross-surface parity');
-const [a, b] = SHEETS.map((rel) => (existsSync(resolve(REPO, rel)) ? readFileSync(resolve(REPO, rel), 'utf8') : null));
-if (a && b) {
-  if (a === b) pass('localhost-ui and gitpage share byte-identical tokens');
-  else fail('token stylesheets differ between surfaces - regenerate with build-css.mjs');
 }
 
 console.log(

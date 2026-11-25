@@ -2,7 +2,7 @@
 #
 # `paths-ignore` removes intentional CTF vulnerable fixtures from the analysis
 # scope so CodeQL findings reflect real platform code (cli/, platform/, shared/,
-# scoring/, ui/localhost-ui/, scripts/, gitpage/, .github/) — not deliberate
+# scoring/, ui/localhost-ui/, scripts/, .github/) — not deliberate
 # vulnerabilities baked into challenge starters and lab targets.
 name: "CTF Platform CodeQL config"
 
