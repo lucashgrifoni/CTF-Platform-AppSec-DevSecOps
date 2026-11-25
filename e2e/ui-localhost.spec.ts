@@ -108,7 +108,14 @@ test.describe("UI localhost (hash router)", () => {
   test("security: bundlePath outside the state directory is refused", async ({ request }) => {
     // Previously this returned the JSON parse error, which embeds the first
     // characters of the file — a read oracle for anything the process can open.
-    const probes = ["/etc/passwd", "C:\\Windows\\win.ini", "../../../../package.json"];
+    // A drive-letter path is absolute only on Windows. On Linux "C:\Windows\win.ini" is a
+    // file name with backslashes in it, which lives inside the state directory and is
+    // correctly accepted, so that probe only means something on Windows.
+    const probes = [
+      "/etc/passwd",
+      "../../../../package.json",
+      ...(process.platform === "win32" ? ["C:\\Windows\\win.ini"] : []),
+    ];
     for (const bundlePath of probes) {
       const res = await request.post("/api/submission/validate", { data: { bundlePath } });
       expect(res.status(), `probe ${bundlePath}`).toBe(400);
