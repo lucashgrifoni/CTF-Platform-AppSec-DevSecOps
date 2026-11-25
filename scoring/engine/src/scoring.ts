@@ -12,6 +12,7 @@ const difficultyMultipliers: Record<ChallengeManifest["difficulty"], number> = {
   easy: 1,
   medium: 1.5,
   advanced: 2,
+  expert: 3,
 };
 
 function completenessFromEvidence(evidence?: EvidenceBundle): ScoreResult["completeness"] {
@@ -62,27 +63,37 @@ export function calculateScore(params: {
   const ok = isValidationSuccess(result);
   const completeness = completenessFromEvidence(evidence);
 
-  if (!ok) {
+  const isConcept = manifest.format === "concept";
+  const basePointsRaw = severityWeights[manifest.severity] * difficultyMultipliers[manifest.difficulty];
+  const basePoints = Math.round(basePointsRaw);
+  const discovery = !isConcept && !!manifest.hunt;
+  const discoveryPoints = discovery && result.huntCapturedAt ? basePoints * 0.4 : 0;
+  const stageCount = manifest.operation?.stages.length ?? 0;
+  const solvedStages = Math.min(result.operationSolvedStages ?? 0, stageCount);
+  const stagePoints = stageCount ? basePoints * 0.4 * solvedStages / stageCount : 0;
+  const earned = discoveryPoints + stagePoints;
+  const editBase = discovery || stageCount ? basePoints * 0.6 : basePoints;
+  if (isConcept || !ok) {
     const out: ScoreResult = {
       contractVersion: CONTRACT_SCHEMA_VERSION,
       challengeId: manifest.id,
-      ok: false,
-      totalPoints: 0,
-      pointsByCategory: { [manifest.category]: 0 },
+      ok,
+      totalPoints: Math.round(earned),
+      pointsByCategory: { [manifest.category]: Math.round(earned) },
       deductions: [],
       bonuses: [],
-      breakdown: { basePoints: 0, bonuses: [], deductions: [] },
+      breakdown: { basePoints: earned, bonuses: [], deductions: [] },
       explanation: [
-        "Score = 0 because finalDecision != pass.",
+        isConcept ? "This concept is study material and awards no points."
+          : stageCount ? `Stages = ${solvedStages}/${stageCount}. Edit = 0.`
+          : discovery ? `Edit = 0 (validation failed). Discovery = ${discoveryPoints}.`
+          : "Score = 0 because finalDecision != pass.",
         `finalDecision=${result.finalDecision}`,
       ],
       completeness,
     };
     return ScoreResultSchema.parse(out);
   }
-
-  const basePointsRaw = severityWeights[manifest.severity] * difficultyMultipliers[manifest.difficulty];
-  const basePoints = Math.round(basePointsRaw);
 
   const bonuses: ScoreResult["bonuses"] = [];
   const deductions: ScoreResult["deductions"] = [];
@@ -189,7 +200,10 @@ export function calculateScore(params: {
 
   const totalBonus = bonuses.reduce((a, b) => a + b.points, 0);
   const totalDeduction = deductions.reduce((a, d) => a + d.points, 0); // negative or zero
-  const totalPoints = Math.max(0, Math.round(basePoints + totalBonus + totalDeduction));
+  const editPoints = Math.max(0, editBase + totalBonus + totalDeduction);
+  if (discovery) explanation.push(`Edit = ${editPoints} (60% base plus adjustments). Discovery = ${discoveryPoints} (40% base on capture).`);
+  if (stageCount) explanation.push(`Stages = ${solvedStages}/${stageCount} (${stagePoints} points). Edit = ${editPoints}.`);
+  const totalPoints = Math.round(editPoints + earned);
 
   const pointsByCategory: Record<string, number> = { [manifest.category]: totalPoints };
 
@@ -202,7 +216,7 @@ export function calculateScore(params: {
     deductions,
     bonuses,
     breakdown: {
-      basePoints,
+      basePoints: editBase + earned,
       bonuses,
       deductions,
     },

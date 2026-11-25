@@ -1,5 +1,6 @@
 {
   "id": "web-monolith-03",
+  "format": "mission",
   "projectId": "web-monolith-security",
   "title": "Reflected XSS hardening baseline",
   "category": "appsec",

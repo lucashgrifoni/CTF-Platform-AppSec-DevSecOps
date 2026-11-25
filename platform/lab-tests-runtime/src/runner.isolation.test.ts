@@ -27,6 +27,7 @@ function manifest(id: string): ChallengeManifest {
     difficulty: "easy",
     severity: "high",
     status: "published",
+    format: "mission",
     technicalTags: [],
     learningObjectives: [],
     validationType: "static_analysis",

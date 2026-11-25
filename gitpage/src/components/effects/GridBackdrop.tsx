@@ -15,8 +15,8 @@ export function GridBackdrop() {
         className="absolute inset-0 opacity-[0.35]"
         style={{
           backgroundImage: `
-            linear-gradient(rgba(124,131,148,0.12) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(124,131,148,0.12) 1px, transparent 1px)
+            linear-gradient(rgb(var(--color-border-subtle-rgb) / 0.35) 1px, transparent 1px),
+            linear-gradient(90deg, rgb(var(--color-border-subtle-rgb) / 0.35) 1px, transparent 1px)
           `,
           backgroundSize: '48px 48px',
         }}

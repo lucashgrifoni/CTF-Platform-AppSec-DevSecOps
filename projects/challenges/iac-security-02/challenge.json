@@ -1,5 +1,6 @@
 {
   "id": "iac-security-02",
+  "format": "mission",
   "projectId": "iac-security",
   "title": "Terraform: open ingress (Fix-it)",
   "category": "network",

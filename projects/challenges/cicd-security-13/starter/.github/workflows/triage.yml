@@ -1,0 +1,19 @@
+name: Triage new issues
+on:
+  issues:
+    types: [opened]
+permissions:
+  issues: write
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Label the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue edit "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --add-label triage
+      - name: Write the triage summary
+        run: |
+          printf '%s — %s\n' "${{ github.event.issue.title }}" "${{ github.event.issue.body }}" >> "$GITHUB_STEP_SUMMARY"

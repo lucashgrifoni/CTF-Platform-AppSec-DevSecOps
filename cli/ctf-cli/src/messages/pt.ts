@@ -19,6 +19,37 @@ export const PT = {
   NEXT_VALIDATE: (id: string) => `  → Depois valide: ctf challenge validate ${id}`,
   CHALLENGE_NOT_FOUND: (id: string) => `Desafio não encontrado: ${id}`,
 
+  OPERATION_STAGES_REQUIRED: "Registre todas as etapas da operação antes de enviar a flag.",
+  EXPERT_LOCKED: (n: number) => `O nível expert exige aprovação em três desafios avançados distintos. Este perfil tem ${n}/3.`,
+  OPERATION_STAGE_OPTION: "Número da etapa da operação",
+  OPERATION_PROGRESS_HELP: "Mostrar o estado e as tentativas de cada etapa",
+  OPERATION_STAGE_HELP: "Executar uma etapa da operação contra o laboratório original",
+  OPERATION_PREVIOUS_MISSING: (previous: number) => `Resolva primeiro a etapa ${previous}.`,
+  OPERATION_STAGE_SOLVED: (stage: number, receipt: string) => `Etapa ${stage} resolvida. Recibo: ${receipt}`,
+  OPERATION_STAGE_NOT_SOLVED: "Ainda não resolvida.",
+  OPERATION_STAGE_INVALID: () => "Escolha uma etapa listada na operação.",
+  OPERATION_WRITEUP_LOCKED: () => "Conclua todas as etapas, capture a flag e passe na validação para ler a explicação.",
+  OPERATION_REQUIRED: (id: string) => `${id} não é uma operação.`,
+  OPERATION_NOT_STARTED: (id: string) => `Inicie a operação: ctf challenge start ${id}`,
+  OPERATION_STAGE_STATUS: (solved: boolean, runs: number) => `${solved ? "resolvida" : "pendente"} | tentativas: ${runs}`,
+  MISSION_ONLY: (id: string) => `${id} é um conceito. Escolha uma missão para consultar pistas e explicações.`,
+  HINT_NUMBER_INVALID: () => "Escolha uma pista de 1 a 3.",
+  HINT_MISSING: (id: string, n: number) => `A missão ${id} não inclui a pista ${n}.`,
+  WRITEUP_LOCKED: (id: string) =>
+    `Primeiro, passe na validação com o perfil ativo (nas missões Hunt, capture também a flag): ctf challenge validate ${id}`,
+  WRITEUP_MISSING: (id: string) => `A missão ${id} não inclui a explicação.`,
+
+  // Hunt step
+  HUNT_INPUT_NOT_FOUND: (file: string) => `Ficheiro de entrada não encontrado: ${file}`,
+  HUNT_NOT_STARTED: (id: string) => `Inicie primeiro a missão: ctf challenge start ${id}`,
+  HUNT_INPUT_TOO_LARGE: () => "O ficheiro de entrada tem mais de 8 KB.",
+  HUNT_INPUT_HAS_TOKEN: () => "A entrada já contém uma flag. Envie o pedido, não a flag.",
+  HUNT_TIMEOUT: () => "O módulo da missão não respondeu em 3 segundos.",
+  HUNT_HARNESS_ERROR: () => "O módulo da missão não conseguiu tratar essa entrada. Confira o formato no briefing.",
+  FLAG_CAPTURED: (id: string) => `Flag capturada. Agora corrija o código e execute: ctf challenge validate ${id}`,
+  FLAG_MISS: () => "Essa não é a flag desta missão para este perfil.",
+  FLAG_INPUT_REQUIRED: (id: string) => `Execute primeiro a etapa de caça, para registar o pedido que encontrou a flag: ctf challenge hunt ${id} --input <ficheiro>`,
+
   // Validation
   ATTEMPTS: (n: number) => `tentativa n.º ${n}`,
   NEXT_CREATE_BUNDLE: (id: string) =>

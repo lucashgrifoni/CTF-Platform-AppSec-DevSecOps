@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and versionin
 
 ## [Unreleased]
 
+### Added
+
+- **Missions and concepts.** Challenges now have a `format`: `mission` (vulnerable code that runs, a lab test with at least three malicious and one legitimate case, three free question hints, a reference fix and a write-up) or `concept` (study material worth 0 points). `ctf challenge hint` and `ctf challenge writeup` (unlocked after a passing validation) are new, and the mission gate in `quality:check` rejects a mission whose starter passes untouched or whose reference fix fails. 15 base challenges were promoted to missions.
+- **Hunt + Fix missions.** A mission can declare `hunt`: `ctf challenge hunt <id> --input <file>` runs the package's harness against the original starter in a separate `node` process (empty environment, no shell, 3 s timeout, 8 KB caps) and shows a per-profile flag computed in memory from an install key and a per-reset nonce; `ctf challenge flag` verifies it in constant time. Validation replays the input that revealed the flag against the fixed workspace (`hunt-replay-reveals`). Capture is worth 40% of base and the fix 60%.
+- **18 new missions**, numbered from `-13` in their projects: BFLA, prototype pollution, ReDoS, GraphQL limits and webhook signatures (API); command injection, archive extraction, template injection and XML entities (web); predictable reset tokens, constant-time comparison and MD5 migration (identity); workflow input handling (CI/CD); secrets in image layers and in git history (forensics with a hunt step); log forging; indirect prompt injection and over-powered agent tools (AI). All labs run in memory with simulated shells, parsers, models and networks.
+- **Expert operations.** New `expert` difficulty (3×) and `operation` format in `projects/expert/<id>/`: an ordered chain of stage checkers run with `ctf challenge stage <id> <n> --input <file>`, HMAC receipts chained stage to stage, scenario values drawn on every reset, later stages encrypted in the workspace until earned, validation that replays every stage input, unlock after three advanced challenges pass. First operation: **Glass Bank**, eight stages with two forced detours.
+
 ### CI
 
 - **The CI workflows can pass again.** `ubuntu-latest` moved to Ubuntu 26.04, where Playwright cannot install Chromium, so `ci:full` stopped before running any test; all jobs now pin `ubuntu-24.04`. The gitpage scripts called `node node_modules/<pkg>/...` from `gitpage/`, but npm workspaces hoist most of its dependencies to the root `node_modules`, so `npm run test` failed in CI and locally; they now go through `gitpage/scripts/bin.mjs`, which finds the package wherever it was installed and still calls the entry file through Node.

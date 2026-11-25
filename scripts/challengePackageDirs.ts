@@ -14,9 +14,12 @@ export function collectMissingChallengePackageDirs(
   repoRootForPackages: string = process.cwd(),
 ): string[] {
   const packagesRoot = path.join(repoRootForPackages, "projects", "challenges");
+  const expertRoot = path.join(repoRootForPackages, "projects", "expert");
   const errors: string[] = [];
   for (const id of [...challengeIds].sort((a, b) => a.localeCompare(b))) {
-    const dir = path.join(packagesRoot, id);
+    // Expert operations live in projects/expert/<id>/, everything else in projects/challenges/<id>/.
+    const expertDir = path.join(expertRoot, id);
+    const dir = fs.statSync(expertDir, { throwIfNoEntry: false })?.isDirectory() ? expertDir : path.join(packagesRoot, id);
     let st: fs.Stats;
     try {
       st = fs.statSync(dir);

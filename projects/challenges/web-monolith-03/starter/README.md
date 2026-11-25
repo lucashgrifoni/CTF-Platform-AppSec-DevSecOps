@@ -1,13 +1,7 @@
-# Reflected XSS hardening baseline
+# Display a search term as text
 
-Objective: mitigate reflected XSS with input validation and output encoding.
+A search results page echoes the visitor's query in a paragraph. Someone searching for a tag name should see the characters they typed, including angle brackets and ampersands.
 
-## Reference code (lab target)
+Edit the query slot in `result.html`. Keep the existing paragraph and its `Searched: ` prefix. Preserve every character of the query as visible text. The two slot forms supported by `render.cjs` behave differently in HTML. The lab only produces a string.
 
-- Related target project: `projects/lab-targets/reflected-xss-lab-v1/` (read-only scenario; the main work remains in `starter/`).
-
-## Expected evidence
-
-- Description of the reflected payload.
-- Mitigation applied with escape/encoding.
-- Regression test to prevent the bug from coming back.
+Validate your workspace with `ctf challenge validate web-monolith-03`.

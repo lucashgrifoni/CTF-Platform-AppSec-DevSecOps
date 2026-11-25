@@ -9,8 +9,11 @@
 
 ## Design system (tokens and components)
 
-- **Documentation:** `docs/UI_LOCALHOST_DESIGN_SYSTEM.md` (official palette colors, spacing, button/card/alert patterns).
-- **Implementation:** `ui/localhost-ui/src/public/styles.css` — custom properties under `:root` and reusable classes; no additional CSS framework.
+- **Documentation:** [`docs/DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) — palette, ramps, semantic tokens, severity, focus, theming, accessibility floor and governance. Covers this UI and `gitpage/`.
+- **Source of truth:** `design-system/tokens/source.json` — the only hand-authored colour file. Regenerate with `npm run design:build`; verify with `npm run design:verify`.
+- **Generated tokens:** `ui/localhost-ui/src/public/tokens.css` — build output, do not edit.
+- **Implementation:** `ui/localhost-ui/src/public/styles.css` — component classes only, naming semantic tokens; no CSS framework.
+- **Living style guide:** run `npm run ui` and open <http://127.0.0.1:3000/styleguide.html>. It links the real stylesheets, so every component shown is the shipping artefact.
 
 ## E2E tests (Playwright)
 
@@ -19,6 +22,7 @@
 - **Interactive UI mode:** `npm run test:e2e:ui`.
 - **CORS:** the server accepts the `Origin` matching the effective port (`PORT`); required for the browser to talk to the API on the same origin on ports ≠ 3000.
 - **Validation:** [`e2e/ui-localhost.spec.ts`](../e2e/ui-localhost.spec.ts) (Playwright) and [`docs/RELEASE_SMOKE_POLICY.md`](./RELEASE_SMOKE_POLICY.md) for the manual smoke rule.
+- **Accessibility:** [`e2e/design-system-a11y.spec.ts`](../e2e/design-system-a11y.spec.ts) walks the rendered DOM on every route in both themes, checking contrast, focus indicators and target sizes. It catches what token-level checking cannot — CSS specificity regressions.
 
 ## Principle
 

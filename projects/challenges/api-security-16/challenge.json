@@ -1,0 +1,23 @@
+{
+  "id": "api-security-16",
+  "projectId": "api-security-fundamentals",
+  "title": "GraphQL query depth and cost limits",
+  "format": "mission",
+  "category": "appsec",
+  "difficulty": "advanced",
+  "severity": "high",
+  "status": "published",
+  "technicalTags": [
+    "api-security",
+    "secure-coding"
+  ],
+  "learningObjectives": [
+    "Bound the nesting depth of a parsed query before field resolution.",
+    "Charge every field occurrence to one budget across aliases and batched operations."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "graphql-query-budget"
+  }
+}

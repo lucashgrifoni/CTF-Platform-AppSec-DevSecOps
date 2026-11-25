@@ -1,0 +1,29 @@
+{
+  "id": "api-security-13",
+  "format": "mission",
+  "hunt": {
+    "harness": "hunt/harness.js",
+    "referenceInput": "solution/reference-input.txt"
+  },
+  "projectId": "api-security-fundamentals",
+  "title": "BFLA: admin functions open to regular accounts (Hunt + Fix)",
+  "category": "appsec",
+  "difficulty": "easy",
+  "severity": "high",
+  "status": "published",
+  "technicalTags": [
+    "api-security",
+    "appsec",
+    "secure-coding",
+    "identity"
+  ],
+  "learningObjectives": [
+    "Tell authentication (who you are) apart from function-level authorization (what you may do)",
+    "Require a declared role on every admin function and refuse undeclared routes"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "api-bfla-role-check"
+  }
+}

@@ -1,5 +1,6 @@
 {
   "id": "fix-path-traversal-01",
+  "format": "mission",
   "projectId": "web-monolith-security",
   "title": "Fix Path Traversal (Fix-it)",
   "category": "appsec",

@@ -1,0 +1,23 @@
+From a9b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0 Mon Sep 17 00:00:00 2001
+From: Dev One <dev.one@lab.example>
+Date: Mon, 3 Nov 2026 16:05:17 +0000
+Subject: [PATCH 3/3] Read payments key from environment
+
+Security review: no secrets in the repository.
+---
+ config.cjs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/config.cjs b/config.cjs
+index a1b2c3d..e8f9a0b 100644
+--- a/config.cjs
++++ b/config.cjs
+@@ -2,5 +2,5 @@
+ module.exports = {
+   baseUrl: "https://payments.lab.local/v2",
+   keyId: "payments-key-2026-10",
+-  apiKey: "pk_lab_51c0ffee9a2b7d4e6f1a3c5b7d9e0f12",
++  apiKey: process.env.PAYMENTS_API_KEY,
+ };
+--
+2.47.0

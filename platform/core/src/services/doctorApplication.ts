@@ -7,6 +7,7 @@ import { getMasterMatrixPath, getRepoRootDir } from "../infrastructure/repo/repo
 import {
   catalogCachePath,
   getStateDir,
+  installKeyPath,
   profilesPath,
   progressPath,
   settingsPath,
@@ -25,6 +26,13 @@ export async function runLabDoctor(): Promise<{ checks: DoctorCheck[]; allOk: bo
   push("node-version", nodeMajor >= 22, `Node ${process.versions.node} (minimum 22)`);
 
   const stateDir = getStateDir();
+  try {
+    await access(installKeyPath(stateDir));
+    push("install-key", true, "present");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw new Error("Cannot check installation key presence.");
+    push("install-key", true, "absent");
+  }
   try {
     await mkdir(stateDir, { recursive: true });
     await access(stateDir, constants.W_OK);
@@ -111,8 +119,8 @@ export async function runLabDoctor(): Promise<{ checks: DoctorCheck[]; allOk: bo
 
   const requiredTemplateFiles = [
     path.join(repo, "templates", "policy", "policy.example.json"),
-    path.join(repo, "templates", "challenge-fix-it", "challenge.manifest.example.json"),
-    path.join(repo, "templates", "challenge-fix-it", "validator", "validator.example.js"),
+    path.join(repo, "templates", "challenge-fix-it", "challenge.json"),
+    path.join(repo, "templates", "challenge-fix-it", "validator", "validator.js"),
   ];
   for (const p of requiredTemplateFiles) {
     try {

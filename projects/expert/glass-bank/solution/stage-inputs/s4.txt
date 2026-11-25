@@ -1,0 +1,1 @@
+{"url":"http://10.20.0.5/latest/credentials?type=custody"}

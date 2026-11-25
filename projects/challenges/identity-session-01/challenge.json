@@ -1,5 +1,6 @@
 {
   "id": "identity-session-01",
+  "format": "mission",
   "projectId": "identity-and-session-basics",
   "title": "Cookies: flags and scope",
   "category": "iam",

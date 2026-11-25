@@ -1,0 +1,28 @@
+{
+  "id": "supply-chain-13",
+  "format": "mission",
+  "hunt": {
+    "harness": "hunt/harness.js",
+    "referenceInput": "solution/reference-input.txt"
+  },
+  "projectId": "software-supply-chain-security",
+  "title": "API key leaked in git history (Forensics + Fix)",
+  "category": "devsecops",
+  "difficulty": "easy",
+  "severity": "high",
+  "status": "published",
+  "technicalTags": [
+    "supply-chain",
+    "devsecops",
+    "secure-coding"
+  ],
+  "learningObjectives": [
+    "Find a secret that a later commit removed and explain why it is still exposed",
+    "Rotate the leaked key and add a scanner rule that catches the next key of the same kind"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "supply-chain-history-secret"
+  }
+}

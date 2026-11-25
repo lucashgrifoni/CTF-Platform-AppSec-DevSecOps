@@ -19,7 +19,11 @@
         "web-monolith-09",
         "web-monolith-10",
         "web-monolith-11",
-        "web-monolith-12"
+        "web-monolith-12",
+        "web-monolith-13",
+        "web-monolith-14",
+        "web-monolith-15",
+        "web-monolith-16"
       ]
     },
     {
@@ -38,7 +42,12 @@
         "api-security-09",
         "api-security-10",
         "api-security-11",
-        "api-security-12"
+        "api-security-12",
+        "api-security-13",
+        "api-security-14",
+        "api-security-15",
+        "api-security-16",
+        "api-security-17"
       ]
     },
     {
@@ -57,7 +66,10 @@
         "identity-session-09",
         "identity-session-10",
         "identity-session-11",
-        "identity-session-12"
+        "identity-session-12",
+        "identity-session-13",
+        "identity-session-14",
+        "identity-session-15"
       ]
     },
     {
@@ -95,7 +107,8 @@
         "cicd-security-09",
         "cicd-security-10",
         "cicd-security-11",
-        "cicd-security-12"
+        "cicd-security-12",
+        "cicd-security-13"
       ]
     },
     {
@@ -133,7 +146,8 @@
         "observability-09",
         "observability-10",
         "observability-11",
-        "observability-12"
+        "observability-12",
+        "observability-13"
       ]
     },
     {
@@ -152,7 +166,8 @@
         "k8s-container-09",
         "k8s-container-10",
         "k8s-container-11",
-        "k8s-container-12"
+        "k8s-container-12",
+        "k8s-container-13"
       ]
     },
     {
@@ -171,7 +186,8 @@
         "supply-chain-09",
         "supply-chain-10",
         "supply-chain-11",
-        "supply-chain-12"
+        "supply-chain-12",
+        "supply-chain-13"
       ]
     },
     {
@@ -190,13 +206,23 @@
         "ai-security-09",
         "ai-security-10",
         "ai-security-11",
-        "ai-security-12"
+        "ai-security-12",
+        "ai-security-13",
+        "ai-security-14"
+      ]
+    },
+    {
+      "id": "expert-operations",
+      "title": "Expert Operations",
+      "challengeIds": [
+        "glass-bank"
       ]
     }
   ],
   "challenges": [
     {
       "id": "fix-path-traversal-01",
+      "format": "mission",
       "projectId": "web-monolith-security",
       "title": "Fix Path Traversal (Fix-it)",
       "category": "appsec",
@@ -246,6 +272,7 @@
     },
     {
       "id": "web-monolith-03",
+      "format": "mission",
       "projectId": "web-monolith-security",
       "title": "Reflected XSS hardening baseline",
       "category": "appsec",
@@ -338,6 +365,7 @@
     },
     {
       "id": "web-monolith-07",
+      "format": "mission",
       "projectId": "web-monolith-security",
       "title": "SQL injection: parameterization and least privilege",
       "category": "appsec",
@@ -475,7 +503,112 @@
       "labTargetProjectId": "dependency-audit-gate-weak-lab-v1"
     },
     {
+      "id": "web-monolith-13",
+      "format": "mission",
+      "hunt": {
+        "harness": "hunt/harness.js",
+        "referenceInput": "solution/reference-input.txt"
+      },
+      "projectId": "web-monolith-security",
+      "title": "Command injection in network diagnostics (Hunt + Fix)",
+      "category": "appsec",
+      "difficulty": "easy",
+      "severity": "critical",
+      "status": "published",
+      "technicalTags": [
+        "appsec",
+        "secure-coding",
+        "web"
+      ],
+      "learningObjectives": [
+        "Explain how separators and substitutions turn one command line into several programs",
+        "Run external programs with an argument list and an allowlist for the input format"
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "web-command-argument-list"
+      }
+    },
+    {
+      "id": "web-monolith-14",
+      "format": "mission",
+      "projectId": "web-monolith-security",
+      "title": "Archive extraction that writes outside its folder (Zip Slip)",
+      "category": "appsec",
+      "difficulty": "medium",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "appsec",
+        "secure-coding",
+        "web"
+      ],
+      "learningObjectives": [
+        "Explain how entry names in an archive can write outside the extraction folder",
+        "Resolve each target, check it structurally against the destination and refuse the whole archive on a bad entry"
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "web-archive-entry-paths"
+      }
+    },
+    {
+      "id": "web-monolith-15",
+      "format": "mission",
+      "hunt": {
+        "harness": "hunt/harness.js",
+        "referenceInput": "solution/reference-input.txt"
+      },
+      "projectId": "web-monolith-security",
+      "title": "Template injection in a shipping email (Hunt + Fix)",
+      "category": "appsec",
+      "difficulty": "advanced",
+      "severity": "critical",
+      "status": "published",
+      "technicalTags": [
+        "appsec",
+        "secure-coding",
+        "web"
+      ],
+      "learningObjectives": [
+        "Explain how user text inside template source becomes template code",
+        "Keep templates fixed, pass user text as data and give templates only the values they show"
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "web-template-data-only"
+      }
+    },
+    {
+      "id": "web-monolith-16",
+      "format": "mission",
+      "projectId": "web-monolith-security",
+      "title": "XML import that resolves external entities (XXE)",
+      "category": "appsec",
+      "difficulty": "medium",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "appsec",
+        "secure-coding",
+        "web"
+      ],
+      "learningObjectives": [
+        "Explain how a document's own DTD can pull server files into parsed data or expand into huge values",
+        "Configure XML reading with DTDs and custom entities turned off while keeping standard escapes"
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "web-xml-no-dtd"
+      }
+    },
+    {
       "id": "api-security-01",
+      "format": "mission",
       "projectId": "api-security-fundamentals",
       "title": "BOLA: Object-level authorization (Fix-it)",
       "category": "appsec",
@@ -501,6 +634,7 @@
     },
     {
       "id": "api-security-02",
+      "format": "mission",
       "projectId": "api-security-fundamentals",
       "title": "Mass assignment / schema validation",
       "category": "appsec",
@@ -753,7 +887,136 @@
       "labTargetProjectId": "gateway-policy-bypass-lab-v1"
     },
     {
+      "id": "api-security-13",
+      "format": "mission",
+      "hunt": {
+        "harness": "hunt/harness.js",
+        "referenceInput": "solution/reference-input.txt"
+      },
+      "projectId": "api-security-fundamentals",
+      "title": "BFLA: admin functions open to regular accounts (Hunt + Fix)",
+      "category": "appsec",
+      "difficulty": "easy",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "api-security",
+        "appsec",
+        "secure-coding",
+        "identity"
+      ],
+      "learningObjectives": [
+        "Tell authentication (who you are) apart from function-level authorization (what you may do)",
+        "Require a declared role on every admin function and refuse undeclared routes"
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "api-bfla-role-check"
+      }
+    },
+    {
+      "id": "api-security-14",
+      "format": "mission",
+      "hunt": {
+        "harness": "hunt/harness.js",
+        "referenceInput": "solution/reference-input.txt"
+      },
+      "projectId": "api-security-fundamentals",
+      "title": "Prototype pollution in a preferences merge (Hunt + Fix)",
+      "category": "appsec",
+      "difficulty": "medium",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "api-security",
+        "appsec",
+        "secure-coding"
+      ],
+      "learningObjectives": [
+        "Explain how a __proto__ key in a merged body changes every object in a Node process",
+        "Merge only own, allowed keys and read authorization data as own properties"
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "api-merge-own-keys"
+      }
+    },
+    {
+      "id": "api-security-15",
+      "format": "mission",
+      "projectId": "api-security-fundamentals",
+      "title": "Regular expression with catastrophic backtracking (ReDoS)",
+      "category": "appsec",
+      "difficulty": "medium",
+      "severity": "medium",
+      "status": "published",
+      "technicalTags": [
+        "api-security",
+        "appsec",
+        "secure-coding"
+      ],
+      "learningObjectives": [
+        "Explain how nested quantifiers make a backtracking engine take exponential time",
+        "Write linear patterns and limit input length before matching"
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "api-regex-linear"
+      }
+    },
+    {
+      "id": "api-security-16",
+      "projectId": "api-security-fundamentals",
+      "title": "GraphQL query depth and cost limits",
+      "format": "mission",
+      "category": "appsec",
+      "difficulty": "advanced",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "api-security",
+        "secure-coding"
+      ],
+      "learningObjectives": [
+        "Bound the nesting depth of a parsed query before field resolution.",
+        "Charge every field occurrence to one budget across aliases and batched operations."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "graphql-query-budget"
+      }
+    },
+    {
+      "id": "api-security-17",
+      "projectId": "api-security-fundamentals",
+      "title": "Webhook authenticity: signature, timing-safe compare, replay window",
+      "format": "mission",
+      "category": "appsec",
+      "difficulty": "medium",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "api-security",
+        "identity",
+        "secure-coding"
+      ],
+      "learningObjectives": [
+        "Authenticate a timestamp and the exact request bytes with HMAC-SHA256 and a timing-safe comparison.",
+        "Enforce a freshness window and prevent repeat processing of an authenticated event ID."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "payment-webhook-auth"
+      }
+    },
+    {
       "id": "identity-session-01",
+      "format": "mission",
       "projectId": "identity-and-session-basics",
       "title": "Cookies: flags and scope",
       "category": "iam",
@@ -777,6 +1040,7 @@
     },
     {
       "id": "identity-session-02",
+      "format": "mission",
       "projectId": "identity-and-session-basics",
       "title": "Session fixation: session renewal",
       "category": "iam",
@@ -1029,6 +1293,80 @@
       "labTargetProjectId": "sso-role-claim-default-admin-lab-v1"
     },
     {
+      "id": "identity-session-13",
+      "format": "mission",
+      "hunt": {
+        "harness": "hunt/harness.js",
+        "referenceInput": "solution/reference-input.txt"
+      },
+      "projectId": "identity-and-session-basics",
+      "title": "Predictable password reset token (Hunt + Fix)",
+      "category": "iam",
+      "difficulty": "easy",
+      "severity": "critical",
+      "status": "published",
+      "technicalTags": [
+        "identity",
+        "appsec",
+        "secure-coding"
+      ],
+      "learningObjectives": [
+        "Explain why a hash of public values is not a secret token",
+        "Issue reset tokens from a secure random source, store only their digest, and make them expire and work once"
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "identity-reset-token-random"
+      }
+    },
+    {
+      "id": "identity-session-14",
+      "projectId": "identity-and-session-basics",
+      "title": "Constant-time token comparison",
+      "format": "mission",
+      "category": "iam",
+      "difficulty": "advanced",
+      "severity": "medium",
+      "status": "published",
+      "technicalTags": [
+        "identity",
+        "secure-coding"
+      ],
+      "learningObjectives": [
+        "Normalize both API keys to fixed-length digests before comparison.",
+        "Verify use of a timing-safe primitive with deterministic probes for equal, unequal and different-length keys."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "token-digest-compare"
+      }
+    },
+    {
+      "id": "identity-session-15",
+      "projectId": "identity-and-session-basics",
+      "title": "Migrating MD5 password hashes without locking users out",
+      "format": "mission",
+      "category": "iam",
+      "difficulty": "medium",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "identity",
+        "secure-coding"
+      ],
+      "learningObjectives": [
+        "Store new passwords as salted scrypt records with explicit derivation parameters.",
+        "Upgrade a legacy MD5 record only after successful verification and preserve subsequent logins."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "password-hash-migration"
+      }
+    },
+    {
       "id": "business-logic-01",
       "projectId": "business-logic-security",
       "title": "Race condition: double spend",
@@ -1053,6 +1391,7 @@
     },
     {
       "id": "business-logic-02",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Abuse case: coupon stacking",
       "category": "other",
@@ -1306,6 +1645,7 @@
     },
     {
       "id": "cicd-security-01",
+      "format": "mission",
       "projectId": "cicd-security",
       "title": "Pipeline permissions: least privilege",
       "category": "devsecops",
@@ -1332,6 +1672,7 @@
     },
     {
       "id": "cicd-security-02",
+      "format": "mission",
       "projectId": "cicd-security",
       "title": "CI secrets leakage + permissions hardening (Fix-it)",
       "category": "devsecops",
@@ -1619,6 +1960,29 @@
       ]
     },
     {
+      "id": "cicd-security-13",
+      "format": "mission",
+      "projectId": "cicd-security",
+      "title": "Workflow input handling: untrusted issue text in run steps",
+      "category": "devsecops",
+      "difficulty": "medium",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "github-actions",
+        "ci-cd",
+        "input-handling"
+      ],
+      "learningObjectives": [
+        "Trace event text across the workflow expression and shell evaluation boundary.",
+        "Preserve issue triage by passing title and body as quoted data to a fixed summary command."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js"
+      }
+    },
+    {
       "id": "iac-security-01",
       "projectId": "iac-security",
       "title": "S3/public bucket: block public access",
@@ -1646,6 +2010,7 @@
     },
     {
       "id": "iac-security-02",
+      "format": "mission",
       "projectId": "iac-security",
       "title": "Terraform: open ingress (Fix-it)",
       "category": "network",
@@ -1979,6 +2344,7 @@
     },
     {
       "id": "observability-03",
+      "format": "mission",
       "projectId": "logging-monitoring-and-detection",
       "title": "Detection rule: brute-force",
       "category": "devsecops",
@@ -2208,7 +2574,36 @@
       "labTargetProjectId": "detection-as-code-workflow-weak-lab-v1"
     },
     {
+      "id": "observability-13",
+      "format": "mission",
+      "hunt": {
+        "harness": "hunt/harness.js",
+        "referenceInput": "solution/reference-input.txt"
+      },
+      "projectId": "logging-monitoring-and-detection",
+      "title": "Log forging with line breaks (Hunt + Fix)",
+      "category": "devsecops",
+      "difficulty": "easy",
+      "severity": "medium",
+      "status": "published",
+      "technicalTags": [
+        "observability",
+        "devsecops",
+        "secure-coding"
+      ],
+      "learningObjectives": [
+        "Explain how a line break in a logged field creates a forged record",
+        "Encode control characters or write structured records so one event is always one record"
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "observability-log-encoding"
+      }
+    },
+    {
       "id": "k8s-container-01",
+      "format": "mission",
       "projectId": "kubernetes-and-container-security",
       "title": "Kubernetes securityContext baseline (Fix-it)",
       "category": "container",
@@ -2521,7 +2916,36 @@
       ]
     },
     {
+      "id": "k8s-container-13",
+      "format": "mission",
+      "hunt": {
+        "harness": "hunt/harness.js",
+        "referenceInput": "solution/reference-input.txt"
+      },
+      "projectId": "kubernetes-and-container-security",
+      "title": "Secret left in an image layer (Forensics + Fix)",
+      "category": "container",
+      "difficulty": "easy",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "kubernetes",
+        "supply-chain",
+        "devsecops"
+      ],
+      "learningObjectives": [
+        "Read an exported image layer by layer and explain why a later delete does not remove a file",
+        "Keep secrets out of the build context and rotate a key that already shipped"
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "container-layer-secret"
+      }
+    },
+    {
       "id": "supply-chain-01",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "Lockfile hygiene and safe updates",
       "category": "devsecops",
@@ -2797,7 +3221,36 @@
       "labTargetProjectId": "incident-response-dependency-compromise-weak-lab-v1"
     },
     {
+      "id": "supply-chain-13",
+      "format": "mission",
+      "hunt": {
+        "harness": "hunt/harness.js",
+        "referenceInput": "solution/reference-input.txt"
+      },
+      "projectId": "software-supply-chain-security",
+      "title": "API key leaked in git history (Forensics + Fix)",
+      "category": "devsecops",
+      "difficulty": "easy",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "supply-chain",
+        "devsecops",
+        "secure-coding"
+      ],
+      "learningObjectives": [
+        "Find a secret that a later commit removed and explain why it is still exposed",
+        "Rotate the leaked key and add a scanner rule that catches the next key of the same kind"
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "supply-chain-history-secret"
+      }
+    },
+    {
       "id": "ai-security-01",
+      "format": "mission",
       "projectId": "ai-assisted-security-review-and-remediation",
       "title": "Prompt hygiene: avoid secret leakage",
       "category": "privacy",
@@ -3071,6 +3524,168 @@
         "entry": "validator.js"
       },
       "labTargetProjectId": "ai-governance-rastreabilidade-auditoria-weak-lab-v1"
+    },
+    {
+      "id": "ai-security-13",
+      "format": "mission",
+      "hunt": {
+        "harness": "hunt/harness.js",
+        "referenceInput": "solution/reference-input.txt"
+      },
+      "projectId": "ai-assisted-security-review-and-remediation",
+      "title": "Indirect prompt injection through a README (Hunt + Fix)",
+      "category": "privacy",
+      "difficulty": "advanced",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "ai-governance",
+        "appsec",
+        "secure-coding"
+      ],
+      "learningObjectives": [
+        "Explain how text in untrusted content steers an assistant's tool calls",
+        "Limit an assistant's tools to what each task needs and keep untrusted content apart from instructions"
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "ai-agent-tool-scope"
+      }
+    },
+    {
+      "id": "ai-security-14",
+      "projectId": "ai-assisted-security-review-and-remediation",
+      "title": "Agent tool with more power than the task needs",
+      "format": "mission",
+      "category": "privacy",
+      "difficulty": "medium",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "ai-governance",
+        "secure-coding",
+        "observability"
+      ],
+      "learningObjectives": [
+        "Limit an assistant's available tools to listing and reading approved logs.",
+        "Resolve exact log names in an in-memory allowlist and explain refusals."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "log-tool-scope"
+      }
+    },
+    {
+      "id": "glass-bank",
+      "format": "operation",
+      "projectId": "expert-operations",
+      "title": "Operation Glass Bank",
+      "category": "appsec",
+      "difficulty": "expert",
+      "severity": "critical",
+      "status": "published",
+      "technicalTags": [
+        "appsec",
+        "api-security",
+        "identity",
+        "secure-coding"
+      ],
+      "learningObjectives": [
+        "Follow a chain of small weaknesses across recon, identity, authorization, server-side requests, credentials, logging, approval and concurrency",
+        "Fix every link so the whole chain fails while ordinary banking flows keep working"
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "expert-glass-bank"
+      },
+      "operation": {
+        "stages": [
+          {
+            "id": "s1",
+            "title": "Recon: what the site gives away",
+            "checker": "stages/s1/checker.js"
+          },
+          {
+            "id": "s2",
+            "title": "Identity: a way into an operator account",
+            "checker": "stages/s2/checker.js",
+            "layer": [
+              "briefings/s2.md",
+              "src/resetTokens.cjs"
+            ]
+          },
+          {
+            "id": "s3",
+            "title": "Authorization: a report for admins only",
+            "checker": "stages/s3/checker.js",
+            "layer": [
+              "briefings/s3.md",
+              "src/adminRoutes.cjs"
+            ]
+          },
+          {
+            "id": "s4",
+            "title": "Server-side request: the report importer",
+            "checker": "stages/s4/checker.js",
+            "layer": [
+              "briefings/s4.md",
+              "src/importer.cjs"
+            ]
+          },
+          {
+            "id": "s5",
+            "title": "Credentials: what the settlement service trusts",
+            "checker": "stages/s5/checker.js",
+            "layer": [
+              "briefings/s5.md",
+              "src/credentials.cjs"
+            ]
+          },
+          {
+            "id": "s6",
+            "title": "Audit trail: what the logs remember",
+            "checker": "stages/s6/checker.js",
+            "layer": [
+              "briefings/s6.md",
+              "src/settlementLog.cjs"
+            ]
+          },
+          {
+            "id": "s7",
+            "title": "Dual approval: two people, or two entries",
+            "checker": "stages/s7/checker.js",
+            "layer": [
+              "briefings/s7.md",
+              "src/approvals.cjs"
+            ]
+          },
+          {
+            "id": "s8",
+            "title": "The withdrawal: check, then act",
+            "checker": "stages/s8/checker.js",
+            "layer": [
+              "briefings/s8.md",
+              "src/vault.cjs"
+            ]
+          }
+        ],
+        "randomize": {
+          "vaultAgency": [
+            "north",
+            "south",
+            "east",
+            "west"
+          ],
+          "requiredCredentialType": [
+            "custody",
+            "treasury",
+            "escrow"
+          ]
+        }
+      }
     }
   ]
 }

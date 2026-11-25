@@ -1,41 +1,27 @@
 const path = require("node:path");
 
-/**
- * Recommended (new) contract: return LabTestRunResult.
- * Keeps execution local, deterministic, and offline.
- */
-module.exports.runLabTests = async function runLabTests({ workspacePath, manifest }) {
-  const executedAt = new Date().toISOString();
-  const target = path.join(workspacePath, "README.md");
-
-  let exists = false;
-  try {
-    await require("node:fs/promises").stat(target);
-    exists = true;
-  } catch {
-    exists = false;
-  }
-
-  const cases = [
-    {
-      id: "starter-readme-present",
-      title: "Starter contains README.md",
-      ok: exists,
-      severity: "low",
-      message: exists ? "README.md found in workspace." : "README.md missing in workspace.",
-    },
+exports.runLabTests = function runLabTests({ workspacePath, manifest }) {
+  const { acceptScore } = require(path.join(workspacePath, "score.cjs"));
+  const examples = [
+    ["below-range", "Reject a negative score", "malicious", -1, false],
+    ["above-range", "Reject a score above ten", "malicious", 11, false],
+    ["fractional", "Reject half points", "malicious", 2.5, false],
+    ["numeric-text", "Reject numbers supplied as text", "malicious", "5", false],
+    ["zero-score", "Accept zero", "legitimate", 0, true],
+    ["mid-score", "Accept five", "legitimate", 5, true],
+    ["max-score", "Accept ten", "legitimate", 10, true],
   ];
-
+  const cases = examples.map(([id, title, kind, value, expected]) => ({
+    id, title, kind, ok: acceptScore(value) === expected, severity: "low",
+  }));
+  const failed = cases.filter(entry => !entry.ok).length;
   return {
     contractVersion: 1,
-    executedAt,
+    executedAt: new Date().toISOString(),
     challengeId: manifest.id,
-    runnerId: "lab-tests-template:v1",
-    ok: cases.every((c) => c.ok),
+    runnerId: "practice-scores:v1",
+    ok: failed === 0,
     cases,
-    summary: {
-      total: cases.length,
-      failed: cases.filter((c) => !c.ok).length,
-    },
+    summary: { total: cases.length, failed },
   };
 };

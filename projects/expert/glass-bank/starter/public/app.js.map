@@ -1,0 +1,11 @@
+{
+  "version": 3,
+  "file": "app.js",
+  "sources": ["src/client/api.js", "src/client/staff.js"],
+  "sourcesContent": [
+    "// Public API client.\nexport function api(path) {\n  return fetch('/api/v1/' + path).then((r) => r.json());\n}\n",
+    "// Staff portal client (bundled by mistake into the public build).\n// TODO: move to the staff bundle.\nexport const STAFF_API = '/staff-api/v2';\n// Agencies: north, south, east, west. Operator accounts follow 'op-<agency>-<first name>':\n// op-north-ana, op-south-bruno, op-east-carla, op-west-davi.\n// Password resets: POST /staff-api/v2/reset/confirm { account, token }; see resetTokens in the server.\n// Admin reports: GET /staff-api/v2/admin/vault-report\n"
+  ],
+  "names": [],
+  "mappings": "AAAA"
+}

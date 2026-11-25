@@ -1,0 +1,23 @@
+{
+  "id": "identity-session-14",
+  "projectId": "identity-and-session-basics",
+  "title": "Constant-time token comparison",
+  "format": "mission",
+  "category": "iam",
+  "difficulty": "advanced",
+  "severity": "medium",
+  "status": "published",
+  "technicalTags": [
+    "identity",
+    "secure-coding"
+  ],
+  "learningObjectives": [
+    "Normalize both API keys to fixed-length digests before comparison.",
+    "Verify use of a timing-safe primitive with deterministic probes for equal, unequal and different-length keys."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "token-digest-compare"
+  }
+}

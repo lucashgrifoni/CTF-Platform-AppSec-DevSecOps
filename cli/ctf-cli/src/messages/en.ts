@@ -11,6 +11,37 @@ export const EN = {
   NEXT_VALIDATE: (id: string) => `  → Then validate: ctf challenge validate ${id}`,
   CHALLENGE_NOT_FOUND: (id: string) => `Challenge not found: ${id}`,
 
+  OPERATION_STAGES_REQUIRED: "Record every operation stage before submitting the flag.",
+  EXPERT_LOCKED: (n: number) => `Expert challenges require three distinct advanced passes. This profile has ${n}/3.`,
+  OPERATION_STAGE_OPTION: "Stage number for an operation",
+  OPERATION_PROGRESS_HELP: "Show stage status and run counts",
+  OPERATION_STAGE_HELP: "Run one stage of an operation against its original lab",
+  OPERATION_PREVIOUS_MISSING: (previous: number) => `Solve stage ${previous} first.`,
+  OPERATION_STAGE_SOLVED: (stage: number, receipt: string) => `Stage ${stage} solved. Receipt: ${receipt}`,
+  OPERATION_STAGE_NOT_SOLVED: "Not solved yet.",
+  OPERATION_STAGE_INVALID: () => "Choose a stage listed in the operation.",
+  OPERATION_WRITEUP_LOCKED: () => "Complete every stage, capture the flag and pass validation to read the write-up.",
+  OPERATION_REQUIRED: (id: string) => `${id} is not an operation.`,
+  OPERATION_NOT_STARTED: (id: string) => `Start the operation first: ctf challenge start ${id}`,
+  OPERATION_STAGE_STATUS: (solved: boolean, runs: number) => `${solved ? "solved" : "not solved"} | runs: ${runs}`,
+  MISSION_ONLY: (id: string) => `${id} is a concept. Choose a mission to use hints and write-ups.`,
+  HINT_NUMBER_INVALID: () => "Choose a hint number from 1 to 3.",
+  HINT_MISSING: (id: string, n: number) => `Hint ${n} is missing from mission ${id}.`,
+  WRITEUP_LOCKED: (id: string) =>
+    `Pass validation with your active profile first (Hunt missions also need the captured flag): ctf challenge validate ${id}`,
+  WRITEUP_MISSING: (id: string) => `The write-up is missing from mission ${id}.`,
+
+  // Hunt step
+  HUNT_INPUT_NOT_FOUND: (file: string) => `Input file not found: ${file}`,
+  HUNT_NOT_STARTED: (id: string) => `Start the mission first: ctf challenge start ${id}`,
+  HUNT_INPUT_TOO_LARGE: () => "The input file is larger than 8 KB.",
+  HUNT_INPUT_HAS_TOKEN: () => "The input already contains a flag. Send the request itself, not the flag.",
+  HUNT_TIMEOUT: () => "The mission module did not answer within 3 seconds.",
+  HUNT_HARNESS_ERROR: () => "The mission module could not handle that input. Check its format in the briefing.",
+  FLAG_CAPTURED: (id: string) => `Flag captured. Now fix the code and run: ctf challenge validate ${id}`,
+  FLAG_MISS: () => "That is not the flag for this mission and profile.",
+  FLAG_INPUT_REQUIRED: (id: string) => `Run the hunt step first so the request that found the flag is recorded: ctf challenge hunt ${id} --input <file>`,
+
   // Validation
   ATTEMPTS: (n: number) => `attempt #${n}`,
   NEXT_CREATE_BUNDLE: (id: string) => `  → Create bundle: ctf submission init --challenge ${id} --out ~/.appsec-ctf/bundles/${id}.json`,

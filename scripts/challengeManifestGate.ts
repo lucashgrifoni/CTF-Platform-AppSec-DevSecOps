@@ -22,9 +22,13 @@ export function collectChallengeJsonZodErrors(
   repoRoot: string = process.cwd(),
 ): string[] {
   const packagesRoot = path.join(repoRoot, "projects", "challenges");
+  const expertRoot = path.join(repoRoot, "projects", "expert");
   const errors: string[] = [];
   for (const id of [...challengeIds].sort((a, b) => a.localeCompare(b))) {
-    const filePath = path.join(packagesRoot, id, "challenge.json");
+    // Expert operations live in projects/expert/<id>/, everything else in projects/challenges/<id>/.
+    const expertDir = path.join(expertRoot, id);
+    const packageDir = fs.statSync(expertDir, { throwIfNoEntry: false })?.isDirectory() ? expertDir : path.join(packagesRoot, id);
+    const filePath = path.join(packageDir, "challenge.json");
     let raw: unknown;
     try {
       raw = JSON.parse(fs.readFileSync(filePath, "utf8"));

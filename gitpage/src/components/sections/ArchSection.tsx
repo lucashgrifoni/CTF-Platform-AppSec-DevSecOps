@@ -19,7 +19,7 @@ export function ArchSection() {
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: reduce ? 0.01 : 0.55 }}
       >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,185,139,0.06),transparent_65%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(var(--color-accent-solid-rgb)/0.06),transparent_65%)]" />
 
         <div className="relative flex flex-col gap-8">
           <motion.div

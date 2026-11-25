@@ -1,37 +1,17 @@
-const fs = require("node:fs/promises");
+const { execFileSync } = require("node:child_process");
 const path = require("node:path");
 
-async function safeRead(filePath) {
+exports.validate = function validate(workspacePath) {
   try {
-    return await fs.readFile(filePath, "utf8");
+    // Keep the player's module and its require cache outside the validator process.
+    const output = execFileSync(process.execPath, [require.resolve("../lab-tests/run"), path.resolve(workspacePath)], {
+      env: {}, timeout: 3000, maxBuffer: 8192, windowsHide: true, stdio: ["ignore", "pipe", "pipe"],
+    });
+    if (output.toString() === "pass") return { ok: true, findings: [] };
   } catch {
-    return "";
+    return { ok: false, findings: [{ code: "invalid-artifact", severity: "medium",
+      message: "Check that pricing.cjs is present and can run with the documented inputs." }] };
   }
-}
-
-module.exports.validate = async function validate(workspacePath) {
-  const readme = await safeRead(path.join(workspacePath || "",  "README.md"));
-  const findings = [];
-
-  if (!readme.toLowerCase().includes("coupon")) {
-    findings.push({
-      code: "missing-coupon-abuse-guidance",
-      message: "Starter must explain coupon stacking abuse and impact on a business rule.",
-      severity: "medium",
-    });
-  }
-  if (!readme.toLowerCase().includes("rule")) {
-    findings.push({
-      code: "missing-business-rule-guidance",
-      message: "Starter must guide on a business rule to limit discount combinations.",
-      severity: "medium",
-    });
-  }
-
-  return {
-    ok: findings.length === 0,
-    findings,
-    evidenceHints: findings.length ? ["Describe the discount limit and the blocking condition for the business rule."] : [],
-    details: { challengeId: "business-logic-02", check: "starter-readme-guidance" },
-  };
+  return { ok: false, findings: [{ code: "mission-policy", severity: "medium",
+    message: "Check list eligibility, quoted prices and cent rounding." }] };
 };

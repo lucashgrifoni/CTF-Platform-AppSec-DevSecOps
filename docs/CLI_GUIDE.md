@@ -60,6 +60,16 @@ the exit code.
 | `challenge submit <challengeId> --evidence <path>` | Evidence bundle + leaderboard (when applicable).                                                                                                        |
 | `challenge reset <challengeId>`                    | Resets the workspace to the starter's initial state. `--keep-progress` preserves attempt history.                                                       |
 
+For missions, `ctf challenge hint <challengeId> [n]` reads a free hint from
+`hints/<n>.md`. The number defaults to 1 and ranges from 1 to 3. No profile
+is required. With `--json`, the response includes `challengeId`, `n` and `hint`.
+
+`ctf challenge writeup <challengeId>` reads `solution/WRITEUP.md` when the active
+profile's latest validation for that mission has `finalDecision: "pass"`.
+With `--json`, the response includes `challengeId` and `writeup`. A locked
+write-up, unknown challenge, concept, invalid hint number or missing file exits 2.
+See [Lab-only executable tests](LAB_TESTS.md) for the mission layout and case kinds.
+
 ### Submission (without persisting to the leaderboard)
 
 | Command                                                        | Description                                                                                                                                                                                                                                                                                  |
@@ -161,7 +171,38 @@ cli/ctf-cli/
 
 All `technicalTags` in challenge.json and master-challenge-matrix.json use **kebab-case** (e.g. `api-security`, `secure-coding`). Filtering is case-insensitive. The `scripts/validate-catalog.ts` gate rejects tags outside the convention.
 
+## Hunt + Fix missions
+
+Missions whose `challenge.json` declares `hunt` have a first step before the fix:
+
+```bash
+ctf challenge hunt <id> --input request.json   # run one request against the original module
+ctf challenge flag <id> 'CTF{...}'             # submit the flag found in the answer
+```
+
+`hunt` reads a file of up to 8 KB, runs the mission's own harness against the package's original
+`starter/` in a separate `node` process (empty environment, no shell, 3 s timeout) and prints the
+answer, capped at 8 KB. It also records the request. `flag` accepts the flag only for the active
+profile and the current reset, and stores the recorded request. On `ctf challenge validate`, that
+request is replayed against your workspace and must no longer reveal the flag
+(`hunt-replay-reveals`). Exit codes: 0 on success, 2 for a wrong flag or a rejected input.
+`ctf doctor` reports only whether the installation key exists, never its value.
+
 ## Related documentation
 
 - [QUICKSTART.md](../QUICKSTART.md)
 - [contracts/SCHEMAS.md](./contracts/SCHEMAS.md)
+
+## Operations
+
+An expert operation unlocks after the active profile's latest validation passes for three distinct advanced challenges. A locked `ctf challenge start <id>` reports the current count and exits with code 1.
+
+- `ctf challenge start <id>` initializes the workspace and draws the scenario.
+- `ctf challenge hint <id> [n] --stage <s>` reads a free question for stage `s`. Stage and hint numbers start at 1.
+- `ctf challenge stage <id> <n> --input <file>` runs stage `n` against the operation's original lab (separate `node` process, empty environment, 3 s timeout, 8 KB caps) and prints the answer. A solved stage prints a receipt and records the stage; solving an earlier stage again removes the records of every later stage. Stage `n` needs stage `n − 1` recorded. A solved stage also opens the next stage's encrypted files (`.locked`) in the workspace. Exit 2 for a refused input or a missing previous stage.
+- `ctf challenge flag <id> <value>` verifies the flag for an existing set of signed stage records. A reset invalidates the previous attempt.
+- `ctf challenge progress <id> --json` returns stage titles, completion times and run counts.
+- `ctf challenge reset <id> --keep-progress` restores the starter while retaining the scenario and records. A regular reset draws again and clears progress.
+- `ctf challenge writeup <id>` requires a passing validation, the captured flag and records for all stages.
+
+The scoring model splits an expert base (severity weight × 3) into 40% for the stages and 60% for the passing edit, before edit bonuses and deductions. Local scores are for practice and carry no ranking value. On `ctf challenge validate`, every recorded stage input is replayed against your workspace; a stage that still solves fails validation with `operation-replay-solves`.

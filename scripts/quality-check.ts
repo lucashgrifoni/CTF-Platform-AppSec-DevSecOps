@@ -4,6 +4,8 @@ import path from "node:path";
 import { checkMasterMatrixIntegrity, type ChallengeManifest, type MasterChallengeMatrix } from "@appsec/contracts";
 
 import { collectLabTargetConsistencyIssues } from "./labTargetIntegrity";
+import { getChallengePackagePath } from "../platform/core/src/infrastructure/repo/repoPaths";
+import { checkMissionPackage } from "./missionGate";
 
 type CheckIssue = { code: string; message: string };
 
@@ -12,15 +14,6 @@ const matrixPath = path.join(repoRoot, "projects", "catalog", "master-challenge-
 const docsDir = path.join(repoRoot, "docs");
 const officialDistributionDoc = path.join(docsDir, "OFFICIAL_CATALOG_DISTRIBUTION.md");
 const challengePackagesRoot = path.join(repoRoot, "projects", "challenges");
-
-// Temporary compatibility: existing challenges in legacy format.
-const legacyLabTestsAllowList = new Set([
-  "fix-path-traversal-01",
-  "api-security-01",
-  "cicd-security-02",
-  "iac-security-02",
-  "k8s-container-01",
-]);
 
 function readJson(p: string): unknown {
   return JSON.parse(fs.readFileSync(p, "utf8"));
@@ -174,7 +167,7 @@ function checkArchitectureImports(issues: CheckIssue[]): void {
 }
 
 function validateChallengePackage(manifest: ChallengeManifest, issues: CheckIssue[]): void {
-  const pkgDir = path.join(repoRoot, "projects", "challenges", manifest.id);
+  const pkgDir = getChallengePackagePath(manifest.id);
   const challengeJsonPath = path.join(pkgDir, "challenge.json");
   const starterReadmePath = path.join(pkgDir, "starter", "README.md");
   const validatorPath = path.join(pkgDir, "validator", manifest.validator.entry);
@@ -197,6 +190,13 @@ function validateChallengePackage(manifest: ChallengeManifest, issues: CheckIssu
       issues.push({
         code: "challenge-json-status-mismatch",
         message: `${manifest.id}: status differs from matrix (${raw.status} != ${manifest.status})`,
+      });
+    }
+    const packageFormat = raw.format === undefined ? "concept" : raw.format;
+    if (packageFormat !== manifest.format) {
+      issues.push({
+        code: "challenge-json-format-mismatch",
+        message: `${manifest.id}: format differs from matrix (${packageFormat} != ${manifest.format})`,
       });
     }
     const rawLab =
@@ -261,59 +261,38 @@ function checkDocsConsistency(matrix: MasterChallengeMatrix | null, issues: Chec
   }
 }
 
-function checkLabTestsContractForNewChallenges(issues: CheckIssue[]): void {
-  const files = listFilesRecursive(challengePackagesRoot).filter((f) => f.endsWith(path.join("lab-tests", "run.js")));
+function checkLabTestsContract(issues: CheckIssue[]): void {
+  const files = [...listFilesRecursive(challengePackagesRoot), ...listFilesRecursive(path.join(repoRoot, "projects", "expert"))].filter(
+    (f) => f.endsWith(path.join("lab-tests", "run.js")),
+  );
   for (const filePath of files) {
     const rel = path.relative(repoRoot, filePath).split(path.sep).join("/");
     const challengeId = path.basename(path.dirname(path.dirname(filePath)));
-    if (legacyLabTestsAllowList.has(challengeId)) continue;
 
     const raw = fs.readFileSync(filePath, "utf8");
     const appearsNewContract = raw.includes("contractVersion") && raw.includes("cases") && raw.includes("summary");
     if (!appearsNewContract) {
       issues.push({
         code: "lab-tests-legacy-not-allowed",
-        message: `Challenge ${challengeId} uses legacy lab-tests. New challenges must return LabTestRunResult (${rel}).`,
+        message: `Challenge ${challengeId} must return LabTestRunResult (${rel}).`,
       });
     }
   }
 }
 
-/**
- * Reports how many published challenges actually ship something to fix.
- *
- * A starter holding only README.md gives the participant nothing to change, and
- * the package validator passes on the untouched workspace — `challenge start`
- * followed immediately by `challenge validate` awards full points. This is not
- * treated as a build failure, because the catalog has shipped this way; it is
- * printed on every run so the number cannot quietly drift again, and so that
- * "120 published challenges" is never read as "120 solvable exercises".
- */
-function reportPlayableChallenges(matrix: MasterChallengeMatrix | null): void {
-  if (!matrix) return;
-  const scaffoldOnly: string[] = [];
-  for (const ch of matrix.challenges) {
-    const starterDir = path.join(challengePackagesRoot, ch.id, "starter");
-    const files = listFilesRecursive(starterDir).map((f) => path.basename(f));
-    if (files.filter((f) => f.toLowerCase() !== "readme.md").length === 0) scaffoldOnly.push(ch.id);
-  }
-  const playable = matrix.challenges.length - scaffoldOnly.length;
-  console.log(
-    `[quality-check] challenge content: ${playable}/${matrix.challenges.length} ship files to fix; ` +
-      `${scaffoldOnly.length} are scaffold-only (starter contains README.md alone and validates on an untouched workspace).`,
-  );
-}
-
-function main(): void {
+async function main(): Promise<void> {
   const issues: CheckIssue[] = [];
   checkTopLevelStructure(issues);
   checkArchitectureImports(issues);
   const matrix = checkMatrixAndPackages(issues);
   if (matrix) {
     for (const i of collectLabTargetConsistencyIssues(matrix)) issues.push(i);
+    for (const challenge of matrix.challenges) {
+      issues.push(...(await checkMissionPackage(challenge, getChallengePackagePath(challenge.id))));
+    }
   }
   checkDocsConsistency(matrix, issues);
-  checkLabTestsContractForNewChallenges(issues);
+  checkLabTestsContract(issues);
 
   if (issues.length > 0) {
     console.error(`[quality-check] Failed: ${issues.length} issue(s) found.`);
@@ -326,7 +305,13 @@ function main(): void {
   console.log(
     `[quality-check] OK — structure, architecture, matrix/packages, lab-targets and docs consistent (${projects} projects / ${challenges} challenges).`,
   );
-  reportPlayableChallenges(matrix);
+  if (matrix) {
+    const missions = matrix.challenges.filter((challenge) => challenge.format === "mission").length;
+    const operations = matrix.challenges.filter((challenge) => challenge.format === "operation").length;
+    console.log(
+      `[quality-check] challenge content: ${missions} missions / ${challenges - missions - operations} concepts / ${operations} operations`,
+    );
+  }
 }
 
 main();

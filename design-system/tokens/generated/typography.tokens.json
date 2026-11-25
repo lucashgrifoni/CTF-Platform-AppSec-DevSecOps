@@ -1,0 +1,142 @@
+{
+  "family": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
+    },
+    "mono": {
+      "$value": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+    },
+    "display": {
+      "$value": "Outfit, Inter, ui-sans-serif, system-ui, sans-serif"
+    }
+  },
+  "scale": {
+    "$description": "Modular scale, ratio 1.2 (minor third) from a 16px base, rounded to whole px then expressed in rem.",
+    "2xs": {
+      "$type": "typography",
+      "$value": {
+        "fontSize": "0.6875rem",
+        "lineHeight": "1.455",
+        "letterSpacing": "0.01em"
+      },
+      "$extensions": {
+        "org.ctf-platform.px": 11
+      }
+    },
+    "xs": {
+      "$type": "typography",
+      "$value": {
+        "fontSize": "0.75rem",
+        "lineHeight": "1.500",
+        "letterSpacing": "0.005em"
+      },
+      "$extensions": {
+        "org.ctf-platform.px": 12
+      }
+    },
+    "sm": {
+      "$type": "typography",
+      "$value": {
+        "fontSize": "0.8125rem",
+        "lineHeight": "1.538",
+        "letterSpacing": "0em"
+      },
+      "$extensions": {
+        "org.ctf-platform.px": 13
+      }
+    },
+    "md": {
+      "$type": "typography",
+      "$value": {
+        "fontSize": "0.9375rem",
+        "lineHeight": "1.467",
+        "letterSpacing": "0em"
+      },
+      "$extensions": {
+        "org.ctf-platform.px": 15
+      }
+    },
+    "lg": {
+      "$type": "typography",
+      "$value": {
+        "fontSize": "1.0625rem",
+        "lineHeight": "1.529",
+        "letterSpacing": "-0.01em"
+      },
+      "$extensions": {
+        "org.ctf-platform.px": 17
+      }
+    },
+    "xl": {
+      "$type": "typography",
+      "$value": {
+        "fontSize": "1.25rem",
+        "lineHeight": "1.400",
+        "letterSpacing": "-0.015em"
+      },
+      "$extensions": {
+        "org.ctf-platform.px": 20
+      }
+    },
+    "2xl": {
+      "$type": "typography",
+      "$value": {
+        "fontSize": "1.5rem",
+        "lineHeight": "1.333",
+        "letterSpacing": "-0.02em"
+      },
+      "$extensions": {
+        "org.ctf-platform.px": 24
+      }
+    },
+    "3xl": {
+      "$type": "typography",
+      "$value": {
+        "fontSize": "1.875rem",
+        "lineHeight": "1.267",
+        "letterSpacing": "-0.02em"
+      },
+      "$extensions": {
+        "org.ctf-platform.px": 30
+      }
+    },
+    "4xl": {
+      "$type": "typography",
+      "$value": {
+        "fontSize": "2.375rem",
+        "lineHeight": "1.158",
+        "letterSpacing": "-0.025em"
+      },
+      "$extensions": {
+        "org.ctf-platform.px": 38
+      }
+    },
+    "5xl": {
+      "$type": "typography",
+      "$value": {
+        "fontSize": "3rem",
+        "lineHeight": "1.125",
+        "letterSpacing": "-0.03em"
+      },
+      "$extensions": {
+        "org.ctf-platform.px": 48
+      }
+    }
+  },
+  "weight": {
+    "$type": "fontWeight",
+    "regular": {
+      "$value": 400
+    },
+    "medium": {
+      "$value": 500
+    },
+    "semibold": {
+      "$value": 600
+    },
+    "bold": {
+      "$value": 700
+    }
+  }
+}

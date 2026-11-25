@@ -17,6 +17,9 @@ export const ValidationResultSchema = z.object({
   feedback: z.array(FeedbackItemSchema).default([]),
   aggregateValidatorId: z.string().min(1).max(120),
   executedAt: z.string().min(1),
+  /** Capture at validation time keeps local score previews reproducible after reset. */
+  operationSolvedStages: z.number().int().min(0).max(12).optional(),
+  huntCapturedAt: z.string().datetime().optional(),
 });
 
 export type ValidationResult = z.infer<typeof ValidationResultSchema>;

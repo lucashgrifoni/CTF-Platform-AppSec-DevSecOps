@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "path": "/account",
+  "httpOnly": true,
+  "secure": true,
+  "sameSite": "Strict"
+}

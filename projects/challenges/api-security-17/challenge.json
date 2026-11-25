@@ -1,0 +1,24 @@
+{
+  "id": "api-security-17",
+  "projectId": "api-security-fundamentals",
+  "title": "Webhook authenticity: signature, timing-safe compare, replay window",
+  "format": "mission",
+  "category": "appsec",
+  "difficulty": "medium",
+  "severity": "high",
+  "status": "published",
+  "technicalTags": [
+    "api-security",
+    "identity",
+    "secure-coding"
+  ],
+  "learningObjectives": [
+    "Authenticate a timestamp and the exact request bytes with HMAC-SHA256 and a timing-safe comparison.",
+    "Enforce a freshness window and prevent repeat processing of an authenticated event ID."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "payment-webhook-auth"
+  }
+}

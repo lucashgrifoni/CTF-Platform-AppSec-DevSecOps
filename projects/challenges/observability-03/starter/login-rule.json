@@ -1,0 +1,7 @@
+{
+  "enabled": false,
+  "eventFilter": "any",
+  "groupBy": "all",
+  "failureThreshold": null,
+  "windowSeconds": null
+}

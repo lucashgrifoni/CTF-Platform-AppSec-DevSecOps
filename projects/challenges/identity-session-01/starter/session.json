@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "path": "/",
+  "httpOnly": false,
+  "secure": false,
+  "sameSite": "None"
+}

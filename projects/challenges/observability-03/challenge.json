@@ -1,5 +1,6 @@
 {
   "id": "observability-03",
+  "format": "mission",
   "projectId": "logging-monitoring-and-detection",
   "title": "Detection rule: brute-force",
   "category": "devsecops",

@@ -1,17 +1,11 @@
-import path from "node:path";
-
 import type { ChallengeManifest, LabTestRunResult } from "@appsec/contracts";
 import { runChallengeLabTests } from "@appsec/lab-tests-runtime";
 
-import { getRepoRootDir } from "../infrastructure/repo/repoPaths";
+import { getChallengePackagePath } from "../infrastructure/repo/repoPaths";
 import { getStateDir, workspacePath as workspacePathFor } from "../infrastructure/state/statePaths";
 import { getActiveProfile, listProgressForProfile } from "./appsecCtfPlatform";
 import { queryCatalogList } from "./catalogApplication";
 import type { CatalogListFilter } from "../domain/catalogFilter";
-
-function challengePackagePathFromId(challengeId: string): string {
-  return path.join(getRepoRootDir(), "projects", "challenges", challengeId);
-}
 
 export async function runLabTestsForChallenge(params: {
   manifest: ChallengeManifest;
@@ -19,7 +13,7 @@ export async function runLabTestsForChallenge(params: {
 }): Promise<{ ok: true; result: LabTestRunResult } | { ok: false; skipped: true; reason: string }> {
   const r = await runChallengeLabTests({
     manifest: params.manifest,
-    challengePackagePath: challengePackagePathFromId(params.manifest.id),
+    challengePackagePath: getChallengePackagePath(params.manifest.id),
     workspacePath: params.workspacePath,
   });
   if (r.kind === "skipped") return { ok: false, skipped: true, reason: r.reason };

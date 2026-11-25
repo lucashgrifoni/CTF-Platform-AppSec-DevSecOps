@@ -1,5 +1,6 @@
 {
   "id": "web-monolith-07",
+  "format": "mission",
   "projectId": "web-monolith-security",
   "title": "SQL injection: parameterization and least privilege",
   "category": "appsec",

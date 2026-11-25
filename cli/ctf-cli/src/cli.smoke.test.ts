@@ -57,6 +57,18 @@ afterAll(() => {
 });
 
 describe("ctf cli (smoke)", () => {
+  it("challenge hint rejects an out-of-range hint as one JSON error", () => {
+    const result = runCli(["challenge", "hint", "api-security-01", "4", "--json"]);
+    expect(result.status).toBe(2);
+    expect(JSON.parse(result.stdout)).toEqual({ ok: false, error: expect.stringMatching(/1.*3/) });
+  });
+
+  it("challenge writeup directs a player without a pass to validate first", () => {
+    const result = runCli(["challenge", "writeup", "api-security-01", "--json"]);
+    expect(result.status).toBe(2);
+    expect(JSON.parse(result.stdout)).toEqual({ ok: false, error: expect.stringContaining("ctf challenge validate api-security-01") });
+  });
+
   it("--help lists main commands", () => {
     const r = runCli(["--help"]);
     expect(r.status).toBe(0);

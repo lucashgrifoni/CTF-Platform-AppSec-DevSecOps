@@ -1,19 +1,7 @@
-# Session fixation: session renewal
+# Renew the session at sign-in
 
-Challenge focused on reducing the risk of session fixation in the authentication flow.
+A sign-in review found that a guest session can survive authentication. Edit `session.cjs`. The function builds a transition record for a fictional session store. Its inputs are the previous guest ID (or null), the credential verdict, and the ID reserved by a trusted issuer (or null). All IDs in this exercise are nonempty strings.
 
-## Reference code (lab target)
+On success, return `{ ok: true, sessionId, retire }`: use the reserved ID and name the previous ID to retire, or null for a first sign-in. Return exactly `{ ok: false }` when credentials are refused or there is no distinct, usable replacement. The function only describes the transition. Keep it deterministic and leave issuance and storage to the caller.
 
-- Related target project: `projects/lab-targets/session-fixation-no-rotate-lab-v1/` (read-only scenario; the main work remains in `starter/`).
-
-## Objective
-
-- Identify when a pre-login session can be reused.
-- Apply rotation/regeneration of `sessionId` at login.
-- Define hardening to prevent improper reuse.
-
-## Expected evidence
-
-- Explanation of the fixation attack.
-- Description of session rotation and invalidation of the old session.
-- Regression test covering authentication and session swap.
+Validate your workspace with `ctf challenge validate identity-session-02`.

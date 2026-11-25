@@ -1,9 +1,7 @@
-# Detection rule: brute-force
+# Alert on clustered sign-in failures
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+The security desk reviews local sign-in records. Edit `login-rule.json` so the desk receives an alert when one account records five failed sign-ins within 60 seconds (including both endpoints). Count failures even if other records occur between them. Ordinary traffic must stay quiet. The rule only produces an alert decision.
 
-## Expected evidence
+The fixture evaluator accepts an enabled switch, a positive integer threshold and a window in seconds. Choose the event filter (`failure` or `any`) and grouping (`account` or `all`). Each timeline starts with an empty history; timestamps are seconds in ascending order.
 
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- Hardening strategy with regression test.
+Validate your workspace with `ctf challenge validate observability-03`.

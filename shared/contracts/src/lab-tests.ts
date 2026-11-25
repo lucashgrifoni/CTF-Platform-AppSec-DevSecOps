@@ -12,6 +12,7 @@ export const LabTestCaseResultSchema = z.object({
   id: z.string().min(3).max(120),
   title: z.string().min(1).max(200),
   ok: z.boolean(),
+  kind: z.enum(["malicious", "legitimate"]).optional(),
   /** Short, educational message (optional). */
   message: z.string().min(1).max(2000).optional(),
   severity: SeveritySchema.default("medium"),

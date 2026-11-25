@@ -1,5 +1,6 @@
 {
   "id": "cicd-security-02",
+  "format": "mission",
   "projectId": "cicd-security",
   "title": "CI secrets leakage + permissions hardening (Fix-it)",
   "category": "devsecops",

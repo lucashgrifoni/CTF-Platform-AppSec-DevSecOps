@@ -1,13 +1,35 @@
+import { randomInt } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 
-import { ProgressStateSchema } from "@appsec/contracts";
+import { type ChallengeManifest, type ProgressState, ProgressStateSchema } from "@appsec/contracts";
 
 import { getChallengePackagePath } from "../../infrastructure/repo/repoPaths";
 import { workspacePath } from "../../infrastructure/state/statePaths";
+import { loadInstallKey, newDiscoveryNonce } from "../../infrastructure/crypto/discovery";
+import { lockLayers, unlockEarnedLayers } from "../../infrastructure/crypto/operationLayers";
 import { copyDirRecursive } from "../../infrastructure/fileUtils/copyDir";
-import { getChallengeManifest } from "./catalogService";
+import { getChallengeManifest, loadCatalog } from "./catalogService";
 import { listAllProgress, upsertInto, withProgressLock, writeProgressRows } from "./progressService";
+
+export class ExpertLockedError extends Error {
+  constructor(readonly passed: number) {
+    super(`Expert challenges require three distinct advanced passes. Passed: ${passed}/3.`);
+  }
+}
+
+async function checkUnlock(stateDir: string, profileId: string, rows: ProgressState[]) {
+  const catalog = await loadCatalog(stateDir);
+  const advanced = new Set(catalog.challenges.filter(c => c.difficulty === "advanced").map(c => c.id));
+  const passed = new Set(rows.filter(row => row.profileId === profileId && advanced.has(row.challengeId)
+    && row.lastValidation?.finalDecision === "pass").map(row => row.challengeId));
+  if (passed.size < 3) throw new ExpertLockedError(passed.size);
+}
+
+export function newOperationProgress(operation: NonNullable<ChallengeManifest["operation"]>): NonNullable<ProgressState["operation"]> {
+  const scenario = Object.fromEntries(Object.entries(operation.randomize).map(([name, values]) => [name, values[randomInt(values.length)]]));
+  return { nonce: newDiscoveryNonce(), scenario, runs: {}, records: {} };
+}
 
 async function resolveStarter(params: { stateDir: string; profileId: string; challengeId: string }) {
   const manifest = await getChallengeManifest(params.stateDir, params.challengeId);
@@ -19,6 +41,17 @@ async function resolveStarter(params: { stateDir: string; profileId: string; cha
       challengeId: manifest.id,
     }),
   };
+}
+
+/**
+ * For an operation, a freshly copied workspace gets every later stage's layer encrypted, then
+ * the layers already earned by recorded stages (kept progress) are opened again.
+ */
+async function layerWorkspace(stateDir: string, manifest: ChallengeManifest, record: ProgressState, workspace: string) {
+  if (!manifest.operation || !record.operation) return;
+  const key = await loadInstallKey(stateDir);
+  await lockLayers(workspace, manifest.operation, record.operation, key);
+  await unlockEarnedLayers(workspace, manifest.operation, record.operation, key);
 }
 
 async function exists(target: string): Promise<boolean> {
@@ -61,7 +94,15 @@ export async function startChallenge(params: {
     const existing =
       rows.find((r) => r.profileId === params.profileId && r.challengeId === manifest.id) ?? null;
 
+    if (manifest.difficulty === "expert") await checkUnlock(params.stateDir, params.profileId, rows);
+    const operation = manifest.operation ? existing?.operation ?? newOperationProgress(manifest.operation) : undefined;
+
     if (existing && (await exists(resolvedWorkspacePath))) {
+      if ((manifest.hunt && !existing.huntNonce) || (operation && !existing.operation)) {
+        await writeProgressRows(params.stateDir, upsertInto(rows, {
+          ...existing, operation, huntNonce: manifest.hunt ? newDiscoveryNonce() : undefined, updatedAt: params.nowIso(),
+        }));
+      }
       return { workspacePath: resolvedWorkspacePath, created: false };
     }
 
@@ -71,6 +112,8 @@ export async function startChallenge(params: {
     const startedAt = params.nowIso();
     const record = ProgressStateSchema.parse({
       ...(existing ?? {}),
+      operation,
+      huntNonce: manifest.hunt ? existing?.huntNonce ?? newDiscoveryNonce() : undefined,
       profileId: params.profileId,
       challengeId: manifest.id,
       workspacePath: resolvedWorkspacePath,
@@ -80,6 +123,7 @@ export async function startChallenge(params: {
       updatedAt: startedAt,
     });
 
+    await layerWorkspace(params.stateDir, manifest, record, resolvedWorkspacePath);
     await writeProgressRows(params.stateDir, upsertInto(rows, record));
 
     return { workspacePath: resolvedWorkspacePath, created: true };
@@ -109,6 +153,7 @@ export async function resetChallengeWorkspace(params: {
     const existing =
       rows.find((r) => r.profileId === params.profileId && r.challengeId === manifest.id) ?? null;
 
+    if (!existing && manifest.difficulty === "expert") await checkUnlock(params.stateDir, params.profileId, rows);
     await fs.rm(resolvedWorkspacePath, { recursive: true, force: true }).catch(() => undefined);
     await fs.mkdir(resolvedWorkspacePath, { recursive: true });
     await copyDirRecursive({ src: starterDir, dst: resolvedWorkspacePath });
@@ -118,6 +163,8 @@ export async function resetChallengeWorkspace(params: {
 
     const record = ProgressStateSchema.parse({
       ...(kept ? existing : {}),
+      operation: manifest.operation ? (kept ? existing.operation : undefined) ?? newOperationProgress(manifest.operation) : undefined,
+      huntNonce: manifest.hunt ? (kept ? existing?.huntNonce : undefined) ?? newDiscoveryNonce() : undefined,
       profileId: params.profileId,
       challengeId: manifest.id,
       workspacePath: resolvedWorkspacePath,
@@ -127,6 +174,7 @@ export async function resetChallengeWorkspace(params: {
       updatedAt: now,
     });
 
+    await layerWorkspace(params.stateDir, manifest, record, resolvedWorkspacePath);
     await writeProgressRows(params.stateDir, upsertInto(rows, record));
 
     return { workspacePath: resolvedWorkspacePath };

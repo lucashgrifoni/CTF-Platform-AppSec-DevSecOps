@@ -1,0 +1,22 @@
+From 7c2d4e6f8091a2b3c4d5e6f708192a3b4c5d6e7f Mon Sep 17 00:00:00 2001
+From: Dev Two <dev.two@lab.example>
+Date: Wed, 15 Oct 2026 08:30:02 +0000
+Subject: [PATCH 2/3] Document local setup
+
+---
+ README.md | 4 ++++
+ 1 file changed, 4 insertions(+)
+ create mode 100644 README.md
+
+diff --git a/README.md b/README.md
+new file mode 100644
+index 0000000..4d5e6f7
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,4 @@
++# Checkout service
++
++Run `npm start`. Payments settings live in `config.cjs`.
++Ask the platform team for access to the payments sandbox.
+--
+2.47.0

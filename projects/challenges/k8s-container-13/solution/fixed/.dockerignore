@@ -1,0 +1,6 @@
+deploy.env
+*.env
+.env*
+*.pem
+.git
+node_modules

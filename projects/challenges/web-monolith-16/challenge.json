@@ -1,0 +1,24 @@
+{
+  "id": "web-monolith-16",
+  "format": "mission",
+  "projectId": "web-monolith-security",
+  "title": "XML import that resolves external entities (XXE)",
+  "category": "appsec",
+  "difficulty": "medium",
+  "severity": "high",
+  "status": "published",
+  "technicalTags": [
+    "appsec",
+    "secure-coding",
+    "web"
+  ],
+  "learningObjectives": [
+    "Explain how a document's own DTD can pull server files into parsed data or expand into huge values",
+    "Configure XML reading with DTDs and custom entities turned off while keeping standard escapes"
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "web-xml-no-dtd"
+  }
+}

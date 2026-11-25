@@ -4,6 +4,7 @@ import { LabTargetProjectIdSchema } from "./lab-target";
 import { PolicyPackIdSchema } from "./policy";
 import {
   ChallengeCategorySchema,
+  ChallengeFormatSchema,
   ChallengeStatusSchema,
   DifficultySchema,
   SeveritySchema,
@@ -20,6 +21,22 @@ export const ChallengeManifestSchema = z
     difficulty: DifficultySchema,
     severity: SeveritySchema,
     status: ChallengeStatusSchema.default("published"),
+    format: ChallengeFormatSchema.default("concept"),
+    operation: z.object({
+      stages: z.array(z.object({
+        id: z.string().regex(/^[a-zA-Z0-9_-]+$/).refine(id => !(id in Object.prototype)),
+        title: z.string().min(1),
+        checker: z.string().regex(/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*\.js$/),
+        /** Workspace files kept encrypted until the previous stage is solved (ignored for the first stage). */
+        layer: z.array(z.string().regex(/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]*[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*$/)
+          .refine(p => !p.split("/").includes("..") && !p.endsWith(".locked"), "Unsafe layer path")).max(20).optional(),
+      })).min(2).max(12).refine(stages => new Set(stages.map(s => s.id)).size === stages.length, "Duplicate stage id"),
+      randomize: z.record(z.array(z.string().min(1)).nonempty()),
+    }).optional(),
+    hunt: z.object({
+      harness: z.string().min(1),
+      referenceInput: z.string().min(1),
+    }).optional(),
     technicalTags: z.array(z.string().min(1).max(48)).default([]),
     learningObjectives: z.array(z.string().min(1).max(600)).default([]),
     validationType: ValidationTypeSchema.default("static_analysis"),
@@ -33,6 +50,12 @@ export const ChallengeManifestSchema = z
     policyPackIds: z.array(PolicyPackIdSchema).default([]).optional(),
   })
   .superRefine((v, ctx) => {
+    if ((v.format === "operation") !== Boolean(v.operation)) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Operation metadata requires operation format and vice versa", path: ["operation"] });
+    }
+    if (v.hunt && v.format !== "mission") {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Discovery requires a mission", path: ["hunt"] });
+    }
     if (v.technicalTags.length > 32) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,

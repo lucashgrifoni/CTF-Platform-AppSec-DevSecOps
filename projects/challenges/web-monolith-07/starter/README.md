@@ -1,13 +1,16 @@
-# SQL injection: parameterization and least privilege
+# Look up a directory member
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+The member directory card shows a person's ID and display name. `buildUserLookup(userId)` in `lookup.cjs` describes the query that the data layer runs: it returns `{ sql, params }`, and the data layer binds each entry of `params` to a `?` placeholder, in order.
 
-## Reference code (lab target)
+Today the requested ID ends up inside the SQL text, and the query asks for every column of the user record.
 
-- Related target project: `projects/lab-targets/sql-string-concat-lab-v1/` (read-only scenario; the main work remains in `starter/`).
+Change `buildUserLookup` so that:
 
-## Expected evidence
+- the SQL text is the same for every requested ID, whatever characters the ID contains;
+- the requested ID reaches the data layer exactly as it was received;
+- the query returns only what the card shows: `id` and `display_name`, in that order;
+- ordinary IDs, and IDs that contain an apostrophe, still find their member.
 
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- Hardening strategy with regression test.
+The lab never opens a database; it inspects the description your function returns.
+
+Validate your workspace with `ctf challenge validate web-monolith-07`.

@@ -1,19 +1,7 @@
-# Abuse case: coupon stacking
+# One promotion per quote
 
-Challenge focused on business rule abuse via undue coupon stacking.
+The classroom shop quotes prices in integer cents. Edit `pricing.cjs` so a quote can use at most one coupon. Keep the existing three promotion rates. A valid quote returns its final price in cents; round the discount down before subtracting it. A quote with no coupon returns the subtotal.
 
-## Reference code (lab target)
+Return null for an unknown coupon or any list with more than one entry, including repeats. Inputs are an array of string codes and a nonnegative integer subtotal up to one million cents. Keep the calculation local and side-effect free.
 
-- Related target project: `projects/lab-targets/coupon-stacking-lab-v1/` (read-only scenario; the main work remains in `starter/`).
-
-## Objective
-
-- Identify the discount rule bypass.
-- Define a coupon combination limit.
-- Apply defensive validation on the server.
-
-## Expected evidence
-
-- Abuse scenario (stacking) and impact on final price.
-- Explicit blocking/limit **business rule** (discount cap, exclusivity between coupons).
-- Regression test to prevent the bug from recurring.
+Validate your workspace with `ctf challenge validate business-logic-02`.
