@@ -38,7 +38,7 @@ A **lab-only**, **local-first** platform with a **mandatory CLI** and a **comple
 **Fixed** order implemented in `platform/validation-runtime/src/submissionValidation.ts` (fail-fast after the structural phase):
 
 1. **Structural** — `EvidenceBundle` + deterministic hash (`structuralValidateEvidenceBundle`).
-2. **Challenge-specific** — `validator/submissionValidator.js` from the package or generic checks (`runChallengeSpecificSubmissionValidation`).
+2. **Challenge-specific** — generic checks always decide; `validator/submissionValidator.js` from the package adds low-severity advice (`runChallengeSpecificSubmissionValidation`).
 3. **Policies** — executable JSON packs when `workspacePath` / `policyPackDir` exist (`runPolicyValidation`).
 4. **Executable tests (lab-only)** — `lab-tests/run.js` via `platform/lab-tests-runtime` (`runExecutableLabTests`), in an isolated child process by default.
 

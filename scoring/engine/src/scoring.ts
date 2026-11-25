@@ -1,5 +1,5 @@
 import type { ChallengeManifest, EvidenceBundle, ScoreResult, ValidationResult } from "@appsec/contracts";
-import { CONTRACT_SCHEMA_VERSION, isValidationSuccess, ScoreResultSchema } from "@appsec/contracts";
+import { CONTRACT_SCHEMA_VERSION, isAuthoredEvidenceField, isValidationSuccess, ScoreResultSchema } from "@appsec/contracts";
 
 const severityWeights: Record<ChallengeManifest["severity"], number> = {
   critical: 100,
@@ -26,16 +26,14 @@ function completenessFromEvidence(evidence?: EvidenceBundle): ScoreResult["compl
     };
   }
   return {
-    evidenceNarrative: evidence.evidence.trim().length > 0,
-    rootCause: evidence.rootCauseExplanation.trim().length > 0,
-    remediation: evidence.remediationProposal.trim().length > 0,
-    hardening: evidence.hardeningProposal.trim().length > 0,
+    // A field counts only when the participant wrote it: the template sentence from
+    // `ctf submission init` scored as complete evidence and was worth a bonus.
+    evidenceNarrative: isAuthoredEvidenceField("evidence", evidence.evidence),
+    rootCause: isAuthoredEvidenceField("rootCauseExplanation", evidence.rootCauseExplanation),
+    remediation: isAuthoredEvidenceField("remediationProposal", evidence.remediationProposal),
+    hardening: isAuthoredEvidenceField("hardeningProposal", evidence.hardeningProposal),
     attachmentsPresent: evidence.attachments.length > 0,
   };
-}
-
-function normalizeText(s: string): string {
-  return s.toLowerCase();
 }
 
 function qualityBonus(params: {
@@ -47,11 +45,6 @@ function qualityBonus(params: {
   if (!params.enabled) return null;
   if (params.points <= 0) return null;
   return { code: params.code, reason: params.reason, points: params.points };
-}
-
-function hasKeywords(text: string, keywords: string[]): boolean {
-  const t = normalizeText(text);
-  return keywords.every((k) => t.includes(k));
 }
 
 export function calculateScore(params: {
@@ -121,47 +114,6 @@ export function calculateScore(params: {
       explanation.push(`${b.code}: +${b.points} (${b.reason})`);
     }
 
-    // Quality bonus (heuristic, transparent): minimum keywords.
-    const evidenceText = evidence.evidence ?? "";
-    const rootCauseText = evidence.rootCauseExplanation ?? "";
-    const remediationText = evidence.remediationProposal ?? "";
-    const hardeningText = evidence.hardeningProposal ?? "";
-
-    const q1 = qualityBonus({
-      code: "bonus-root-cause-specificity",
-      reason: "Root cause mentions technical elements (e.g. baseDir + join/resolve + boundary)",
-      points: 6,
-      enabled: hasKeywords(rootCauseText, ["base"]) && (rootCauseText.toLowerCase().includes("join") || rootCauseText.toLowerCase().includes("resolve")),
-    });
-    if (q1) {
-      bonuses.push(q1);
-      explanation.push(`${q1.code}: +${q1.points} (${q1.reason})`);
-    }
-
-    const q2 = qualityBonus({
-      code: "bonus-remediation-quality",
-      reason: "Remediation proposes canonical validation + boundary (e.g. resolve + startsWith/prefix)",
-      points: 6,
-      enabled:
-        remediationText.toLowerCase().includes("resolve") &&
-        (remediationText.toLowerCase().includes("startswith") || remediationText.toLowerCase().includes("prefix") || remediationText.toLowerCase().includes("boundary")),
-    });
-    if (q2) {
-      bonuses.push(q2);
-      explanation.push(`${q2.code}: +${q2.points} (${q2.reason})`);
-    }
-
-    const q3 = qualityBonus({
-      code: "bonus-hardening-quality",
-      reason: "Hardening mentions tests/guardrails (e.g. regression test, policy, lint)",
-      points: 4,
-      enabled: hasKeywords(hardeningText, ["test"]) || hardeningText.toLowerCase().includes("policy") || hardeningText.toLowerCase().includes("guard"),
-    });
-    if (q3) {
-      bonuses.push(q3);
-      explanation.push(`${q3.code}: +${q3.points} (${q3.reason})`);
-    }
-
     // Transparent deductions for missing fields (when evidence was provided).
     const missing = [
       ["missing-evidence", completeness.evidenceNarrative],
@@ -171,15 +123,15 @@ export function calculateScore(params: {
     ] as const;
     for (const [code, present] of missing) {
       if (!present) {
-        deductions.push({ code, reason: "Required submission field is empty (educational)", points: -5 });
-        explanation.push(`${code}: -5 (empty field)`);
+        deductions.push({ code, reason: "Required submission field is empty or still the template (educational)", points: -5 });
+        explanation.push(`${code}: -5 (empty field or template text)`);
       }
     }
     if (!completeness.attachmentsPresent) {
       deductions.push({ code: "no-attachments", reason: "No attachments (optional) - small deduction to encourage evidence", points: -2 });
       explanation.push("no-attachments: -2 (no attachments)");
     }
-    if (!evidenceText || evidenceText.trim().length < 80) {
+    if (evidence.evidence.trim().length < 80) {
       deductions.push({ code: "evidence-too-short", reason: "Evidence too short", points: -3 });
       explanation.push("evidence-too-short: -3");
     }

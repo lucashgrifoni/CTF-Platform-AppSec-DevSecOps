@@ -4,7 +4,7 @@ function hasAny(text, words) {
 }
 function validateSubmission({ bundle }) {
   const findings = [];
-  const kws = ["review","depend","encies","policy","pack"];
+  const kws = ["dependency review", "dependencies", "policy pack"];
   if (!hasAny(bundle.evidence, kws)) {
     findings.push({
       code: "missing-evidence-topic",

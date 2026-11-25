@@ -52,7 +52,8 @@ describe("validation-runtime", () => {
 
     const reportVuln = await runChallengeValidator({ workspacePath, manifest, challengePackagePath });
     expect(isValidationSuccess(reportVuln)).toBe(false);
-    expect(reportVuln.challengeSpecific.findings.some((f) => f.code === "unsafe-path-join")).toBe(true);
+    // The lab test, not a text pattern, is what rejects the starter.
+    expect(reportVuln.executableTest.phaseStatus).toBe("failed");
 
     /**
      * This fixture used to carry diff-style "+" prefixes on every line ("\n+  const ..."),
@@ -86,6 +87,25 @@ describe("validation-runtime", () => {
     expect(reportFixed.finalDecision).toBe("pass");
     // The behavioural grader must have actually run and agreed, not been skipped.
     expect(reportFixed.executableTest.phaseStatus).toBe("passed");
+
+    // A correct fix that never calls startsWith must pass too: the static validator used to
+    // require `startsWith(`, the prefix comparison the sibling-directory case defeats.
+    const relativeFix = [
+      'const path = require("node:path");',
+      "function resolvePath(baseDir, userPath) {",
+      "  const resolved = path.resolve(baseDir, userPath);",
+      "  const route = path.relative(path.resolve(baseDir), resolved);",
+      '  if (route === ".." || route.split(path.sep)[0] === ".." || path.isAbsolute(route)) {',
+      '    throw new Error("Invalid path: outside of baseDir boundary");',
+      "  }",
+      "  return resolved;",
+      "}",
+      "module.exports = { resolvePath };",
+      "",
+    ].join("\n");
+    await fs.writeFile(path.join(workspacePath, "lib", "pathResolver.js"), relativeFix, "utf8");
+    const reportRelative = await runChallengeValidator({ workspacePath, manifest, challengePackagePath });
+    expect(reportRelative.finalDecision).toBe("pass");
   });
 
   /**

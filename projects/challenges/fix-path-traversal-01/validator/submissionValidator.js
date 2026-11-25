@@ -34,10 +34,10 @@ function validateSubmission({ bundle }) {
     });
   }
 
-  if (!hasAny(bundle.hardeningProposal, ["startsWith", "boundary", "prefix", "test", "regression"])) {
+  if (!hasAny(bundle.hardeningProposal, ["relative", "boundary", "sibling", "test", "regression"])) {
     findings.push({
       code: "hardening-missing-boundary",
-      message: "Hardening must mention a boundary check (e.g., prefix/startsWith) and/or anti-regression tests.",
+      message: "Hardening should mention a containment check (e.g., path.relative, sibling directories) and/or anti-regression tests.",
       severity: "low",
     });
   }

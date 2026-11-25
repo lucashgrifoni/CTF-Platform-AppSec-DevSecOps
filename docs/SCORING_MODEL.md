@@ -38,15 +38,12 @@ Formula:
 
 When an `EvidenceBundle` exists, scoring applies:
 
+- A narrative field (evidence/rootCause/remediation/hardening) counts as written only when it holds at least 80 characters of the participant's own text. The template sentence that `ctf submission init` writes does not count, on its own or with a few words added.
 - **Completeness bonuses**:
-  - +10 if evidence/rootCause/remediation/hardening are filled in
-  - +4 if there is partial evidence
-- **Heuristic bonuses (explainable)**:
-  - +6 root-cause specificity
-  - +6 remediation quality (resolve + boundary)
-  - +4 hardening quality (test/guardrails/policy)
+  - +10 if all four fields are written
+  - +4 if at least one is written
 - **Deductions**:
-  - -5 per empty field (evidence/rootCause/remediation/hardening)
+  - -5 per field that is empty or still the template (evidence/rootCause/remediation/hardening)
   - -2 with no attachments (optional, incentive)
   - -3 evidence too short
 

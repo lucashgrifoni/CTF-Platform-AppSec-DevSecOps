@@ -26,8 +26,10 @@ it("applies evidence adjustments only to the edit", () => {
     aggregateValidatorId: "check", ok: true, findings: [], executedAt: date }), huntCapturedAt: date };
   const evidence: EvidenceBundle = {
     contractVersion: 1, submissionId: "sub-demo", createdAt: date, participant: { profileId: "demo" },
-    challengeId: manifest.id, evidence: "Observed in the classroom fixture.", rootCauseExplanation: "Input check",
-    remediationProposal: "Check bounds", hardeningProposal: "Test edge cases",
+    challengeId: manifest.id, evidence: "Observed in the classroom fixture: the score accepted a value past the limit. ".repeat(2),
+    rootCauseExplanation: "The input check compared against the wrong bound, so an out-of-range value slipped through. ",
+    remediationProposal: "Check both bounds before accepting the score and reject anything outside the allowed range. ",
+    hardeningProposal: "Add tests for the edge values on both sides of each bound and keep them in the regression suite. ",
     validationResult: result, validationResultHash: "0".repeat(64), attachments: [], references: [],
   };
   const score = calculateScore({ manifest, result, evidence });

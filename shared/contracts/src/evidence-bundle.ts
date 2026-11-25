@@ -73,3 +73,27 @@ export function validateEvidenceBundle(input: unknown): EvidenceBundleParseResul
   if (r.success) return { success: true, data: r.data };
   return { success: false, error: r.error };
 }
+
+/** The four narrative fields a participant writes in an evidence bundle. */
+export type EvidenceNarrativeField = "evidence" | "rootCauseExplanation" | "remediationProposal" | "hardeningProposal";
+
+/** Placeholder sentences `ctf submission init` writes into a new bundle. */
+export const EVIDENCE_TEMPLATE_TEXT: Readonly<Record<EvidenceNarrativeField, string>> = {
+  evidence: "Describe the evidence (what you observed, where, how to reproduce).",
+  rootCauseExplanation: "Explain the root cause (the bug/decision that enabled the issue).",
+  remediationProposal: "Propose a remediation (concrete change in code/config) and why.",
+  hardeningProposal: "Propose additional defensive hardening (guardrails, validations, tests).",
+};
+
+/** Minimum length of a participant's own text for a narrative field to count as written. */
+export const EVIDENCE_FIELD_MIN_LENGTH = 80;
+
+/**
+ * Whether a narrative field holds the participant's own writing: at least
+ * `EVIDENCE_FIELD_MIN_LENGTH` characters once the template sentence is taken out.
+ * An untouched template fails, and so does the template with a few words appended.
+ */
+export function isAuthoredEvidenceField(field: EvidenceNarrativeField, text: string | undefined): boolean {
+  const own = String(text ?? "").split(EVIDENCE_TEMPLATE_TEXT[field]).join("").trim();
+  return own.length >= EVIDENCE_FIELD_MIN_LENGTH;
+}
