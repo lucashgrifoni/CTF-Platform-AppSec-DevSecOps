@@ -6,6 +6,30 @@ import { isValidationSuccess, type ChallengeManifest } from "@appsec/contracts";
 import { runChallengeValidator, runDiscoveryHarness, runStageChecker } from "@appsec/validation-runtime";
 import { runChallengeLabTests } from "@appsec/lab-tests-runtime";
 
+/**
+ * Copies a package tree onto a workspace, overwriting files that already exist.
+ *
+ * `fs.cpSync` is not used: on Linux with Node 22 its native implementation aborts the whole
+ * process when a directory in the source meets a file of the same name in the destination,
+ * instead of throwing. The gate deliberately feeds it that case (a reference overlay that
+ * cannot be applied), so the copy has to fail with an ordinary, catchable error.
+ */
+function copyTree(source: string, destination: string): void {
+  fs.mkdirSync(destination, { recursive: true });
+  for (const entry of fs.readdirSync(source, { withFileTypes: true })) {
+    const from = path.join(source, entry.name);
+    const to = path.join(destination, entry.name);
+    if (entry.isDirectory()) {
+      if (fs.statSync(to, { throwIfNoEntry: false })?.isFile()) {
+        throw new Error(`cannot copy directory ${entry.name} over an existing file`);
+      }
+      copyTree(from, to);
+    } else {
+      fs.copyFileSync(from, to);
+    }
+  }
+}
+
 // The runtime also returns a failing decision when the validator itself is broken.
 const runtimeErrors = new Set([
   "validator-path-traversal", "validator-load-failed", "validator-missing-entrypoint",
@@ -28,7 +52,7 @@ export async function checkMissionStarter(
 
   const workspacePath = fs.mkdtempSync(path.join(os.tmpdir(), "ctf-mission-"));
   try {
-    fs.cpSync(starter, workspacePath, { recursive: true });
+    copyTree(starter, workspacePath);
     const result = await runChallengeValidator({ manifest, challengePackagePath, workspacePath });
     if (isValidationSuccess(result)) {
       issues.push({
@@ -69,8 +93,8 @@ function checkDiscoveryReference(
   if (!fs.existsSync(fixed)) return;
   const overlay = fs.mkdtempSync(path.join(os.tmpdir(), "ctf-mission-discovery-"));
   try {
-    fs.cpSync(starter, overlay, { recursive: true });
-    fs.cpSync(fixed, overlay, { recursive: true });
+    copyTree(starter, overlay);
+    copyTree(fixed, overlay);
     const after = runDiscoveryHarness({ harnessPath, targetDir: overlay, input, token });
     if (!after.ok || after.output.includes(token)) {
       report("hunt-fix-still-reveals", `reference input ${after.ok ? "still reveals the token" : `fails to run (${after.reason})`} on the reference fix`);
@@ -162,8 +186,8 @@ function checkOperationChain(
   if (!fs.existsSync(fixed)) return;
   const overlay = fs.mkdtempSync(path.join(os.tmpdir(), "ctf-operation-fixed-"));
   try {
-    fs.cpSync(starter, overlay, { recursive: true });
-    fs.cpSync(fixed, overlay, { recursive: true });
+    copyTree(starter, overlay);
+    copyTree(fixed, overlay);
     for (const [index, stage] of operation.stages.entries()) {
       const result = run(overlay, index, previousOnStarter[index]);
       if (!result.ok || result.solved || result.output.includes(token)) {
@@ -186,12 +210,12 @@ async function checkOperationValidation(manifest: ChallengeManifest, challengePa
   const untouched = fs.mkdtempSync(path.join(os.tmpdir(), "ctf-operation-starter-"));
   const reference = fs.mkdtempSync(path.join(os.tmpdir(), "ctf-operation-reference-"));
   try {
-    fs.cpSync(starter, untouched, { recursive: true });
+    copyTree(starter, untouched);
     const before = await runChallengeValidator({ manifest, challengePackagePath, workspacePath: untouched });
     if (isValidationSuccess(before)) report("mission-passes-untouched", "validator passes the untouched starter");
     if (fs.existsSync(fixed)) {
-      fs.cpSync(starter, reference, { recursive: true });
-      fs.cpSync(fixed, reference, { recursive: true });
+      copyTree(starter, reference);
+      copyTree(fixed, reference);
       const after = await runChallengeValidator({ manifest, challengePackagePath, workspacePath: reference });
       if (!isValidationSuccess(after)) report("mission-solution-fails", `reference overlay returned ${after.finalDecision}`);
       const lab = await runChallengeLabTests({ manifest, challengePackagePath, workspacePath: reference });
@@ -254,10 +278,10 @@ export async function checkMissionPackage(manifest: ChallengeManifest, challenge
   const workspacePath = fs.mkdtempSync(path.join(os.tmpdir(), "ctf-mission-reference-"));
   const params = { manifest, challengePackagePath, workspacePath };
   try {
-    if (fs.existsSync(starter)) fs.cpSync(starter, workspacePath, { recursive: true });
+    if (fs.existsSync(starter)) copyTree(starter, workspacePath);
     if (hasFix) {
       try {
-        fs.cpSync(fixed, workspacePath, { recursive: true });
+        copyTree(fixed, workspacePath);
         const validation = await runChallengeValidator(params);
         if (!isValidationSuccess(validation)) {
           report("mission-solution-fails", `reference overlay returned ${validation.finalDecision}`);
