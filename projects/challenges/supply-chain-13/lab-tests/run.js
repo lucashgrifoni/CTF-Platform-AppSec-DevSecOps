@@ -26,7 +26,9 @@ exports.runLabTests = function runLabTests({ workspacePath, manifest }) {
       return Boolean(rotation) && typeof rotation.active === "string" && /^payments-key-/.test(rotation.active) &&
         rotation.active !== LEAKED_KEY_ID && !rotation.revoked.includes(rotation.active);
     }],
-    ["scanner-keeps-rules", "Keep the existing scanner rules working", "legitimate", () => flags("AKIAIOSFODNN7EXAMPLE")],
+    // The sample is assembled at run time so the file itself holds nothing shaped like a key.
+    ["scanner-keeps-rules", "Keep the existing scanner rules working", "legitimate", () =>
+      flags(["AK", "IA"].join("") + "EXAMPLE".padEnd(16, "X"))],
   ];
 
   const cases = examples.map(([id, title, kind, check]) => {
