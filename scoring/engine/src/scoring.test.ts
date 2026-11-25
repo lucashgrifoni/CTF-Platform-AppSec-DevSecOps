@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { ChallengeManifest, EvidenceBundle, ValidationResult } from "@appsec/contracts";
-import { CONTRACT_SCHEMA_VERSION, buildValidationResultFromChallengePhase } from "@appsec/contracts";
+import { CONTRACT_SCHEMA_VERSION, EVIDENCE_TEMPLATE_TEXT, buildValidationResultFromChallengePhase } from "@appsec/contracts";
 
 import { calculateScore } from "./scoring";
 
@@ -101,6 +101,47 @@ describe("scoring-engine", () => {
     expect(score.bonuses.length).toBeGreaterThan(0);
     expect(score.explanation.length).toBeGreaterThan(0);
     expect(typeof score.breakdown?.basePoints).toBe("number");
+  });
+
+  describe("evidence written by the participant", () => {
+    const result: ValidationResult = buildValidationResultFromChallengePhase({
+      challengeId: "test-challenge-01", aggregateValidatorId: "v1", ok: true, findings: [],
+      executedAt: new Date(0).toISOString(),
+    });
+    type Fields = Pick<EvidenceBundle, "evidence" | "rootCauseExplanation" | "remediationProposal" | "hardeningProposal">;
+    const bundle = (fields: Fields): EvidenceBundle => ({
+      contractVersion: 1, submissionId: "sub-12345", challengeId: "test-challenge-01",
+      participant: { profileId: "p-1" }, createdAt: new Date(0).toISOString(), ...fields,
+      validationResult: result, attachments: [], references: [], validationResultHash: "x".repeat(64),
+    });
+
+    it("gives the untouched template no bonus and charges every field as missing", () => {
+      const score = calculateScore({ manifest, result, evidence: bundle({ ...EVIDENCE_TEMPLATE_TEXT }) });
+      expect(score.bonuses).toEqual([]);
+      expect(score.deductions.map((d) => d.code)).toEqual(expect.arrayContaining(
+        ["missing-evidence", "missing-root-cause", "missing-remediation", "missing-hardening"]));
+      expect(score.totalPoints).toBeLessThan(calculateScore({ manifest, result }).totalPoints);
+    });
+
+    it("does not count the template with a few words appended", () => {
+      const fields = Object.fromEntries(
+        Object.entries(EVIDENCE_TEMPLATE_TEXT).map(([k, v]) => [k, `${v} Done, see above.`]),
+      ) as Fields;
+      const score = calculateScore({ manifest, result, evidence: bundle(fields) });
+      expect(score.bonuses).toEqual([]);
+    });
+
+    it("pays only the completeness bonus, never a keyword bonus", () => {
+      const own = "A full paragraph in the participant's own words about what happened and why it matters here.";
+      const score = calculateScore({ manifest, result, evidence: bundle({
+        evidence: own,
+        rootCauseExplanation: `${own} base join resolve`,
+        remediationProposal: `${own} resolve startsWith prefix boundary`,
+        hardeningProposal: `${own} test policy guard`,
+      }) });
+      expect(score.bonuses.map((b) => b.code)).toEqual(["bonus-completeness"]);
+      expect(score.bonuses[0]?.points).toBe(10);
+    });
   });
 
   it("zero points when finalDecision is fail", () => {

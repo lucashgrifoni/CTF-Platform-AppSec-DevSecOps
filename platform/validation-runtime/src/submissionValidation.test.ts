@@ -5,7 +5,7 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { CONTRACT_SCHEMA_VERSION, type ChallengeManifest, type ValidationResult } from "@appsec/contracts";
+import { CONTRACT_SCHEMA_VERSION, EVIDENCE_TEMPLATE_TEXT, type ChallengeManifest, type ValidationResult } from "@appsec/contracts";
 
 import { validateSubmissionAllLayers } from "./submissionValidation";
 
@@ -119,6 +119,49 @@ describe("submission validation (layered)", () => {
     });
     expect(out.structural.phaseStatus).toBe("passed");
     expect(out.challengeSpecific.validatorId).toContain("challenge-specific");
+  });
+
+  describe("package validator findings are advice", () => {
+    const written = {
+      evidence: "Reproduced the escape with ../ in userPath and saw the read land outside the base directory.",
+      rootCauseExplanation: "The resolver joined the user path to the base directory and never checked where it landed.",
+      remediationProposal: "Resolve the path and accept it only when its route from the base directory stays inside it.",
+      hardeningProposal: "Keep regression tests for .., absolute paths and a sibling directory that shares the base name.",
+    };
+    async function runWith(packageValidator: string, fields: typeof written) {
+      const manifest = manifestForFixture();
+      const pkg = await fs.mkdtemp(path.join(os.tmpdir(), "appsec-sub-advice-"));
+      await fs.mkdir(path.join(pkg, "validator"), { recursive: true });
+      await fs.writeFile(path.join(pkg, "validator", "submissionValidator.js"), packageValidator, "utf8");
+      const validationResult = minimalPassResult(manifest.id);
+      const out = await validateSubmissionAllLayers({
+        rawBundle: {
+          contractVersion: 1, submissionId: "sub-12345", challengeId: manifest.id,
+          participant: { profileId: "p-test" }, createdAt: new Date().toISOString(), ...fields,
+          validationResult, attachments: [], references: [], validationResultHash: hashJsonDeterministic(validationResult),
+        },
+        manifest,
+        challengePackagePath: pkg,
+      });
+      await fs.rm(pkg, { recursive: true, force: true }).catch(() => undefined);
+      return out;
+    }
+
+    it("passes written evidence even when the package's keyword check does not match", async () => {
+      const out = await runWith(
+        `module.exports.validateSubmission = () => ({ ok: false, findings: [{ code: "missing-keyword", message: "Mention X.", severity: "high" }] });`,
+        written,
+      );
+      expect(out.challengeSpecific.phaseStatus).toBe("passed");
+      expect(out.feedback).toContainEqual(expect.objectContaining({ code: "missing-keyword", severity: "low" }));
+    });
+
+    it("fails the untouched template even when the package's keyword check is satisfied", async () => {
+      const out = await runWith(`module.exports.validateSubmission = () => ({ ok: true, findings: [] });`, { ...EVIDENCE_TEMPLATE_TEXT });
+      expect(out.challengeSpecific.phaseStatus).toBe("failed");
+      expect(out.challengeSpecific.findings.map((f) => f.code)).toEqual(
+        ["evidence-too-short", "root-cause-too-short", "remediation-too-short", "hardening-too-short"]);
+    });
   });
 
   it("fails explicitly when submissionValidator returns invalid shape", async () => {

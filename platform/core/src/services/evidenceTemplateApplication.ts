@@ -1,4 +1,4 @@
-import { EvidenceBundleSchema, type EvidenceBundle, type ProgressState, type Profile } from "@appsec/contracts";
+import { EVIDENCE_TEMPLATE_TEXT, EvidenceBundleSchema, type EvidenceBundle, type ProgressState, type Profile } from "@appsec/contracts";
 
 import { hashJsonDeterministic } from "../infrastructure/crypto/hash";
 import { getStateDir } from "../infrastructure/state/statePaths";
@@ -48,10 +48,7 @@ export async function generateEvidenceBundleTemplate(params: {
       displayName: profile.displayName,
     },
     createdAt: createdAtIso,
-    evidence: "Describe the evidence (what you observed, where, how to reproduce).",
-    rootCauseExplanation: "Explain the root cause (the bug/decision that enabled the issue).",
-    remediationProposal: "Propose a remediation (concrete change in code/config) and why.",
-    hardeningProposal: "Propose additional defensive hardening (guardrails, validations, tests).",
+    ...EVIDENCE_TEMPLATE_TEXT,
     validationResult,
     attachments: [],
     references: [],

@@ -47,7 +47,7 @@ Module contract (CommonJS):
 
 - `validateSubmission({ bundle, manifest, workspacePath? }) -> { ok, findings, evidenceHints? }`
 
-Goal: **challenge-specific** checks against the contents of the evidence bundle (coverage, alignment, suitability, criteria).
+Goal: **challenge-specific** advice on the contents of the evidence bundle (coverage, alignment, suitability, criteria). Its findings are shown at low severity and do not fail the submission; the platform's generic checks decide it.
 
 ## Executable lab-only tests (optional): `lab-tests/run.js`
 

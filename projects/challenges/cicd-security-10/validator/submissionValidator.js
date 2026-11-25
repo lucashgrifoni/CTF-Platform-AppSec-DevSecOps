@@ -4,7 +4,7 @@ function hasAny(text, words) {
 }
 function validateSubmission({ bundle }) {
   const findings = [];
-  const kws = ["dast","ambiente","local","lab","only"];
+  const kws = ["dast", "environment", "local", "lab-only"];
   if (!hasAny(bundle.evidence, kws)) {
     findings.push({
       code: "missing-evidence-topic",

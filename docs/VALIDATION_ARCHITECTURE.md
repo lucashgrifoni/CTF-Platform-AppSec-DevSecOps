@@ -37,8 +37,8 @@ Implementation in `platform/validation-runtime/src/submissionValidation.ts`:
    - validates `EvidenceBundleSchema`
    - validates the deterministic `validationResultHash`
 2. **Challenge-specific**
-   - tries to load `validator/submissionValidator.js` from the challenge package
-   - if not present, applies generic checks (e.g., minimum content and consistency)
+   - always applies the generic checks: the bundle names the right challenge, the referenced validation is `pass`, and each narrative field has at least 80 characters of the participant's own text (the template sentence does not count). These decide the phase.
+   - then loads `validator/submissionValidator.js` from the challenge package, when present; its findings and hints come back as low-severity advice and never fail the phase. A validator that cannot run still fails it.
 3. **Policy**
    - runs a policy pack (JSON files) against the local workspace (when provided)
    - at the foundation level, includes the lab-only `max_file_bytes` rule
@@ -67,6 +67,8 @@ CommonJS export:
 Return:
 
 - `{ ok: boolean, findings: Array<{code,message,severity}>, evidenceHints?: string[] }`
+
+The result is advice: every finding and hint is shown to the participant at low severity, and the phase is decided by the generic checks.
 
 Rules:
 

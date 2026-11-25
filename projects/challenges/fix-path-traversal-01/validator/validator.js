@@ -23,35 +23,10 @@ function validate(workspacePath) {
     };
   }
 
-  const hasPathJoin = raw.includes("path.join(");
-  const hasPathResolve = raw.includes("path.resolve(");
-  const hasStartsWith = raw.includes("startsWith(") || raw.includes(".startsWith(");
+  // Whether the fix holds is decided by the lab tests, which try `..`, absolute paths and a
+  // sibling directory that shares the base name. Text checks for `startsWith(` and against
+  // `path.join(` rewarded the prefix comparison that the sibling case defeats.
   const mentionsBaseDir = raw.includes("baseDir");
-
-  // The defensive goal is to ensure boundary: resolve + prefix validation.
-  if (hasPathJoin) {
-    findings.push({
-      code: "unsafe-path-join",
-      message: "The implementation still contains `path.join(` without base directory boundary validation.",
-      severity: "high",
-    });
-  }
-
-  if (!hasPathResolve) {
-    findings.push({
-      code: "missing-path-resolve",
-      message: "Expected use of `path.resolve(` to obtain the canonical resolved path.",
-      severity: "medium",
-    });
-  }
-
-  if (!hasStartsWith) {
-    findings.push({
-      code: "missing-boundary-check",
-      message: "Expected a boundary check such as `startsWith(baseDir)` on the resolved path.",
-      severity: "medium",
-    });
-  }
 
   if (!mentionsBaseDir) {
     findings.push({
@@ -66,8 +41,8 @@ function validate(workspacePath) {
   return {
     ok,
     evidenceHints: [
-      "Remove unsafe `path.join(` and implement canonical resolution (path.resolve).",
-      "Include boundary validation of the resolved path against baseDir.",
+      "Check where the resolved path lands relative to baseDir, not how its text begins.",
+      "Two directories can share the start of their names and still be siblings.",
     ],
     findings,
   };

@@ -6,6 +6,7 @@ import {
   CONTRACT_SCHEMA_VERSION,
   EvidenceBundleSchema,
   emptySkippedPhase,
+  isAuthoredEvidenceField,
   PhaseValidationBlockSchema,
   type ChallengeManifest,
   type EvidenceBundle,
@@ -165,10 +166,6 @@ const SubmissionValidatorOutputSchema = z.object({
   evidenceHints: z.array(z.string()).optional(),
 });
 
-function coerceSeverity(value: unknown): ValidationFinding["severity"] {
-  return value === "low" || value === "medium" || value === "high" || value === "critical" ? value : "medium";
-}
-
 function genericChallengeSpecificChecks(ctx: SubmissionValidationContext): SubmissionPhaseResult {
   const executedAt = nowIso();
   const findings: ValidationFinding[] = [];
@@ -186,11 +183,12 @@ function genericChallengeSpecificChecks(ctx: SubmissionValidationContext): Submi
     );
   }
 
-  const minLen = (s: unknown) => (typeof s === "string" ? s.trim().length : 0);
-  if (minLen(ctx.bundle.evidence) < 80) findings.push(failFinding("evidence-too-short", "Evidence too short.", "medium"));
-  if (minLen(ctx.bundle.rootCauseExplanation) < 80) findings.push(failFinding("root-cause-too-short", "Root cause too short.", "medium"));
-  if (minLen(ctx.bundle.remediationProposal) < 80) findings.push(failFinding("remediation-too-short", "Remediation too short.", "medium"));
-  if (minLen(ctx.bundle.hardeningProposal) < 80) findings.push(failFinding("hardening-too-short", "Hardening too short.", "medium"));
+  // At least 80 characters of the participant's own text; the template sentence does not count.
+  const own = " (at least 80 characters of your own text; the template sentence does not count).";
+  if (!isAuthoredEvidenceField("evidence", ctx.bundle.evidence)) findings.push(failFinding("evidence-too-short", `Evidence too short${own}`, "medium"));
+  if (!isAuthoredEvidenceField("rootCauseExplanation", ctx.bundle.rootCauseExplanation)) findings.push(failFinding("root-cause-too-short", `Root cause too short${own}`, "medium"));
+  if (!isAuthoredEvidenceField("remediationProposal", ctx.bundle.remediationProposal)) findings.push(failFinding("remediation-too-short", `Remediation too short${own}`, "medium"));
+  if (!isAuthoredEvidenceField("hardeningProposal", ctx.bundle.hardeningProposal)) findings.push(failFinding("hardening-too-short", `Hardening too short${own}`, "medium"));
 
   const ok = findings.length === 0;
   return {
@@ -202,7 +200,15 @@ function genericChallengeSpecificChecks(ctx: SubmissionValidationContext): Submi
   };
 }
 
+/**
+ * The generic checks always decide this phase. A package's own `submissionValidator.js`
+ * used to replace them, and every package's validator was a keyword match (`hasAny`), so a
+ * bundle could pass with one listed word and no real text. Its findings are now advice:
+ * they come back as low-severity feedback and never fail the phase. A package validator
+ * that cannot run still fails the phase, because that is a defect in the package.
+ */
 export async function runChallengeSpecificSubmissionValidation(ctx: SubmissionValidationContext): Promise<SubmissionPhaseResult> {
+  const generic = genericChallengeSpecificChecks(ctx);
   const entry = path.join(ctx.challengePackagePath, "validator", "submissionValidator.js");
   let mod: ChallengeSubmissionValidatorModule | null = null;
   try {
@@ -213,10 +219,9 @@ export async function runChallengeSpecificSubmissionValidation(ctx: SubmissionVa
   }
 
   if (!mod?.validateSubmission) {
-    return genericChallengeSpecificChecks(ctx);
+    return generic;
   }
 
-  const executedAt = nowIso();
   let result: z.infer<typeof SubmissionValidatorOutputSchema>;
   try {
     result = SubmissionValidatorOutputSchema.parse(
@@ -228,6 +233,7 @@ export async function runChallengeSpecificSubmissionValidation(ctx: SubmissionVa
     );
   } catch (e: unknown) {
     const findings = [
+      ...generic.findings,
       failFinding(
         "challenge-specific-execution-failed",
         e instanceof Error ? e.message : "Failed to execute submission validator.",
@@ -236,31 +242,31 @@ export async function runChallengeSpecificSubmissionValidation(ctx: SubmissionVa
     ];
     return {
       phaseStatus: "failed",
-      validatorId: "challenge-specific:package",
+      validatorId: "challenge-specific:generic+package",
       findings,
-      executedAt,
+      executedAt: generic.executedAt,
       feedback: findingsToFeedback(findings, "challenge_specific"),
     };
   }
-  const findings: ValidationFinding[] = (result.findings ?? []).map((f) => ({
-    code: String(f.code ?? "challenge"),
-    message: String(f.message ?? "Finding"),
-    severity: coerceSeverity(f.severity),
-  }));
 
-  const hintFeedback: FeedbackItem[] = (result.evidenceHints ?? []).map((h, i) => ({
-    code: `hint-${i}`,
-    message: String(h),
-    severity: "low",
-    phase: "challenge_specific",
-  }));
-  const ok = Boolean(result.ok) && findings.length === 0;
+  const advice: FeedbackItem[] = [
+    ...(result.findings ?? []).map((f) => ({
+      code: String(f.code ?? "challenge"),
+      message: String(f.message ?? "Finding"),
+      severity: "low" as const,
+      phase: "challenge_specific" as const,
+    })),
+    ...(result.evidenceHints ?? []).map((h, i) => ({
+      code: `hint-${i}`,
+      message: String(h),
+      severity: "low" as const,
+      phase: "challenge_specific" as const,
+    })),
+  ];
   return {
-    phaseStatus: ok ? "passed" : "failed",
-    validatorId: "challenge-specific:package",
-    findings,
-    executedAt,
-    feedback: [...findingsToFeedback(findings, "challenge_specific"), ...hintFeedback],
+    ...generic,
+    validatorId: "challenge-specific:generic+package",
+    feedback: [...(generic.feedback ?? []), ...advice],
   };
 }
 

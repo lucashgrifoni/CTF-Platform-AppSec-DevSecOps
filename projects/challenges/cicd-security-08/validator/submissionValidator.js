@@ -4,7 +4,7 @@ function hasAny(text, words) {
 }
 function validateSubmission({ bundle }) {
   const findings = [];
-  const kws = ["oidc","tokens","short","duration"];
+  const kws = ["oidc", "short-lived", "token lifetime", "expir"];
   if (!hasAny(bundle.evidence, kws)) {
     findings.push({
       code: "missing-evidence-topic",
