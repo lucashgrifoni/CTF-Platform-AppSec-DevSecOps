@@ -32,6 +32,5 @@ The pipeline itself downloads the Chromium browser binary with `npm run test:e2e
 ## Pipeline flow
 
 - `quality`: installs root dependencies, validates the challenge catalog, runs quality checks, TypeScript, Vitest, Prettier, Playwright e2e, and informational `npm audit`.
-- `package`: installs and tests `gitpage/`, builds the GitHub Pages bundle with `npm run build:gh`, and publishes build/security artifacts.
 
-No service connection, deployment secret, or production environment is used by this pipeline. It is a CI and package-evidence gate only.
+No service connection, deployment secret, or production environment is used by this pipeline. It is a CI gate only.

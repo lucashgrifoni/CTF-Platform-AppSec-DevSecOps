@@ -28,11 +28,9 @@
 |---|---|---|
 | `GITLEAKS_LICENSE` | Optional | Only for organizations with a paid gitleaks-action license. Public repos and individual users do not need this. |
 
-### 2. Enable GitHub Pages (if `gitpage/` should publish)
+### 2. GitHub Pages: not used
 
-**Settings → Pages → Build and deployment → Source: "GitHub Actions"**
-
-The `deploy-github-pages.yml` workflow assumes this configuration. The first push to `main` triggers the deploy automatically.
+The project publishes no site. Leave GitHub Pages disabled.
 
 ### 3. Configure branch protection on `main`
 
@@ -48,7 +46,6 @@ Suggested rule for `main`:
   - [x] Require branches to be up to date before merging
   - Status checks (select after the first run of the workflows):
     - `GitHub CI/CD / Quality + Tests (ci:full)`
-    - `GitHub CI/CD / GitPage (test + build:gh)`
     - `Security CI/CD / Secrets History - Gitleaks`
     - `Security CI/CD / Workflow Lint - actionlint`
 - [x] **Require conversation resolution before merging**
@@ -85,7 +82,6 @@ The issue template is configured to deflect open-ended questions to Discussions,
 **Repository home → About (gear icon)**
 
 - **Description:** `Defensive, local-first educational platform for AppSec & DevSecOps practice — 120 challenges across 10 domains, lab-only.`
-- **Website:** GitHub Pages URL (after the first deploy)
 - **Topics:** `appsec`, `devsecops`, `ctf`, `security-training`, `owasp`, `sast`, `sca`, `secure-coding`, `lab-only`, `typescript`, `nodejs`, `education`
 - [x] Include in home page
 

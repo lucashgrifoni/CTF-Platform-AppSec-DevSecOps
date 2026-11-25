@@ -18,6 +18,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and versionin
 - **The CI workflows can pass again.** `ubuntu-latest` moved to Ubuntu 26.04, where Playwright cannot install Chromium, so `ci:full` stopped before running any test; all jobs now pin `ubuntu-24.04`. The gitpage scripts called `node node_modules/<pkg>/...` from `gitpage/`, but npm workspaces hoist most of its dependencies to the root `node_modules`, so `npm run test` failed in CI and locally; they now go through `gitpage/scripts/bin.mjs`, which finds the package wherever it was installed and still calls the entry file through Node.
 - **Security CI/CD keeps Gitleaks and actionlint only.** The repository ships deliberately vulnerable code in its challenge packages, and code scanning is not enabled on this private repository, so the SAST, SCA and IaC jobs (Semgrep, Snyk, CodeQL, Trivy, npm audit, Dependency Review) failed on every run without telling regressions apart. Dependency alerts stay with GitHub Dependabot.
 
+### Removed
+
+- **The `gitpage/` landing site is gone.** The project no longer publishes a GitHub Pages site. Removed with it: the `gitpage` workspace, the Deploy GitHub Pages workflow, the GitPage job in GitHub CI/CD, the `/gitpage` Dependabot entry, the `package` stage of the Azure pipeline, and the gitpage outputs of the design-system generator (`tokens.css` and the Tailwind scale). The localhost UI tokens are unchanged.
+
 ### Security
 
 - **Lab-tests now run isolated by default.** `runIsolated()` (child process, SIGKILL timeout, reduced environment, capped stdout) existed but no production caller ever requested it, so every challenge `lab-tests/run.js` — and the participant workspace code it `require()`s — executed inside the CLI or UI server process. The 30s `withTimeout()` wrapper is a `Promise.race` and cannot interrupt synchronous blocking code. `isolated` now defaults to `true`, with `isolated: false` kept as an explicit opt-out. Added `runner.isolation.test.ts` covering the properties in-process execution cannot provide.

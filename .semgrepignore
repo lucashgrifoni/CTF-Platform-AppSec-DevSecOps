@@ -6,7 +6,7 @@
 # real product defects — so we exclude them from the strict SAST gate.
 #
 # Real platform code (cli/, platform/, shared/, scoring/, ui/localhost-ui/,
-# scripts/, .github/, gitpage/, root configs) remains in scope and must pass.
+# scripts/, .github/, root configs) remains in scope and must pass.
 
 # CTF challenges (12 areas × 12 challenges = 120 starters with intentional flaws)
 projects/challenges/
@@ -25,8 +25,6 @@ node_modules/
 dist/
 build/
 coverage/
-gitpage/dist/
-gitpage/node_modules/
 .appsec-ctf/
 .ctf/
 state/

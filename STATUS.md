@@ -12,7 +12,6 @@
 
 - Node **≥ 22**, strict TypeScript, monorepo via npm workspaces (`shared/`, `platform/`, `scoring/`, `cli/`, `ui/`)
 - Express + Zod, Vitest, Playwright (E2E), Prettier
-- Additional frontend in `gitpage/` (Vite + React, Three.js)
 
 ## What is implemented and stable
 
@@ -27,7 +26,7 @@
 ## Quality & CI
 
 - **Gates:** `validate-catalog → quality:check → typecheck → vitest → format:check → playwright e2e` (`npm run ci:full`)
-- **Tests:** 104 root + 43 gitpage + 11 E2E Playwright. The root and E2E suites are hermetic: they pin `APPSEC_CTF_HOME` to a disposable directory instead of reading the developer's `~/.appsec-ctf`
+- **Tests:** 104 root + 11 E2E Playwright. The root and E2E suites are hermetic: they pin `APPSEC_CTF_HOME` to a disposable directory instead of reading the developer's `~/.appsec-ctf`
 - **Security in CI** ([`.github/workflows/security-ci-cd.yml`](./.github/workflows/security-ci-cd.yml)): Gitleaks over the git history and actionlint. Code and dependency scanners are not run in CI, because the challenge packages are deliberately vulnerable
 - **CTF-aware:** Gitleaks excludes by design `projects/challenges/**`, `projects/lab-targets/**`, `templates/**` (intentional fixtures)
 - Dependency alerts are tracked by GitHub Dependabot, not gated in CI

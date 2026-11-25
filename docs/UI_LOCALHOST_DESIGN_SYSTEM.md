@@ -3,7 +3,7 @@
 This document described a single-surface, light-only token set hand-authored in the `:root` block of
 `ui/localhost-ui/src/public/styles.css`, and explicitly did not cover `gitpage/`.
 
-**It has been replaced by [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md)**, which covers both surfaces from one
+**It has been replaced by [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md)**, which covers the localhost UI from one
 generated source of truth.
 
 What changed, and why the old page would now mislead you:
@@ -18,6 +18,5 @@ What changed, and why the old page would now mislead you:
 - **There are now two themes.** The old set was light-only.
 - **Colour is verified, not asserted.** 218 contrast pairs are computed in CI, plus a rendered-DOM
   audit in `e2e/design-system-a11y.spec.ts`.
-- **`gitpage` is in scope now.** It previously ran an unrelated navy/teal palette.
 
 The file is kept as a redirect because `docs/UI_GUIDE.md` and `CHANGELOG.md` reference it by name.
