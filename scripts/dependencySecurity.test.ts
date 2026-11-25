@@ -10,14 +10,14 @@ const proxyAddr = require("proxy-addr");
 const bodyParser = require("body-parser");
 
 describe("dependency security regressions", () => {
-  // On zod 3 the cap rejects an oversized array but still reports every bad item; stopping
-  // before item parsing needs zod 4 (SNYK-JS-ZOD-20510278), which is a separate upgrade.
-  it("caps EvidenceBundle attachments and references at 1000 items", () => {
+  // zod 4 checks the size before parsing items, so an oversized array costs one issue, not 1001.
+  it("bounds EvidenceBundle array errors before item parsing (SNYK-JS-ZOD-20510278)", () => {
     for (const schema of [EvidenceBundleSchema.shape.attachments, EvidenceBundleSchema.shape.references]) {
       const result = schema.safeParse(Array(1001).fill(null));
       expect(result.success).toBe(false);
       if (!result.success) {
-        expect(result.error.issues.some((issue) => issue.code === "too_big")).toBe(true);
+        expect(result.error.issues).toHaveLength(1);
+        expect(result.error.issues[0].code).toBe("too_big");
       }
     }
     expect(EvidenceBundleSchema.shape.attachments.parse([{ label: "Report", reference: "local evidence" }])).toHaveLength(1);

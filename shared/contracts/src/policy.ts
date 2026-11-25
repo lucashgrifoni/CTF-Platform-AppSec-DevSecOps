@@ -45,7 +45,7 @@ export type PolicyFinding = z.infer<typeof PolicyFindingSchema>;
 export const PolicyRunSummarySchema = z.object({
   policiesEvaluated: z.number().int().min(0),
   rulesEvaluated: z.number().int().min(0),
-  findingsBySeverity: z.record(PolicySeveritySchema, z.number().int().min(0)).default({}),
+  findingsBySeverity: z.partialRecord(PolicySeveritySchema, z.number().int().min(0)).default({}),
   findingsTotal: z.number().int().min(0),
 });
 

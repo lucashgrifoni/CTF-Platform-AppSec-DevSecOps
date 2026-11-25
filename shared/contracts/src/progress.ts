@@ -16,10 +16,10 @@ export const ProgressStateSchema = z.object({
   startedAt: z.string().min(1).optional(),
   operation: z.object({
     nonce: z.string().regex(/^[0-9a-f]{32}$/),
-    scenario: z.record(z.string()),
-    runs: z.record(z.number().int().nonnegative()),
-    records: z.record(z.object({
-      stamps: z.record(z.string()),
+    scenario: z.record(z.string(), z.string()),
+    runs: z.record(z.string(), z.number().int().nonnegative()),
+    records: z.record(z.string(), z.object({
+      stamps: z.record(z.string(), z.string()),
       solvedAt: z.string().datetime(),
       input: discoveryInput,
       receipt: z.string().regex(/^[0-9a-f]{32}$/),

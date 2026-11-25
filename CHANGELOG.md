@@ -34,6 +34,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and versionin
 
 ### Security
 
+- **zod 4.** All workspaces move from zod 3.25 to 4.6.7, which clears the last production advisory (`npm audit --omit=dev` reports none). Records keyed by an enum use `z.partialRecord`, records with one argument now name their string keys, and an oversized bundle array is rejected before its items are parsed.
 - **Dependencies of the localhost UI updated.** express 4.22.3 with body-parser 1.20.9, proxy-addr 2.0.8 and qs 6.16.2. Regression tests in `scripts/dependencySecurity.test.ts` reproduce the fixed behaviours (a mapped IPv6 prefix trusting any IPv4 address, an attacker-controlled `isBuffer`, a comma array limit that was not enforced) and fail on the previous versions. `npm audit --omit=dev` goes from 4 advisories to 1; the remaining one is zod, which needs the zod 4 upgrade.
 - **Evidence bundles cap `attachments` and `references` at 1000 items each.**
 - **End-to-end tests for untrusted error text.** The view error card and the submission banner must show HTML from the API as text.
