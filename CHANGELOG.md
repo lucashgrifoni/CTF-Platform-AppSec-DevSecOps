@@ -20,6 +20,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and versionin
 
 ### Changed
 
+- **Study material for the 11 official projects.** `HINTS.md`, `LEARNING_OBJECTIVES.md` and `REMEDIATION_CHECKLIST.md` held only "(scaffold)". Each project now has guiding questions and the command for the per-mission hints, the learning objectives of its missions and concept cards (built from their `challenge.json`), and a checklist of what a fix in that domain should leave in place.
+- **The SSRF lab target no longer makes a real request.** `egress-control-ssrf-mitigation-weak-lab-v1` called `fetch(url)`; it now answers from an in-memory network, so the weak code shows the metadata exposure without leaving the machine.
 - **The evidence template no longer scores.** The four placeholder sentences that `ctf submission init` writes counted as filled-in fields, so a solved mission submitted with the untouched template earned the completeness bonus (79 points on `fix-path-traversal-01`, against 70 with no bundle). A narrative field now counts only with at least 80 characters of the participant's own text, template sentence excluded; the template scores as four empty fields.
 - **No more keyword bonuses.** The root-cause, remediation and hardening bonuses (+6, +6, +4) matched path-traversal words (`base` + `join`, `resolve` + `startsWith`) on every challenge. They are gone; the completeness bonus remains.
 - **Generic submission checks always run.** A package's `submissionValidator.js` replaced them, and every one of them was a single-keyword match (132 of 138 packages). The generic checks now decide the challenge-specific phase, and the package's findings come back as low-severity advice.
@@ -27,6 +29,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and versionin
 
 ### Removed
 
+- **Empty project documents.** `ARCHITECTURE.md`, `FINDINGS_MATRIX.md`, `VALIDATION_NOTES.md` and `TAGS.md` in each official project held only "(scaffold)" (44 files). They are gone, and the catalog scaffold no longer creates them.
 - **The `gitpage/` landing site is gone.** The project no longer publishes a GitHub Pages site. Removed with it: the `gitpage` workspace, the Deploy GitHub Pages workflow, the GitPage job in GitHub CI/CD, the `/gitpage` Dependabot entry, the `package` stage of the Azure pipeline, and the gitpage outputs of the design-system generator (`tokens.css` and the Tailwind scale). The localhost UI tokens are unchanged.
 
 ### Security

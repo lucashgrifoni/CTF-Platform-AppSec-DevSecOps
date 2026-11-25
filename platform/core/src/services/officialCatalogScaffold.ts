@@ -92,16 +92,12 @@ async function ensureProjectDocs(project: MasterChallengeMatrix["projects"][numb
   const files: Array<{ name: string; contents: string }> = [
     { name: "README.md", contents: `# ${project.title}\n\n${project.description ?? ""}\n` },
     { name: "LEARNING_OBJECTIVES.md", contents: `# Learning objectives\n\n- (scaffold)\n` },
-    { name: "ARCHITECTURE.md", contents: `# Architecture\n\n- (scaffold)\n` },
     {
       name: "CHALLENGE_INDEX.md",
       contents: `# Challenge index\n\n${challengeIndexLines}\n`,
     },
     { name: "HINTS.md", contents: `# Hints\n\n- (scaffold)\n` },
     { name: "REMEDIATION_CHECKLIST.md", contents: `# Remediation checklist\n\n- (scaffold)\n` },
-    { name: "VALIDATION_NOTES.md", contents: `# Validation notes\n\n- (scaffold)\n` },
-    { name: "FINDINGS_MATRIX.md", contents: `# Findings matrix\n\n- (scaffold)\n` },
-    { name: "TAGS.md", contents: `# Tags\n\n- (scaffold)\n` },
     { name: "project.json", contents: `${JSON.stringify(project, null, 2)}\n` },
   ];
 

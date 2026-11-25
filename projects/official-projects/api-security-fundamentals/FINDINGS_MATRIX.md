@@ -1,3 +1,0 @@
-# Findings matrix
-
-- (scaffold)
