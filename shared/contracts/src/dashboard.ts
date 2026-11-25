@@ -21,8 +21,8 @@ export const DashboardAggregateSchema = z.object({
   generatedAt: z.string().min(1),
   overall: OverallCountsSchema.optional(),
   byProject: z.record(ProjectIdSchema, ProgressCountsSchema).default({}),
-  bySeverity: z.record(SeveritySchema, ProgressCountsSchema).default({}),
-  byDifficulty: z.record(DifficultySchema, ProgressCountsSchema).default({}),
+  bySeverity: z.partialRecord(SeveritySchema, ProgressCountsSchema).default({}),
+  byDifficulty: z.partialRecord(DifficultySchema, ProgressCountsSchema).default({}),
   byTechnicalTag: z.record(z.string().min(1).max(48), ProgressCountsSchema).default({}),
   validationSuccessRate: z.number().min(0).max(1),
   accumulatedScore: z.number().min(0),
@@ -46,8 +46,8 @@ export const DashboardCohortViewSchema = z.object({
   cohortSize: z.number().int().min(0),
   participants: z.array(DashboardCohortParticipantSummarySchema).default([]),
   byProject: z.record(ProjectIdSchema, ProgressCountsSchema).default({}),
-  bySeverity: z.record(SeveritySchema, ProgressCountsSchema).default({}),
-  byDifficulty: z.record(DifficultySchema, ProgressCountsSchema).default({}),
+  bySeverity: z.partialRecord(SeveritySchema, ProgressCountsSchema).default({}),
+  byDifficulty: z.partialRecord(DifficultySchema, ProgressCountsSchema).default({}),
   byTechnicalTag: z.record(z.string().min(1).max(48), ProgressCountsSchema).default({}),
 });
 

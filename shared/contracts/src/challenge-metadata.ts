@@ -31,7 +31,7 @@ export const ChallengeManifestSchema = z
         layer: z.array(z.string().regex(/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]*[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*$/)
           .refine(p => !p.split("/").includes("..") && !p.endsWith(".locked"), "Unsafe layer path")).max(20).optional(),
       })).min(2).max(12).refine(stages => new Set(stages.map(s => s.id)).size === stages.length, "Duplicate stage id"),
-      randomize: z.record(z.array(z.string().min(1)).nonempty()),
+      randomize: z.record(z.string(), z.array(z.string().min(1)).nonempty()),
     }).optional(),
     hunt: z.object({
       harness: z.string().min(1),
