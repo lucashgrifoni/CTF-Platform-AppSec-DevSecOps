@@ -44,7 +44,7 @@ the exit code.
 | Command                           | Description                                                              |
 | --------------------------------- | ------------------------------------------------------------------------ |
 | `bootstrap`                       | Creates/updates local state and master matrix cache.                     |
-| `doctor`                          | Health check (Node 22+, folders, matrix integrity, cache vs repo, state files parse). |
+| `doctor`                          | Health check (Node 22.12+, folders, matrix integrity, cache vs repo, state files parse). |
 | `health-check` / `health`         | Alias for `doctor`.                                                      |
 | `matrix validate [--file <path>]` | Deterministic validation of the matrix file (Zod + invariants).          |
 

@@ -33,7 +33,7 @@ Checklist to verify before each release (tag + GitHub Release).
 - [ ] No `.cursor`, `.env`, log, or local artifact files committed
 - [ ] Critical vulnerable dependencies resolved (check `npm audit` at the root)
 - [ ] Correct CI/CD workflows (github-ci-cd, security-ci-cd)
-- [ ] Consistent Node contract: `engines.node >= 22` in root `package.json`,
+- [ ] Consistent Node contract: `engines.node >= 22.12` in root `package.json`,
       README badge, `NODE_VERSION: "22"` in workflows, and `doctor` with minimum 22
 
 ## Git

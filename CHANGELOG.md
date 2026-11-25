@@ -20,6 +20,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and versionin
 
 ### Changed
 
+- **Node 22.12 or newer is now required.** The CLI moves to commander 15, which is ESM-only and is loaded through `require(esm)`, available from Node 22.12. `engines.node`, `ctf doctor` and the guides state the new floor.
 - **Study material for the 11 official projects.** `HINTS.md`, `LEARNING_OBJECTIVES.md` and `REMEDIATION_CHECKLIST.md` held only "(scaffold)". Each project now has guiding questions and the command for the per-mission hints, the learning objectives of its missions and concept cards (built from their `challenge.json`), and a checklist of what a fix in that domain should leave in place.
 - **The SSRF lab target no longer makes a real request.** `egress-control-ssrf-mitigation-weak-lab-v1` called `fetch(url)`; it now answers from an in-memory network, so the weak code shows the metadata exposure without leaving the machine.
 - **The evidence template no longer scores.** The four placeholder sentences that `ctf submission init` writes counted as filled-in fields, so a solved mission submitted with the untouched template earned the completeness bonus (79 points on `fix-path-traversal-01`, against 70 with no bundle). A narrative field now counts only with at least 80 characters of the participant's own text, template sentence excluded; the template scores as four empty fields.

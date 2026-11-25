@@ -108,6 +108,6 @@ Open `http://127.0.0.1:3000`.
 
 ## Cross-platform notes
 
-- Works on Linux/macOS/Windows with Node 22+ (`package.json` `engines`; `ctf doctor` enforces the same floor).
+- Works on Linux/macOS/Windows with Node 22.12+ (`package.json` `engines`; `ctf doctor` enforces the same floor).
 - Paths with spaces are supported because the UI uses Node/Express APIs and not shell commands for domain logic.
 - When local paths are needed (e.g., bundle validation), use absolute paths to reduce ambiguity between shells.

@@ -4,7 +4,7 @@ Goal: get your first score in under 10 minutes, without depending on external se
 
 ## Prerequisites
 
-- Node.js **22+**
+- Node.js **22.12+**
 - Git
 
 ## Step 1 — Install

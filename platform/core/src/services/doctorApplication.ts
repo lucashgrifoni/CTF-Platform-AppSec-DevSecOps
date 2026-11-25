@@ -22,8 +22,10 @@ export async function runLabDoctor(): Promise<{ checks: DoctorCheck[]; allOk: bo
   const checks: DoctorCheck[] = [];
   const push = (id: string, ok: boolean, detail: string) => checks.push({ id, ok, detail });
 
-  const nodeMajor = Number(process.versions.node.split(".")[0]);
-  push("node-version", nodeMajor >= 22, `Node ${process.versions.node} (minimum 22)`);
+  // commander 15 is ESM-only and the CLI loads it through require(esm), available from 22.12.
+  const [nodeMajor, nodeMinor] = process.versions.node.split(".").map(Number);
+  const nodeOk = nodeMajor > 22 || (nodeMajor === 22 && nodeMinor >= 12);
+  push("node-version", nodeOk, `Node ${process.versions.node} (minimum 22.12)`);
 
   const stateDir = getStateDir();
   try {
