@@ -43,7 +43,8 @@ env:
 jobs:
   quality-and-tests:
     name: Quality + Tests (ci:full)
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04, where Playwright cannot install Chromium.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
       contents: read
@@ -89,7 +90,7 @@ jobs:
 
   gitpage:
     name: GitPage (test + build:gh)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
       contents: read

@@ -24,9 +24,9 @@ Include:
 
 ## Dependencies and alerts (Dependabot / npm audit)
 
-The repository may show **alerts** on GitHub (**Dependabot**) or via `npm audit`. **Do not** assume "zero vulnerabilities" just because the product is lab-only. The evaluation and remediation policy is documented in [**docs/RELEASE_VERSIONING.md**](docs/RELEASE_VERSIONING.md) (section *Active gates and policies*) and is enforced by the [`.github/workflows/security-ci-cd.yml`](.github/workflows/security-ci-cd.yml) workflow (SAST + SCA + secrets + IaC + `npm audit` as a gate).
+The repository may show **alerts** on GitHub (**Dependabot**) or via `npm audit`. **Do not** assume "zero vulnerabilities" just because the product is lab-only. The evaluation and remediation policy is documented in [**docs/RELEASE_VERSIONING.md**](docs/RELEASE_VERSIONING.md) (section *Active gates and policies*) Dependency alerts are tracked by GitHub Dependabot. The [`.github/workflows/security-ci-cd.yml`](.github/workflows/security-ci-cd.yml) workflow checks the git history for real secrets (Gitleaks) and lints the workflows (actionlint).
 
-> **Note — CTF intentional fixtures.** The scanners (Semgrep, CodeQL, Trivy, Snyk, Gitleaks) exclude by design the paths `projects/challenges/**`, `projects/lab-targets/**`, `templates/**`, and `docs/05-challenges/**`, which contain **intentional** vulnerabilities for didactic purposes (see [`.semgrepignore`](.semgrepignore), [`.github/codeql/config.yml`](.github/codeql/config.yml), [`.gitleaks.toml`](.gitleaks.toml), [`.snyk`](.snyk)). The actual platform code (`cli/`, `platform/`, `shared/`, `scoring/`, `ui/localhost-ui/`, `scripts/`, `.github/`, `gitpage/`, root configs) **remains** under strict analysis.
+> **Note — CTF intentional fixtures.** Code and dependency scanners (SAST, SCA, IaC) are not run in CI, because this repository ships deliberately vulnerable code and their findings are mostly by design (maintainer decision, 2026-11-25). Gitleaks excludes by design the paths `projects/challenges/**`, `projects/lab-targets/**`, `templates/**`, and `docs/05-challenges/**`, which contain **intentional** vulnerabilities for didactic purposes (see [`.gitleaks.toml`](.gitleaks.toml)); everywhere else, a real secret fails the workflow.
 
 ## Relationship with [docs/SECURITY_GUARDRAILS.md](docs/SECURITY_GUARDRAILS.md)
 

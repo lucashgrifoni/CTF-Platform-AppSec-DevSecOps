@@ -12,7 +12,6 @@
 - [x] `CHANGELOG.md` contains `## [3.1.0]` entry
 - [x] Local gates passing: `typecheck`, `test` (97 tests), `format:check`, `validate-catalog`, `quality:check`
 - [x] Workflows hardened with `step-security/harden-runner`, `persist-credentials: false`, minimum permissions per job
-- [x] Snyk jobs cleanly skip when `SNYK_TOKEN` is not configured
 - [x] `.github/dependabot.yml`, `CODEOWNERS`, `PULL_REQUEST_TEMPLATE.md`, `ISSUE_TEMPLATE/` present
 - [x] `.gitignore` excludes `/melhorias/` and tooling artifacts (`.cursor`, `.claude`, `.scannerwork`, `.vscode`)
 - [x] README contains badges for CI, Security, License, Node, TypeScript, Challenges, Lab-only
@@ -27,7 +26,6 @@
 
 | Secret | Required? | Purpose |
 |---|---|---|
-| `SNYK_TOKEN` | Optional | Enables the SAST Snyk Code and SCA Snyk Open Source jobs. Without this secret the jobs skip. Obtain at https://snyk.io (the free plan covers OSS). |
 | `GITLEAKS_LICENSE` | Optional | Only for organizations with a paid gitleaks-action license. Public repos and individual users do not need this. |
 
 ### 2. Enable GitHub Pages (if `gitpage/` should publish)
@@ -49,15 +47,8 @@ Suggested rule for `main`:
 - [x] **Require status checks to pass before merging**
   - [x] Require branches to be up to date before merging
   - Status checks (select after the first run of the workflows):
-    - `GitHub CI/CD / Lint`
-    - `GitHub CI/CD / Test`
-    - `GitHub CI/CD / Build`
-    - `Security CI/CD / SAST - Semgrep`
-    - `Security CI/CD / SAST - CodeQL (javascript-typescript)`
-    - `Security CI/CD / SAST - CodeQL (python)`
-    - `Security CI/CD / SCA - Trivy`
-    - `Security CI/CD / IaC and Pipeline - Trivy`
-    - `Security CI/CD / Secrets - Trivy`
+    - `GitHub CI/CD / Quality + Tests (ci:full)`
+    - `GitHub CI/CD / GitPage (test + build:gh)`
     - `Security CI/CD / Secrets History - Gitleaks`
     - `Security CI/CD / Workflow Lint - actionlint`
 - [x] **Require conversation resolution before merging**
@@ -73,7 +64,7 @@ Suggested rule for `main`:
 - [x] **Dependabot alerts:** Enable
 - [x] **Dependabot security updates:** Enable
 - [x] **Dependabot version updates:** already configured via `.github/dependabot.yml`
-- [x] **Code scanning (CodeQL):** Configure → Advanced (already covered by the `security-ci-cd.yml` workflow)
+- [ ] **Code scanning (CodeQL):** not used; the repository ships deliberately vulnerable code (maintainer decision, 2026-11-25)
 - [x] **Secret scanning:** Enable (free on public repos)
 - [x] **Push protection:** Enable (blocks pushes of known secrets)
 

@@ -28,9 +28,9 @@
 
 - **Gates:** `validate-catalog → quality:check → typecheck → vitest → format:check → playwright e2e` (`npm run ci:full`)
 - **Tests:** 104 root + 43 gitpage + 11 E2E Playwright. The root and E2E suites are hermetic: they pin `APPSEC_CTF_HOME` to a disposable directory instead of reading the developer's `~/.appsec-ctf`
-- **Security in CI** ([`.github/workflows/security-ci-cd.yml`](./.github/workflows/security-ci-cd.yml)): Semgrep, Snyk Code, CodeQL, Snyk Open Source, Trivy (vuln/misconfig/secret), Gitleaks, Dependency Review, actionlint, `npm audit --audit-level=low`
-- **CTF-aware:** scanners exclude by design `projects/challenges/**`, `projects/lab-targets/**`, `templates/**` (intentional vulnerabilities). Real platform code remains under strict analysis
-- `npm audit --audit-level=low` at **0 vulnerabilities** in both root and `gitpage/`
+- **Security in CI** ([`.github/workflows/security-ci-cd.yml`](./.github/workflows/security-ci-cd.yml)): Gitleaks over the git history and actionlint. Code and dependency scanners are not run in CI, because the challenge packages are deliberately vulnerable
+- **CTF-aware:** Gitleaks excludes by design `projects/challenges/**`, `projects/lab-targets/**`, `templates/**` (intentional fixtures)
+- Dependency alerts are tracked by GitHub Dependabot, not gated in CI
 
 ## Recent work (summary)
 

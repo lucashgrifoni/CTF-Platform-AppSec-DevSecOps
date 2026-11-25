@@ -4,12 +4,12 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node node_modules/vite/bin/vite.js",
-    "build": "node node_modules/typescript/bin/tsc -b && node node_modules/vite/bin/vite.js build",
-    "preview": "node node_modules/vite/bin/vite.js preview",
-    "build:gh": "node node_modules/typescript/bin/tsc -b && node node_modules/vite/bin/vite.js build --base /CTF-Platform-AppSec-DevSecOps/",
-    "test": "node node_modules/vitest/vitest.mjs run",
-    "test:watch": "node node_modules/vitest/vitest.mjs"
+    "dev": "node scripts/bin.mjs vite",
+    "build": "node scripts/bin.mjs typescript tsc -- -b && node scripts/bin.mjs vite -- build",
+    "preview": "node scripts/bin.mjs vite -- preview",
+    "build:gh": "node scripts/bin.mjs typescript tsc -- -b && node scripts/bin.mjs vite -- build --base /CTF-Platform-AppSec-DevSecOps/",
+    "test": "node scripts/bin.mjs vitest -- run",
+    "test:watch": "node scripts/bin.mjs vitest"
   },
   "dependencies": {
     "@react-three/drei": "^9.117.3",

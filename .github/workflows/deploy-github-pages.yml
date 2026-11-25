@@ -37,7 +37,7 @@ env:
 jobs:
   build:
     name: Build GitHub Pages artifact
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
       contents: read
@@ -77,7 +77,7 @@ jobs:
 
   deploy:
     name: Deploy artifact
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build
     timeout-minutes: 15
     permissions:
