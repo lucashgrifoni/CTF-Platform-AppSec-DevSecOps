@@ -30,6 +30,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and versionin
 
 ### Removed
 
+- **Azure DevOps pipeline.** The project no longer uses Azure DevOps; the repository and CI live on GitHub. `pipelines/` (the Azure pipeline definition and its README) is gone, along with its links in the README and the architecture guide.
 - **Empty project documents.** `ARCHITECTURE.md`, `FINDINGS_MATRIX.md`, `VALIDATION_NOTES.md` and `TAGS.md` in each official project held only "(scaffold)" (44 files). They are gone, and the catalog scaffold no longer creates them.
 - **The `gitpage/` landing site is gone.** The project no longer publishes a GitHub Pages site. Removed with it: the `gitpage` workspace, the Deploy GitHub Pages workflow, the GitPage job in GitHub CI/CD, the `/gitpage` Dependabot entry, the `package` stage of the Azure pipeline, and the gitpage outputs of the design-system generator (`tokens.css` and the Tailwind scale). The localhost UI tokens are unchanged.
 

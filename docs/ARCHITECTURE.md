@@ -19,7 +19,6 @@ A **lab-only**, **local-first** platform with a **mandatory CLI** and a **comple
 | `ui/` | HTTP server on **127.0.0.1** + assets. |
 | `scripts/` | Local tooling (e.g. `validate-catalog.ts`, `quality-check.ts`, `challengePackageDirs.ts`). |
 | `e2e/` | Playwright specs and the global setup that seeds a disposable state directory. |
-| `pipelines/` | Azure DevOps pipeline definitions. |
 | `local-data/` | Documentation for optional state in the repo; default participant state lives **outside** git. |
 
 ## Clean Architecture (layers)
