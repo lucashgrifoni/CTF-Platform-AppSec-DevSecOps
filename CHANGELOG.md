@@ -34,6 +34,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and versionin
 
 ### Security
 
+- **Dependencies of the localhost UI updated.** express 4.22.3 with body-parser 1.20.9, proxy-addr 2.0.8 and qs 6.16.2. Regression tests in `scripts/dependencySecurity.test.ts` reproduce the fixed behaviours (a mapped IPv6 prefix trusting any IPv4 address, an attacker-controlled `isBuffer`, a comma array limit that was not enforced) and fail on the previous versions. `npm audit --omit=dev` goes from 4 advisories to 1; the remaining one is zod, which needs the zod 4 upgrade.
+- **Evidence bundles cap `attachments` and `references` at 1000 items each.**
+- **End-to-end tests for untrusted error text.** The view error card and the submission banner must show HTML from the API as text.
 - **Lab-tests now run isolated by default.** `runIsolated()` (child process, SIGKILL timeout, reduced environment, capped stdout) existed but no production caller ever requested it, so every challenge `lab-tests/run.js` — and the participant workspace code it `require()`s — executed inside the CLI or UI server process. The 30s `withTimeout()` wrapper is a `Promise.race` and cannot interrupt synchronous blocking code. `isolated` now defaults to `true`, with `isolated: false` kept as an explicit opt-out. Added `runner.isolation.test.ts` covering the properties in-process execution cannot provide.
 - **`npm audit` clean again in root and `gitpage/`.** Cleared 7 root advisories (1 critical, 2 high, 3 moderate, 1 low) and 5 in `gitpage/` (1 critical, 2 high, 2 low), which were failing the `npm audit --audit-level=low` gate in `security-ci-cd.yml`. Patch/minor bumps plus an `esbuild ^0.28.1` override for GHSA-g7r4-m6w7-qqqr (advisory covers `esbuild serve`, which this project never runs).
 
