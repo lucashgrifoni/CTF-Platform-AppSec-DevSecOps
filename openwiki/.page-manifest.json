@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/local-state-and-ui.md": {
+      "pageVersion": "sha256:5937575c9f84897616fb3c01ece03f32d25c13926b115f80b0a2fad583264182",
+      "completedBy": "codex",
+      "completedRunId": "c1177b3a-5ef9-4290-8def-174c8a8fe68a",
+      "gitHead": "67403fb79e45a8880856e083c4ea4a6d99725fb5",
+      "sourceFingerprint": "sha256:9944b3d4ee5c919bdd42b5e9e2181b4944cd13a8f3fafe2df6b66b18e920e232"
+    },
+    "/openwiki/concepts/validation-and-scoring.md": {
+      "pageVersion": "sha256:f3df25fc25affb06646a620b13ca2d8429c33b1ea41be74b8f9a8948dc89e589",
+      "completedBy": "codex",
+      "completedRunId": "c1177b3a-5ef9-4290-8def-174c8a8fe68a",
+      "gitHead": "67403fb79e45a8880856e083c4ea4a6d99725fb5",
+      "sourceFingerprint": "sha256:9944b3d4ee5c919bdd42b5e9e2181b4944cd13a8f3fafe2df6b66b18e920e232"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:cd55717395c30f7754eaa810da672b47f0fb101bf1091a7550ec20adfb8d1f6e",
+      "completedBy": "codex",
+      "completedRunId": "c1177b3a-5ef9-4290-8def-174c8a8fe68a",
+      "gitHead": "67403fb79e45a8880856e083c4ea4a6d99725fb5",
+      "sourceFingerprint": "sha256:9944b3d4ee5c919bdd42b5e9e2181b4944cd13a8f3fafe2df6b66b18e920e232"
+    },
+    "/openwiki/testing/ci-and-dependencies.md": {
+      "pageVersion": "sha256:592d272dc01d7b33775684a1eb66e5ff16f0867433fcc12f61c877b729177ae5",
+      "completedBy": "codex",
+      "completedRunId": "c1177b3a-5ef9-4290-8def-174c8a8fe68a",
+      "gitHead": "67403fb79e45a8880856e083c4ea4a6d99725fb5",
+      "sourceFingerprint": "sha256:9944b3d4ee5c919bdd42b5e9e2181b4944cd13a8f3fafe2df6b66b18e920e232"
+    }
+  }
+}

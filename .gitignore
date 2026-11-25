@@ -88,3 +88,8 @@ docs/GITHUB_RELEASE*TEMPLATE*.md
 # local run artifacts and one was committed by accident during a validation campaign.
 /bundle.json
 /*.bundle.json
+
+# Local OpenWiki integration and generated scheduling scaffold
+/.agents/skills/openwiki/
+/.codex/
+/.github/workflows/openwiki-update.yml

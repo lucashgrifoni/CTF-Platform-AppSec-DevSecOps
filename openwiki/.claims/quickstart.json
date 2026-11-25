@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:cd55717395c30f7754eaa810da672b47f0fb101bf1091a7550ec20adfb8d1f6e",
+  "claims": [
+    {
+      "id": "claim_3c491ed2a26144c3bb975649061d4e53",
+      "statement": "The root package declares Node 22 or newer, exposes ctf and ui scripts, and lists workspaces for shared, platform, scoring, CLI and UI packages.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:b62222a88957fe23d6e1037b1c9b55b0f28a7e77a010679130913be2e9b26af2"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c96a0a1b67f458da4b0e2853690575a",
+      "statement": "The CLI registers its command tree through attachCli and exposes a global --json option for structured output.",
+      "evidence": [
+        {
+          "resource": "repo://cli/ctf-cli/src/main.ts#L1-L47",
+          "version": "repo-lines-v1:sha256:a4596992719e2b0e4018f46f37b458e6b20d10d12996a957185f4f4658432509:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmYTI0Yjg2YjRiNDkyZWI4MTY1ZDk0Y2ZiM2U0YTYyZWQzMzVjZTE1MTFjY2ZmYzg4YTExZjk1ZWZiYTcyNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3MzJlNWFiNjFkOGI5NTExNGMzMjU5ZmJlNmJkZGEzMWQ2MzhjYjVmMzAyNGIwNjlhY2Y4MzMxNTVlNmRmZjQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-11-25T16:05:06.439Z"
+  }
+}

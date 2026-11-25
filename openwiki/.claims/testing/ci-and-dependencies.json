@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:592d272dc01d7b33775684a1eb66e5ff16f0867433fcc12f61c877b729177ae5",
+  "claims": [
+    {
+      "id": "claim_3d4ba4aaa36a4badb08e15ada210df92",
+      "statement": "ci:check runs catalog validation, the quality check, type checking, the design-system check, Vitest and formatting; ci:full adds the Playwright suite.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:b62222a88957fe23d6e1037b1c9b55b0f28a7e77a010679130913be2e9b26af2"
+        }
+      ]
+    },
+    {
+      "id": "claim_b893be1262ca4cf19e0d777826cab664",
+      "statement": "The localhost UI end-to-end specs cover a rebound Host header, the framework response header and bundlePath confinement.",
+      "evidence": [
+        {
+          "resource": "repo://e2e/ui-localhost.spec.ts#L93-L125",
+          "version": "repo-lines-v1:sha256:0a207b6bc32a91fb23ecc873a08e4e27ab2c2b7a3264acaeca98f4505177e53a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiZWJmODBjMDY4MjdmYTRmZjI2MmI4NTZkOWQ3MTgyMzJkMTgzNWEwM2Q0NmNiZGRlM2U1NzYxMGJhNjEwYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZmJlMzRhMGY4NmUzM2FiZDNmMDNmYjY3N2YxYTJlZWRiNWEyMmQ5OGVmZDgwYWU1MmQwZDkxYzAxYWM5YTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjOTJkMmQ3ODhlNmM5N2U4ZTI5ZTcxYjgzNzk4NDQyODVmODlhZTczZWQ2OTcxNTFiZGQ3NWY0MWE1OTY0MDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzOWMxMGM0OWEyMjU4MWU1ZjU3MzU1YzIxODg1OGRmNjExNmNiZjg4Y2RkYThiOWZkNmZiMmM2OWEwODk2ZWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7f37fb2e2ae48bfa3c3667fd3c38ec8",
+      "statement": "The mission quality gate checks hints, the write-up, that the starter fails and the reference fix passes, and the malicious and legitimate lab case counts.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/missionGate.ts",
+          "version": "repo-file-v1:sha256:c374b966ccadac1626bf6a6837aaf00e47d05accbc730bce60d4d5847a1dc77c"
+        }
+      ]
+    },
+    {
+      "id": "claim_be200177d9604dbf8ec87a2e76cbdcf5",
+      "statement": "GitHub CI/CD runs ci:full on Ubuntu 24.04 after installing Chromium for Playwright.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/github-ci-cd.yml",
+          "version": "repo-file-v1:sha256:a7bd4665d121fec14d01e6409c93b2777d6bb32eb166690ad396abb64cb7a250"
+        }
+      ]
+    },
+    {
+      "id": "claim_76b953f738ce417abc7d25655f95cd1d",
+      "statement": "Security CI/CD runs Gitleaks over the git history and actionlint over the workflows with read-only token permissions.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/security-ci-cd.yml",
+          "version": "repo-file-v1:sha256:4f76cb27f1d4aa4452baadd3b551870defdd330a76bb1b35736954a14a297626"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-11-25T16:05:06.439Z"
+  }
+}

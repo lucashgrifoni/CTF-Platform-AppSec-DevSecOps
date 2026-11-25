@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f3df25fc25affb06646a620b13ca2d8429c33b1ea41be74b8f9a8948dc89e589",
+  "claims": [
+    {
+      "id": "claim_7cb12eae3b7f4d838083a38f47721939",
+      "statement": "The validation result holds structural, challenge-specific, policy and executable-test phase blocks with finalDecision and feedback, plus optional operation stage and hunt capture fields.",
+      "evidence": [
+        {
+          "resource": "repo://shared/contracts/src/validation-result.ts#L9-L22",
+          "version": "repo-lines-v1:sha256:1f4d11abc2e0d6a7efe738eb22ddd836b8f1ec4ffa94af5ec66a9adc6e63c4e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNzc0N2Q2OWYxZWQ5OGQ2MjE1YTQ2MjgzZGM2ZTQ5N2ZkZGI2YjUwMjk4NWQ1YjNkMjkxNDc1MTJkYTkyMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2ZGUwMzRkODVhMjBhN2RjYjllZmFhMDY4OThlZmE4MTc3NmIzZGEzZTM1ZGEwZmVmZjQzZjkxZGUwZWRlMzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5NTg1ODkxZjM4MzM2NTYxNjNlMWI5NmZjYzAyNTViOGY0OTg5MjRiOWE4NDI5ZmE4ZGYyZGNjNTJkNzk3NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiZTFmYmY0M2E3ODhjZjY2M2JjMmIwOWRhOWRmOTEyNmQ4MmIxYzZjMTVlYjNhNTg5MThmYTE2ZDYxMmJmOGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_97c2baeb8b7e4fc3a4f30e14d00da4f4",
+      "statement": "Structural validation parses the evidence bundle schema and reports schema findings as a failed structural phase.",
+      "evidence": [
+        {
+          "resource": "repo://platform/validation-runtime/src/submissionValidation.ts#L109-L124",
+          "version": "repo-lines-v1:sha256:cc315607306accae84f3b6ebc4b6ce913ba041455d419f284710f111f32e6b31:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyNjM0NWNlYzA1ZDQ4ZDNmNTI0MDY5YzhkNzFkYjgxMzFhOGVkMTNjOTI2ODI2ODBjYTk0NWVhMDYwMWZmMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMjQ2ZTE1MDFlNzllYzM1NzVhY2Y3MmYyNDM5M2I5NzJjNmUwYmIzMmY1MzJkZTg5YzYzNzAzNGM0NWNjM2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5OTBjYWFiNjNlNmIwMjg4ZjA3ODZjYTEwYjY1M2UxZWQ2MzljZjc3NzJlY2E4NzA2ZWViMzkwZGIwYjVjZGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_658f1f022e6346fd9522b41ce98db248",
+      "statement": "Generic checks decide the challenge-specific phase; a package submission validator's findings and hints are returned as low-severity advice.",
+      "evidence": [
+        {
+          "resource": "repo://platform/validation-runtime/src/submissionValidation.ts#L169-L271",
+          "version": "repo-lines-v1:sha256:2247c3ca1647db620db6eee8c081c44dd9f108ee946f84dace077d4faaf06541:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4MzE0MmM3ZmIwYzMyZjA1ZDAyNzQ3Y2VlYzI0NWI0ZTQ2NjQyYjYyN2U3MTYzODMyODQ5ZGQ4OGY1YmNhZmExIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjOTk0NjNjMDE5MzRjYzA5YTY5YzZjODI4ZmM3MTVhYjk2ZDliMTRlMDg0MzMzNTdlMDFiZGYyMWYyODJjNDczIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkNTFkNGMxOTIzOTJlZmVlYzA2NTc3ZTk5YmU1MWNhZjA2MzQ4YWIwZDlhYzQ1MDY2MjA4ZjJiNmU4NmNlNDc3In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_babf8aa032b446a592855ba1f13ce7ec",
+      "statement": "A narrative field counts as written only with at least 80 characters of the participant's own text once the template sentence is removed.",
+      "evidence": [
+        {
+          "resource": "repo://shared/contracts/src/evidence-bundle.ts#L81-L99",
+          "version": "repo-lines-v1:sha256:985862a89ada9ca774c5752b9543ab88973352c4c24163f122a29fa908558ee7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiZDhkMTUzYzlkYTRjNGM4ZmUyYTQ1NTdhM2QzYzQ0YzM2NjFmYTM0YTlmZTExNTZjODM3NzVjZjlmMmJhM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4ZjcwMTk3ZjFlNDc0ZWRhN2E3YWI5ZDIwYTdlOGQ3NDQ0MTA5NTczYzA2ODUwNWFmYmY0YTZmZWFmMWU0YTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9d4433a7443642e291a1a714c06f54e9",
+      "statement": "Full submission validation stops after a structural failure and otherwise fails the aggregate when any phase fails.",
+      "evidence": [
+        {
+          "resource": "repo://platform/validation-runtime/src/submissionValidation.ts#L358-L437",
+          "version": "repo-lines-v1:sha256:a9e04e5ade4b2602e897207ebc078bd4bd25bd430043386fed46791cd0f35efa:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNzE2MWQxYWU2NDkzMzBmNjJhOGViMDk3MGMxYTA5NDE2YjQ4ODE3ODdjOWI1ZmYyOWI1N2RiMDI4MWNjMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ab31a18c5fc7458991432fea5e5e1dbf",
+      "statement": "Concept cards score zero; discovery missions and operations split the base between capture or stages (40%) and the passing edit (60%); a completeness bonus applies only to written fields and deductions apply to empty or template fields.",
+      "evidence": [
+        {
+          "resource": "repo://scoring/engine/src/scoring.ts#L50-L139",
+          "version": "repo-lines-v1:sha256:bec0c690e0f80c7918dfede51317b19b97160abad32225c76a536929a4faab56:eyJzZWxlY3RlZExpbmVDb3VudCI6OTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0ZmNiODg3OTZjOTZmMGEwODM2ZjgzYmRhMzE2ZDg0YTdlOGVjNTE2ZDUzYTUzYzVkYzI5MTcyZmMwOTVmYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzNGY3NjA1MGM3OGQ1MjQ4OWUxZWQ2YWY1OGQyNzkxOGRhMTExMjNlZmE4ODUzN2I5ZmRlYjViNzMzMzAzNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2NTY4ZjAzMGI1MGRjNjQwY2I0ODRlY2YxZmY4NTNkZmIyZDYyZjA0NWQ0Y2ExYjcxNGRlZDhjNDJjN2ZkZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhZjNlNWVmZjc4M2JmYmY1ZWExNGQ1Y2JlNTBjMzVkZGFjNDU1YjZjOTc2ODZkOTVlN2VlOGI0NjExYmEyZGMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-11-25T16:05:06.439Z"
+  }
+}
