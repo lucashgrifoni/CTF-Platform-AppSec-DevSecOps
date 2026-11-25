@@ -5,7 +5,7 @@
   "main": "src/server.ts",
   "dependencies": {
     "@appsec/platform-core": "0.1.0",
-    "express": "^4.19.2",
+    "express": "^4.22.3",
     "cors": "^2.8.5"
   }
 }

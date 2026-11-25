@@ -56,8 +56,8 @@ export const EvidenceBundleSchema = z.object({
   remediationProposal: z.string().min(1).max(15_000),
   hardeningProposal: z.string().min(1).max(15_000),
   validationResult: ValidationResultSchema,
-  attachments: z.array(EvidenceAttachmentSchema).default([]),
-  references: z.array(z.string().min(1).max(400)).default([]),
+  attachments: z.array(EvidenceAttachmentSchema).max(1000).default([]),
+  references: z.array(z.string().min(1).max(400)).max(1000).default([]),
   validationResultHash: z.string().min(16).max(128),
 });
 
