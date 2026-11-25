@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:5937575c9f84897616fb3c01ece03f32d25c13926b115f80b0a2fad583264182",
+  "claims": [
+    {
+      "id": "claim_5fe542fd83d54dc2babaca3a3a35d03d",
+      "statement": "APPSEC_CTF_HOME selects the state directory, defaulting to ~/.appsec-ctf, and helpers locate profiles, settings, install key, progress, catalog cache and workspaces there.",
+      "evidence": [
+        {
+          "resource": "repo://platform/core/src/infrastructure/state/statePaths.ts",
+          "version": "repo-file-v1:sha256:a61352f4b1b6f6706fccee63cbe957c27310bb344249527844f4661f8036917b"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ce40675a2cb4a00b58e983ad3b71ff1",
+      "statement": "The UI imports platform-core services for catalog, profiles, submissions, validation, scoring and workshops.",
+      "evidence": [
+        {
+          "resource": "repo://ui/localhost-ui/src/server.ts#L10-L34",
+          "version": "repo-lines-v1:sha256:066602990fe8f43ec8290c0574dc48355f4a87035eda77e15bc97c3d7b66fd3f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4MjAwOTY0YTk3ODYzNTUyMmIyYWIwOTBjNjUwNjVkOGVmOGU4NWM0NzMwYmIyZWIwNDYwZDM0YzY3N2RkYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjYjg5NGRmNTYwYWEwNjg1NDRjMmI0MGIzNjhlNmNjN2U5NzlhOWYwODRkYTNiMWJmMmIyOTU2MTIwOTIxYTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3NzRlZDY2ZjY1YTYzNTM4MGEzMTM4ZTJlYTgyNTExMGNmYzA5MGYzNWExNmZkYjU1ZjJmYzY2YTdmMGU1MDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhOTQ4ZGFmNzgwMGU1MWFkZWJjN2U4ZWIyODhmNTc1NjJhNWE1MDRhZDRiNDI5MTljYzdjMDgyMWM1OWFhNTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d698218f86e148208ba714015b6d4cc0",
+      "statement": "Mutating UI actions require the x-appsec-ui-token header only when APPSEC_CTF_UI_TOKEN is set.",
+      "evidence": [
+        {
+          "resource": "repo://ui/localhost-ui/src/server.ts#L75-L84",
+          "version": "repo-lines-v1:sha256:19b6cb2b43c7aaac4594315e87edca65b0eb3b8bdf941573bdc69e383f9f57d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4NDJhN2QwNDIxNzkwYjc2MjNiZGZlYzJlNzVmMjZjZDNkMjBmYjgxMWEzYzUyYmFjYmY2YzM4NDUyNmEyMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjMjRhMDg0ZmNmMzgwODA1MDE4Y2M0NjMzNTZjMDg1OGZkMzc3MGJhOTYwOGNjNDY1NmUxNjE2N2RlN2ZjY2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNWJkYTg2MmY0NzkxZmM0ZWViNzI4NjJjNDRkZmE1NmYxZDI1YTc3Zjg1OTBlMjNiZjk0MmY5YjZjNzdkZDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_128f788de4f54f658dbf60d78f68b042",
+      "statement": "The UI refuses requests whose Host header is not a localhost name.",
+      "evidence": [
+        {
+          "resource": "repo://ui/localhost-ui/src/server.ts#L103-L117",
+          "version": "repo-lines-v1:sha256:25607c17c95bfa550c2b353b6c88d25a0b99028ec286166af42b1a7d15b49a8e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyMzFjZWY5ZTAzOGZlMzk4Y2YzMTU1ZjYzNWYwM2FiOTY4ZjNjZWIxMDQ1ZTZiZDBhNjg1MGRkMjgyMjAzZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0Y2ZlZDdlOWY3YTZiMGQzOWYyYTFjOTIxYjgxN2Y1OWIyZjMyNWE4MGIyMTA5MDc5NjExMzI3YWNhMWI3N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkNmYyNzFmZWQ1MGE0Y2RkYTFkMmI2ZGZmMDlhOTA4MzI4NDFhNWQ2ZTVhOWNiZWNmMzJjMTFlMmI0NWRiYmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_39399d2b9ab541b692ea7f83e4dc4f91",
+      "statement": "Request-supplied submission paths must resolve inside the state directory.",
+      "evidence": [
+        {
+          "resource": "repo://ui/localhost-ui/src/server.ts#L154-L161",
+          "version": "repo-lines-v1:sha256:b9e3ebec259e6e5e8c0139626e1d43e7a00186a116e0ae511d336c6ecef9a086:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE0ZWU3Yzg5MjhlMWZhYTM2Mzk3MmJkNjQ2ZjFmYzhlMmNhMDFiOWJhZWVhZDZiNmI4MjhiZTM0Y2I2YzUxYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTA4ZjU1MmFhYzkxYmY0ZjgyZDQ3NDBiOGM4MmM1YWNmODg5ZjA2NjY1NmY5YWU0ODI1ZjBiY2Q0NjE2OGVhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTY4YzAyY2NlYWU3NjdjZDc5MWFkY2E1OTQ2NzEwZjlhMzI3ZTk4NmVhYWJlZDNkNzQ1MDYzMTdlYWMwNjU4MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec2834f37d5245fa88dc7715f688825e",
+      "statement": "The server disables X-Powered-By, allows browser origins only from the localhost port, and binds to 127.0.0.1 on PORT or 3000.",
+      "evidence": [
+        {
+          "resource": "repo://ui/localhost-ui/src/server.ts#L164-L185",
+          "version": "repo-lines-v1:sha256:82aa19de9c4ba9c426db3dba2d9113b4c44a29937032b4596c49af98b9cf35fc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1MDM4ZGYxYWQwZTY5ODA5NzhkMDA1NTJlYzU0M2NiMGZjZDgwN2JjY2Q4MDQzNDljYzYyNzdiZmFlNzZkNDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4MzY3NjdhY2EzMGI4MmU5ZDYxYTA2NzQ3OTM2MDY5Y2EwZDI4NzUzZGRiMTQ0ZGFhODk2ZTg2NTYyNDRlNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4MTUwY2QzMjljMWNjYmU1Y2Y0NjA0ZmYzNDk5Y2Y1N2IyNTI2MWE3ZTk1YTAwMTc1M2MwYzM3ODc3ZDg5MmQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-11-25T16:05:06.439Z"
+  }
+}

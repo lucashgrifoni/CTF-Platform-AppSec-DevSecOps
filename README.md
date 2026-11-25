@@ -76,3 +76,7 @@ A working **local-first / lab-only** monorepo: bootstrap, catalog at `projects/c
 **Lab targets (optional):** **one hundred and twenty** challenges have additional reference code under `projects/lab-targets/` linked via `labTargetProjectId` — coverage is **100%** (list in [projects/lab-targets/README.md](projects/lab-targets/README.md)).
 
 Future items live in [docs/ROADMAP.md](docs/ROADMAP.md) and are not presented as completed.
+
+## Repository wiki
+
+[Source-linked repository guide](openwiki/quickstart.md) · [OpenWiki setup and maintenance](docs/openwiki.md).
