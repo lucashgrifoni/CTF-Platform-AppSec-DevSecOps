@@ -5,8 +5,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Node](https://img.shields.io/badge/Node-%E2%89%A522-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Challenge packages](https://img.shields.io/badge/challenge%20packages-120-blue)](./projects/catalog/master-challenge-matrix.json)
-[![Playable](https://img.shields.io/badge/playable-5%2F120-orange)](./docs/ROADMAP.md#largest-open-item--challenge-content)
+[![Challenge packages](https://img.shields.io/badge/challenge%20packages-139-blue)](./projects/catalog/master-challenge-matrix.json)
+[![Playable](https://img.shields.io/badge/playable-34%2F139-orange)](./docs/ROADMAP.md#largest-open-item--challenge-content)
 [![Lab-only](https://img.shields.io/badge/scope-lab--only-orange)](./SECURITY.md)
 
 A **defensive**, **local-first** educational platform with a **mandatory CLI** and a **localhost UI**. It is not an offensive exploitation tool against real systems.
@@ -67,13 +67,17 @@ Colors are disabled automatically in pipes/CI or with `NO_COLOR=1`.
 
 ## Current implementation status
 
-A working **local-first / lab-only** monorepo: bootstrap, catalog at `projects/catalog/master-challenge-matrix.json` with **10** logical projects and **120** challenge packages in the **`published`** state (under `projects/challenges/<id>/`), layered validation, local scoring, leaderboard and dashboard, **localhost** CLI and UI. It is not an enterprise product or SaaS.
+A working **local-first / lab-only** monorepo: bootstrap, catalog at `projects/catalog/master-challenge-matrix.json` with **11** logical projects (10 domains plus Expert operations) and **139** challenge packages in the **`published`** state (under `projects/challenges/<id>/` and `projects/expert/<id>/`), layered validation, local scoring, leaderboard and dashboard, **localhost** CLI and UI. It is not an enterprise product or SaaS.
 
-> **Read this before running a session.** Of the 120 packages, **5 currently ship code to fix** — `fix-path-traversal-01`, `api-security-01`, `cicd-security-02`, `iac-security-02`, `k8s-container-01`. These are the ones with a populated `starter/` and executable `lab-tests/`, and they fail validation until you actually solve them.
+> **Read this before running a session.** The catalog holds three kinds of package:
 >
-> The remaining **115 are scaffolding**: the `starter/` holds only a `README.md`, so `challenge start` followed immediately by `challenge validate` passes and awards full points without any work. The catalog entry, metadata, learning objectives and linked lab-target are real and useful as reading material — the exercise itself is not there yet. `npm run quality:check` prints this split on every run.
+> - **33 missions** ship runnable vulnerable code with lab tests. They fail validation until you fix the code, and they award points. Some add a discovery step (find the flag before fixing).
+> - **105 concept cards** are study material: metadata, learning objectives and a linked lab target. They award no points.
+> - **1 Expert operation**, Operation Glass Bank, chains eight stages and unlocks after three advanced missions pass.
+>
+> `npm run quality:check` prints this split on every run and checks every mission: the starter must fail, the reference fix must pass, and each package needs hints, a write-up and enough lab cases.
 
-**Lab targets (optional):** **one hundred and twenty** challenges have additional reference code under `projects/lab-targets/` linked via `labTargetProjectId` — coverage is **100%** (list in [projects/lab-targets/README.md](projects/lab-targets/README.md)).
+**Lab targets (optional):** the **120** original packages (`-01` to `-12` in each domain) have additional reference code under `projects/lab-targets/` linked via `labTargetProjectId`, every one of them covered (list in [projects/lab-targets/README.md](projects/lab-targets/README.md)).
 
 Future items live in [docs/ROADMAP.md](docs/ROADMAP.md) and are not presented as completed.
 

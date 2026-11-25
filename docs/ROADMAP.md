@@ -10,15 +10,15 @@ Items are **not claimed** as completed until they exist in code and are tested.
 
 ## Largest open item — challenge content
 
-115 of the 120 published packages are scaffolding: the `starter/` holds only a `README.md`, so `challenge start` followed by `challenge validate` passes with full points and there is nothing to solve. Only `fix-path-traversal-01`, `api-security-01`, `cicd-security-02`, `iac-security-02` and `k8s-container-01` ship a populated starter with executable `lab-tests/`.
+105 of the 139 published packages are concept cards: study material that awards no points, so they no longer pay for unsolved work. 33 are missions and 1 is an Expert operation.
 
-Each remaining package needs the same three pieces the five complete ones have:
+Promoting a concept card to a mission starts with these three pieces, plus three hints and a write-up (see the [mission template](../templates/challenge-fix-it/README.md)):
 
 1. a `starter/` containing the deliberately flawed code, config or manifest the participant must change;
 2. a `validator/validator.js` that fails on that starter and passes only on a correct fix;
 3. `lab-tests/run.js` returning a `LabTestRunResult`, which the runtime executes in an isolated child process.
 
-Until then the catalog is accurate as *reading material* — metadata, learning objectives and the linked lab-target are real — but should not be described as 120 solvable exercises. `npm run quality:check` prints the split on every run so the number stays visible.
+Concept cards are accurate as *reading material*: their metadata, learning objectives and linked lab targets are real. The catalog has 34 playable packages (33 missions and 1 operation), not 139. `npm run quality:check` prints the split on every run so the number stays visible.
 
 ## Improvement backlog
 
