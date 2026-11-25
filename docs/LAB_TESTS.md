@@ -84,8 +84,8 @@ When `isolated: true`, the runner executes `run.js` in a **child process** with:
 
 | OS | Requirement |
 |----|-----------|
-| Linux / macOS | Node.js 22+ (no external dependencies) |
-| Windows | Node.js 22+ (no external dependencies) |
+| Linux / macOS | Node.js 22.12+ (no external dependencies) |
+| Windows | Node.js 22.12+ (no external dependencies) |
 
 Isolated mode uses only native Node APIs (`child_process.spawn`, `fs`, `os.tmpdir`), with no dependency on Docker, WSL, or any OS-specific sandbox.
 
