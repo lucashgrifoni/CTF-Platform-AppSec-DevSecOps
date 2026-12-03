@@ -77,7 +77,7 @@ it("creates one private key, counts flag attempts and never persists the submitt
   if (process.platform !== "win32") expect((await fs.stat(keyPath())).mode & 0o777).toBe(0o600);
   const nonce = (await state())!.huntNonce!;
   const token = "CTF{" + createHmac("sha256", key).update([profileId, challengeId, nonce].join("\n")).digest("hex").slice(0, 32) + "}";
-  const { matchesDiscoveryFlag } = await import("../infrastructure/crypto/discovery");
+  const { matchesDiscoveryFlag } = await import("../infrastructure/crypto/discovery.js");
   const original = (await state())!;
   expect(matchesDiscoveryFlag(key, original, token)).toBe(true);
   expect(matchesDiscoveryFlag(Buffer.from(key).fill(0), original, token)).toBe(false);

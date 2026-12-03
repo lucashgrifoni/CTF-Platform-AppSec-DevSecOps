@@ -20,6 +20,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and versionin
 
 ### Changed
 
+- **Type checking follows Node's module resolution.** `tsconfig.base.json` moves from `module: CommonJS` and `moduleResolution: Node` (node10) to `NodeNext` for both. TypeScript 7 removed node10, and node10 ignores a package's `exports` map, so it cannot find the types of chalk 6. NodeNext reads `exports` and still rejects top-level `await` and `import.meta` in files that tsx runs as CommonJS. One test import gains its `.js` extension. Runtime is unchanged: `tsc` only runs with `--noEmit`.
 - **Node 22.12 or newer is now required.** The CLI moves to commander 15, which is ESM-only and is loaded through `require(esm)`, available from Node 22.12. `engines.node`, `ctf doctor` and the guides state the new floor.
 - **Study material for the 11 official projects.** `HINTS.md`, `LEARNING_OBJECTIVES.md` and `REMEDIATION_CHECKLIST.md` held only "(scaffold)". Each project now has guiding questions and the command for the per-mission hints, the learning objectives of its missions and concept cards (built from their `challenge.json`), and a checklist of what a fix in that domain should leave in place.
 - **The SSRF lab target no longer makes a real request.** `egress-control-ssrf-mitigation-weak-lab-v1` called `fetch(url)`; it now answers from an in-memory network, so the weak code shows the metadata exposure without leaving the machine.
