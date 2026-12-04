@@ -482,12 +482,17 @@ async function main() {
     }
   }));
 
-  app.all("/api/*", (req: Request, res: Response) => {
+  // Express 5 (path-to-regexp 8) rejects a bare `*`; the wildcard must be named.
+  // `{*splat}` keeps it optional, so `/api/` and `/` still match as they did on Express 4.
+  app.all("/api/{*splat}", (req: Request, res: Response) => {
     res.status(404).json({ error: `API route not found: ${req.method} ${req.path}` });
   });
 
-  app.get("*", (_req: Request, res: Response) => {
-    res.sendFile(path.join(publicDir, "index.html"));
+  app.get("/{*splat}", (_req: Request, res: Response) => {
+    // Passing `root` keeps the dotfile check on "index.html" alone. With an absolute path,
+    // Express 5 (send 1.x) also checks every ancestor directory and refuses the file when
+    // the checkout lives under a dot-directory such as `~/.local`.
+    res.sendFile("index.html", { root: publicDir });
   });
 
   // Terminal error handler. Without it Express falls back to its default,
@@ -501,7 +506,14 @@ async function main() {
     res.status(500).json({ error: message });
   });
 
-  app.listen(port, host, () => {
+  // Express 5 hands a listen error (EADDRINUSE, EACCES) to this callback instead of
+  // throwing, so without the check a failed start would log success and keep running.
+  app.listen(port, host, (err?: Error) => {
+    if (err) {
+      // eslint-disable-next-line no-console
+      console.error(err.stack ?? String(err));
+      process.exit(1);
+    }
     // eslint-disable-next-line no-console
     console.log(`Local UI at http://${host}:${port} (localhost only).`);
   });

@@ -51,7 +51,6 @@
     "zod": "^4.6.7"
   },
   "overrides": {
-    "path-to-regexp": "0.1.13",
     "esbuild": "^0.28.1"
   },
   "engines": {
