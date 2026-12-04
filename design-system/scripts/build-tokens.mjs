@@ -118,7 +118,7 @@ function buildRamp({ name, anchor, theme, chromaCeiling, isNeutral }) {
     const solved = solveLightnessForContrast(
       { C: baseChroma * chromaScale[step - 1], H: a.H },
       bgForText,
-      source.contrastTargets[`step${step}`],
+      source.contrastTargets[`step${step}`][theme],
       darkening ? 'darker' : 'lighter',
     );
     return clamp(solved, ceilingL);

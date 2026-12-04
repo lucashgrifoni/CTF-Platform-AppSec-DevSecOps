@@ -84,9 +84,9 @@
   },
 
   "contrastTargets": {
-    "comment": "Steps 11 and 12 are solved against step 2 of their own ramp. WCAG 4.5:1 is AA body text and 7:1 is AAA; the APCA floors (Lc 60 / Lc 90) match the guarantee Radix makes and are what keep dark-theme text from solving to a technically-passing but dim value.",
-    "step11": { "wcag": 4.5, "apca": 60 },
-    "step12": { "wcag": 7.0, "apca": 90 }
+    "comment": "Steps 11 and 12 are solved against step 3 of their own ramp, per theme. Light step 11 is WCAG AA (4.5:1). The other floors sit above the WCAG minimum because WCAG 2.x over-rates light text on dark backgrounds, so a bare 4.5:1 or 7:1 there solves to a dim colour. They keep every text step at least as far from its background as the previous perceptual floors did.",
+    "step11": { "light": { "wcag": 4.5 }, "dark": { "wcag": 7.8 } },
+    "step12": { "light": { "wcag": 12.5 }, "dark": { "wcag": 13.1 } }
   },
 
   "severity": {
