@@ -1,4 +1,6 @@
 import { Command, CommanderError } from "commander";
+import fs from "node:fs";
+import path from "node:path";
 
 import { DomainError } from "./errors.js";
 import { attachCli } from "./registerCli";
@@ -11,6 +13,11 @@ async function main() {
       "AppSec & DevSecOps CTF Platform — operational core (lab-only, local-first).\n" +
         "All commands delegate to @appsec/platform-core services (no domain rules embedded in the CLI).",
     );
+  // The CLI reports the monorepo version, the same one the localhost UI health endpoint returns.
+  const { version } = JSON.parse(
+    fs.readFileSync(path.resolve(__dirname, "../../../package.json"), "utf-8"),
+  ) as { version: string };
+  program.version(version, "-V, --version", "Print the platform version");
   program.option("--json", "Emit structured JSON data (useful for scripts)", false);
   program.option("--verbose", "Detailed output for debugging (equivalent to CTF_DEBUG=1)", false);
   program.configureHelp({

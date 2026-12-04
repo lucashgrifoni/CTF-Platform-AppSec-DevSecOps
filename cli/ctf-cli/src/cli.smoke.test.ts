@@ -76,6 +76,20 @@ describe("ctf cli (smoke)", () => {
     expect(r.stdout).toContain("matrix");
   });
 
+  it("--version prints the platform version and exits 0", () => {
+    const { version } = JSON.parse(fs.readFileSync(path.join(repoRoot, "package.json"), "utf-8")) as { version: string };
+    const r = runCli(["--version"]);
+    expect(r.status).toBe(0);
+    expect(r.stdout.trim()).toBe(version);
+  });
+
+  it("--help describes doctor and its alias in English", () => {
+    const r = runCli(["--help"]);
+    expect(r.stdout).toContain("Local health check");
+    expect(r.stdout).toContain("Alias for `doctor`");
+    expect(r.stdout).not.toMatch(/pastas|Alias de/);
+  });
+
   it("matrix validate --json", () => {
     const r = runCli(["matrix", "validate", "--json"]);
     expect(r.status).toBe(0);

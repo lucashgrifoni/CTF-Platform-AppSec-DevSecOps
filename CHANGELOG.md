@@ -8,6 +8,11 @@ Older entries cite internal working reports under `docs/` by name. Those reports
 
 ## [Unreleased]
 
+### Fixed
+
+- **`ctf --version` works.** The CLI had no version flag; `--version` and `-V` now print the platform version from the root `package.json`, the same value the localhost UI health endpoint reports.
+- **`doctor` and its alias are described in English** in `ctf --help`; two descriptions were still in Portuguese.
+
 ## [4.0.0] — 2026-12-04
 
 ### Added
