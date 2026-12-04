@@ -168,10 +168,10 @@
         }
       },
       "12": {
-        "$value": "#4c2800",
+        "$value": "#422300",
         "$description": "Text - AAA high contrast (solved >= 7:1 on step 2)",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(31.77% 0.0732 61.80)"
+          "org.ctf-platform.oklch": "oklch(29.12% 0.0662 63.45)"
         }
       },
       "$type": "color",
@@ -256,10 +256,10 @@
         }
       },
       "12": {
-        "$value": "#591800",
+        "$value": "#511600",
         "$description": "Text - AAA high contrast (solved >= 7:1 on step 2)",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(31.37% 0.1008 38.87)"
+          "org.ctf-platform.oklch": "oklch(29.54% 0.0936 39.54)"
         }
       },
       "$type": "color",
@@ -432,10 +432,10 @@
         }
       },
       "12": {
-        "$value": "#482721",
+        "$value": "#41211b",
         "$description": "Text - AAA high contrast (solved >= 7:1 on step 2)",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(31.42% 0.0513 31.16)"
+          "org.ctf-platform.oklch": "oklch(28.95% 0.0509 31.61)"
         }
       },
       "$type": "color",
@@ -520,10 +520,10 @@
         }
       },
       "12": {
-        "$value": "#4b2627",
+        "$value": "#432021",
         "$description": "Text - AAA high contrast (solved >= 7:1 on step 2)",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(31.84% 0.0558 18.98)"
+          "org.ctf-platform.oklch": "oklch(29.24% 0.0539 19.13)"
         }
       },
       "$type": "color",
@@ -608,10 +608,10 @@
         }
       },
       "12": {
-        "$value": "#0d3a2d",
+        "$value": "#033225",
         "$description": "Text - AAA high contrast (solved >= 7:1 on step 2)",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(31.41% 0.0538 169.85)"
+          "org.ctf-platform.oklch": "oklch(28.30% 0.0542 169.17)"
         }
       },
       "$type": "color",

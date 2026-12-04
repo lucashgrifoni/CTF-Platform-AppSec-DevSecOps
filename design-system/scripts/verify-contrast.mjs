@@ -13,30 +13,26 @@
  *   non-text      1.4.11 >= 3.0:1   (borders, focus rings, meaningful graphics)
  *   disabled      exempt (1.4.3 explicitly excludes inactive components) - reported, never enforced
  *
- * APCA Lc is reported alongside as a perceptual second opinion. It is advisory:
- * WCAG 2.2 is the conformance target, APCA is the readability sanity check.
- *
  * Run: node design-system/scripts/verify-contrast.mjs [--markdown]
  */
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { contrastRatio, apcaContrast } from '../lib/color.mjs';
+import { contrastRatio } from '../lib/color.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
 const data = JSON.parse(readFileSync(resolve(ROOT, 'tokens/generated/resolved.json'), 'utf8'));
 
 const FLOOR = { text: 4.5, large: 3.0, nonText: 3.0 };
-const ADVISORY_APCA = { text: 60, large: 45, nonText: 30 };
 
 const THEMES = ['light', 'dark'];
 const SURFACES = ['surface.canvas', 'surface.subtle', 'surface.raised', 'surface.overlay', 'surface.sunken', 'surface.inset'];
 const ROLES = ['accent', 'danger', 'warning', 'caution', 'success', 'info', 'muted', 'earth', 'neutral'];
 const SEVERITIES = Object.keys(data.severity).filter((k) => k !== 'comment');
 
-/** @type {Array<{theme:string,kind:string,fg:string,bg:string,fgHex:string,bgHex:string,ratio:number,lc:number,floor:number,pass:boolean,enforced:boolean,note?:string}>} */
+/** @type {Array<{theme:string,kind:string,fg:string,bg:string,fgHex:string,bgHex:string,ratio:number,floor:number,pass:boolean,enforced:boolean,note?:string}>} */
 const results = [];
 
 function check(theme, kind, fgToken, bgToken, { enforced = true, note } = {}) {
@@ -56,7 +52,6 @@ function check(theme, kind, fgToken, bgToken, { enforced = true, note } = {}) {
     fgHex,
     bgHex,
     ratio,
-    lc: apcaContrast(fgHex, bgHex),
     floor,
     pass: ratio >= floor,
     enforced,
@@ -191,10 +186,9 @@ for (const theme of THEMES) {
 const enforced = results.filter((r) => r.enforced);
 const failures = enforced.filter((r) => !r.pass);
 const advisories = results.filter((r) => !r.enforced);
-const weakApca = enforced.filter((r) => r.pass && Math.abs(r.lc) < ADVISORY_APCA[r.kind]);
 
 const fmt = (r) =>
-  `${r.pass ? 'PASS' : 'FAIL'}  ${r.ratio.toFixed(2).padStart(5)}:1  Lc ${r.lc.toFixed(1).padStart(6)}  ` +
+  `${r.pass ? 'PASS' : 'FAIL'}  ${r.ratio.toFixed(2).padStart(5)}:1  ` +
   `${r.fg} (${r.fgHex}) on ${r.bg} (${r.bgHex})`;
 
 const wantsMarkdown = process.argv.includes('--markdown');
@@ -206,11 +200,6 @@ if (!wantsMarkdown) {
     console.log(`\n=== ${theme.toUpperCase()} - ${themed.length} pairs, ${themedFail.length} failing ===`);
     for (const r of themedFail) console.log(`  ${fmt(r)}  [floor ${r.floor}:1]`);
     if (!themedFail.length) console.log('  all enforced pairs pass');
-  }
-
-  if (weakApca.length) {
-    console.log(`\n--- WCAG-compliant but perceptually weak (advisory, APCA below Lc ${ADVISORY_APCA.text}/${ADVISORY_APCA.nonText}) ---`);
-    for (const r of weakApca) console.log(`  ${r.theme}  ${fmt(r)}`);
   }
 
   console.log('\n--- advisory pairs (not enforced) ---');
@@ -249,12 +238,12 @@ if (wantsMarkdown) {
   for (const theme of THEMES) {
     lines.push(`## ${theme[0].toUpperCase() + theme.slice(1)} theme`);
     lines.push('');
-    lines.push('| Foreground | Background | Ratio | APCA Lc | Floor | Result |');
-    lines.push('|---|---|---|---|---|---|');
+    lines.push('| Foreground | Background | Ratio | Floor | Result |');
+    lines.push('|---|---|---|---|---|');
     for (const r of results.filter((x) => x.theme === theme)) {
       const verdict = !r.enforced ? `advisory - ${r.note}` : r.pass ? 'pass' : '**FAIL**';
       lines.push(
-        `| \`${r.fg}\` ${r.fgHex} | \`${r.bg}\` ${r.bgHex} | ${r.ratio.toFixed(2)}:1 | ${r.lc.toFixed(1)} | ${r.floor}:1 | ${verdict} |`,
+        `| \`${r.fg}\` ${r.fgHex} | \`${r.bg}\` ${r.bgHex} | ${r.ratio.toFixed(2)}:1 | ${r.floor}:1 | ${verdict} |`,
       );
     }
     lines.push('');

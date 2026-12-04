@@ -14,7 +14,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { contrastRatio, apcaContrast, hexToOklch } from '../lib/color.mjs';
+import { contrastRatio, hexToOklch } from '../lib/color.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DS = resolve(HERE, '..');
@@ -154,17 +154,16 @@ function contrastEvidence() {
         .map((theme) => {
           const f = data.semantic[theme][fg];
           const b = data.semantic[theme][bg];
-          if (!f || !b) return '<td class="muted">n/a</td><td class="muted">-</td>';
+          if (!f || !b) return '<td class="muted">n/a</td>';
           const r = contrastRatio(f, b);
-          const lc = apcaContrast(f, b);
-          return `<td><strong>${r.toFixed(2)}:1</strong> ${r >= floor ? '<span class="ok">pass</span>' : '<span class="fail">FAIL</span>'}</td><td class="muted">Lc ${lc.toFixed(0)}</td>`;
+          return `<td><strong>${r.toFixed(2)}:1</strong> ${r >= floor ? '<span class="ok">pass</span>' : '<span class="fail">FAIL</span>'}</td>`;
         })
         .join('');
       return `<tr><td><code>${esc(fgRaw)}</code> on <code>${esc(bgRaw)}</code></td><td>${floor}:1</td>${cells}</tr>`;
     })
     .join('');
   return `<table class="data-table">
-  <thead><tr><th>Pair</th><th>Floor</th><th colspan="2">Light</th><th colspan="2">Dark</th></tr></thead>
+  <thead><tr><th>Pair</th><th>Floor</th><th>Light</th><th>Dark</th></tr></thead>
   <tbody>${rows}</tbody>
 </table>`;
 }

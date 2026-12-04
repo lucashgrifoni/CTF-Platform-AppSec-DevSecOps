@@ -95,16 +95,17 @@ the most widely adopted answer to "which step do I reach for":
 **Step 9 is always the exact palette anchor.** `--ctf-amber-9` is `#FE9402`, byte for byte.
 
 **Steps 11 and 12 are solved, not chosen.** The build searches OKLCH lightness for the least extreme
-colour that satisfies both WCAG (4.5:1 / 7:1) and APCA (Lc 60 / Lc 90) against step 3 of its own
-ramp. Two consequences worth understanding:
+colour that meets a WCAG contrast floor against step 3 of its own ramp. The floors are set per theme in
+`tokens/source.json`: step 11 at 4.5:1 (light) and 7.8:1 (dark), step 12 at 12.5:1 (light) and 13.1:1
+(dark). Two consequences worth understanding:
 
 - *Against step 3, not step 2.* Radix guarantees against step 2, but this system puts tinted text on
   step-3 surfaces (alert bodies, chips, wells). Solving against step 2 left `accent.text` on
   `accent.surface` at 4.22:1 — a real AA failure that only surfaced because the verifier checks the
   pair that actually ships.
-- *APCA as well as WCAG.* Solving for the minimum passing WCAG ratio on a dark background yields text
+- *Floors above the WCAG minimum.* Solving for the bare 4.5:1 or 7:1 on a dark background yields text
   that is technically compliant and perceptually dim, because WCAG 2.x systematically over-rates
-  light-on-dark pairs. The APCA floor is what keeps dark-theme text bright.
+  light-on-dark pairs. The higher floors keep dark-theme text bright.
 
 Ramps are generated in **OKLCH** because its lightness channel is perceptually uniform: a fixed
 lightness target produces the same perceived step across every hue. In HSL, a 50%-lightness yellow
@@ -348,7 +349,7 @@ before it ships.
 | Path | What |
 |---|---|
 | `design-system/tokens/source.json` | The only hand-authored colour file |
-| `design-system/lib/color.mjs` | OKLCH / WCAG / APCA maths, dependency-free |
+| `design-system/lib/color.mjs` | OKLCH / WCAG maths, dependency-free |
 | `design-system/scripts/` | Generators and verifiers |
 | `design-system/reports/contrast-report.md` | Generated contrast evidence |
 | `ui/localhost-ui/src/public/tokens.css` | Generated — do not edit |
@@ -368,4 +369,3 @@ component on it is the shipping artefact rather than a picture of one.
 - [Radix Colors — understanding the 12-step scale](https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale)
 - [OKLab / OKLCH — Björn Ottosson](https://bottosson.github.io/posts/oklab/)
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
-- [APCA-W3](https://github.com/Myndex/apca-w3)
