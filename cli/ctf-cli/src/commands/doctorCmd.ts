@@ -17,7 +17,7 @@ async function doctorAction(cmd: Command) {
 export function registerDoctor(parent: Command) {
   parent
     .command("doctor")
-    .description("Health-check local (Node, estado, matrix, cache, pastas do repo)")
+    .description("Local health check (Node, state, matrix, cache, repository folders)")
     .action(async function (this: Command) {
       await doctorAction(this);
     });
@@ -25,7 +25,7 @@ export function registerDoctor(parent: Command) {
   parent
     .command("health-check")
     .alias("health")
-    .description("Alias de `doctor`")
+    .description("Alias for `doctor`")
     .action(async function (this: Command) {
       await doctorAction(this);
     });
