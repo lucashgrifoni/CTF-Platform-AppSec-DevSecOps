@@ -10,6 +10,7 @@
 
 ## Milestones (reference)
 
+- **4.0.0** (2026-12-04): major release — 33 missions with discovery steps, the Expert operation Glass Bank, scoring that pays only for authored evidence, Node 22.12 or newer required, dependencies on current majors (zod 4, commander 15, TypeScript 7, chalk 6, vitest 5, Express 5), the GitHub Pages site and the Azure pipeline removed.
 - **3.1.2** (2026-05-05): patch on the 3.1.x line — starter-path fix in the validators of all 120 challenges, CLI/UX and i18n improvements (score breakdown on `submit`, `workshop next` without arguments, enriched `catalog show`, structured `/api/*` 404). No breaking changes — see `CHANGELOG.md`.
 - **3.1.1** (2026-04-28): stabilization patch — CTF-aware security CI restored (Semgrep/CodeQL/Trivy/Snyk/Gitleaks with excludes for intentional fixtures), clean `npm audit` (postcss 8.5.12), strict CI with `ci:full` and a job dedicated to `gitpage/`, code-splitting of the 3D hero, sanitized docs and links — see `CHANGELOG.md`.
 - **3.1.0** (2026-04-23): OSS scaffolding, CLI UX (chalk, boundaries, leaderboard filter), README badges, CI hardening (optional Snyk), improvements M08/M09/M14/M17/M19/M21 — see `CHANGELOG.md`.
@@ -31,4 +32,4 @@
 
 The next milestones are described in [`ROADMAP.md`](./ROADMAP.md) as a backlog after the current release. Each milestone that involves a behavior change, public API, or data contract must be tagged with the appropriate bump in `package.json` and a corresponding entry in `CHANGELOG.md`.
 
-To avoid repeating the 3.1.1/3.1.2 drift, the release step is: bump `package.json`, move the `CHANGELOG.md` `[Unreleased]` section under the new version heading, commit, then tag. The tag must never land ahead of the `package.json` bump.
+To avoid repeating the 3.1.1/3.1.2 drift, the release step is: bump `package.json`, move the `CHANGELOG.md` `[Unreleased]` section under the new version heading, commit, then tag. The GitHub Release body follows [`RELEASE_NOTES_TEMPLATE.md`](./RELEASE_NOTES_TEMPLATE.md). The tag must never land ahead of the `package.json` bump.
