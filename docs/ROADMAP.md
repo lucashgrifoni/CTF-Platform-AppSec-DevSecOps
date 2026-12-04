@@ -4,7 +4,7 @@ Items are **not claimed** as completed until they exist in code and are tested.
 
 **V6 boundaries vs medium/long-term themes:** [`ROADMAP_THEME_BOUNDARIES.md`](./ROADMAP_THEME_BOUNDARIES.md) — lab-target slices **do not** replace manifest policies, OS sandbox, advanced workshop, or CY3-003 without criteria.
 
-**Current release:** **v3.1.2** — validator starter-path fix across the 120 challenges, CLI score breakdown on `submit`, `workshop next` without arguments, enriched `catalog show`, structured `/api/*` 404. See [`CHANGELOG.md`](../CHANGELOG.md) for the full entry and for unreleased work.
+**Current release:** **v4.0.0** — 33 missions with discovery steps and the Expert operation Glass Bank, scoring that pays only for authored evidence, Node 22.12 or newer, dependencies on current majors, and the public repository. See [`CHANGELOG.md`](../CHANGELOG.md).
 
 **Next planning:** backlog below + ongoing stabilization.
 

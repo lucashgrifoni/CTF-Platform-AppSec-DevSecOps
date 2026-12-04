@@ -1,7 +1,7 @@
 {
   "name": "appsec-devsecops-ctf-platform",
   "private": true,
-  "version": "3.1.2",
+  "version": "4.0.0",
   "description": "AppSec & DevSecOps CTF Platform - lab-only, local-first, defensive educational platform.",
   "workspaces": [
     "shared/*",

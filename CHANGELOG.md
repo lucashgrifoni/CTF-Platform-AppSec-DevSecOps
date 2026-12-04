@@ -8,6 +8,8 @@ Older entries cite internal working reports under `docs/` by name. Those reports
 
 ## [Unreleased]
 
+## [4.0.0] — 2026-12-04
+
 ### Added
 
 - **Missions and concepts.** Challenges now have a `format`: `mission` (vulnerable code that runs, a lab test with at least three malicious and one legitimate case, three free question hints, a reference fix and a write-up) or `concept` (study material worth 0 points). `ctf challenge hint` and `ctf challenge writeup` (unlocked after a passing validation) are new, and the mission gate in `quality:check` rejects a mission whose starter passes untouched or whose reference fix fails. 15 base challenges were promoted to missions.
