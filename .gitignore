@@ -35,54 +35,6 @@ desktop.ini
 # AI tool local config — never version these
 .claude/
 
-# Local PR-monitor state (loop runtime)
-.pr-monitor-state.json
-
-# Internal design drafts / local assets
-Paleta_Cores_CTF_Plataform.png
-Logo_CTF_APPSEC_DEVSECOPS.png
-
-# Internal planning / improvement-plan drafts — never version these
-/melhorias/
-
-# Internal AI session logs and planning docs — never version these
-docs/CY6_*.md
-docs/H1_*.md
-docs/H2_*.md
-docs/PA0*.md
-docs/V3_*.md
-docs/V4_*.md
-docs/V5_*.md
-docs/V6_*.md
-docs/*_EXECUTION_REPORT.md
-docs/*_EXECUTION_LOG.md
-docs/*_HANDOFF.md
-docs/*_PREPARATION_PLAN.md
-docs/*REMEDIATION_BACKLOG.md
-docs/*REMEDIATION_PROGRESS*.md
-docs/*SCORECARD*.md
-docs/FINAL_*.md
-docs/FULL_RELEASE_*.md
-docs/NEXT_*.md
-docs/POST_*.md
-docs/CURRENT_*.md
-docs/LAUNCH_BLOCKER*.md
-docs/DOCUMENTATION_HYGIENE*.md
-docs/DOCUMENTATION_STATE_POLICY.md
-docs/DEPENDABOT_TRIAGE*.md
-docs/WHAT_EXISTS*.md
-docs/STATUS_SEMANTICS.md
-docs/STRICT_GO_FINAL_REPORT.md
-docs/TAG_V0*.md
-docs/UI_SMOKE*.md
-docs/UI_REFINEMENT*.md
-docs/TECHNICAL_DEBT_RECONCIL*.md
-docs/MASTER_VULN*.md
-docs/GENERAL_PROJECT*.md
-docs/ARCHITECTURE_VIOLATIONS.md
-docs/GITHUB_RELEASE*TEMPLATE*.md
-
-
 # Evidence bundles. `ctf submission init --out <relative>` resolves against the current
 # directory, so running it from the repo root drops a participant bundle here. These are
 # local run artifacts and one was committed by accident during a validation campaign.

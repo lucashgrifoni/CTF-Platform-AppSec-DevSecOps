@@ -24,11 +24,10 @@ Concept cards are accurate as *reading material*: their metadata, learning objec
 
 Identified items without a committed release date. Resume when capacity or need arises.
 
-- [ ] **New challenge categories** — expand beyond the current 10 projects with emerging themes: cloud-native security (AWS/GCP/Azure misconfigs), LLM/AI red-team (prompt injection, model abuse, data exfiltration via LLM), secure-by-default frameworks. Consider a new lab targets cycle (CY7+).
+- [ ] **New challenge categories** — expand beyond the current 10 projects with emerging themes: cloud-native security (AWS/GCP/Azure misconfigs), defensive LLM/AI security labs (prompt injection, model abuse, data exfiltration via LLM), secure-by-default frameworks. Consider a new lab targets cycle (CY7+).
 - [ ] **Multi-player mode / shared leaderboard** — support for team sessions with a real-time leaderboard (WebSocket or SSE on the localhost UI) and rankings export. Requires identity design and state synchronization.
 - [ ] **Progress report export (PDF/HTML)** — generate a personalized per-user report with completed challenges, score, mastered categories, and frequent failures. Useful for workshops and internal certifications.
 - [ ] **Localhost UI improvements** — visual dashboard evolution: progress charts by category (radar/bar chart), activity timeline, filters by difficulty and severity, consistent dark mode.
-- [ ] **Formal OSS publication** — prepare the repository for public release: contributor-oriented README, CONTRIBUTING.md, CODE_OF_CONDUCT.md, issue templates, explicit license, removal of internal references. Use `/oss-publication-readiness` + `/repository-governance-enforcer`.
 
 ## Short term
 
@@ -44,7 +43,7 @@ Identified items without a committed release date. Resume when capacity or need 
 - [x] First wave: **lab targets** under `projects/lab-targets/` with explicit linkage (`labTargetProjectId`) — 100% coverage linked in v3.0.0 (listing in [`../projects/lab-targets/README.md`](../projects/lab-targets/README.md)).
 - [x] Expand lab targets to more challenges / categories (incremental) — 120/120 completed in v3.0.0 (CY6-004 → CY6-118).
 - [x] Executable policies referenced in the manifest — `policyPackIds[]` field in `challenge.json` + verification in `validate-catalog`; 36 challenges (iac-security, cicd-security, k8s-container) referenced (v3.0.1).
-- [x] Support for isolated executable tests (sandbox documented per OS) — `isolated: true` in `runChallengeLabTests`; child process with timeout, clean env, and closed stdin; documented in `docs/LAB_TESTS.md` (v3.0.1).
+- [x] Lab tests in a separate child process — `isolated: true` in `runChallengeLabTests`: timeout, clean env and closed stdin. It is not a sandbox: the child can still reach the filesystem and network (see `docs/LAB_TESTS.md`, v3.0.1).
 
 ## Long term (product vision)
 

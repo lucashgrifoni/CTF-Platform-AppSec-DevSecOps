@@ -39,7 +39,7 @@ exports.runLabTests = function runLabTests({ workspacePath, manifest }) {
       rejectsQuickly("a".repeat(50000))],
     ["plain", "Accept an ordinary address", "legitimate", () => isValidEmail("ana@example.com") === true],
     ["plus-and-subdomain", "Accept plus-addressing and subdomains", "legitimate", () =>
-      isValidEmail("ana.souza+news@mail.example.co.uk") === true && isValidEmail("ops@eu.status.lab.io") === true],
+      isValidEmail("ana.souza+news@mail.example.org") === true && isValidEmail("ops@eu.status.lab.example") === true],
     ["invalid", "Reject addresses that are plainly invalid", "legitimate", () =>
       ["no-at-sign", "a@b", "a@@example.com", "@example.com", "ana@example", "ana smith@example.com"]
         .every((address) => isValidEmail(address) === false)],

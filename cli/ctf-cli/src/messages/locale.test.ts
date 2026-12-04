@@ -4,7 +4,7 @@ import { EN } from "./en.js";
 import { PT } from "./pt.js";
 
 /**
- * Guards the `CTF_LANG=pt` locale, which README.md, QUICKSTART.md, STATUS.md and
+ * Guards the `CTF_LANG=pt` locale, which README.md, QUICKSTART.md and
  * docs/CLI_GUIDE.md all advertise.
  *
  * A bulk find-and-replace once overwrote pt.ts with the English strings, leaving

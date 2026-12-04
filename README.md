@@ -75,6 +75,8 @@ A working **local-first / lab-only** monorepo: bootstrap, catalog at `projects/c
 >
 > `npm run quality:check` prints this split on every run and checks every mission: the starter must fail, the reference fix must pass, and each package needs hints, a write-up and enough lab cases.
 
+**The answers ship with the repository.** Every mission keeps its reference fix under `solution/` and its write-up in `WRITEUP.md`, and the CLI only gates when the write-up is shown. The platform is built for self-study and workshops on the honor system: if you want a fair run, do not open `solution/` or `WRITEUP.md` until your fix passes. An instructor who needs a competitive event should hand out the challenges without those files.
+
 **Lab targets (optional):** the **120** original packages (`-01` to `-12` in each domain) have additional reference code under `projects/lab-targets/` linked via `labTargetProjectId`, every one of them covered (list in [projects/lab-targets/README.md](projects/lab-targets/README.md)).
 
 Future items live in [docs/ROADMAP.md](docs/ROADMAP.md) and are not presented as completed.

@@ -14,7 +14,7 @@ Checklist to verify before each release (tag + GitHub Release).
 
 ## Content and catalog
 
-- [ ] 120 challenges in `published` state in the catalog
+- [ ] Every challenge package in the catalog is in `published` state (139 today)
 - [ ] `master-challenge-matrix.json` updated (`generatedAt`, `version`)
 - [ ] Correct `policyPackIds` on the 36 affected challenges (iac-security, cicd-security, k8s-container)
 - [ ] Lab targets 100% linked (`labTargetProjectId` in every challenge.json)

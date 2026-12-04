@@ -5,7 +5,7 @@
 1. Follow [QUICKSTART.md](../QUICKSTART.md).
 2. Set a local profile (`profile-set-name`) — used only **on your machine**.
 
-The current catalog includes **120** `published` challenges (see `projects/catalog/master-challenge-matrix.json`). Not all of them have an optional folder under `projects/lab-targets/`; most use only the package in `projects/challenges/<id>/`.
+The current catalog includes **139** `published` challenge packages (see `projects/catalog/master-challenge-matrix.json`). Not all of them have an optional folder under `projects/lab-targets/`; most use only the package in `projects/challenges/<id>/`.
 
 ## Typical flow
 

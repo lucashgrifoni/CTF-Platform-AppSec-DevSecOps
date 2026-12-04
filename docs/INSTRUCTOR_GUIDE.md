@@ -9,6 +9,7 @@ Lead a **local** session focused on defensive analysis, evidence, and remediatio
 1. Ask participants for Node LTS + a clone of the repo + `npm install`.
 2. Confirm `npm run validate-catalog` and `npm run ctf -- bootstrap`.
 3. Have them set profiles with agreed names (no sensitive data).
+4. Tell them the reference fixes (`solution/`) and write-ups (`WRITEUP.md`) are in the clone, and agree that nobody opens them before their own fix passes. For a competitive event, distribute the challenge packages without those files.
 
 ## During the session
 

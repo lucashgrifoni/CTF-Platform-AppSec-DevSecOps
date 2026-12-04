@@ -16,7 +16,7 @@ Harassment, insults, discriminatory language, or non-consensual disclosure of pr
 
 ## Enforcement
 
-Abusive behavior can be reported to the project maintainers. Measures may include a warning, temporary removal, or community ban.
+Abusive behavior can be reported privately to the maintainer through the repository's [private reporting form](https://github.com/lucashgrifoni/CTF-Platform-AppSec-DevSecOps/security/advisories/new); mark the report as a conduct issue. Measures may include a warning, temporary removal, or community ban.
 
 ## Attribution
 

@@ -4,6 +4,8 @@ All notable changes to the project are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/) and versioning is semantic when applicable to the monorepo as a whole.
 
+Older entries cite internal working reports under `docs/` by name. Those reports were never part of the public repository.
+
 ## [Unreleased]
 
 ### Added
@@ -16,10 +18,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and versionin
 ### CI
 
 - **The CI workflows can pass again.** `ubuntu-latest` moved to Ubuntu 26.04, where Playwright cannot install Chromium, so `ci:full` stopped before running any test; all jobs now pin `ubuntu-24.04`. The gitpage scripts called `node node_modules/<pkg>/...` from `gitpage/`, but npm workspaces hoist most of its dependencies to the root `node_modules`, so `npm run test` failed in CI and locally; they now go through `gitpage/scripts/bin.mjs`, which finds the package wherever it was installed and still calls the entry file through Node.
-- **Security CI/CD keeps Gitleaks and actionlint only.** The repository ships deliberately vulnerable code in its challenge packages, and code scanning is not enabled on this private repository, so the SAST, SCA and IaC jobs (Semgrep, Snyk, CodeQL, Trivy, npm audit, Dependency Review) failed on every run without telling regressions apart. Dependency alerts stay with GitHub Dependabot.
+- **Security CI/CD keeps Gitleaks and actionlint only.** The repository ships deliberately vulnerable code in its challenge packages, and code scanning is not run on this repository, so the SAST, SCA and IaC jobs (Semgrep, Snyk, CodeQL, Trivy, npm audit, Dependency Review) failed on every run without telling regressions apart. Dependency alerts stay with GitHub Dependabot.
 
 ### Changed
 
+- **Prepared for a public repository.** `SECURITY.md` and the Code of Conduct now point to GitHub private vulnerability reporting instead of public issues. Removed `STATUS.md` (the README carries the status), `docs/PUBLIC_LAUNCH_CHECKLIST.md`, the unused scanner configs `.github/codeql/config.yml`, `.semgrepignore` and `.snyk`, and two one-off scripts (`scripts/fixStarterPathInValidators.cjs`, `scripts/promote-all-drafts-wave.ts`). The README and the instructor guide say that reference fixes and write-ups ship with the repository. Catalog counts in the guides now match the 139 packages, and Dependabot uses its default labels.
 - **Type checking follows Node's module resolution.** `tsconfig.base.json` moves from `module: CommonJS` and `moduleResolution: Node` (node10) to `NodeNext` for both. TypeScript 7 removed node10, and node10 ignores a package's `exports` map, so it cannot find the types of chalk 6. NodeNext reads `exports` and still rejects top-level `await` and `import.meta` in files that tsx runs as CommonJS. One test import gains its `.js` extension. Runtime is unchanged: `tsc` only runs with `--noEmit`.
 - **Node 22.12 or newer is now required.** The CLI moves to commander 15, which is ESM-only and is loaded through `require(esm)`, available from Node 22.12. `engines.node`, `ctf doctor` and the guides state the new floor.
 - **Study material for the 11 official projects.** `HINTS.md`, `LEARNING_OBJECTIVES.md` and `REMEDIATION_CHECKLIST.md` held only "(scaffold)". Each project now has guiding questions and the command for the per-mission hints, the learning objectives of its missions and concept cards (built from their `challenge.json`), and a checklist of what a fix in that domain should leave in place.
@@ -51,7 +54,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and versionin
 ### Fixed
 
 - Submission keywords repaired in three concept cards: `cicd-security-08` (split "short-lived"), `cicd-security-10` (Portuguese "ambiente") and `supply-chain-06` (the fragment "encies").
-- **Machine-translation damage repaired across `projects/lab-targets/`.** Commit `f196874` ran a naive substring replacement that matched inside words and left much of the source untranslated. Identifiers and string literals were restored against `f196874^`: `criticall` → `critical` (21 sites), `finalezeOrderUnsafe`, the `Rotation`/`expiration` family, `explicitavelOutput`, `_implementationSnapshot`. One of these was functional, not cosmetic — `dependency-audit-gate-weak-lab-v1` compared `severity === 'criticall'`, which matches no real severity, so the fixture blocked on nothing and contradicted its own README. Prose was rewritten in context across 229 files, and four entries in the lab-targets index that pointed at non-existent directories were corrected.
+- **Machine-translation damage repaired across `projects/lab-targets/`.** Commit `717d08f` ran a naive substring replacement that matched inside words and left much of the source untranslated. Identifiers and string literals were restored against `f196874^`: `criticall` → `critical` (21 sites), `finalezeOrderUnsafe`, the `Rotation`/`expiration` family, `explicitavelOutput`, `_implementationSnapshot`. One of these was functional, not cosmetic — `dependency-audit-gate-weak-lab-v1` compared `severity === 'criticall'`, which matches no real severity, so the fixture blocked on nothing and contradicted its own README. Prose was rewritten in context across 229 files, and four entries in the lab-targets index that pointed at non-existent directories were corrected.
 - **The Portuguese locale actually translates again.** `cli/ctf-cli/src/messages/pt.ts` was byte-identical to `en.ts`, so `CTF_LANG=pt` — advertised in README, QUICKSTART, STATUS and CLI_GUIDE — returned English for all 48 keys.
 - **CLI contract defects:** `submission init` with no profile exited 2 having printed nothing in human mode; `tests run --json` reported `ok:true` before awaiting the suite; the legacy `start`/`validate`/`submit` aliases printed raw stack traces where their canonical counterparts printed clean messages; `workshop` used exit code 2 for runtime failures while `challenge` used 1; `submission validate`/`score` emitted `errors` instead of the documented `error` envelope.
 - **Test suites no longer write an `undefined/` directory into the repository root.** Seven test files restored `process.env.APPSEC_CTF_HOME = prevHome` in a `finally` block; assigning `undefined` to a `process.env` property stores the string `"undefined"`, so `getStateDir()` resolved to `<cwd>/undefined` and subsequent tests shared that polluted state instead of the real default.
@@ -69,7 +72,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and versionin
 
 - `docs/CLI_GUIDE.md` documents the exit-code contract (`0` / `1` / `2`) and the `--json` failure shape, corrects the `doctor` Node baseline from 18 to 22, and records that `CTF_LANG` covers CLI-owned messages only — 16 call sites surface service errors verbatim, and those carry a message rather than a code.
 - Four documents advertised "Node 18+" against an enforced floor of 22 (`docs/UI_GUIDE.md`, `docs/LAB_TESTS.md`, `gitpage/README.md`).
-- Seven prose references in maintained documents pointed at internal reports purged in `3b61610` and now gitignored; each redirected to a document that exists. `docs/ROADMAP.md` and `docs/RELEASE_VERSIONING.md` were a release behind, and the versioning policy now spells out bump-then-tag ordering.
+- Seven prose references in maintained documents pointed at internal reports purged in `e602fd8` and now gitignored; each redirected to a document that exists. `docs/ROADMAP.md` and `docs/RELEASE_VERSIONING.md` were a release behind, and the versioning policy now spells out bump-then-tag ordering.
 - Removed `docs/COMPATIBILITY.md`, a stub whose only content was a redirect, along with the `docs/README.md` section that existed to explain it.
 - `pipelines/README.md` is now tracked; `README.md` already linked it.
 - Removed stale hard-coded counts and the resolved version-mismatch note from `STATUS.md` and `docs/MAINTAINABILITY_NOTES.md`.

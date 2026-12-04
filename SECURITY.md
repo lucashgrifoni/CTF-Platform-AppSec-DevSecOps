@@ -8,9 +8,8 @@ This repository describes an **educational** and **local** platform. The code an
 
 If you find an **accidental** vulnerability in the platform code (for example, undue exposure outside the lab-only model):
 
-1. **GitHub repository (public):** use the repository's [**Security advisories**](https://docs.github.com/en/code-security/security-advisories) if enabled; otherwise open a public **issue** with the title prefixed `[security]` and **without** including a full exploit against third parties — describe the impact in the *localhost / lab-only* model.
-2. **Other forges:** open a private ticket with the maintainer or an issue prefixed `[security]`, per the project's policy.
-3. **Contributors:** do not use the repository to coordinate attacks against systems without authorization; see [docs/SECURITY_GUARDRAILS.md](docs/SECURITY_GUARDRAILS.md).
+1. **Report it privately:** use [**Report a vulnerability**](https://github.com/lucashgrifoni/CTF-Platform-AppSec-DevSecOps/security/advisories/new) (GitHub private vulnerability reporting). Do not open a public issue for a vulnerability, and do not include a full exploit against third parties; describe the impact in the *localhost / lab-only* model.
+2. **Contributors:** do not use the repository to coordinate attacks against systems without authorization; see [docs/SECURITY_GUARDRAILS.md](docs/SECURITY_GUARDRAILS.md).
 
 Include:
 

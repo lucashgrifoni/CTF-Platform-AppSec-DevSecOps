@@ -43,7 +43,7 @@ state file is unreadable.
 ## Step 5 — Explore the catalog
 
 ```bash
-# List all 120 challenges (10 projects)
+# List all 139 challenge packages (11 projects)
 npm run ctf -- catalog list
 
 # Filter by difficulty

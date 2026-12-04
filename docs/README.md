@@ -19,7 +19,7 @@
 | [SCORING_MODEL.md](./SCORING_MODEL.md) | Scoring from `ValidationResult`. |
 | [contracts/SCHEMAS.md](./contracts/SCHEMAS.md) | Zod contracts: matrix, manifest, evidence, validation, score, leaderboard, dashboard, workshop, local state. |
 | [VALIDATION_ARCHITECTURE.md](./VALIDATION_ARCHITECTURE.md) | Layered validation: structural, challenge-specific, policy, and lab tests. |
-| [`projects/catalog/master-challenge-matrix.json`](../projects/catalog/master-challenge-matrix.json) | Canonical catalog matrix (10 projects × 120 challenges). |
+| [`projects/catalog/master-challenge-matrix.json`](../projects/catalog/master-challenge-matrix.json) | Canonical catalog matrix (11 projects, 139 challenge packages). |
 
 ## Guides
 
