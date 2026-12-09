@@ -152,35 +152,48 @@ function setDocumentTitleForRoute(routeName, isKnown) {
   document.title = `${part} · ${DOC_TITLE_BASE}`;
 }
 
+// Each navigation gets a number; a view that finishes loading after the user has already moved
+// on is discarded, so a slow page can never overwrite the page the user asked for next.
+let renderSeq = 0;
+
+async function viewHtml(route) {
+  if (route.name === "home") return views.renderHome();
+  if (route.name === "projects") return views.renderProjects();
+  if (route.name === "challenges") return views.renderChallenges(route.params);
+  if (route.name === "challenge") return views.renderChallengeDetails(route.params);
+  if (route.name === "submission") return submissionForm(route.params);
+  if (route.name === "progress") return progressionViews.renderProgress();
+  if (route.name === "complete") return progressionViews.renderComplete(route.params);
+  if (route.name === "dashboard") return views.renderDashboard();
+  if (route.name === "leaderboard") return views.renderLeaderboard();
+  if (route.name === "workshop") return views.renderWorkshop();
+  if (route.name === "health") return views.renderHealth();
+  if (!router.isKnownRoute(route.name)) return `<section class="card"><p class="muted">Unknown route.</p></section>`;
+  return null;
+}
+
 async function render() {
+  const seq = ++renderSeq;
   renderTabs();
   const app = $("app");
   app.setAttribute("aria-busy", "true");
   app.innerHTML = $("loadingTpl").innerHTML;
   const route = router.parseRoute();
   try {
-    if (route.name === "home") app.innerHTML = await views.renderHome();
-    else if (route.name === "projects") app.innerHTML = await views.renderProjects();
-    else if (route.name === "challenges") app.innerHTML = await views.renderChallenges(route.params);
-    else if (route.name === "challenge") app.innerHTML = await views.renderChallengeDetails(route.params);
-    else if (route.name === "submission") app.innerHTML = submissionForm(route.params);
-    else if (route.name === "progress") app.innerHTML = await progressionViews.renderProgress();
-    else if (route.name === "complete") app.innerHTML = await progressionViews.renderComplete(route.params);
-    else if (route.name === "dashboard") app.innerHTML = await views.renderDashboard();
-    else if (route.name === "leaderboard") app.innerHTML = await views.renderLeaderboard();
-    else if (route.name === "workshop") app.innerHTML = await views.renderWorkshop();
-    else if (route.name === "health") app.innerHTML = await views.renderHealth();
-    else if (!router.isKnownRoute(route.name)) app.innerHTML = `<section class="card"><p class="muted">Unknown route.</p></section>`;
+    const html = await viewHtml(route);
+    if (seq !== renderSeq) return;
+    if (html !== null) app.innerHTML = html;
     if (route.name === "challenges") wireChallengeFilters();
     if (route.name === "challenge") wireChallengeActions();
     if (route.name === "submission") wireSubmission();
     if (route.name === "workshop") workshopWiring.wireWorkshopActions();
     setDocumentTitleForRoute(route.name, router.isKnownRoute(route.name));
   } catch (e) {
+    if (seq !== renderSeq) return;
     app.innerHTML = viewError(e);
     document.title = `Error · ${DOC_TITLE_BASE}`;
   } finally {
-    app.setAttribute("aria-busy", "false");
+    if (seq === renderSeq) app.setAttribute("aria-busy", "false");
   }
 }
 

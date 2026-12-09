@@ -49,7 +49,7 @@
     <input id="fSearch" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="sqli, bola, terraform..." value="${esc(current.q || "")}" />
     <button type="submit" class="secondary">Search</button>
   </form>
-  <nav class="fchips" aria-label="Format">${formatChip("missions", "Missions", counts.missions)}${formatChip("concepts", "Concept", counts.concepts)}${formatChip("all", "All", counts.all)}</nav>
+  <nav class="fchips" aria-label="Format">${formatChip("missions", "Missions", counts.missions)}${counts.concepts > 0 || fmt === "concepts" ? formatChip("concepts", "Concept", counts.concepts) : ""}${formatChip("all", "All", counts.all)}</nav>
   <nav class="fchips" aria-label="Difficulty">${difficultyValues.filter(Boolean).map(diffChip).join("")}</nav>
   <details class="more-filters"${moreOpen ? " open" : ""}>
     <summary>More filters</summary>

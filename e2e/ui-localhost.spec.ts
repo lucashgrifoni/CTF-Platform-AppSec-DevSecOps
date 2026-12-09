@@ -26,25 +26,22 @@ test.describe("UI localhost (hash router)", () => {
     await expect(page).toHaveURL(/#\/challenges/);
     await expect(page.getByRole("heading", { level: 2, name: "Mission board" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Catalog filters" })).toBeAttached();
-    // Missions and concept cards are separate sections; concept cards score 0.
+    // Every package in the catalog is a mission now, so the board shows no concept section.
     await expect(page.locator(".mission-card").first()).toBeVisible();
-    await expect(page.locator(".concept-card").first()).toContainText(/Concept · 0 pts/i);
+    await expect(page.locator(".concept-card")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Concept cards" })).toHaveCount(0);
   });
 
-  test("mission board: format chips filter the list, extra concept cards are behind a toggle", async ({ page }) => {
+  test("mission board: format chips filter the list; with no concept cards the concepts view says so", async ({ page }) => {
     await page.goto("/#/challenges?format=missions");
     await expect(page.locator(".mission-card").first()).toBeVisible();
     await expect(page.locator(".concept-card")).toHaveCount(0);
     await expect(page.locator('.fchip[aria-current="true"]')).toContainText(/Missions/i);
+    await expect(page.locator(".fchip", { hasText: /Concept/i })).toHaveCount(0);
 
     await page.goto("/#/challenges?format=concepts");
     await expect(page.locator(".mission-card")).toHaveCount(0);
-    const more = page.getByRole("button", { name: /more concept cards/i });
-    await expect(more).toHaveAttribute("aria-expanded", "false");
-    await expect(page.locator("#conceptMore")).toBeHidden();
-    await more.click();
-    await expect(page.locator("#conceptMore")).toBeVisible();
-    await expect(page.getByRole("button", { name: /fewer concept cards/i })).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByText(/every package in the catalog is a mission/i)).toBeVisible();
   });
 
   test("mission board: search narrows the list by title, id or tag", async ({ page }) => {

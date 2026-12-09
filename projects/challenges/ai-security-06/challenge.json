@@ -1,5 +1,6 @@
 {
   "id": "ai-security-06",
+  "format": "mission",
   "projectId": "ai-assisted-security-review-and-remediation",
   "title": "Data governance: classification and redaction",
   "category": "privacy",
@@ -12,8 +13,8 @@
     "observability"
   ],
   "learningObjectives": [
-    "Classify data",
-    "Apply redaction and minimization"
+    "Identify what leaves the company when code context is sent to an AI service",
+    "Exclude sensitive files and redact secrets and personal data before prompting"
   ],
   "validationType": "static_analysis",
   "validator": {

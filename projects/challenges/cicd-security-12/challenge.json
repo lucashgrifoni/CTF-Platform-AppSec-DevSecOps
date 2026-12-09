@@ -1,5 +1,6 @@
 {
   "id": "cicd-security-12",
+  "format": "mission",
   "projectId": "cicd-security",
   "title": "Release signing: provenance baseline",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Sign releases",
-    "Generate verifiable provenance"
+    "Explain the risks of long-lived signing keys in CI secrets",
+    "Publish keyless, signed build provenance with least-privilege release permissions"
   ],
   "validationType": "static_analysis",
   "validator": {

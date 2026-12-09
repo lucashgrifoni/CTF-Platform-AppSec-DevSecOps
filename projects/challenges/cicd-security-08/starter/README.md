@@ -1,13 +1,12 @@
-# OIDC and short-lived tokens
+# Deploy with short-lived credentials
 
-Objective: replace long-lived secrets in CI with **OIDC** (workload identity) and **short-lived** **tokens**, with issuer, **audience**, and minimum-scope validation.
+The deploy workflow (`deploy.yml`) uses an AWS access key stored as a repository secret. It never expires and works from anywhere. The team started moving to OIDC: `trust-policy.json` is the IAM trust policy of the role `arn:aws:iam::111122223333:role/lab-app-deploy`, but it trusts every repository in the organization.
 
-## Reference code (lab target)
+Edit both files so that:
 
-- Related project: `projects/lab-targets/oidc-workflow-static-secret-lab-v1/` (read-only scenario; evidence and **OIDC** design continue in this `starter/`).
+- the workflow requests an OIDC token (`id-token: write` on the deploy job) and assumes the role with `role-to-assume`, with no AWS keys anywhere;
+- the trust policy accepts only tokens with `aud` `sts.amazonaws.com` and `sub` exactly `repo:lab-org/lab-app:environment:production`, so only this repository's production environment can deploy.
 
-## Expected evidence
+The account ID is fictional. The lab evaluates the trust policy against the claims different workflows would present.
 
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- How to demonstrate that the pipeline only obtains ephemeral credentials (no long-lived service-account PAT in the repo).
+Validate your workspace with `ctf challenge validate cicd-security-08`.

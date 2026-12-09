@@ -1,5 +1,6 @@
 {
   "id": "ai-security-07",
+  "format": "mission",
   "projectId": "ai-assisted-security-review-and-remediation",
   "title": "Model output: injection and sanitization",
   "category": "appsec",
@@ -12,8 +13,8 @@
     "secure-coding"
   ],
   "learningObjectives": [
-    "Model prompt injection",
-    "Apply mitigation and validation"
+    "Treat model-proposed tool calls as untrusted input that prompt injection can control",
+    "Confine file access, allowlist network hosts and require humans for risky actions"
   ],
   "validationType": "static_analysis",
   "validator": {

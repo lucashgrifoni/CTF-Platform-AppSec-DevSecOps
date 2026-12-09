@@ -1,0 +1,26 @@
+{
+  "approvedTools": [
+    "*"
+  ],
+  "dataAllowed": {
+    "external": [
+      "public",
+      "internal",
+      "confidential",
+      "customer-data",
+      "secrets"
+    ],
+    "selfHosted": [
+      "public",
+      "internal",
+      "confidential",
+      "customer-data",
+      "secrets"
+    ]
+  },
+  "aiAuthoredChanges": {
+    "requireHumanReview": false,
+    "requireLabel": false
+  },
+  "blockedPaths": []
+}

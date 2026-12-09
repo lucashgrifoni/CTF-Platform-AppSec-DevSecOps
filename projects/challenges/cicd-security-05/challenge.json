@@ -1,5 +1,6 @@
 {
   "id": "cicd-security-05",
+  "format": "mission",
   "projectId": "cicd-security",
   "title": "Runner hardening baseline",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Isolate runners",
-    "Reduce escape risk"
+    "Explain why pull request code on a persistent self-hosted runner is a path into production",
+    "Isolate untrusted jobs, scope the token and restrict deploy runner egress"
   ],
   "validationType": "static_analysis",
   "validator": {

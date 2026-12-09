@@ -1,5 +1,6 @@
 {
   "id": "cicd-security-11",
+  "format": "mission",
   "projectId": "cicd-security",
   "title": "Policies-as-code pack (educational)",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Create minimum policies",
-    "Run locally as a gate"
+    "Know the GitHub Actions patterns behind real supply-chain compromises",
+    "Write policy checks for script injection, pull_request_target checkouts, unpinned actions and broad permissions"
   ],
   "validationType": "static_analysis",
   "validator": {

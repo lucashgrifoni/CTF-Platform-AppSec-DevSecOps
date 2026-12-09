@@ -1,5 +1,6 @@
 {
   "id": "cicd-security-06",
+  "format": "mission",
   "projectId": "cicd-security",
   "title": "SAST config: avoid noise, focus on high",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Configure baseline",
-    "Reduce false positives"
+    "Recognize when noise reduction has turned off the scanner itself",
+    "Exclude only test fixtures and vendored code, keep security rules on and block on high severity"
   ],
   "validationType": "static_analysis",
   "validator": {

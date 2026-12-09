@@ -1,5 +1,6 @@
 {
   "id": "ai-security-04",
+  "format": "mission",
   "projectId": "ai-assisted-security-review-and-remediation",
   "title": "Threat modeling: AI-assisted",
   "category": "other",
@@ -12,8 +13,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Model threats",
-    "Validate with human review"
+    "Check AI-generated threat models against the actual design",
+    "Reject ungrounded threats and report trust-boundary flows the model missed"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -1,0 +1,13 @@
+{
+  "failOn": [
+    "ERROR"
+  ],
+  "exclude": [
+    "test/fixtures/**",
+    "vendor/**",
+    "**/*.min.js"
+  ],
+  "disabledRules": [
+    "javascript.style.prefer-const"
+  ]
+}

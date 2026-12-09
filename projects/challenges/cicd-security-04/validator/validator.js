@@ -1,10 +1,17 @@
-const fs = require("node:fs/promises");
+const { execFileSync } = require("node:child_process");
 const path = require("node:path");
-async function safeRead(filePath) { try { return await fs.readFile(filePath, "utf8"); } catch { return ""; } }
-module.exports.validate = async function validate(workspacePath) {
-  const readme = await safeRead(path.join(workspacePath || "",  "README.md"));
-  const findings = [];
-  if (!readme.toLowerCase().includes("checksum")) findings.push({ code: "missing-checksum-guidance", message: "Starter must guide on checksum generation and verification.", severity: "high" });
-  if (!readme.toLowerCase().includes("integrity")) findings.push({ code: "missing-integrity-guidance", message: "Starter must cover artifact integrity in the pipeline.", severity: "high" });
-  return { ok: findings.length === 0, findings, evidenceHints: findings.length ? ["Include a verify step in the pipeline before deploy."] : [], details: { challengeId: "cicd-security-04" } };
+
+exports.validate = function validate(workspacePath) {
+  try {
+    // Keep the player's files and any module cache outside the validator process.
+    const output = execFileSync(process.execPath, [require.resolve("../lab-tests/run"), path.resolve(workspacePath)], {
+      env: {}, timeout: 5000, maxBuffer: 8192, windowsHide: true, stdio: ["ignore", "pipe", "pipe"],
+    });
+    if (output.toString() === "pass") return { ok: true, findings: [] };
+  } catch {
+    return { ok: false, findings: [{ code: "invalid-artifact", severity: "medium",
+      message: "Check that verifyArtifact.cjs is present, exports verifyArtifact(artifact, buildDigest) and runs without errors." }] };
+  }
+  return { ok: false, findings: [{ code: "mission-policy", severity: "high",
+    message: "Check the list anchoring, file digests and unlisted files." }] };
 };

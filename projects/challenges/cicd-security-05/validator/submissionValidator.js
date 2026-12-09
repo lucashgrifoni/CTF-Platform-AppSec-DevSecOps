@@ -2,23 +2,22 @@ function hasAny(text, words) {
   const t = String(text || "").toLowerCase();
   return words.some((w) => t.includes(String(w).toLowerCase()));
 }
+
 function validateSubmission({ bundle }) {
   const findings = [];
-  const kws = ["runner","hardening","baseline"];
-  if (!hasAny(bundle.evidence, kws)) {
-    findings.push({
-      code: "missing-evidence-topic",
-      message: "Evidence must mention the core elements of the challenge.",
-      severity: "medium",
-    });
+  if (!hasAny(bundle.evidence, ["self-hosted", "runner", "pull request", "production network"])) {
+    findings.push({ code: "missing-evidence-topic", severity: "medium",
+      message: "Evidence must mention untrusted code on the self-hosted runner." });
   }
-  if (!hasAny(bundle.remediationProposal, ["remedia", "mitig", "validate", "hardening", "deny"])) {
-    findings.push({
-      code: "remediation-not-aligned",
-      message: "Remediation must be concrete and aligned with defensive mitigation.",
-      severity: "high",
-    });
+  if (!hasAny(bundle.rootCauseExplanation, ["self-hosted", "pull request", "persistent", "untrusted"])) {
+    findings.push({ code: "root-cause-not-aligned", severity: "high",
+      message: "Root cause must explain why PR code on that runner reaches production." });
+  }
+  if (!hasAny(bundle.remediationProposal, ["github-hosted", "ephemeral", "permissions", "egress", "environment"])) {
+    findings.push({ code: "remediation-not-aligned", severity: "high",
+      message: "Remediation must isolate PR jobs, scope the token and restrict egress." });
   }
   return { ok: findings.length === 0, findings, evidenceHints: [] };
 }
+
 module.exports = { validateSubmission };

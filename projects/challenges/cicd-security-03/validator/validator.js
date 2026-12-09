@@ -1,37 +1,17 @@
-const fs = require("node:fs/promises");
+const { execFileSync } = require("node:child_process");
 const path = require("node:path");
 
-async function safeRead(filePath) {
+exports.validate = function validate(workspacePath) {
   try {
-    return await fs.readFile(filePath, "utf8");
+    // Keep the player's files and any module cache outside the validator process.
+    const output = execFileSync(process.execPath, [require.resolve("../lab-tests/run"), path.resolve(workspacePath)], {
+      env: {}, timeout: 5000, maxBuffer: 8192, windowsHide: true, stdio: ["ignore", "pipe", "pipe"],
+    });
+    if (output.toString() === "pass") return { ok: true, findings: [] };
   } catch {
-    return "";
+    return { ok: false, findings: [{ code: "invalid-artifact", severity: "medium",
+      message: "Check that dependencies.yml is present and is valid YAML." }] };
   }
-}
-
-module.exports.validate = async function validate(workspacePath) {
-  const readme = await safeRead(path.join(workspacePath || "",  "README.md"));
-  const findings = [];
-
-  if (!readme.toLowerCase().includes("dependency")) {
-    findings.push({
-      code: "missing-dependency-guidance",
-      message: "Starter must guide on the risk of vulnerable dependencies in the pipeline.",
-      severity: "medium",
-    });
-  }
-  if (!readme.toLowerCase().includes("gate")) {
-    findings.push({
-      code: "missing-gate-guidance",
-      message: "Starter must guide on a proportional CI gate for critical findings.",
-      severity: "medium",
-    });
-  }
-
-  return {
-    ok: findings.length === 0,
-    findings,
-    evidenceHints: findings.length ? ["Describe blocking criteria and controlled exception in the pipeline."] : [],
-    details: { challengeId: "cicd-security-03", check: "starter-readme-guidance" },
-  };
+  return { ok: false, findings: [{ code: "mission-policy", severity: "medium",
+    message: "Check whether the audit step can fail, its threshold and the triggers." }] };
 };

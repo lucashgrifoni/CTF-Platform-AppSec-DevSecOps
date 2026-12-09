@@ -1,13 +1,14 @@
-# Policies-as-code pack (educational)
+# Policy checks for workflow changes
 
-Objective: maintain a minimal **policies**-as-**code** **pack** (**educational** scope) runnable locally and, when it makes sense, as a CI gate with explicit enforcement.
+Every pull request that changes a GitHub Actions workflow is checked by `checkWorkflow(workflow)` in `workflowPolicy.cjs` (the workflow is already parsed from YAML). It only catches `permissions: write-all`. Recent supply-chain incidents used other patterns, and none would be caught.
 
-## Reference code (lab target)
+Edit `workflowPolicy.cjs` so it reports `{ rule, job, step }` for:
 
-- Related project: `projects/lab-targets/policies-as-code-gate-noop-lab-v1/` (read-only scenario; evidence and **policies**-as-**code** rules continue in this `starter/`).
+- `script-injection`: a `run` script that interpolates contributor-controlled context such as `github.event.issue.title`, `github.event.pull_request.*`, `github.event.comment.*` or `github.head_ref` (passing them through `env` is fine);
+- `pr-target-checkout`: a `pull_request_target` workflow whose `actions/checkout` step checks out the pull request's head;
+- `unpinned-action`: a third-party action not pinned to a full 40-character commit SHA (`actions/*` and `github/*` may use tags; local `./` actions are fine);
+- `write-all-permissions`: `permissions: write-all`, or no top-level `permissions` at all.
 
-## Expected evidence
+A pinned, least-privilege workflow produces no violations.
 
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- Criteria to move from **educational** mode (report only) to a gate that fails the pipeline on defined violations.
+Validate your workspace with `ctf challenge validate cicd-security-11`.

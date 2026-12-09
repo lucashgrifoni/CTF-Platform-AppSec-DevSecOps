@@ -1,0 +1,13 @@
+{
+  "failOn": [
+    "ERROR"
+  ],
+  "exclude": [
+    "src/**",
+    "test/**"
+  ],
+  "disabledRules": [
+    "javascript.express.sqli",
+    "javascript.lang.no-eval"
+  ]
+}

@@ -8,6 +8,8 @@ import { buildDashboardAggregateForProfile } from "./dashboardApplication";
 import { buildLocalLeaderboardView } from "./leaderboardApplication";
 import { bootstrapLab, createOrActivateProfile, listChallenges, startChallenge, submitEvidence, validateChallenge } from "./appsecCtfPlatform";
 import { generateEvidenceBundleTemplate } from "./evidenceTemplateApplication";
+import { getChallengePackagePath } from "../infrastructure/repo/repoPaths";
+import { copyDirRecursive } from "../infrastructure/fileUtils/copyDir";
 import { scoreSubmissionBundle, validateSubmissionBundle } from "./submissionApplication";
 import { validateSubmissionFileAllLayers } from "./submissionValidationApplication";
 
@@ -69,13 +71,27 @@ describe("published challenges e2e loop", () => {
       await bootstrapLab();
       const profile = await createOrActivateProfile({ displayName: "E2E Runner" });
       const { challenges } = await listChallenges();
-      const published = challenges.filter((c) => c.status === "published");
+      // Expert operations unlock after three advanced passes, so they go last.
+      const published = challenges
+        .filter((c) => c.status === "published")
+        .sort((a, b) => Number(a.difficulty === "expert") - Number(b.difficulty === "expert"));
       expect(published.length).toBeGreaterThan(0);
 
+      let advancedFixed = 0;
       for (const challenge of published) {
         const { workspacePath } = await startChallenge({ profileId: profile.profileId, challengeId: challenge.id });
+        // Every mission fails on its untouched starter. Apply the reference fix to the first
+        // three advanced missions, so the pass path is exercised and the Expert operation unlocks.
+        const fixed = path.join(getChallengePackagePath(challenge.id), "solution", "fixed");
+        const applyFix = challenge.difficulty === "advanced" && advancedFixed < 3
+          && (await fs.stat(fixed).catch(() => null))?.isDirectory() === true;
+        if (applyFix) await copyDirRecursive({ src: fixed, dst: workspacePath });
         const { report } = await validateChallenge({ profileId: profile.profileId, challengeId: challenge.id });
         expect(report.finalDecision === "pass" || report.finalDecision === "fail").toBe(true);
+        if (applyFix) {
+          expect(report.finalDecision).toBe("pass");
+          advancedFixed += 1;
+        }
 
         const bundle = await generateEvidenceBundleTemplate({
           challengeId: challenge.id,

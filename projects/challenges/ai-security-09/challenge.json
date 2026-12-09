@@ -1,5 +1,6 @@
 {
   "id": "ai-security-09",
+  "format": "mission",
   "projectId": "ai-assisted-security-review-and-remediation",
   "title": "AI in CI/CD: risks and gates",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Define gates",
-    "Avoid insecure autopush"
+    "Recognize how an AI agent in CI combines untrusted input, secrets and write access",
+    "Run the agent on untrusted code with no secrets beyond its own key, minimal permissions and comment-only output"
   ],
   "validationType": "static_analysis",
   "validator": {

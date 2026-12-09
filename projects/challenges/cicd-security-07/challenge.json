@@ -1,5 +1,6 @@
 {
   "id": "cicd-security-07",
+  "format": "mission",
   "projectId": "cicd-security",
   "title": "Branch protections and required checks",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Define minimum protections",
-    "Avoid bypass via permissions"
+    "Identify ruleset settings that let changes reach main without review or checks",
+    "Protect main with reviews, required checks, and no force pushes, deletions or bypass"
   ],
   "validationType": "static_analysis",
   "validator": {

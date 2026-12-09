@@ -1,5 +1,6 @@
 {
   "id": "ai-security-10",
+  "format": "mission",
   "projectId": "ai-assisted-security-review-and-remediation",
   "title": "Secure prompt templates: baseline",
   "category": "other",
@@ -12,8 +13,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Create templates",
-    "Avoid sensitive information"
+    "Recognize prompt templates that mix secrets and untrusted text into instructions",
+    "Separate roles, keep secrets out of prompts, bound input and mark user text as data"
   ],
   "validationType": "static_analysis",
   "validator": {

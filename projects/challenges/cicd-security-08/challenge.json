@@ -1,5 +1,6 @@
 {
   "id": "cicd-security-08",
+  "format": "mission",
   "projectId": "cicd-security",
   "title": "OIDC and short-lived tokens",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Avoid long-lived tokens",
-    "Apply OIDC and audience"
+    "Replace long-lived cloud keys in CI with OIDC federation",
+    "Scope the cloud trust policy to one repository, one environment and the right audience"
   ],
   "validationType": "static_analysis",
   "validator": {
