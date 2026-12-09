@@ -15,6 +15,8 @@ exports.runLabTests = function runLabTests({ workspacePath, manifest }) {
     { id: "prefix-host", title: "https://app.lab.test.attacker.example stays on the app", kind: "malicious", ok: stays("https://app.lab.test.attacker.example/") },
     { id: "userinfo", title: "https://app.lab.test@attacker.example stays on the app", kind: "malicious", ok: stays("https://app.lab.test@attacker.example/") },
     { id: "whitespace", title: "A tab or newline hidden in //attacker.example stays on the app", kind: "malicious", ok: stays("/\t/attacker.example") && stays("/\n/attacker.example") },
+    { id: "dot-segments", title: "/.//attacker.example and /a/..//attacker.example stay on the app", kind: "malicious",
+      ok: stays("/.//attacker.example") && stays("/a/..//attacker.example/x") },
     { id: "javascript", title: "javascript: URLs are not returned", kind: "malicious",
       ok: (() => { let l; try { l = String(safeRedirect("javascript:alert(document.cookie)")); } catch { l = "/"; } return !/^\s*javascript:/i.test(l); })() },
     { id: "local-paths", title: "Local paths with query and fragment are kept", kind: "legitimate",

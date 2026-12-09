@@ -10,5 +10,7 @@ exports.safeRedirect = function safeRedirect(next) {
   let url;
   try { url = new URL(next, BASE); } catch { return "/"; }
   if (url.origin !== BASE) return "/";
-  return url.pathname + url.search + url.hash;
+  // Dot segments can turn "/.//host" into the path "//host": check the result, not only the input.
+  const location = url.pathname + url.search + url.hash;
+  return location.startsWith("//") ? "/" : location;
 };
