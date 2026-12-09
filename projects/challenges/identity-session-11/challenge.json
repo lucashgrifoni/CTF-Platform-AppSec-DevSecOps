@@ -1,5 +1,6 @@
 {
   "id": "identity-session-11",
+  "format": "mission",
   "projectId": "identity-and-session-basics",
   "title": "Device/session management",
   "category": "iam",
@@ -12,8 +13,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "List and revoke sessions",
-    "Protect management endpoints"
+    "Find the session-management gaps that keep attackers signed in",
+    "Check ownership on revoke, end other sessions after a password change and cap session age"
   ],
   "validationType": "static_analysis",
   "validator": {

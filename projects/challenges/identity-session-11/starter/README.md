@@ -1,13 +1,12 @@
-# Device/session management
+# Users control their own sessions, and only theirs
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+The lab app's "Your devices" page lists sessions and has a "Sign out this device" button, backed by `deviceSessions.cjs`. A victim changed their password after a phishing attack, and the attacker stayed signed in. Another user discovered they could sign out anyone's session by changing the ID in the request.
 
-## Reference code (lab target)
+Edit `deviceSessions.cjs` so that:
 
-- Related target project: `projects/lab-targets/session-revoke-without-ownership-lab-v1/` (read-only scenario; the main work remains in `starter/`).
+- `revoke(caller, sessionId)` works only on the caller's own sessions;
+- `passwordChanged(userId, currentSessionId)` ends every other session of that user and keeps the current one;
+- `isValid(id, now)` returns `false` for sessions older than 30 days;
+- `list` returns copies, so changing them does not change stored sessions.
 
-## Expected evidence
-
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- Hardening strategy with regression test.
+Validate your workspace with `ctf challenge validate identity-session-11`.

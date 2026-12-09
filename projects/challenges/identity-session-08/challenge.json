@@ -1,5 +1,6 @@
 {
   "id": "identity-session-08",
+  "format": "mission",
   "projectId": "identity-and-session-basics",
   "title": "OAuth: redirect_uri allowlist",
   "category": "iam",
@@ -12,8 +13,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Avoid open redirect in OAuth",
-    "Apply allowlist and state"
+    "Explain how a loose redirect_uri check sends authorization codes to an attacker",
+    "Compare redirect URIs exactly, with the RFC 8252 loopback exception for native apps"
   ],
   "validationType": "static_analysis",
   "validator": {

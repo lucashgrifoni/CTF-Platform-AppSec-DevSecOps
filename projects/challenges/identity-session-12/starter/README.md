@@ -1,13 +1,17 @@
-# SSO misconfig: claims mapping
+# SSO claims map to the right account and role
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+The lab console signs users in with OIDC. `mapClaims(claims)` in `ssoMapping.cjs` receives the ID token claims (the signature is already verified) and returns the local account and roles. A review found that:
 
-## Reference code (lab target)
+- any email ending in `lab.test` is accepted, including `evillab.test`, and unverified emails;
+- the issuer and audience are never checked;
+- any group containing the word `admin` grants admin;
+- accounts are keyed by email, so a renamed or recycled email lands in someone else's account.
 
-- Related target project: `projects/lab-targets/sso-role-claim-default-admin-lab-v1/` (read-only scenario; the main work remains in `starter/`).
+Edit `ssoMapping.cjs` so that:
 
-## Expected evidence
+- `iss` is exactly `https://login.lab.test` and `aud` contains `lab-console`;
+- `email_verified` is `true` and the email is at the `lab.test` domain exactly;
+- the account ID is the issuer plus `sub` (for example `https://login.lab.test|00u8f3k2`);
+- roles are `employee`, plus `admin` only for the exact group `lab-console-admins` (and `support` for `lab-console-support`).
 
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- Hardening strategy with regression test.
+Validate your workspace with `ctf challenge validate identity-session-12`.

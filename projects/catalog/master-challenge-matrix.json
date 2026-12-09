@@ -1074,6 +1074,7 @@
     },
     {
       "id": "identity-session-03",
+      "format": "mission",
       "projectId": "identity-and-session-basics",
       "title": "JWT: alg and claims validation",
       "category": "iam",
@@ -1086,8 +1087,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Validate alg/iss/aud/exp",
-        "Avoid key confusion"
+        "Recognize JWT checks that let unsigned, expired or misdirected tokens through",
+        "Pin the algorithm and validate signature, exp, nbf, iss, aud and sub"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1097,6 +1098,7 @@
     },
     {
       "id": "identity-session-04",
+      "format": "mission",
       "projectId": "identity-and-session-basics",
       "title": "Logout and revocation (refresh tokens)",
       "category": "iam",
@@ -1109,8 +1111,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Define revocation",
-        "Avoid zombie sessions"
+        "Explain why refresh tokens must rotate and how reuse reveals theft",
+        "Make logout revoke a session family, and revoke it when an old token is replayed"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1120,6 +1122,7 @@
     },
     {
       "id": "identity-session-05",
+      "format": "mission",
       "projectId": "identity-and-session-basics",
       "title": "CSRF + session: double submit vs tokens",
       "category": "iam",
@@ -1132,8 +1135,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Choose a strategy",
-        "Apply robust validation"
+        "Explain why a plain double-submit cookie fails when an attacker can set cookies",
+        "Bind CSRF tokens to the session with an HMAC and check Origin on state changes"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1143,8 +1146,9 @@
     },
     {
       "id": "identity-session-06",
+      "format": "mission",
       "projectId": "identity-and-session-basics",
-      "title": "MFA: enforcement and safe fallback",
+      "title": "MFA: enforcement and secure fallback",
       "category": "iam",
       "difficulty": "medium",
       "severity": "high",
@@ -1155,8 +1159,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Define enforcement",
-        "Avoid bypass through weak recovery"
+        "Find the shortcuts that let a password alone pass an MFA flow",
+        "Enforce MFA for admins, bind trusted devices, make recovery codes single-use and limit attempts"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1166,6 +1170,7 @@
     },
     {
       "id": "identity-session-07",
+      "format": "mission",
       "projectId": "identity-and-session-basics",
       "title": "Password policy and rate limits",
       "category": "iam",
@@ -1178,8 +1183,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Apply rate limiting",
-        "Avoid credential stuffing"
+        "Explain why composition rules and truncation weaken passwords",
+        "Apply NIST SP 800-63B rules: length, breached-password blocklist, no truncation, no composition rules"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1189,6 +1194,7 @@
     },
     {
       "id": "identity-session-08",
+      "format": "mission",
       "projectId": "identity-and-session-basics",
       "title": "OAuth: redirect_uri allowlist",
       "category": "iam",
@@ -1201,8 +1207,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Avoid open redirect in OAuth",
-        "Apply allowlist and state"
+        "Explain how a loose redirect_uri check sends authorization codes to an attacker",
+        "Compare redirect URIs exactly, with the RFC 8252 loopback exception for native apps"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1212,6 +1218,7 @@
     },
     {
       "id": "identity-session-09",
+      "format": "mission",
       "projectId": "identity-and-session-basics",
       "title": "JWT storage: avoid localStorage",
       "category": "iam",
@@ -1224,8 +1231,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Choose secure storage",
-        "Mitigate XSS/session theft"
+        "Explain why tokens readable by JavaScript turn any XSS into session theft",
+        "Issue the session only as a __Host-, HttpOnly, Secure, SameSite cookie"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1235,6 +1242,7 @@
     },
     {
       "id": "identity-session-10",
+      "format": "mission",
       "projectId": "identity-and-session-basics",
       "title": "Authentication audit trail",
       "category": "logging",
@@ -1247,8 +1255,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Record key events",
-        "Reduce PII and false positives"
+        "Identify the authentication events an investigation needs",
+        "Record them in one structured shape with context and no secrets"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1258,6 +1266,7 @@
     },
     {
       "id": "identity-session-11",
+      "format": "mission",
       "projectId": "identity-and-session-basics",
       "title": "Device/session management",
       "category": "iam",
@@ -1270,8 +1279,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "List and revoke sessions",
-        "Protect management endpoints"
+        "Find the session-management gaps that keep attackers signed in",
+        "Check ownership on revoke, end other sessions after a password change and cap session age"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1281,6 +1290,7 @@
     },
     {
       "id": "identity-session-12",
+      "format": "mission",
       "projectId": "identity-and-session-basics",
       "title": "SSO misconfig: claims mapping",
       "category": "iam",
@@ -1293,8 +1303,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Avoid privilege escalation",
-        "Validate mapping and defaults"
+        "Recognize claim mappings that let a different tenant or a renamed group become admin",
+        "Map accounts by issuer and subject, require verified email, and map exact group names"
       ],
       "validationType": "static_analysis",
       "validator": {

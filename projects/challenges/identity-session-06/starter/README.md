@@ -1,13 +1,18 @@
-# MFA: enforcement and secure fallback
+# MFA that cannot be skipped
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+The lab console signs in with a password (`step1`) and then a TOTP code or a recovery code (`step2`) in `mfaLogin.cjs`. Account takeovers continued after MFA was rolled out. The review found that:
 
-## Reference code (lab target)
+- sending `rememberDevice: true` with the password skips MFA;
+- admins who never enrolled sign in with a password only;
+- recovery codes work forever, and codes can be guessed without limit.
 
-- Related target project: `projects/lab-targets/mfa-enrollment-gap-lab-v1/` (read-only scenario; the main work remains in `starter/`).
+Edit `mfaLogin.cjs` so that:
 
-## Expected evidence
+- MFA is skipped only for a non-admin user presenting a `deviceToken` found in `trustedDevices`, issued to that same user and not expired (`request.now`);
+- an admin without MFA enrolled cannot complete sign-in;
+- a recovery code works once;
+- after 5 failed attempts in a login, `step2` refuses everything, including the right code.
 
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- Hardening strategy with regression test.
+The codes in the lab are fictional.
+
+Validate your workspace with `ctf challenge validate identity-session-06`.

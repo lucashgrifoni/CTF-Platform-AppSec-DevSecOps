@@ -1,5 +1,6 @@
 {
   "id": "identity-session-03",
+  "format": "mission",
   "projectId": "identity-and-session-basics",
   "title": "JWT: alg and claims validation",
   "category": "iam",
@@ -12,8 +13,8 @@
     "secure-coding"
   ],
   "learningObjectives": [
-    "Validate alg/iss/aud/exp",
-    "Avoid key confusion"
+    "Recognize JWT checks that let unsigned, expired or misdirected tokens through",
+    "Pin the algorithm and validate signature, exp, nbf, iss, aud and sub"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -1,5 +1,6 @@
 {
   "id": "identity-session-12",
+  "format": "mission",
   "projectId": "identity-and-session-basics",
   "title": "SSO misconfig: claims mapping",
   "category": "iam",
@@ -12,8 +13,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Avoid privilege escalation",
-    "Validate mapping and defaults"
+    "Recognize claim mappings that let a different tenant or a renamed group become admin",
+    "Map accounts by issuer and subject, require verified email, and map exact group names"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -1,5 +1,6 @@
 {
   "id": "identity-session-04",
+  "format": "mission",
   "projectId": "identity-and-session-basics",
   "title": "Logout and revocation (refresh tokens)",
   "category": "iam",
@@ -12,8 +13,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Define revocation",
-    "Avoid zombie sessions"
+    "Explain why refresh tokens must rotate and how reuse reveals theft",
+    "Make logout revoke a session family, and revoke it when an old token is replayed"
   ],
   "validationType": "static_analysis",
   "validator": {
