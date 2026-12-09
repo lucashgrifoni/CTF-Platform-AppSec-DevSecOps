@@ -1,13 +1,13 @@
-# Price tampering: server-side validation
+# The server decides the price
 
-Objective: prevent **price tampering** — the client cannot define the final price; the **validation** of the charged amount must occur on the **server** (authoritative source), not in the browser.
+The browser sends the cart as a list of `{ sku, qty, unitPrice }` lines, and `pricing.cjs` computes the total in integer cents. The finance team found orders paid at one cent per T-shirt.
 
-## Reference code (lab target)
+Edit `pricing.cjs` so that:
 
-- Related target project: `projects/lab-targets/client-declared-price-lab-v1/` (read-only scenario; the main work remains in `starter/`).
+- the price of each item comes from `catalog.cjs`, never from the browser;
+- the quantity is a whole number from 1 to 20;
+- an item that is not in the catalog, or any invalid line, refuses the whole cart (`null`).
 
-## Expected evidence
+A normal cart must still get the right total. Do not edit `catalog.cjs`: the lab uses the same list.
 
-- Abuse scenario (price alteration in the order) and impact.
-- Design where the **server** recalculates totals (catalog / rules) and rejects discrepancies.
-- Regression test to prevent trusting the client **side** for monetary values.
+Validate your workspace with `ctf challenge validate business-logic-05`.

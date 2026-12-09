@@ -1,5 +1,6 @@
 {
   "id": "business-logic-03",
+  "format": "mission",
   "projectId": "business-logic-security",
   "title": "Workflow bypass: step skipping",
   "category": "other",
@@ -12,8 +13,8 @@
     "appsec"
   ],
   "learningObjectives": [
-    "Identify bypass",
-    "Apply server-side state machine"
+    "Recognize a workflow that accepts any step in any order",
+    "Enforce the allowed transitions and the conditions each step depends on"
   ],
   "validationType": "static_analysis",
   "validator": {

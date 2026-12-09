@@ -1,5 +1,6 @@
 {
   "id": "business-logic-01",
+  "format": "mission",
   "projectId": "business-logic-security",
   "title": "Race condition: double spend",
   "category": "appsec",
@@ -12,8 +13,8 @@
     "secure-coding"
   ],
   "learningObjectives": [
-    "Model race condition",
-    "Apply locking/idempotency"
+    "Explain how a read-then-write check lets concurrent requests spend the same balance twice",
+    "Make the balance check and the debit atomic per account and reject invalid amounts"
   ],
   "validationType": "static_analysis",
   "validator": {

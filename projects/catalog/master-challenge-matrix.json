@@ -1368,6 +1368,7 @@
     },
     {
       "id": "business-logic-01",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Race condition: double spend",
       "category": "appsec",
@@ -1380,8 +1381,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Model race condition",
-        "Apply locking/idempotency"
+        "Explain how a read-then-write check lets concurrent requests spend the same balance twice",
+        "Make the balance check and the debit atomic per account and reject invalid amounts"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1415,6 +1416,7 @@
     },
     {
       "id": "business-logic-03",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Workflow bypass: step skipping",
       "category": "other",
@@ -1427,8 +1429,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Identify bypass",
-        "Apply server-side state machine"
+        "Recognize a workflow that accepts any step in any order",
+        "Enforce the allowed transitions and the conditions each step depends on"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1461,6 +1463,7 @@
     },
     {
       "id": "business-logic-05",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Price tampering: server-side validation",
       "category": "other",
@@ -1473,8 +1476,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Avoid trusting the client",
-        "Recalculate price on the server"
+        "Recognize a price calculation that trusts values sent by the browser",
+        "Price orders from the server catalog and validate quantities on the server"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1553,6 +1556,7 @@
     },
     {
       "id": "business-logic-09",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Access tiers: entitlement checks",
       "category": "other",
@@ -1565,8 +1569,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Implement entitlements",
-        "Avoid escalation through missing checks"
+        "Find entitlement checks that compare plan names as text and ignore account state",
+        "Rank plans explicitly and deny suspended accounts, expired trials and unknown plans"
       ],
       "validationType": "static_analysis",
       "validator": {

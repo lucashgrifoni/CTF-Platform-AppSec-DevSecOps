@@ -1,13 +1,15 @@
-# Race condition: double spend
+# One balance, one spend
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+The lab shop's wallet ledger (`ledger.cjs`) checks the balance and then writes the new balance. The store (`store.cjs`) behaves like a remote database: every read and write is asynchronous.
 
-## Reference code (lab target)
+Support reported a customer with 100 cents who bought two 80-cent items at the same moment, and both purchases went through.
 
-- Related target project: `projects/lab-targets/debit-check-then-act-race-lab-v1/` (read-only scenario; the main work remains in `starter/`).
+Edit `ledger.cjs` so that:
 
-## Expected evidence
+- simultaneous withdrawals from one account can never spend more than its balance;
+- a withdrawal must be a positive integer number of cents;
+- withdrawals on different accounts do not wait for each other more than needed, and sequential withdrawals keep working.
 
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- Hardening strategy with regression test.
+Do not edit `store.cjs`: the lab uses its own copy, and in production the store is a shared database.
+
+Validate your workspace with `ctf challenge validate business-logic-01`.

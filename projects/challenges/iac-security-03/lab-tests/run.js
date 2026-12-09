@@ -97,6 +97,6 @@ exports.runLabTests = function runLabTests({ workspacePath, manifest }) {
 };
 
 if (require.main === module) {
-  const result = exports.runLabTests({ workspacePath: process.argv[2], manifest: { id: "iac-security-03" } });
-  process.stdout.write(result.ok ? "pass" : "fail");
+  Promise.resolve(exports.runLabTests({ workspacePath: process.argv[2], manifest: { id: "iac-security-03" } }))
+    .then(result => process.stdout.write(result.ok ? "pass" : "fail"));
 }
