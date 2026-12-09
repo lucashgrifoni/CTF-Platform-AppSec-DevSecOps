@@ -4,7 +4,7 @@ Items are **not claimed** as completed until they exist in code and are tested.
 
 **V6 boundaries vs medium/long-term themes:** [`ROADMAP_THEME_BOUNDARIES.md`](./ROADMAP_THEME_BOUNDARIES.md) — lab-target slices **do not** replace manifest policies, OS sandbox, advanced workshop, or CY3-003 without criteria.
 
-**Current release:** **v4.0.0** — 33 missions with discovery steps and the Expert operation Glass Bank, scoring that pays only for authored evidence, Node 22.12 or newer, dependencies on current majors, and the public repository. See [`CHANGELOG.md`](../CHANGELOG.md).
+**Current release:** **v4.0.1** — patch on the 4.0 line (`ctf --version`, `doctor` help text in English). Version 4.0.0 brought 33 missions with discovery steps, the Expert operation Glass Bank, scoring that pays only for authored evidence, and Node 22.12 or newer. See [`CHANGELOG.md`](../CHANGELOG.md).
 
 **Next planning:** backlog below + ongoing stabilization.
 
