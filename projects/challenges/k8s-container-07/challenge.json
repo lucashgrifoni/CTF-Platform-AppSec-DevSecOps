@@ -1,5 +1,6 @@
 {
   "id": "k8s-container-07",
+  "format": "mission",
   "projectId": "kubernetes-and-container-security",
   "title": "Secrets in K8s: avoid env var",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Avoid exposure",
-    "Apply mount/rotation patterns"
+    "Explain how secrets in environment variables leak through process listings, crash dumps and child processes",
+    "Mount only the needed secret key as a read-only file with a restrictive mode"
   ],
   "validationType": "static_analysis",
   "validator": {

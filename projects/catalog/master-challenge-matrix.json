@@ -2665,6 +2665,7 @@
     },
     {
       "id": "k8s-container-03",
+      "format": "mission",
       "projectId": "kubernetes-and-container-security",
       "title": "K8s RBAC: least privilege",
       "category": "devsecops",
@@ -2677,8 +2678,8 @@
         "identity"
       ],
       "learningObjectives": [
-        "Reduce verbs/resources",
-        "Avoid cluster-admin"
+        "Recognize how a wildcard ClusterRole bound to a service account grants the whole cluster",
+        "Replace it with a namespaced Role limited to the verbs, resources and names the app uses"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2717,6 +2718,7 @@
     },
     {
       "id": "k8s-container-05",
+      "format": "mission",
       "projectId": "kubernetes-and-container-security",
       "title": "Pod security: privileged/hostPath",
       "category": "devsecops",
@@ -2729,8 +2731,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Avoid privileged",
-        "Block host namespaces/paths"
+        "Recognize pod settings that hand a container control of its node",
+        "Remove host namespaces, hostPath and privileged mode while keeping the workload running"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2769,6 +2771,7 @@
     },
     {
       "id": "k8s-container-07",
+      "format": "mission",
       "projectId": "kubernetes-and-container-security",
       "title": "Secrets in K8s: avoid env var",
       "category": "devsecops",
@@ -2781,8 +2784,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Avoid exposure",
-        "Apply mount/rotation patterns"
+        "Explain how secrets in environment variables leak through process listings, crash dumps and child processes",
+        "Mount only the needed secret key as a read-only file with a restrictive mode"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2847,6 +2850,7 @@
     },
     {
       "id": "k8s-container-10",
+      "format": "mission",
       "projectId": "kubernetes-and-container-security",
       "title": "ServiceAccounts: automount tokens",
       "category": "devsecops",
@@ -2859,8 +2863,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Disable automount",
-        "Apply a dedicated SA per workload"
+        "Explain why every pod gets a Kubernetes API token by default and what an attacker does with it",
+        "Give the workload its own service account and turn off token automounting"
       ],
       "validationType": "static_analysis",
       "validator": {

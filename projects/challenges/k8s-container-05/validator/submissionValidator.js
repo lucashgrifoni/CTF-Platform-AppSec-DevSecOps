@@ -2,23 +2,22 @@ function hasAny(text, words) {
   const t = String(text || "").toLowerCase();
   return words.some((w) => t.includes(String(w).toLowerCase()));
 }
+
 function validateSubmission({ bundle }) {
   const findings = [];
-  const kws = ["pod","security","privileged","hostpath"];
-  if (!hasAny(bundle.evidence, kws)) {
-    findings.push({
-      code: "missing-evidence-topic",
-      message: "Evidence must mention the core elements of the challenge.",
-      severity: "medium",
-    });
+  if (!hasAny(bundle.evidence, ["privileged", "hostpath", "hostpid", "hostnetwork"])) {
+    findings.push({ code: "missing-evidence-topic", severity: "medium",
+      message: "Evidence must mention the privileged mode, hostPath or host namespaces." });
   }
-  if (!hasAny(bundle.remediationProposal, ["remedia", "mitig", "validate", "hardening", "deny"])) {
-    findings.push({
-      code: "remediation-not-aligned",
-      message: "Remediation must be concrete and aligned with defensive mitigation.",
-      severity: "high",
-    });
+  if (!hasAny(bundle.rootCauseExplanation, ["node", "host", "escape", "privileged"])) {
+    findings.push({ code: "root-cause-not-aligned", severity: "high",
+      message: "Root cause must explain how the settings give the container control of the node." });
+  }
+  if (!hasAny(bundle.remediationProposal, ["restricted", "hostpath", "privileged: false", "allowprivilegeescalation", "pod security"])) {
+    findings.push({ code: "remediation-not-aligned", severity: "high",
+      message: "Remediation must remove host access and privileged mode." });
   }
   return { ok: findings.length === 0, findings, evidenceHints: [] };
 }
+
 module.exports = { validateSubmission };

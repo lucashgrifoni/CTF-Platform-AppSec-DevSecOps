@@ -1,5 +1,6 @@
 {
   "id": "k8s-container-10",
+  "format": "mission",
   "projectId": "kubernetes-and-container-security",
   "title": "ServiceAccounts: automount tokens",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Disable automount",
-    "Apply a dedicated SA per workload"
+    "Explain why every pod gets a Kubernetes API token by default and what an attacker does with it",
+    "Give the workload its own service account and turn off token automounting"
   ],
   "validationType": "static_analysis",
   "validator": {
