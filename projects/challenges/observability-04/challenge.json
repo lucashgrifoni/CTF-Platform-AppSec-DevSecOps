@@ -1,5 +1,6 @@
 {
   "id": "observability-04",
+  "format": "mission",
   "projectId": "logging-monitoring-and-detection",
   "title": "Alert fatigue: tuning baseline",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Reduce noise",
-    "Prioritize useful alerts"
+    "Explain how noisy pages hide real incidents",
+    "Tune thresholds, durations and routing so pages mean user impact"
   ],
   "validationType": "static_analysis",
   "validator": {

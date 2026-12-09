@@ -1,5 +1,6 @@
 {
   "id": "supply-chain-11",
+  "format": "mission",
   "projectId": "software-supply-chain-security",
   "title": "Third-party code review baseline",
   "category": "supply_chain",
@@ -12,8 +13,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Define checklist",
-    "Apply proportional review"
+    "Know the code patterns that malicious package updates use",
+    "Flag dynamic code, processes, network, credential access, env harvesting, blobs and install hooks in a diff"
   ],
   "validationType": "static_analysis",
   "validator": {

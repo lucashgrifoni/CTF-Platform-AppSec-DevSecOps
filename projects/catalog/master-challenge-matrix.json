@@ -1440,6 +1440,7 @@
     },
     {
       "id": "business-logic-04",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Limits: per-user quotas and burst",
       "category": "other",
@@ -1452,8 +1453,8 @@
         "observability"
       ],
       "learningObjectives": [
-        "Define quotas",
-        "Instrument alerts"
+        "Explain how fixed windows and missing daily caps let a client exceed a quota",
+        "Enforce sliding per-minute and per-day limits per user"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1487,6 +1488,7 @@
     },
     {
       "id": "business-logic-06",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Fraud signals: logging and detection",
       "category": "devsecops",
@@ -1499,8 +1501,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Define signals",
-        "Reduce log noise and PII"
+        "Recognize fraud patterns that a single amount threshold cannot see",
+        "Compute card-testing, velocity, geo-mismatch and new-account signals over recent history"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1510,6 +1512,7 @@
     },
     {
       "id": "business-logic-07",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Refund abuse: rules and auditing",
       "category": "other",
@@ -1522,8 +1525,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Model abuse",
-        "Apply audit trail"
+        "Find the refund rules a self-service flow forgot to enforce",
+        "Limit refunds by amount already refunded, time window, owner and original payment method"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1533,6 +1536,7 @@
     },
     {
       "id": "business-logic-08",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Inventory abuse: oversell prevention",
       "category": "other",
@@ -1545,8 +1549,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Avoid oversell",
-        "Apply transactions/locking"
+        "Explain how checking stock without holding it lets a limited drop oversell",
+        "Take stock at reservation, release it on cancel or expiry, and sell each hold once"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1580,6 +1584,7 @@
     },
     {
       "id": "business-logic-10",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Business invariants: consistency validation",
       "category": "other",
@@ -1592,8 +1597,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Define invariants",
-        "Apply server-side validation"
+        "Identify the invariants an order total must satisfy before charging",
+        "Recompute subtotal, tax and total on the server and reject inconsistent orders"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1603,6 +1608,7 @@
     },
     {
       "id": "business-logic-11",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Admin actions: dual control and logging",
       "category": "other",
@@ -1615,8 +1621,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Reduce admin risk",
-        "Apply controls and auditing"
+        "Find the ways a single admin can bypass a four-eyes approval",
+        "Require a different admin's fresh approval and execute each approved action once"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1626,6 +1632,7 @@
     },
     {
       "id": "business-logic-12",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Negative testing: abuse cases pack",
       "category": "devsecops",
@@ -1638,8 +1645,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Create abuse tests",
-        "Automate minimal checks"
+        "Turn business rules into negative test cases, not only happy paths",
+        "Write an abuse-case pack that catches each broken rule in an implementation"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2097,6 +2104,7 @@
     },
     {
       "id": "iac-security-05",
+      "format": "mission",
       "projectId": "iac-security",
       "title": "IaC drift detection (educational)",
       "category": "devsecops",
@@ -2109,8 +2117,8 @@
         "observability"
       ],
       "learningObjectives": [
-        "Detect drift",
-        "Define a remediation workflow"
+        "Explain why manual console changes are a security risk for infrastructure managed as code",
+        "Detect changed, missing and unmanaged resources with a deep comparison that ignores noise"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2123,6 +2131,7 @@
     },
     {
       "id": "iac-security-06",
+      "format": "mission",
       "projectId": "iac-security",
       "title": "Cloud logging: enable audit logs",
       "category": "logging",
@@ -2135,8 +2144,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Enable essential logs",
-        "Avoid excessive PII"
+        "Identify CloudTrail settings that leave regions, global services or log integrity uncovered",
+        "Configure a multi-region, validated and encrypted audit trail"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2149,6 +2158,7 @@
     },
     {
       "id": "iac-security-07",
+      "format": "mission",
       "projectId": "iac-security",
       "title": "Private networking baseline",
       "category": "network",
@@ -2161,8 +2171,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Reduce exposure",
-        "Apply private subnets"
+        "Recognize the three settings that put a database on the internet",
+        "Keep the database private and reachable only from the application tier"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2175,6 +2185,7 @@
     },
     {
       "id": "iac-security-08",
+      "format": "mission",
       "projectId": "iac-security",
       "title": "Terraform state secrets hygiene",
       "category": "secrets",
@@ -2187,8 +2198,8 @@
         "supply-chain"
       ],
       "learningObjectives": [
-        "Avoid secrets in state",
-        "Apply data sources and vault patterns"
+        "Explain why Terraform state and outputs must be treated as secrets",
+        "Move state to an encrypted, locked backend and keep passwords out of code, outputs and state"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2201,6 +2212,7 @@
     },
     {
       "id": "iac-security-09",
+      "format": "mission",
       "projectId": "iac-security",
       "title": "Policy-as-code for IaC (pack)",
       "category": "devsecops",
@@ -2213,8 +2225,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Create policies",
-        "Apply automated guardrails"
+        "Write policy rules that inspect a Terraform plan before apply",
+        "Cover the common misconfigurations while ignoring deletions and compliant resources"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2254,6 +2266,7 @@
     },
     {
       "id": "iac-security-11",
+      "format": "mission",
       "projectId": "iac-security",
       "title": "Secrets manager: rotation baseline",
       "category": "secrets",
@@ -2266,8 +2279,8 @@
         "identity"
       ],
       "learningObjectives": [
-        "Define rotation",
-        "Avoid long-lived keys"
+        "Identify a secret that never rotates, cannot be recovered and is readable by any role",
+        "Configure rotation, a customer-managed key, a recovery window and a restrictive resource policy"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2280,6 +2293,7 @@
     },
     {
       "id": "iac-security-12",
+      "format": "mission",
       "projectId": "iac-security",
       "title": "Breakglass: secure emergency access",
       "category": "iam",
@@ -2292,8 +2306,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Define breakglass",
-        "Audit usage and expiration"
+        "Recognize an emergency admin role that anyone can assume quietly",
+        "Restrict breakglass to named users with fresh MFA, short sessions and an alert on every use"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2378,6 +2392,7 @@
     },
     {
       "id": "observability-04",
+      "format": "mission",
       "projectId": "logging-monitoring-and-detection",
       "title": "Alert fatigue: tuning baseline",
       "category": "devsecops",
@@ -2390,8 +2405,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Reduce noise",
-        "Prioritize useful alerts"
+        "Explain how noisy pages hide real incidents",
+        "Tune thresholds, durations and routing so pages mean user impact"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2425,6 +2440,7 @@
     },
     {
       "id": "observability-06",
+      "format": "mission",
       "projectId": "logging-monitoring-and-detection",
       "title": "Tamper-evident logs baseline",
       "category": "devsecops",
@@ -2437,8 +2453,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Avoid silent changes",
-        "Define retention and integrity"
+        "Explain why an attacker with write access to logs can erase their tracks",
+        "Chain entries with hashes and anchor the head in a keyed checkpoint stored elsewhere"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2448,6 +2464,7 @@
     },
     {
       "id": "observability-07",
+      "format": "mission",
       "projectId": "logging-monitoring-and-detection",
       "title": "Sensitive actions: alerting",
       "category": "devsecops",
@@ -2460,8 +2477,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Alert on sensitive actions",
-        "Define severity and context"
+        "Identify the identity events that signal privilege abuse or account takeover",
+        "Alert on them without paging for routine activity"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2471,6 +2488,7 @@
     },
     {
       "id": "observability-08",
+      "format": "mission",
       "projectId": "logging-monitoring-and-detection",
       "title": "Threat modeling: logging requirements",
       "category": "logging",
@@ -2483,8 +2501,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Define requirements",
-        "Avoid oversharing"
+        "Derive logging requirements from the threats in a threat model",
+        "Specify events with the fields an investigation needs and none of the secrets"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2494,6 +2512,7 @@
     },
     {
       "id": "observability-09",
+      "format": "mission",
       "projectId": "logging-monitoring-and-detection",
       "title": "Detection: SSRF and egress anomalies",
       "category": "devsecops",
@@ -2506,8 +2525,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Define egress metrics",
-        "Create detection rule"
+        "Recognize the egress patterns an SSRF or a compromised server leaves in proxy logs",
+        "Detect on the destination address, port, scheme and volume rather than URL text"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2517,6 +2536,7 @@
     },
     {
       "id": "observability-10",
+      "format": "mission",
       "projectId": "logging-monitoring-and-detection",
       "title": "Incident timeline: audit correlation",
       "category": "devsecops",
@@ -2529,8 +2549,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Correlate events",
-        "Generate an explainable timeline"
+        "Show how mixed time zones and formats corrupt an incident timeline",
+        "Normalize every source to UTC before correlating events"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2564,6 +2584,7 @@
     },
     {
       "id": "observability-12",
+      "format": "mission",
       "projectId": "logging-monitoring-and-detection",
       "title": "Detection-as-code workflow",
       "category": "devsecops",
@@ -2576,8 +2597,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Version rules",
-        "Apply reviews and gates"
+        "Write a detection rule precise enough to alert on abuse and stay quiet on routine use",
+        "Test a detection against positive and negative samples like code"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2643,6 +2664,7 @@
     },
     {
       "id": "k8s-container-02",
+      "format": "mission",
       "projectId": "kubernetes-and-container-security",
       "title": "Image pinning: tags vs digests",
       "category": "devsecops",
@@ -2655,8 +2677,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Pin by digest",
-        "Avoid mutable tags"
+        "Explain why tags are mutable references and what that means for what actually runs",
+        "Pin every container image to the digest that was scanned and approved"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2696,6 +2718,7 @@
     },
     {
       "id": "k8s-container-04",
+      "format": "mission",
       "projectId": "kubernetes-and-container-security",
       "title": "NetworkPolicy baseline",
       "category": "devsecops",
@@ -2708,8 +2731,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Define deny-by-default",
-        "Allow only necessary traffic"
+        "Explain why a namespace without NetworkPolicies is a flat network",
+        "Write a default-deny baseline plus the exact flows each tier needs, including DNS"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2749,6 +2772,7 @@
     },
     {
       "id": "k8s-container-06",
+      "format": "mission",
       "projectId": "kubernetes-and-container-security",
       "title": "Admission controls: basic policies",
       "category": "devsecops",
@@ -2761,8 +2785,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Define rules",
-        "Apply minimum enforcement"
+        "Write a validating admission check that rejects unsafe pods before they run",
+        "Cover every container type and keep compliant pods admissible"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2802,6 +2826,7 @@
     },
     {
       "id": "k8s-container-08",
+      "format": "mission",
       "projectId": "kubernetes-and-container-security",
       "title": "Runtime: readOnlyRootFilesystem",
       "category": "devsecops",
@@ -2814,8 +2839,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Apply readonly FS",
-        "Reduce persistence"
+        "Explain what a writable root filesystem gives an attacker inside a container",
+        "Make the root filesystem read-only and mount only the paths the process must write"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2828,6 +2853,7 @@
     },
     {
       "id": "k8s-container-09",
+      "format": "mission",
       "projectId": "kubernetes-and-container-security",
       "title": "Container scanning gate",
       "category": "devsecops",
@@ -2840,8 +2866,8 @@
         "ci-cd"
       ],
       "learningObjectives": [
-        "Interpret CVEs",
-        "Define a proportional gate"
+        "Turn a scan report into a release decision that fails closed",
+        "Block critical and fixable high findings, honoring only current, exact exceptions"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2881,6 +2907,7 @@
     },
     {
       "id": "k8s-container-11",
+      "format": "mission",
       "projectId": "kubernetes-and-container-security",
       "title": "Egress control + SSRF mitigation",
       "category": "devsecops",
@@ -2893,8 +2920,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Control egress",
-        "Mitigate SSRF via network policy"
+        "Explain how open egress turns an SSRF bug into access to metadata credentials and internal services",
+        "Restrict a pod's egress to the partner network over HTTPS plus DNS"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2907,6 +2934,7 @@
     },
     {
       "id": "k8s-container-12",
+      "format": "mission",
       "projectId": "kubernetes-and-container-security",
       "title": "Cluster baseline: CIS-inspired checks",
       "category": "devsecops",
@@ -2919,8 +2947,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Apply baseline",
-        "Document gaps and mitigation"
+        "Recognize the kubelet and API server settings that expose the whole cluster",
+        "Apply CIS-inspired authentication, authorization, admission and audit settings"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3009,6 +3037,7 @@
     },
     {
       "id": "supply-chain-03",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "SBOM generation baseline",
       "category": "devsecops",
@@ -3021,8 +3050,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Generate SBOM",
-        "Publish/store correctly"
+        "Explain what makes an SBOM useful for vulnerability response",
+        "Generate a CycloneDX SBOM with every shipped package, resolved versions, purls and hashes"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3032,6 +3061,7 @@
     },
     {
       "id": "supply-chain-04",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "Provenance: build attestation",
       "category": "devsecops",
@@ -3044,8 +3074,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Create attestation",
-        "Verify provenance"
+        "Explain what a SLSA provenance attestation proves and what it does not",
+        "Verify the subject digest, the builder, the source repository and the release ref"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3079,6 +3109,7 @@
     },
     {
       "id": "supply-chain-06",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "Dependency review: policy pack",
       "category": "devsecops",
@@ -3091,8 +3122,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Define policies",
-        "Run checks locally"
+        "Turn a dependency policy into automated checks on every pull request",
+        "Review advisories, licenses, release age, downgrades and maintenance signals"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3102,6 +3133,7 @@
     },
     {
       "id": "supply-chain-07",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "Private registry: secure config",
       "category": "devsecops",
@@ -3114,8 +3146,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Configure registry",
-        "Apply authn/z and audit logs"
+        "Identify registry settings that let anyone publish or read internal packages",
+        "Scope publishing to CI, require authentication and keep the internal scope off the public uplink"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3149,6 +3181,7 @@
     },
     {
       "id": "supply-chain-09",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "License policy: allow/deny",
       "category": "supply_chain",
@@ -3161,8 +3194,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Apply license policy",
-        "Avoid unnecessary blocks"
+        "Explain why substring matching on license text gives wrong license decisions",
+        "Evaluate SPDX expressions with AND, OR and WITH, and send unknowns to review"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3196,6 +3229,7 @@
     },
     {
       "id": "supply-chain-11",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "Third-party code review baseline",
       "category": "supply_chain",
@@ -3208,8 +3242,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Define checklist",
-        "Apply proportional review"
+        "Know the code patterns that malicious package updates use",
+        "Flag dynamic code, processes, network, credential access, env harvesting, blobs and install hooks in a diff"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3219,6 +3253,7 @@
     },
     {
       "id": "supply-chain-12",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "Incident response: dependency compromise",
       "category": "supply_chain",
@@ -3231,8 +3266,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Define response",
-        "Mitigate blast radius"
+        "Find every service that ships a compromised version, including transitive copies",
+        "Match versions with semver ranges instead of text, without false alarms"
       ],
       "validationType": "static_analysis",
       "validator": {

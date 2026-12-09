@@ -1,13 +1,13 @@
-# Private networking baseline
+# The database stays private
 
-## Reference code (lab target)
+The `orders` PostgreSQL database in `main.tf` is reachable from the internet: it has a public endpoint, its security group accepts port 5432 from anywhere, and its subnets hand out public IP addresses. Internet scanners found it within hours.
 
-- Related project: `projects/lab-targets/private-networking-missing-baseline-weak-lab-v1/` (without a **private** **networking** **baseline**; the **remediation** stays in this package).
+Edit `main.tf` so that:
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+- the database has no public endpoint;
+- port 5432 is reachable only from the application tier's security group, `aws_security_group.app` (declared elsewhere in the stack), not from any address range;
+- the two data subnets do not assign public IPs.
 
-## Expected evidence
+Keep the database, its engine, its subnet group and its subnets. The lab reads `main.tf` as text.
 
-- Objective description of the scenario and the risk (**private** **networking**; documented **baseline**).
-- Concrete and verifiable **remediation** proposal (**mitigation**; **validate** topology in CI).
-- **Hardening** strategy with regression test; **deny** rules for traffic or resources outside the **baseline**.
+Validate your workspace with `ctf challenge validate iac-security-07`.

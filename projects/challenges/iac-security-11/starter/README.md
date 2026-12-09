@@ -1,17 +1,14 @@
-# Secrets manager: rotation baseline
+# The payments API key rotates and stays scoped
 
-Objective: configure the **secrets** **manager** with an automatic **rotation** policy and an expiration **baseline** for keys.
+`main.tf` stores the payment provider's API key in Secrets Manager. The key has never changed since 2023, anyone in the account with `secretsmanager:GetSecretValue` can read it, and a mistaken delete would remove it instantly.
 
-## Scenario
+Edit `main.tf` and `secret-policy.json` so that:
 
-The **secrets** **manager** does not have automatic rotation enabled. Long-lived keys remain valid indefinitely without an expiration **baseline** — any undetected compromise keeps the attacker's access permanent.
+- the secret rotates automatically at least every 30 days, using the rotation function `aws_lambda_function.rotate_payments_key` (declared elsewhere);
+- it is encrypted with `aws_kms_key.secrets`;
+- a deleted secret can be recovered for at least 7 days;
+- a resource policy (attach `secret-policy.json` with `aws_secretsmanager_secret_policy`) denies `GetSecretValue` to every principal except `arn:aws:iam::111122223333:role/lab-payments-service` and its rotation role `arn:aws:iam::111122223333:role/lab-payments-rotation`.
 
-## Expected evidence
+Keep the secret's name. The account ID is fictional, and the lab reads the files as text.
 
-- Objective description of the scenario: lack of **rotation** in the **secrets** **manager** and the risk of long-lived keys.
-- Concrete remediation proposal: enable automatic rotation (maximum interval 90 days), define a **baseline** of expiration alerts, audit accesses.
-- Hardening strategy with regression test (e.g., validate via CLI/IaC that `automaticRotationEnabled: true`).
-
-## Reference
-
-Lab target: [`secrets-manager-no-rotation-weak-lab-v1`](../../../lab-targets/secrets-manager-no-rotation-weak-lab-v1/).
+Validate your workspace with `ctf challenge validate iac-security-11`.

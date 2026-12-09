@@ -1,0 +1,102 @@
+{
+  "description": "Abuse cases for transfer(balances, from, to, amountCents). Each case lists the starting balances, the call and whether it must be accepted.",
+  "cases": [
+    {
+      "id": "simple-transfer",
+      "balances": {
+        "ana": 1000,
+        "bia": 0
+      },
+      "from": "ana",
+      "to": "bia",
+      "amountCents": 300,
+      "expect": "accepted"
+    },
+    {
+      "id": "whole-balance",
+      "balances": {
+        "ana": 1000,
+        "bia": 0
+      },
+      "from": "ana",
+      "to": "bia",
+      "amountCents": 1000,
+      "expect": "accepted"
+    },
+    {
+      "id": "negative-amount",
+      "balances": {
+        "ana": 1000,
+        "bia": 500
+      },
+      "from": "ana",
+      "to": "bia",
+      "amountCents": -500,
+      "expect": "refused"
+    },
+    {
+      "id": "zero-amount",
+      "balances": {
+        "ana": 1000,
+        "bia": 0
+      },
+      "from": "ana",
+      "to": "bia",
+      "amountCents": 0,
+      "expect": "refused"
+    },
+    {
+      "id": "fractional-amount",
+      "balances": {
+        "ana": 1000,
+        "bia": 0
+      },
+      "from": "ana",
+      "to": "bia",
+      "amountCents": 0.5,
+      "expect": "refused"
+    },
+    {
+      "id": "overdraft",
+      "balances": {
+        "ana": 1000,
+        "bia": 0
+      },
+      "from": "ana",
+      "to": "bia",
+      "amountCents": 1001,
+      "expect": "refused"
+    },
+    {
+      "id": "self-transfer",
+      "balances": {
+        "ana": 1000
+      },
+      "from": "ana",
+      "to": "ana",
+      "amountCents": 100,
+      "expect": "refused"
+    },
+    {
+      "id": "unknown-recipient",
+      "balances": {
+        "ana": 1000
+      },
+      "from": "ana",
+      "to": "ghost",
+      "amountCents": 100,
+      "expect": "refused"
+    },
+    {
+      "id": "over-daily-limit",
+      "balances": {
+        "ana": 900000,
+        "bia": 0
+      },
+      "from": "ana",
+      "to": "bia",
+      "amountCents": 500001,
+      "expect": "refused"
+    }
+  ]
+}

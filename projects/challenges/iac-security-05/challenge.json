@@ -1,5 +1,6 @@
 {
   "id": "iac-security-05",
+  "format": "mission",
   "projectId": "iac-security",
   "title": "IaC drift detection (educational)",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "observability"
   ],
   "learningObjectives": [
-    "Detect drift",
-    "Define a remediation workflow"
+    "Explain why manual console changes are a security risk for infrastructure managed as code",
+    "Detect changed, missing and unmanaged resources with a deep comparison that ignores noise"
   ],
   "validationType": "static_analysis",
   "validator": {

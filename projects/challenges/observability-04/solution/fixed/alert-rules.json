@@ -1,0 +1,28 @@
+{
+  "rules": [
+    {
+      "name": "api-5xx",
+      "metric": "error_rate",
+      "op": ">",
+      "threshold": 0.05,
+      "forMinutes": 5,
+      "severity": "page"
+    },
+    {
+      "name": "api-latency",
+      "metric": "p95_ms",
+      "op": ">",
+      "threshold": 1500,
+      "forMinutes": 10,
+      "severity": "page"
+    },
+    {
+      "name": "disk-usage",
+      "metric": "disk_used_pct",
+      "op": ">",
+      "threshold": 85,
+      "forMinutes": 15,
+      "severity": "ticket"
+    }
+  ]
+}

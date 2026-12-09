@@ -1,5 +1,6 @@
 {
   "id": "iac-security-07",
+  "format": "mission",
   "projectId": "iac-security",
   "title": "Private networking baseline",
   "category": "network",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Reduce exposure",
-    "Apply private subnets"
+    "Recognize the three settings that put a database on the internet",
+    "Keep the database private and reachable only from the application tier"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -1,0 +1,27 @@
+{
+  "description": "Abuse cases for transfer(balances, from, to, amountCents). Each case lists the starting balances, the call and whether it must be accepted.",
+  "cases": [
+    {
+      "id": "simple-transfer",
+      "balances": {
+        "ana": 1000,
+        "bia": 0
+      },
+      "from": "ana",
+      "to": "bia",
+      "amountCents": 300,
+      "expect": "accepted"
+    },
+    {
+      "id": "whole-balance",
+      "balances": {
+        "ana": 1000,
+        "bia": 0
+      },
+      "from": "ana",
+      "to": "bia",
+      "amountCents": 1000,
+      "expect": "accepted"
+    }
+  ]
+}

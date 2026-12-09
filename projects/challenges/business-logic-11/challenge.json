@@ -1,5 +1,6 @@
 {
   "id": "business-logic-11",
+  "format": "mission",
   "projectId": "business-logic-security",
   "title": "Admin actions: dual control and logging",
   "category": "other",
@@ -12,8 +13,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Reduce admin risk",
-    "Apply controls and auditing"
+    "Find the ways a single admin can bypass a four-eyes approval",
+    "Require a different admin's fresh approval and execute each approved action once"
   ],
   "validationType": "static_analysis",
   "validator": {

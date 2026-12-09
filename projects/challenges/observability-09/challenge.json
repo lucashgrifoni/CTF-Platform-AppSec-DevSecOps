@@ -1,5 +1,6 @@
 {
   "id": "observability-09",
+  "format": "mission",
   "projectId": "logging-monitoring-and-detection",
   "title": "Detection: SSRF and egress anomalies",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "appsec"
   ],
   "learningObjectives": [
-    "Define egress metrics",
-    "Create a detection rule"
+    "Recognize the egress patterns an SSRF or a compromised server leaves in proxy logs",
+    "Detect on the destination address, port, scheme and volume rather than URL text"
   ],
   "validationType": "static_analysis",
   "validator": {

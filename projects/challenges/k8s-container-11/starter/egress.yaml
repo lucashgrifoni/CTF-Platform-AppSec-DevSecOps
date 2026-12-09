@@ -1,0 +1,14 @@
+# Insecure (educational): the webhook sender can reach anything, including the cloud metadata API.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: webhook-sender
+  namespace: integrations
+spec:
+  podSelector:
+    matchLabels: { app: webhook-sender }
+  policyTypes: ["Egress"]
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0

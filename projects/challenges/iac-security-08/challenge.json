@@ -1,5 +1,6 @@
 {
   "id": "iac-security-08",
+  "format": "mission",
   "projectId": "iac-security",
   "title": "Terraform state secrets hygiene",
   "category": "secrets",
@@ -12,8 +13,8 @@
     "supply-chain"
   ],
   "learningObjectives": [
-    "Avoid secrets in state",
-    "Apply data sources and vault patterns"
+    "Explain why Terraform state and outputs must be treated as secrets",
+    "Move state to an encrypted, locked backend and keep passwords out of code, outputs and state"
   ],
   "validationType": "static_analysis",
   "validator": {

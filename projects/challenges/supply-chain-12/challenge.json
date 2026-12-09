@@ -1,5 +1,6 @@
 {
   "id": "supply-chain-12",
+  "format": "mission",
   "projectId": "software-supply-chain-security",
   "title": "Incident response: dependency compromise",
   "category": "supply_chain",
@@ -12,8 +13,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Define response",
-    "Mitigate blast radius"
+    "Find every service that ships a compromised version, including transitive copies",
+    "Match versions with semver ranges instead of text, without false alarms"
   ],
   "validationType": "static_analysis",
   "validator": {

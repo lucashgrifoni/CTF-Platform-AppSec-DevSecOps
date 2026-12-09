@@ -1,5 +1,6 @@
 {
   "id": "business-logic-12",
+  "format": "mission",
   "projectId": "business-logic-security",
   "title": "Negative testing: abuse cases pack",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Create abuse tests",
-    "Automate minimum checks"
+    "Turn business rules into negative test cases, not only happy paths",
+    "Write an abuse-case pack that catches each broken rule in an implementation"
   ],
   "validationType": "static_analysis",
   "validator": {

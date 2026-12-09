@@ -1,13 +1,12 @@
-# Limits: per-user quotas and burst
+# Quotas that hold at the boundary
 
-Objective: define fair **limits** **per user**, with clear **quotas** and a **burst** policy (e.g., token bucket or leaky bucket) verified on the server.
+The lab export API lets each user run at most **5 exports per minute** and **100 per day**. Exports are expensive, and a scraper has been pulling ten in two seconds and hundreds a day.
 
-## Reference code (lab target)
+`limiter.cjs` keeps a counter per calendar minute and no daily count at all. Edit it so `allow(userId, now)` returns `false` when the request would exceed:
 
-- Related target project: `projects/lab-targets/per-user-quota-burst-lab-v1/` (read-only scenario; the main work remains in `starter/`).
+- 5 accepted requests in **any** 60 seconds (a sliding window, not calendar minutes);
+- 100 accepted requests in any 24 hours.
 
-## Expected evidence
+Refused requests do not count as accepted. Each user has their own quota, and a user who waits gets access back.
 
-- Abuse scenario (quota bypass or excessive **burst**) and impact.
-- **Per user** quotas with window and metrics on the server (without trusting the client for the window).
-- Remediation proposal and regression test.
+Validate your workspace with `ctf challenge validate business-logic-04`.

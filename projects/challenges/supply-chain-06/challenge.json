@@ -1,5 +1,6 @@
 {
   "id": "supply-chain-06",
+  "format": "mission",
   "projectId": "software-supply-chain-security",
   "title": "Dependency review: policy pack",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Define policies",
-    "Run checks locally"
+    "Turn a dependency policy into automated checks on every pull request",
+    "Review advisories, licenses, release age, downgrades and maintenance signals"
   ],
   "validationType": "static_analysis",
   "validator": {

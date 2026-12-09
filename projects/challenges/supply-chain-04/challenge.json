@@ -1,5 +1,6 @@
 {
   "id": "supply-chain-04",
+  "format": "mission",
   "projectId": "software-supply-chain-security",
   "title": "Provenance: build attestation",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Create attestation",
-    "Verify provenance"
+    "Explain what a SLSA provenance attestation proves and what it does not",
+    "Verify the subject digest, the builder, the source repository and the release ref"
   ],
   "validationType": "static_analysis",
   "validator": {

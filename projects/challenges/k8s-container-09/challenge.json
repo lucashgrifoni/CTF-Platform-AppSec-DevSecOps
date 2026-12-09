@@ -1,5 +1,6 @@
 {
   "id": "k8s-container-09",
+  "format": "mission",
   "projectId": "kubernetes-and-container-security",
   "title": "Container scanning gate",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "ci-cd"
   ],
   "learningObjectives": [
-    "Interpret CVEs",
-    "Define a proportional gate"
+    "Turn a scan report into a release decision that fails closed",
+    "Block critical and fixable high findings, honoring only current, exact exceptions"
   ],
   "validationType": "static_analysis",
   "validator": {

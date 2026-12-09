@@ -1,13 +1,15 @@
-# Cloud logging: enable audit logs
+# An audit trail that sees everything
 
-## Reference code (lab target)
+During an incident drill, the team asked CloudTrail who created an IAM user and who launched instances in `sa-east-1`. The trail in `main.tf` could answer neither.
 
-- Related project: `projects/lab-targets/cloud-audit-logging-disabled-weak-lab-v1/` (scenario without **audit** **logs**; the **remediation** stays in this package).
+Edit `main.tf` so the `aws_cloudtrail.main` trail:
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+- is recording;
+- covers every region;
+- records global service events such as IAM;
+- enables log file integrity validation;
+- encrypts log files with `aws_kms_key.audit`.
 
-## Expected evidence
+Keep the trail name and the `lab-audit-logs` bucket. The lab reads `main.tf` as text: no plan or AWS account is needed.
 
-- Objective description of the scenario and the risk (**cloud** **logging**; **enable** **audit** trails; use of **logs** without excessive PII).
-- Concrete and verifiable **remediation** proposal (**mitigation**; **validate** event coverage).
-- **Hardening** strategy with regression test; **deny** policies where a protected sink or minimum retention is missing.
+Validate your workspace with `ctf challenge validate iac-security-06`.

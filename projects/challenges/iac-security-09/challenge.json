@@ -1,5 +1,6 @@
 {
   "id": "iac-security-09",
+  "format": "mission",
   "projectId": "iac-security",
   "title": "Policy-as-code for IaC (pack)",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Create policies",
-    "Apply automated guardrails"
+    "Write policy rules that inspect a Terraform plan before apply",
+    "Cover the common misconfigurations while ignoring deletions and compliant resources"
   ],
   "validationType": "static_analysis",
   "validator": {

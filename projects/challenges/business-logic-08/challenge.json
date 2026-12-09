@@ -1,5 +1,6 @@
 {
   "id": "business-logic-08",
+  "format": "mission",
   "projectId": "business-logic-security",
   "title": "Inventory abuse: oversell prevention",
   "category": "other",
@@ -12,8 +13,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Avoid oversell",
-    "Apply transactions/locking"
+    "Explain how checking stock without holding it lets a limited drop oversell",
+    "Take stock at reservation, release it on cancel or expiry, and sell each hold once"
   ],
   "validationType": "static_analysis",
   "validator": {

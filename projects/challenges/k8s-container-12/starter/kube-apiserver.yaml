@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: kube-apiserver
+  namespace: kube-system
+spec:
+  containers:
+    - name: kube-apiserver
+      image: registry.k8s.io/kube-apiserver:v1.34.2
+      command:
+        - kube-apiserver
+        - --advertise-address=10.0.0.10
+        - --anonymous-auth=true
+        - --authorization-mode=AlwaysAllow
+        - --enable-admission-plugins=NamespaceLifecycle,ServiceAccount
+        - --profiling=true
+        - --client-ca-file=/etc/kubernetes/pki/ca.crt
+        - --tls-cert-file=/etc/kubernetes/pki/apiserver.crt
+        - --tls-private-key-file=/etc/kubernetes/pki/apiserver.key

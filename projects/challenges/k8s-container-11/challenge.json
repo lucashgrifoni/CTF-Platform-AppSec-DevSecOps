@@ -1,5 +1,6 @@
 {
   "id": "k8s-container-11",
+  "format": "mission",
   "projectId": "kubernetes-and-container-security",
   "title": "Egress control + SSRF mitigation",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Control egress",
-    "Mitigate SSRF via network policy"
+    "Explain how open egress turns an SSRF bug into access to metadata credentials and internal services",
+    "Restrict a pod's egress to the partner network over HTTPS plus DNS"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -1,13 +1,15 @@
-# Business invariants: consistency validation
+# An order adds up before it is charged
 
-Objective: ensure **business** **invariants** (e.g., totals consistent with line items and prices) with verifiable **consistency** on the server and **validation** that rejects divergent payloads.
+The lab shop's checkout builds an order in several services: the cart computes lines and subtotal, the promotion service sets the discount, the tax service adds tax. `validateOrder(order)` in `orderInvariants.cjs` is the last check before the card is charged, and today it only checks that the total is positive. A bug in one service, or a tampered request, can charge the wrong amount.
 
-## Reference code (lab target)
+Edit `orderInvariants.cjs` so it returns `true` only when:
 
-- Related target project: `projects/lab-targets/order-total-invariant-bypass-lab-v1/` (read-only scenario; the main work remains in `starter/`).
+- every line has a positive whole quantity, a non-negative integer price and the order's currency;
+- `subtotalCents` equals the sum of quantity times price;
+- `discountCents` is between 0 and the subtotal;
+- `taxCents` is 10% of (subtotal minus discount), rounded down;
+- `totalCents` equals subtotal minus discount plus tax, and is positive.
 
-## Expected evidence
+All amounts are integer cents.
 
-- Explicit invariants (e.g., sum of lines = chargeable total; balances after transfer).
-- Server-side **validation** policy and tests that cover client-manipulated totals.
-- Hardening strategy with regression test for consistency violations.
+Validate your workspace with `ctf challenge validate business-logic-10`.

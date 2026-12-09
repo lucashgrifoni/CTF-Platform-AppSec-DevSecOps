@@ -1,13 +1,14 @@
-# Fraud signals: logging and detection
+# Signals that catch real fraud
 
-Objective: define actionable **fraud signals** — structured **logging** (without excessive noise or unnecessary PII) and testable **detection** rules (velocity, amount, geography, etc.).
+`signals(attempt, account, history)` in `fraudSignals.cjs` returns the fraud signals for one payment attempt. The risk team reviews every attempt with a signal. Today the only signal is an amount above 1,000 euros, and last month's losses came from card testing and brand-new accounts.
 
-## Reference code (lab target)
+Edit `fraudSignals.cjs` so it returns these signal names (amounts in cents, times in ms):
 
-- Related target project: `projects/lab-targets/fraud-signals-unstructured-log-lab-v1/` (read-only scenario; the main work remains in `starter/`).
+- `card-testing`: at least 5 **declined** attempts in the last 10 minutes from the same account, or from the same IP;
+- `velocity`: an account younger than 7 days with at least 3 **approved** attempts in the last hour;
+- `geo-mismatch`: `billingCountry` differs from `ipCountry`;
+- `high-amount`: more than 100,000 cents, or more than 50,000 cents for an account younger than 7 days.
 
-## Expected evidence
+`history` holds earlier attempts only. Ordinary orders from established customers raise nothing.
 
-- Catalog of **signals** relevant to the business and a map to **logging** + alerts.
-- **Detection** design (rules, thresholds, false positives) and event privacy.
-- Regression test for the event format and minimum rule coverage.
+Validate your workspace with `ctf challenge validate business-logic-06`.
