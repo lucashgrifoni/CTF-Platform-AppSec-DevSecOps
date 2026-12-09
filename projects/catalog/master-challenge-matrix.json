@@ -3037,6 +3037,7 @@
     },
     {
       "id": "supply-chain-03",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "SBOM generation baseline",
       "category": "devsecops",
@@ -3049,8 +3050,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Generate SBOM",
-        "Publish/store correctly"
+        "Explain what makes an SBOM useful for vulnerability response",
+        "Generate a CycloneDX SBOM with every shipped package, resolved versions, purls and hashes"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3060,6 +3061,7 @@
     },
     {
       "id": "supply-chain-04",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "Provenance: build attestation",
       "category": "devsecops",
@@ -3072,8 +3074,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Create attestation",
-        "Verify provenance"
+        "Explain what a SLSA provenance attestation proves and what it does not",
+        "Verify the subject digest, the builder, the source repository and the release ref"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3107,6 +3109,7 @@
     },
     {
       "id": "supply-chain-06",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "Dependency review: policy pack",
       "category": "devsecops",
@@ -3119,8 +3122,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Define policies",
-        "Run checks locally"
+        "Turn a dependency policy into automated checks on every pull request",
+        "Review advisories, licenses, release age, downgrades and maintenance signals"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3130,6 +3133,7 @@
     },
     {
       "id": "supply-chain-07",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "Private registry: secure config",
       "category": "devsecops",
@@ -3142,8 +3146,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Configure registry",
-        "Apply authn/z and audit logs"
+        "Identify registry settings that let anyone publish or read internal packages",
+        "Scope publishing to CI, require authentication and keep the internal scope off the public uplink"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3177,6 +3181,7 @@
     },
     {
       "id": "supply-chain-09",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "License policy: allow/deny",
       "category": "supply_chain",
@@ -3189,8 +3194,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Apply license policy",
-        "Avoid unnecessary blocks"
+        "Explain why substring matching on license text gives wrong license decisions",
+        "Evaluate SPDX expressions with AND, OR and WITH, and send unknowns to review"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3224,6 +3229,7 @@
     },
     {
       "id": "supply-chain-11",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "Third-party code review baseline",
       "category": "supply_chain",
@@ -3236,8 +3242,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Define checklist",
-        "Apply proportional review"
+        "Know the code patterns that malicious package updates use",
+        "Flag dynamic code, processes, network, credential access, env harvesting, blobs and install hooks in a diff"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3247,6 +3253,7 @@
     },
     {
       "id": "supply-chain-12",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "Incident response: dependency compromise",
       "category": "supply_chain",
@@ -3259,8 +3266,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Define response",
-        "Mitigate blast radius"
+        "Find every service that ships a compromised version, including transitive copies",
+        "Match versions with semver ranges instead of text, without false alarms"
       ],
       "validationType": "static_analysis",
       "validator": {

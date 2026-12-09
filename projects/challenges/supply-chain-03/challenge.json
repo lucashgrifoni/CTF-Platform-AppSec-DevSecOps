@@ -1,5 +1,6 @@
 {
   "id": "supply-chain-03",
+  "format": "mission",
   "projectId": "software-supply-chain-security",
   "title": "SBOM generation baseline",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Generate SBOM",
-    "Publish/store correctly"
+    "Explain what makes an SBOM useful for vulnerability response",
+    "Generate a CycloneDX SBOM with every shipped package, resolved versions, purls and hashes"
   ],
   "validationType": "static_analysis",
   "validator": {

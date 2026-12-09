@@ -2,23 +2,22 @@ function hasAny(text, words) {
   const t = String(text || "").toLowerCase();
   return words.some((w) => t.includes(String(w).toLowerCase()));
 }
+
 function validateSubmission({ bundle }) {
   const findings = [];
-  const kws = ["third","party","code","review","baseline"];
-  if (!hasAny(bundle.evidence, kws)) {
-    findings.push({
-      code: "missing-evidence-topic",
-      message: "Evidence must mention the core elements of the challenge.",
-      severity: "medium",
-    });
+  if (!hasAny(bundle.evidence, ["diff", "vendored", "process.env", "update"])) {
+    findings.push({ code: "missing-evidence-topic", severity: "medium",
+      message: "Evidence must mention the risky change the review missed." });
   }
-  if (!hasAny(bundle.remediationProposal, ["remedia", "mitig", "validate", "hardening", "deny"])) {
-    findings.push({
-      code: "remediation-not-aligned",
-      message: "Remediation must be concrete and aligned with defensive mitigation.",
-      severity: "high",
-    });
+  if (!hasAny(bundle.rootCauseExplanation, ["only eval", "one pattern", "capabilit", "missed"])) {
+    findings.push({ code: "root-cause-not-aligned", severity: "high",
+      message: "Root cause must explain why looking for eval alone misses malicious updates." });
+  }
+  if (!hasAny(bundle.remediationProposal, ["network", "child_process", "env", "obfuscat", "install"])) {
+    findings.push({ code: "remediation-not-aligned", severity: "high",
+      message: "Remediation must flag the capabilities malicious updates use." });
   }
   return { ok: findings.length === 0, findings, evidenceHints: [] };
 }
+
 module.exports = { validateSubmission };

@@ -1,5 +1,6 @@
 {
   "id": "supply-chain-09",
+  "format": "mission",
   "projectId": "software-supply-chain-security",
   "title": "License policy: allow/deny",
   "category": "supply_chain",
@@ -12,8 +13,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Apply license policy",
-    "Avoid unnecessary blocks"
+    "Explain why substring matching on license text gives wrong license decisions",
+    "Evaluate SPDX expressions with AND, OR and WITH, and send unknowns to review"
   ],
   "validationType": "static_analysis",
   "validator": {

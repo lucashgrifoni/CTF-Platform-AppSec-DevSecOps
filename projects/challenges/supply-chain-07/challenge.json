@@ -1,5 +1,6 @@
 {
   "id": "supply-chain-07",
+  "format": "mission",
   "projectId": "software-supply-chain-security",
   "title": "Private registry: secure config",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Configure registry",
-    "Apply authn/z and audit logs"
+    "Identify registry settings that let anyone publish or read internal packages",
+    "Scope publishing to CI, require authentication and keep the internal scope off the public uplink"
   ],
   "validationType": "static_analysis",
   "validator": {
