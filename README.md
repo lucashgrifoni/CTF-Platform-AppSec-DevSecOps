@@ -6,7 +6,7 @@
 [![Node](https://img.shields.io/badge/Node-%E2%89%A522-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Challenge packages](https://img.shields.io/badge/challenge%20packages-139-blue)](./projects/catalog/master-challenge-matrix.json)
-[![Playable](https://img.shields.io/badge/playable-118%2F139-orange)](./docs/ROADMAP.md#largest-open-item--challenge-content)
+[![Playable](https://img.shields.io/badge/playable-139%2F139-brightgreen)](./docs/ROADMAP.md#challenge-content)
 [![Lab-only](https://img.shields.io/badge/scope-lab--only-orange)](./SECURITY.md)
 
 A **defensive**, **local-first** educational platform with a **mandatory CLI** and a **localhost UI**. It is not an offensive exploitation tool against real systems.
@@ -67,13 +67,12 @@ Colors are disabled automatically in pipes/CI or with `NO_COLOR=1`.
 
 A working **local-first / lab-only** monorepo: bootstrap, catalog at `projects/catalog/master-challenge-matrix.json` with **11** logical projects (10 domains plus Expert operations) and **139** challenge packages in the **`published`** state (under `projects/challenges/<id>/` and `projects/expert/<id>/`), layered validation, local scoring, leaderboard and dashboard, **localhost** CLI and UI. It is not an enterprise product or SaaS.
 
-> **Read this before running a session.** The catalog holds three kinds of package:
+> **Read this before running a session.** Every package in the catalog is playable:
 >
-> - **117 missions** ship runnable vulnerable code with lab tests. They fail validation until you fix the code, and they award points. Some add a discovery step (find the flag before fixing).
-> - **21 concept cards** are study material: metadata, learning objectives and a linked lab target. They award no points.
+> - **138 missions** ship runnable vulnerable code or configuration with lab tests. They fail validation until you fix them, and they award points. Some add a discovery step (find the flag before fixing).
 > - **1 Expert operation**, Operation Glass Bank, chains eight stages and unlocks after three advanced missions pass.
 >
-> `npm run quality:check` prints this split on every run and checks every mission: the starter must fail, the reference fix must pass, and each package needs hints, a write-up and enough lab cases.
+> The platform still supports concept cards (study material that awards no points), but the catalog has none left. `npm run quality:check` prints the split on every run and checks every mission: the starter must fail, the reference fix must pass, and each package needs hints, a write-up and enough lab cases.
 
 **The answers ship with the repository.** Every mission keeps its reference fix under `solution/` and its write-up in `WRITEUP.md`, and the CLI only gates when the write-up is shown. The platform is built for self-study and workshops on the honor system: if you want a fair run, do not open `solution/` or `WRITEUP.md` until your fix passes. An instructor who needs a competitive event should hand out the challenges without those files.
 

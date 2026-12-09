@@ -8,9 +8,9 @@ Items are **not claimed** as completed until they exist in code and are tested.
 
 **Next planning:** backlog below + ongoing stabilization.
 
-## Largest open item — challenge content
+## Challenge content
 
-21 of the 139 published packages are concept cards: study material that awards no points, so they no longer pay for unsolved work. 117 are missions and 1 is an Expert operation. Cards are being promoted to missions in batches: only the CI/CD and AI-assisted review sectors still have concept cards.
+All 139 published packages are playable: 138 missions and 1 Expert operation. The 105 concept cards that remained after 4.0 were promoted to missions in December 2026, sector by sector. Concept cards are still supported for new topics: they award no points until they become missions.
 
 Promoting a concept card to a mission starts with these three pieces, plus three hints and a write-up (see the [mission template](../templates/challenge-fix-it/README.md)):
 
@@ -18,7 +18,7 @@ Promoting a concept card to a mission starts with these three pieces, plus three
 2. a `validator/validator.js` that fails on that starter and passes only on a correct fix;
 3. `lab-tests/run.js` returning a `LabTestRunResult`, which the runtime executes in an isolated child process.
 
-Concept cards are accurate as *reading material*: their metadata, learning objectives and linked lab targets are real. The catalog has 118 playable packages (117 missions and 1 operation), not 139. `npm run quality:check` prints the split on every run so the number stays visible.
+`npm run quality:check` prints the split between missions, concept cards and operations on every run, and checks every mission: the starter must fail, the reference fix must pass, and each package needs hints, a write-up and enough lab cases.
 
 ## Improvement backlog
 

@@ -11,13 +11,18 @@ Older entries cite internal working reports under `docs/` by name. Those reports
 ### Added
 
 - **Player progression: XP, levels and badges.** XP is the player's score (best points per challenge, the number the leaderboard shows), so concept cards add none. Eight levels run from Recruit (0 XP) to Warden (2800 XP), and 16 badges cover the first clear, a clean first-try run, the first Hunt + Fix flag, every Hunt + Fix mission, the Expert operation, the full catalog and each of the 10 sectors. Everything is derived from data the platform already stores, so existing players see their level at once and no state file is added. `ctf profile show` prints it, `ctf challenge submit` adds the level and any new badge, and the localhost UI reads it from `GET /api/progression`.
-- **84 more missions.** Concept cards are becoming missions. Eight sectors are now all missions: web, API, identity and session, IaC, business logic, Kubernetes, logging and detection, and supply chain. Each mission ships vulnerable code or configuration, a lab that models the real behavior locally (IAM and RBAC evaluation, NetworkPolicy, TLS policies, npm registries, semver ranges, SPDX expressions), three hints and a write-up. The catalog now has 118 playable packages (117 missions and the Expert operation) and 21 concept cards.
+- **105 more missions: the whole catalog is playable.** Every concept card became a mission, in all ten sectors. Each mission ships vulnerable code or configuration, a lab that models the real behavior locally (IAM and RBAC evaluation, NetworkPolicy, TLS policies, npm registries, semver ranges, SPDX expressions), three hints and a write-up. The catalog now has 139 playable packages (138 missions and the Expert operation) and no concept cards.
 - **Mission complete screen.** The localhost UI can submit an evidence bundle from the Submit view and then shows the result: points and score breakdown, the lab test, new badges, the write-up unlock, the leaderboard rank, and the XP bar before and after.
 
 ### Changed
 
 - **The localhost UI uses the "amber on ink" visual identity.** Pixel frames, a background grid and low-strength scanlines and glow, which turn off with `prefers-reduced-motion` and with the new Calm toggle. The dark theme moves to the amber-on-ink palette and the light theme keeps the same layout; both pass the contrast gate (290 enforced pairs). Home, mission board, briefing, high scores, a new Progress page and the mobile layout were rebuilt. The design system moves to 2.0.0.
+- **The mission board hides the concept section when the catalog has no concept cards.** The Concept filter and the concept count on the home page appear only when there are concept cards; `?format=concepts` says that every package is a mission.
 - **Projects keep the catalog order.** `ctf catalog list` and the catalog API list projects in catalog order (Web first, Expert last) instead of alphabetically.
+
+### Fixed
+
+- **The localhost UI no longer shows the wrong page after a quick click.** A view that finished loading after the user had moved on (for example a slow Home after clicking Missions) replaced the page the user asked for. Each navigation is now numbered and late results are discarded.
 
 ## [4.0.1] — 2026-12-09
 

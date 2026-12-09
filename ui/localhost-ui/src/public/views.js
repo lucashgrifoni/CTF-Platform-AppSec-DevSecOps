@@ -257,7 +257,7 @@
   ${term}
 </div>
 <div style="margin-top:var(--space-8)">${tiles}</div>
-<div class="section-head"><h3>Sectors</h3><p>${esc(String(projects.length))} projects · ${esc(String(playableTotal))} playable · ${esc(String(conceptTotal))} concept cards</p></div>
+<div class="section-head"><h3>Sectors</h3><p>${esc(String(projects.length))} projects · ${esc(String(playableTotal))} playable${conceptTotal > 0 ? ` · ${esc(String(conceptTotal))} concept cards` : ""}</p></div>
 <div class="sectors">${sectors}</div>
 <section aria-label="Doctor checks"><ul class="doctor"><li class="doctor__label" aria-hidden="true">DOCTOR&gt;</li>${doctor}</ul></section>`;
     }
@@ -417,13 +417,14 @@
   ${cards ? `<div class="grid">${cards}</div>` : `<p class="muted">No mission matches these filters.</p>`}
 </section>`;
       }
-      if (format !== "missions") {
+      // The concept section appears only when there are concept cards, or when it was asked for.
+      if (format === "concepts" || (format === "all" && concepts.length > 0)) {
         const FIRST = 8;
         const head = concepts.slice(0, FIRST).map((c) => conceptCard(c, codes)).join("");
         const rest = concepts.slice(FIRST).map((c) => conceptCard(c, codes)).join("");
         body += `<section aria-labelledby="conceptsHead">
   <div class="section-head"><h3 id="conceptsHead">Concept cards</h3><p>Study only · 0 pts · ${esc(String(concepts.length))} cards</p></div>
-  ${head ? `<div class="grid grid--dense">${head}</div>` : `<p class="muted">No concept card matches these filters.</p>`}
+  ${head ? `<div class="grid grid--dense">${head}</div>` : `<p class="muted">${concepts.length === 0 && !search ? "No concept cards left: every package in the catalog is a mission." : "No concept card matches these filters."}</p>`}
   ${
     rest
       ? `<div id="conceptMore" class="grid grid--dense" style="margin-top:calc(var(--space-4) + 2 * var(--px))" hidden>${rest}</div>

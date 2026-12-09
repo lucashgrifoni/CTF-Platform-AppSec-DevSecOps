@@ -49,7 +49,7 @@ Every UI action must map to the **same** application layer as the CLI (`@appsec/
 | Route | Tab | Screen |
 |---|---|---|
 | `#/home` | Home | Operator card (name, `LVL n · TITLE`, XP bar), last-validation terminal, stat tiles (score, cleared, in progress, hit rate), sectors, doctor strip |
-| `#/challenges` | Missions | Mission board: search, format chips (missions / concept / all), difficulty chips, "More filters", mission cards with severity ribbon and status, concept cards (`CONCEPT · 0 PTS`) |
+| `#/challenges` | Missions | Mission board: search, format chips (missions / all, plus concept when the catalog has concept cards), difficulty chips, "More filters", mission cards with severity ribbon and status, and concept cards (`CONCEPT · 0 PTS`) when there are any |
 | `#/challenge?id=` | Briefing | Breadcrumb, chips, briefing with objectives, start/validate actions, last-run terminal, run stats, write-up locked until the first pass |
 | `#/submission` | Submit | Bundle validation, score preview and **Submit evidence** (`POST /api/challenges/:id/submit`) |
 | `#/complete/<id>` | Submit | Mission complete: points, score breakdown, lab test, unlocked badges / write-up / rank, XP before → after |
