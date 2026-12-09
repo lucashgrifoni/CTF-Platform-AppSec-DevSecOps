@@ -2306,6 +2306,7 @@
     },
     {
       "id": "observability-01",
+      "format": "mission",
       "projectId": "logging-monitoring-and-detection",
       "title": "Log redaction: secrets/PII",
       "category": "devsecops",
@@ -2318,8 +2319,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Apply redaction",
-        "Avoid leaks in logs"
+        "Find the ways credentials and card numbers reach application logs",
+        "Redact sensitive fields at any depth and mask secrets inside free text while keeping useful fields"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2329,6 +2330,7 @@
     },
     {
       "id": "observability-02",
+      "format": "mission",
       "projectId": "logging-monitoring-and-detection",
       "title": "Audit logging: critical events",
       "category": "devsecops",
@@ -2341,8 +2343,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Choose events",
-        "Ensure minimum integrity"
+        "Identify privileged actions that leave no audit trail, including denied attempts",
+        "Record every attempt with actor, target, action, outcome and time"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2399,6 +2401,7 @@
     },
     {
       "id": "observability-05",
+      "format": "mission",
       "projectId": "logging-monitoring-and-detection",
       "title": "Structured logging: correlation ids",
       "category": "devsecops",
@@ -2411,8 +2414,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Add correlation ids",
-        "Avoid sensitive data"
+        "Show how an unvalidated request ID and text log lines allow log forging",
+        "Validate or generate correlation IDs and write structured, escaped log entries"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2537,8 +2540,9 @@
     },
     {
       "id": "observability-11",
+      "format": "mission",
       "projectId": "logging-monitoring-and-detection",
-      "title": "AuthZ failures: safe logging",
+      "title": "AuthZ failures: secure logging",
       "category": "devsecops",
       "difficulty": "medium",
       "severity": "medium",
@@ -2549,8 +2553,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Log useful failures",
-        "Avoid PII and brute-force help"
+        "Turn authorization failures into structured security events without leaking session data",
+        "Raise one alert for a burst of denials per user without flooding the SIEM"
       ],
       "validationType": "static_analysis",
       "validator": {

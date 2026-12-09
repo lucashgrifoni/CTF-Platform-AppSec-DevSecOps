@@ -1,5 +1,6 @@
 {
   "id": "observability-02",
+  "format": "mission",
   "projectId": "logging-monitoring-and-detection",
   "title": "Audit logging: critical events",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Choose events",
-    "Ensure minimum integrity"
+    "Identify privileged actions that leave no audit trail, including denied attempts",
+    "Record every attempt with actor, target, action, outcome and time"
   ],
   "validationType": "static_analysis",
   "validator": {

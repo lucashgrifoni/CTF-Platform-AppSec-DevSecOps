@@ -1,5 +1,6 @@
 {
   "id": "observability-01",
+  "format": "mission",
   "projectId": "logging-monitoring-and-detection",
   "title": "Log redaction: secrets/PII",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Apply redaction",
-    "Avoid leakage in logs"
+    "Find the ways credentials and card numbers reach application logs",
+    "Redact sensitive fields at any depth and mask secrets inside free text while keeping useful fields"
   ],
   "validationType": "static_analysis",
   "validator": {
