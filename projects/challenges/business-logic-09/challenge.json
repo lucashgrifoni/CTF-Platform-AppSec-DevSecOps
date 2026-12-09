@@ -1,5 +1,6 @@
 {
   "id": "business-logic-09",
+  "format": "mission",
   "projectId": "business-logic-security",
   "title": "Access tiers: entitlement checks",
   "category": "other",
@@ -12,8 +13,8 @@
     "appsec"
   ],
   "learningObjectives": [
-    "Implement entitlements",
-    "Avoid escalation due to missing checks"
+    "Find entitlement checks that compare plan names as text and ignore account state",
+    "Rank plans explicitly and deny suspended accounts, expired trials and unknown plans"
   ],
   "validationType": "static_analysis",
   "validator": {

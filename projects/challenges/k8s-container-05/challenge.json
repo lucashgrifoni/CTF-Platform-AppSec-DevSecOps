@@ -1,5 +1,6 @@
 {
   "id": "k8s-container-05",
+  "format": "mission",
   "projectId": "kubernetes-and-container-security",
   "title": "Pod security: privileged/hostPath",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Avoid privileged",
-    "Block host namespaces/paths"
+    "Recognize pod settings that hand a container control of its node",
+    "Remove host namespaces, hostPath and privileged mode while keeping the workload running"
   ],
   "validationType": "static_analysis",
   "validator": {

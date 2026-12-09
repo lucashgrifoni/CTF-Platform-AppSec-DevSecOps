@@ -1,5 +1,6 @@
 {
   "id": "iac-security-04",
+  "format": "mission",
   "projectId": "iac-security",
   "title": "IAM policy: wildcard actions",
   "category": "iam",
@@ -12,8 +13,8 @@
     "identity"
   ],
   "learningObjectives": [
-    "Reduce permissions",
-    "Apply minimum scope"
+    "Recognize how Action \"*\" and Resource \"*\" turn a deploy role into an administrator",
+    "Write a least-privilege policy limited to the actions and resources the pipeline uses"
   ],
   "validationType": "static_analysis",
   "validator": {

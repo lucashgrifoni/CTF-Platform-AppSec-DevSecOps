@@ -2,23 +2,22 @@ function hasAny(text, words) {
   const t = String(text || "").toLowerCase();
   return words.some((w) => t.includes(String(w).toLowerCase()));
 }
+
 function validateSubmission({ bundle }) {
   const findings = [];
-  const kws = ["typosquatting","detect","prevent"];
-  if (!hasAny(bundle.evidence, kws)) {
-    findings.push({
-      code: "missing-evidence-topic",
-      message: "Evidence must mention the core elements of the challenge.",
-      severity: "medium",
-    });
+  if (!hasAny(bundle.evidence, ["typosquat", "look-alike", "lookalike", "expresss"])) {
+    findings.push({ code: "missing-evidence-topic", severity: "medium",
+      message: "Evidence must mention a look-alike dependency name." });
   }
-  if (!hasAny(bundle.remediationProposal, ["remedia", "mitig", "validate", "hardening", "deny"])) {
-    findings.push({
-      code: "remediation-not-aligned",
-      message: "Remediation must be concrete and aligned with defensive mitigation.",
-      severity: "high",
-    });
+  if (!hasAny(bundle.rootCauseExplanation, ["list", "known", "exact", "blocklist"])) {
+    findings.push({ code: "root-cause-not-aligned", severity: "high",
+      message: "Root cause must explain why a fixed list of known names misses new look-alikes." });
+  }
+  if (!hasAny(bundle.remediationProposal, ["distance", "normaliz", "similar", "levenshtein", "skeleton"])) {
+    findings.push({ code: "remediation-not-aligned", severity: "high",
+      message: "Remediation must detect look-alikes by similarity or normalization." });
   }
   return { ok: findings.length === 0, findings, evidenceHints: [] };
 }
+
 module.exports = { validateSubmission };

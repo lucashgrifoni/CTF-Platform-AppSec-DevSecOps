@@ -1,13 +1,13 @@
-# Encryption at rest: required by policy
+# Encrypt the order data at rest
 
-## Reference code (lab target)
+The company policy says customer data is encrypted at rest with the customer-managed key `aws_kms_key.data`. `main.tf` declares three places that hold that data, and none of them follows the policy:
 
-- Related project: `projects/lab-targets/encryption-at-rest-disabled-weak-lab-v1/` (weak baseline; written work and **remediation** stay in this package).
+- the `orders` PostgreSQL database;
+- the `exports` EBS volume;
+- the `invoices` S3 bucket, which has no default encryption.
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+Edit `main.tf` so all three are encrypted with `aws_kms_key.data`. Keep the key's rotation on, and keep every resource with its current engine, size and name.
 
-## Expected evidence
+The lab reads `main.tf` as text: no Terraform plan or AWS account is needed.
 
-- Objective description of the scenario and the risk.
-- Concrete and verifiable **remediation** proposal (include **mitigation**: SSE/KMS, **validate** in pipeline).
-- **Hardening** strategy with regression test; consider **deny** policies for unencrypted data at **rest**.
+Validate your workspace with `ctf challenge validate iac-security-03`.

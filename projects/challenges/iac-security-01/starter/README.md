@@ -1,13 +1,13 @@
-# S3/public bucket: block public access
+# Block public access to the reports bucket
 
-Objective: **block** **public** **access** to data in object storage (e.g., S3-style **bucket**): policies, ACLs, and account controls that prevent anonymous reads/writes.
+The finance team keeps quarterly reports in `lab-quarterly-reports`. A reviewer found that anyone on the internet can read them.
 
-## Reference code (lab target)
+Edit `main.tf` so the bucket cannot become public, through an ACL or through a bucket policy:
 
-- Related project: `projects/lab-targets/s3-bucket-public-access-weak-lab-v1/` (read-only scenario; evidence and IaC continue in this `starter/`).
+- no public ACL on the bucket or on new uploads;
+- a bucket policy that grants `Principal "*"` must be rejected;
+- the bucket itself, and its name, stay as they are.
 
-## Expected evidence
+Everything is local: the lab reads `main.tf` as text. No Terraform plan or AWS account is needed.
 
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- How to audit that **public** access blocks (or equivalent) are active and that no policy improperly grants `Principal: *`.
+Validate your workspace with `ctf challenge validate iac-security-01`.

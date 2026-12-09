@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: storefront
+  namespace: shop
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: storefront
+  template:
+    metadata:
+      labels:
+        app: storefront
+    spec:
+      # Insecure (educational): the shared default account, with its API token mounted.
+      containers:
+        - name: web
+          image: registry.lab.local/storefront:3.8.0
+          ports:
+            - containerPort: 8080

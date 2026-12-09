@@ -1,5 +1,6 @@
 {
   "id": "observability-05",
+  "format": "mission",
   "projectId": "logging-monitoring-and-detection",
   "title": "Structured logging: correlation ids",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Add correlation ids",
-    "Avoid sensitive data"
+    "Show how an unvalidated request ID and text log lines allow log forging",
+    "Validate or generate correlation IDs and write structured, escaped log entries"
   ],
   "validationType": "static_analysis",
   "validator": {

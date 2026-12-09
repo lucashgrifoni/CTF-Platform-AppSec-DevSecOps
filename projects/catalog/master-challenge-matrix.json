@@ -1368,6 +1368,7 @@
     },
     {
       "id": "business-logic-01",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Race condition: double spend",
       "category": "appsec",
@@ -1380,8 +1381,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Model race condition",
-        "Apply locking/idempotency"
+        "Explain how a read-then-write check lets concurrent requests spend the same balance twice",
+        "Make the balance check and the debit atomic per account and reject invalid amounts"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1415,6 +1416,7 @@
     },
     {
       "id": "business-logic-03",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Workflow bypass: step skipping",
       "category": "other",
@@ -1427,8 +1429,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Identify bypass",
-        "Apply server-side state machine"
+        "Recognize a workflow that accepts any step in any order",
+        "Enforce the allowed transitions and the conditions each step depends on"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1461,6 +1463,7 @@
     },
     {
       "id": "business-logic-05",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Price tampering: server-side validation",
       "category": "other",
@@ -1473,8 +1476,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Avoid trusting the client",
-        "Recalculate price on the server"
+        "Recognize a price calculation that trusts values sent by the browser",
+        "Price orders from the server catalog and validate quantities on the server"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1553,6 +1556,7 @@
     },
     {
       "id": "business-logic-09",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Access tiers: entitlement checks",
       "category": "other",
@@ -1565,8 +1569,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Implement entitlements",
-        "Avoid escalation through missing checks"
+        "Find entitlement checks that compare plan names as text and ignore account state",
+        "Rank plans explicitly and deny suspended accounts, expired trials and unknown plans"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1984,6 +1988,7 @@
     },
     {
       "id": "iac-security-01",
+      "format": "mission",
       "projectId": "iac-security",
       "title": "S3/public bucket: block public access",
       "category": "devsecops",
@@ -1996,8 +2001,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Identify exposure",
-        "Apply secure configuration"
+        "Identify how an ACL and disabled public-access guards expose an S3 bucket",
+        "Enable the four S3 Block Public Access settings and remove public ACLs"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2038,8 +2043,9 @@
     },
     {
       "id": "iac-security-03",
+      "format": "mission",
       "projectId": "iac-security",
-      "title": "Encryption at rest: required",
+      "title": "Encryption at rest: required by policy",
       "category": "devsecops",
       "difficulty": "medium",
       "severity": "medium",
@@ -2050,8 +2056,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Configure encryption",
-        "Avoid insecure defaults"
+        "Find storage resources that keep data unencrypted at rest",
+        "Encrypt a database, a volume and a bucket with a customer-managed KMS key"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2064,6 +2070,7 @@
     },
     {
       "id": "iac-security-04",
+      "format": "mission",
       "projectId": "iac-security",
       "title": "IAM policy: wildcard actions",
       "category": "iam",
@@ -2076,8 +2083,8 @@
         "identity"
       ],
       "learningObjectives": [
-        "Reduce permissions",
-        "Apply minimal scope"
+        "Recognize how Action \"*\" and Resource \"*\" turn a deploy role into an administrator",
+        "Write a least-privilege policy limited to the actions and resources the pipeline uses"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2220,6 +2227,7 @@
     },
     {
       "id": "iac-security-10",
+      "format": "mission",
       "projectId": "iac-security",
       "title": "TLS config: min version/ciphers",
       "category": "network",
@@ -2232,8 +2240,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Configure minimal TLS",
-        "Avoid weak ciphers"
+        "Recognize a load balancer policy that still negotiates TLS 1.0 and 1.1",
+        "Choose a TLS 1.2+ policy and redirect plain HTTP to HTTPS"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2298,6 +2306,7 @@
     },
     {
       "id": "observability-01",
+      "format": "mission",
       "projectId": "logging-monitoring-and-detection",
       "title": "Log redaction: secrets/PII",
       "category": "devsecops",
@@ -2310,8 +2319,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Apply redaction",
-        "Avoid leaks in logs"
+        "Find the ways credentials and card numbers reach application logs",
+        "Redact sensitive fields at any depth and mask secrets inside free text while keeping useful fields"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2321,6 +2330,7 @@
     },
     {
       "id": "observability-02",
+      "format": "mission",
       "projectId": "logging-monitoring-and-detection",
       "title": "Audit logging: critical events",
       "category": "devsecops",
@@ -2333,8 +2343,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Choose events",
-        "Ensure minimum integrity"
+        "Identify privileged actions that leave no audit trail, including denied attempts",
+        "Record every attempt with actor, target, action, outcome and time"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2391,6 +2401,7 @@
     },
     {
       "id": "observability-05",
+      "format": "mission",
       "projectId": "logging-monitoring-and-detection",
       "title": "Structured logging: correlation ids",
       "category": "devsecops",
@@ -2403,8 +2414,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Add correlation ids",
-        "Avoid sensitive data"
+        "Show how an unvalidated request ID and text log lines allow log forging",
+        "Validate or generate correlation IDs and write structured, escaped log entries"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2529,8 +2540,9 @@
     },
     {
       "id": "observability-11",
+      "format": "mission",
       "projectId": "logging-monitoring-and-detection",
-      "title": "AuthZ failures: safe logging",
+      "title": "AuthZ failures: secure logging",
       "category": "devsecops",
       "difficulty": "medium",
       "severity": "medium",
@@ -2541,8 +2553,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Log useful failures",
-        "Avoid PII and brute-force help"
+        "Turn authorization failures into structured security events without leaking session data",
+        "Raise one alert for a burst of denials per user without flooding the SIEM"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2657,6 +2669,7 @@
     },
     {
       "id": "k8s-container-03",
+      "format": "mission",
       "projectId": "kubernetes-and-container-security",
       "title": "K8s RBAC: least privilege",
       "category": "devsecops",
@@ -2669,8 +2682,8 @@
         "identity"
       ],
       "learningObjectives": [
-        "Reduce verbs/resources",
-        "Avoid cluster-admin"
+        "Recognize how a wildcard ClusterRole bound to a service account grants the whole cluster",
+        "Replace it with a namespaced Role limited to the verbs, resources and names the app uses"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2709,6 +2722,7 @@
     },
     {
       "id": "k8s-container-05",
+      "format": "mission",
       "projectId": "kubernetes-and-container-security",
       "title": "Pod security: privileged/hostPath",
       "category": "devsecops",
@@ -2721,8 +2735,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Avoid privileged",
-        "Block host namespaces/paths"
+        "Recognize pod settings that hand a container control of its node",
+        "Remove host namespaces, hostPath and privileged mode while keeping the workload running"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2761,6 +2775,7 @@
     },
     {
       "id": "k8s-container-07",
+      "format": "mission",
       "projectId": "kubernetes-and-container-security",
       "title": "Secrets in K8s: avoid env var",
       "category": "devsecops",
@@ -2773,8 +2788,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Avoid exposure",
-        "Apply mount/rotation patterns"
+        "Explain how secrets in environment variables leak through process listings, crash dumps and child processes",
+        "Mount only the needed secret key as a read-only file with a restrictive mode"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2839,6 +2854,7 @@
     },
     {
       "id": "k8s-container-10",
+      "format": "mission",
       "projectId": "kubernetes-and-container-security",
       "title": "ServiceAccounts: automount tokens",
       "category": "devsecops",
@@ -2851,8 +2867,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Disable automount",
-        "Apply a dedicated SA per workload"
+        "Explain why every pod gets a Kubernetes API token by default and what an attacker does with it",
+        "Give the workload its own service account and turn off token automounting"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2969,6 +2985,7 @@
     },
     {
       "id": "supply-chain-02",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "Typosquatting: detection and prevention",
       "category": "devsecops",
@@ -2981,8 +2998,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Recognize the risk",
-        "Apply allowlists and tooling"
+        "Recognize the naming tricks typosquatted packages use",
+        "Detect look-alike names by distance and normalization while keeping false positives low"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3038,6 +3055,7 @@
     },
     {
       "id": "supply-chain-05",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "Dependency confusion: mitigation",
       "category": "devsecops",
@@ -3050,8 +3068,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Model the attack",
-        "Apply registry scopes"
+        "Explain how an internal package name resolved from the public registry lets anyone publish code into the build",
+        "Route the company scope to the internal registry and stop using unscoped internal names"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3107,6 +3125,7 @@
     },
     {
       "id": "supply-chain-08",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "Integrity: signature verification",
       "category": "devsecops",
@@ -3119,8 +3138,8 @@
         "ci-cd"
       ],
       "learningObjectives": [
-        "Verify signatures",
-        "Block untrusted artifacts"
+        "Find the shortcuts that let a tampered package pass an integrity check",
+        "Verify Subresource Integrity strings with strong algorithms only and fail closed"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3153,6 +3172,7 @@
     },
     {
       "id": "supply-chain-10",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "Package scripts: risk and mitigation",
       "category": "devsecops",
@@ -3165,8 +3185,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Identify dangerous scripts",
-        "Apply policies and sandbox"
+        "Know which npm lifecycle scripts run on install and why they are the main way malicious packages execute",
+        "Gate install scripts with an allowlist of exact, reviewed releases"
       ],
       "validationType": "static_analysis",
       "validator": {

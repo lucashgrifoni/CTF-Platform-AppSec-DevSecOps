@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: log-shipper
+  namespace: observability
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: log-shipper
+  template:
+    metadata:
+      labels:
+        app: log-shipper
+    spec:
+      # Insecure (educational): the pod shares the node's process and network namespaces.
+      hostPID: true
+      hostNetwork: true
+      containers:
+        - name: shipper
+          image: registry.lab.local/log-shipper:2.3.1
+          securityContext:
+            privileged: true
+          volumeMounts:
+            - name: host-root
+              mountPath: /host
+            - name: buffer
+              mountPath: /var/lib/shipper
+            - name: config
+              mountPath: /etc/shipper
+              readOnly: true
+      volumes:
+        - name: host-root
+          hostPath:
+            path: /
+        - name: buffer
+          emptyDir: {}
+        - name: config
+          configMap:
+            name: log-shipper-config

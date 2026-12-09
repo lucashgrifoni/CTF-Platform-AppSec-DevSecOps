@@ -1,5 +1,6 @@
 {
   "id": "business-logic-05",
+  "format": "mission",
   "projectId": "business-logic-security",
   "title": "Price tampering: server-side validation",
   "category": "other",
@@ -12,8 +13,8 @@
     "secure-coding"
   ],
   "learningObjectives": [
-    "Avoid trusting the client",
-    "Recalculate price on the server"
+    "Recognize a price calculation that trusts values sent by the browser",
+    "Price orders from the server catalog and validate quantities on the server"
   ],
   "validationType": "static_analysis",
   "validator": {

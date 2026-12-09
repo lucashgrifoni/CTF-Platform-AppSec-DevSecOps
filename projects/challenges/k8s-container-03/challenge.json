@@ -1,5 +1,6 @@
 {
   "id": "k8s-container-03",
+  "format": "mission",
   "projectId": "kubernetes-and-container-security",
   "title": "K8s RBAC: least privilege",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "identity"
   ],
   "learningObjectives": [
-    "Reduce verbs/resources",
-    "Avoid cluster-admin"
+    "Recognize how a wildcard ClusterRole bound to a service account grants the whole cluster",
+    "Replace it with a namespaced Role limited to the verbs, resources and names the app uses"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -1,17 +1,17 @@
-const fs = require("node:fs/promises");
+const { execFileSync } = require("node:child_process");
 const path = require("node:path");
-async function safeRead(filePath) { try { return await fs.readFile(filePath, "utf8"); } catch { return ""; } }
-module.exports.validate = async function validate(workspacePath) {
-  const readme = (await safeRead(path.join(workspacePath || "",  "README.md"))).toLowerCase();
-  const findings = [];
-  if (!readme.includes("pod")) findings.push({ code: "missing-keyword-pod", message: "Starter must mention 'pod' in the challenge context.", severity: "medium" });
-  if (!readme.includes("security")) findings.push({ code: "missing-keyword-security", message: "Starter must mention 'security' in the challenge context.", severity: "medium" });
-  if (!readme.includes("privileged")) findings.push({ code: "missing-keyword-privileged", message: "Starter must mention 'privileged' in the challenge context.", severity: "medium" });
-  if (!readme.includes("hostpath")) findings.push({ code: "missing-keyword-hostpath", message: "Starter must mention 'hostpath' in the challenge context.", severity: "medium" });
-  return {
-    ok: findings.length === 0,
-    findings,
-    evidenceHints: findings.length ? ["Update the starter README with the challenge context and mitigation."] : [],
-    details: { challengeId: "k8s-container-05", check: "starter-readme-keywords" },
-  };
+
+exports.validate = function validate(workspacePath) {
+  try {
+    // Keep the player's files and any module cache outside the validator process.
+    const output = execFileSync(process.execPath, [require.resolve("../lab-tests/run"), path.resolve(workspacePath)], {
+      env: {}, timeout: 5000, maxBuffer: 8192, windowsHide: true, stdio: ["ignore", "pipe", "pipe"],
+    });
+    if (output.toString() === "pass") return { ok: true, findings: [] };
+  } catch {
+    return { ok: false, findings: [{ code: "invalid-artifact", severity: "medium",
+      message: "Check that deployment.yaml is present and is valid YAML." }] };
+  }
+  return { ok: false, findings: [{ code: "mission-policy", severity: "critical",
+    message: "Check host namespaces, hostPath, privileged mode and the shipper's own mounts." }] };
 };

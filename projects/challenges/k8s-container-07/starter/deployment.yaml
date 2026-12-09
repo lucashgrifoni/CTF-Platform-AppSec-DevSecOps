@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-api
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: billing-api
+  template:
+    metadata:
+      labels:
+        app: billing-api
+    spec:
+      containers:
+        - name: api
+          image: registry.lab.local/billing-api:5.0.2
+          ports:
+            - containerPort: 8080
+          # Insecure (educational): secret values end up in the process environment.
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: billing-secrets
+                  key: db-password
+          envFrom:
+            - secretRef:
+                name: billing-secrets

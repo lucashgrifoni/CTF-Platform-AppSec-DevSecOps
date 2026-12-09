@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-api
+  namespace: billing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: billing-api
+  template:
+    metadata:
+      labels:
+        app: billing-api
+    spec:
+      containers:
+        - name: api
+          image: registry.lab.local/billing-api:5.0.2
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_PASSWORD_FILE
+              value: /var/run/secrets/billing/db-password
+          volumeMounts:
+            - name: db-credentials
+              mountPath: /var/run/secrets/billing
+              readOnly: true
+      volumes:
+        - name: db-credentials
+          secret:
+            secretName: billing-secrets
+            defaultMode: 0400
+            items:
+              - key: db-password
+                path: db-password

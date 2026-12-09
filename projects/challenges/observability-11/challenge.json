@@ -1,5 +1,6 @@
 {
   "id": "observability-11",
+  "format": "mission",
   "projectId": "logging-monitoring-and-detection",
   "title": "AuthZ failures: secure logging",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Log useful failures",
-    "Avoid PII and brute-force aids"
+    "Turn authorization failures into structured security events without leaking session data",
+    "Raise one alert for a burst of denials per user without flooding the SIEM"
   ],
   "validationType": "static_analysis",
   "validator": {
