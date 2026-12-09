@@ -3368,6 +3368,7 @@
     },
     {
       "id": "ai-security-02",
+      "format": "mission",
       "projectId": "ai-assisted-security-review-and-remediation",
       "title": "AI code review: explainable triage",
       "category": "other",
@@ -3380,8 +3381,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Evaluate suggestions",
-        "Maintain traceability"
+        "Recognize hallucinated or unexplained AI review findings",
+        "Accept AI findings only when they cite real code and give a reviewable rationale"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3391,6 +3392,7 @@
     },
     {
       "id": "ai-security-03",
+      "format": "mission",
       "projectId": "ai-assisted-security-review-and-remediation",
       "title": "Policy: AI use in the SDLC",
       "category": "devsecops",
@@ -3403,8 +3405,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Define policy",
-        "Apply checks locally"
+        "Turn an AI usage policy into machine-checkable rules",
+        "Limit tools, data classes per hosting model, blocked paths and unreviewed AI changes"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3414,6 +3416,7 @@
     },
     {
       "id": "ai-security-04",
+      "format": "mission",
       "projectId": "ai-assisted-security-review-and-remediation",
       "title": "Threat modeling: AI-assisted",
       "category": "other",
@@ -3426,8 +3429,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Model threats",
-        "Validate with human review"
+        "Check AI-generated threat models against the actual design",
+        "Reject ungrounded threats and report trust-boundary flows the model missed"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3437,6 +3440,7 @@
     },
     {
       "id": "ai-security-05",
+      "format": "mission",
       "projectId": "ai-assisted-security-review-and-remediation",
       "title": "Secure coding with AI: guardrails",
       "category": "appsec",
@@ -3449,8 +3453,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Avoid insecure patterns",
-        "Apply checklist/linters"
+        "Know the insecure patterns code assistants commonly suggest",
+        "Catch them in a pre-merge guard without flagging their safe equivalents"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3460,6 +3464,7 @@
     },
     {
       "id": "ai-security-06",
+      "format": "mission",
       "projectId": "ai-assisted-security-review-and-remediation",
       "title": "Data governance: classification and redaction",
       "category": "privacy",
@@ -3472,8 +3477,8 @@
         "observability"
       ],
       "learningObjectives": [
-        "Classify data",
-        "Apply redaction and minimization"
+        "Identify what leaves the company when code context is sent to an AI service",
+        "Exclude sensitive files and redact secrets and personal data before prompting"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3483,6 +3488,7 @@
     },
     {
       "id": "ai-security-07",
+      "format": "mission",
       "projectId": "ai-assisted-security-review-and-remediation",
       "title": "Model output: injection and sanitization",
       "category": "appsec",
@@ -3495,8 +3501,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Model prompt injection",
-        "Apply mitigation and validation"
+        "Treat model-proposed tool calls as untrusted input that prompt injection can control",
+        "Confine file access, allowlist network hosts and require humans for risky actions"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3506,6 +3512,7 @@
     },
     {
       "id": "ai-security-08",
+      "format": "mission",
       "projectId": "ai-assisted-security-review-and-remediation",
       "title": "Human-in-the-loop: approvals and logs",
       "category": "other",
@@ -3518,8 +3525,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Define approvals",
-        "Audit decisions and changes"
+        "Explain why an approval must be bound to the exact action that was reviewed",
+        "Bind approvals to an action hash, require a human approver, expire and log them"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3529,6 +3536,7 @@
     },
     {
       "id": "ai-security-09",
+      "format": "mission",
       "projectId": "ai-assisted-security-review-and-remediation",
       "title": "AI in CI/CD: risks and gates",
       "category": "devsecops",
@@ -3541,8 +3549,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Define gates",
-        "Avoid insecure autopush"
+        "Recognize how an AI agent in CI combines untrusted input, secrets and write access",
+        "Run the agent on untrusted code with no secrets beyond its own key, minimal permissions and comment-only output"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3552,6 +3560,7 @@
     },
     {
       "id": "ai-security-10",
+      "format": "mission",
       "projectId": "ai-assisted-security-review-and-remediation",
       "title": "Secure prompt templates: baseline",
       "category": "other",
@@ -3564,8 +3573,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Create templates",
-        "Avoid sensitive information"
+        "Recognize prompt templates that mix secrets and untrusted text into instructions",
+        "Separate roles, keep secrets out of prompts, bound input and mark user text as data"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3575,6 +3584,7 @@
     },
     {
       "id": "ai-security-11",
+      "format": "mission",
       "projectId": "ai-assisted-security-review-and-remediation",
       "title": "AI remediation QA: deterministic verification",
       "category": "appsec",
@@ -3587,8 +3597,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Verify changes",
-        "Avoid regressions and partial fixes"
+        "Explain why a model's claim that a vulnerability is fixed is not evidence",
+        "Accept AI patches only on a reproducing exploit test, unbroken tests, scope and lint"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3598,6 +3608,7 @@
     },
     {
       "id": "ai-security-12",
+      "format": "mission",
       "projectId": "ai-assisted-security-review-and-remediation",
       "title": "Governance: traceability and auditing",
       "category": "other",
@@ -3610,8 +3621,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Track AI use",
-        "Audit decisions and data"
+        "Define what an auditable record of AI-assisted change must contain",
+        "Detect AI-assisted commits without records, independent review or a real approver"
       ],
       "validationType": "static_analysis",
       "validator": {

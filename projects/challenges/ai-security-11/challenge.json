@@ -1,5 +1,6 @@
 {
   "id": "ai-security-11",
+  "format": "mission",
   "projectId": "ai-assisted-security-review-and-remediation",
   "title": "AI remediation QA: deterministic verification",
   "category": "appsec",
@@ -12,8 +13,8 @@
     "appsec"
   ],
   "learningObjectives": [
-    "Verify changes",
-    "Avoid regressions and partial fixes"
+    "Explain why a model's claim that a vulnerability is fixed is not evidence",
+    "Accept AI patches only on a reproducing exploit test, unbroken tests, scope and lint"
   ],
   "validationType": "static_analysis",
   "validator": {

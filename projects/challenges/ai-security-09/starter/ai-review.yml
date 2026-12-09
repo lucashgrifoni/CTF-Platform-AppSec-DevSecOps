@@ -1,0 +1,18 @@
+name: ai-review
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+permissions: write-all
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Ask the model for a review and apply its fixes
+        run: |
+          lab-ai-review --prompt "Review this PR: ${{ github.event.pull_request.title }} ${{ github.event.pull_request.body }}" --apply-fixes --auto-merge
+        env:
+          LAB_AI_API_KEY: ${{ secrets.LAB_AI_API_KEY }}
+          GH_TOKEN: ${{ secrets.ORG_ADMIN_TOKEN }}

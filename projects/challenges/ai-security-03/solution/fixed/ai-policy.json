@@ -1,0 +1,31 @@
+{
+  "approvedTools": [
+    "lab-copilot-enterprise",
+    "lab-selfhosted-llm"
+  ],
+  "toolHosting": {
+    "lab-copilot-enterprise": "external",
+    "lab-selfhosted-llm": "selfHosted"
+  },
+  "dataAllowed": {
+    "external": [
+      "public",
+      "internal"
+    ],
+    "selfHosted": [
+      "public",
+      "internal",
+      "confidential"
+    ]
+  },
+  "aiAuthoredChanges": {
+    "requireHumanReview": true,
+    "requireLabel": true
+  },
+  "blockedPaths": [
+    "secrets/**",
+    "customer-exports/**",
+    "**/*.pem",
+    "**/.env"
+  ]
+}

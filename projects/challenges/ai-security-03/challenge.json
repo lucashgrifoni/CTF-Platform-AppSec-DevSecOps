@@ -1,5 +1,6 @@
 {
   "id": "ai-security-03",
+  "format": "mission",
   "projectId": "ai-assisted-security-review-and-remediation",
   "title": "Policy: AI use in the SDLC",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Define policy",
-    "Apply checks locally"
+    "Turn an AI usage policy into machine-checkable rules",
+    "Limit tools, data classes per hosting model, blocked paths and unreviewed AI changes"
   ],
   "validationType": "static_analysis",
   "validator": {
