@@ -1,5 +1,6 @@
 {
   "id": "web-monolith-11",
+  "format": "mission",
   "projectId": "web-monolith-security",
   "title": "SSR/templating: protection against data leakage",
   "category": "appsec",
@@ -12,8 +13,8 @@
     "observability"
   ],
   "learningObjectives": [
-    "Avoid leakage in SSR",
-    "Instrument secure logging"
+    "Recognize server-side state embedding that leaks secrets and breaks out of the script element",
+    "Embed only public state, escaped for an HTML script context"
   ],
   "validationType": "static_analysis",
   "validator": {

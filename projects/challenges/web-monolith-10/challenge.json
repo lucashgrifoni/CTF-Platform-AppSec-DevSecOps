@@ -1,5 +1,6 @@
 {
   "id": "web-monolith-10",
+  "format": "mission",
   "projectId": "web-monolith-security",
   "title": "Security headers and hardening baseline",
   "category": "appsec",
@@ -12,8 +13,8 @@
     "secure-coding"
   ],
   "learningObjectives": [
-    "Apply relevant headers",
-    "Avoid insecure configurations"
+    "Know the browser security headers an HTML application needs and what each one stops",
+    "Write a strict Content Security Policy that still lets the site load its own assets"
   ],
   "validationType": "static_analysis",
   "validator": {

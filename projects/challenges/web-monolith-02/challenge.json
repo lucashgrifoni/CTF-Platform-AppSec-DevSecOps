@@ -1,5 +1,6 @@
 {
   "id": "web-monolith-02",
+  "format": "mission",
   "projectId": "web-monolith-security",
   "title": "Output encoding and templating baseline",
   "category": "appsec",
@@ -12,8 +13,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Understand the vector and the mitigation",
-    "Apply encoding/sanitization according to context"
+    "Explain why escaping < and > is not enough outside element text",
+    "Encode each value for its context: text, attribute, URL and JavaScript string"
   ],
   "validationType": "static_analysis",
   "validator": {

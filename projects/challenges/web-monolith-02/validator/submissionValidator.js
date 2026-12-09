@@ -5,23 +5,18 @@ function hasAny(text, words) {
 
 function validateSubmission({ bundle }) {
   const findings = [];
-
-  if (!hasAny(bundle.evidence, ["encoding", "xss", "template", "output"])) {
-    findings.push({
-      code: "missing-evidence-topic",
-      message: "Evidence must mention output encoding/template safety and the risk of XSS.",
-      severity: "medium",
-    });
+  if (!hasAny(bundle.evidence, ["xss", "attribute", "script", "javascript:"])) {
+    findings.push({ code: "missing-evidence-topic", severity: "medium",
+      message: "Evidence must mention the context where the payload executed." });
   }
-
-  if (!hasAny(bundle.remediationProposal, ["escape", "context", "encode"])) {
-    findings.push({
-      code: "remediation-not-aligned",
-      message: "Remediation must mention escape/encoding by output context.",
-      severity: "high",
-    });
+  if (!hasAny(bundle.rootCauseExplanation, ["context", "attribute", "only < and >", "script"])) {
+    findings.push({ code: "root-cause-not-aligned", severity: "high",
+      message: "Root cause must explain why one escaping function fails in other contexts." });
   }
-
+  if (!hasAny(bundle.remediationProposal, ["context", "encode", "allowlist", "json.stringify", "csp"])) {
+    findings.push({ code: "remediation-not-aligned", severity: "high",
+      message: "Remediation must encode each value for its output context." });
+  }
   return { ok: findings.length === 0, findings, evidenceHints: [] };
 }
 

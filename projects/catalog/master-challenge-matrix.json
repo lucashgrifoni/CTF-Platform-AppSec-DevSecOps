@@ -249,6 +249,7 @@
     },
     {
       "id": "web-monolith-02",
+      "format": "mission",
       "projectId": "web-monolith-security",
       "title": "Output encoding and templating baseline",
       "category": "appsec",
@@ -261,8 +262,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Understand the vector and the mitigation",
-        "Apply encoding/sanitization according to context"
+        "Explain why escaping < and > is not enough outside element text",
+        "Encode each value for its context: text, attribute, URL and JavaScript string"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -296,8 +297,9 @@
     },
     {
       "id": "web-monolith-04",
+      "format": "mission",
       "projectId": "web-monolith-security",
-      "title": "SSRF allowlist and DNS hardening",
+      "title": "SSRF allowlist e DNS hardening",
       "category": "appsec",
       "difficulty": "medium",
       "severity": "critical",
@@ -308,8 +310,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Model SSRF in a local scenario",
-        "Implement allowlist and robust validations"
+        "Show how hostname blocklists fail against DNS, encodings and IPv6",
+        "Validate the resolved addresses, pin the connection to them and restrict scheme and port"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -319,6 +321,7 @@
     },
     {
       "id": "web-monolith-05",
+      "format": "mission",
       "projectId": "web-monolith-security",
       "title": "CSRF protection in a critical flow",
       "category": "appsec",
@@ -331,8 +334,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Explain CSRF",
-        "Apply token/headers and validate origin"
+        "Recognize state changes reachable by GET, method override and cross-site forms",
+        "Require POST, a same-site Origin and a session CSRF token on the transfer"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -342,6 +345,7 @@
     },
     {
       "id": "web-monolith-06",
+      "format": "mission",
       "projectId": "web-monolith-security",
       "title": "File upload: validation and secure storage",
       "category": "appsec",
@@ -354,8 +358,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Apply type/size validation",
-        "Avoid execution and indirect path traversal"
+        "Show how trusting the client's file name and content type leads to stored XSS and path traversal",
+        "Validate by content, cap size and store under a server-generated name"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -389,6 +393,7 @@
     },
     {
       "id": "web-monolith-08",
+      "format": "mission",
       "projectId": "web-monolith-security",
       "title": "Open redirect and URL validation",
       "category": "appsec",
@@ -401,8 +406,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Explain impact",
-        "Apply allowlist and canonicalization"
+        "Show how browsers resolve URLs differently from naive string checks",
+        "Allow only same-site paths, validated by parsing as a browser would"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -412,6 +417,7 @@
     },
     {
       "id": "web-monolith-09",
+      "format": "mission",
       "projectId": "web-monolith-security",
       "title": "Insecure deserialization / type confusion",
       "category": "appsec",
@@ -424,8 +430,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Recognize insecure patterns",
-        "Apply safe formats and validation"
+        "Show how a recursive merge of untrusted JSON pollutes Object.prototype",
+        "Read untrusted data field by field with explicit types and ranges"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -435,6 +441,7 @@
     },
     {
       "id": "web-monolith-10",
+      "format": "mission",
       "projectId": "web-monolith-security",
       "title": "Security headers and hardening baseline",
       "category": "appsec",
@@ -447,8 +454,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Apply relevant headers",
-        "Avoid insecure configurations"
+        "Know the browser security headers an HTML application needs and what each one stops",
+        "Write a strict Content Security Policy that still lets the site load its own assets"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -458,6 +465,7 @@
     },
     {
       "id": "web-monolith-11",
+      "format": "mission",
       "projectId": "web-monolith-security",
       "title": "SSR/templating: protection against data leakage",
       "category": "appsec",
@@ -470,8 +478,8 @@
         "observability"
       ],
       "learningObjectives": [
-        "Avoid leakage in SSR",
-        "Instrument secure logging"
+        "Recognize server-side state embedding that leaks secrets and breaks out of the script element",
+        "Embed only public state, escaped for an HTML script context"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -481,6 +489,7 @@
     },
     {
       "id": "web-monolith-12",
+      "format": "mission",
       "projectId": "web-monolith-security",
       "title": "Vulnerable dependency: triage and patch",
       "category": "devsecops",
@@ -493,8 +502,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Identify vulnerable dependency",
-        "Apply fix and validate without breaking changes"
+        "Trace a vulnerable package through direct and transitive dependencies",
+        "Patch to fixed versions with an override and keep package.json and the lockfile consistent"
       ],
       "validationType": "static_analysis",
       "validator": {

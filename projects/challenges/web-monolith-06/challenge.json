@@ -1,5 +1,6 @@
 {
   "id": "web-monolith-06",
+  "format": "mission",
   "projectId": "web-monolith-security",
   "title": "File upload: validation and secure storage",
   "category": "appsec",
@@ -12,8 +13,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Apply type/size validation",
-    "Avoid execution and indirect path traversal"
+    "Show how trusting the client's file name and content type leads to stored XSS and path traversal",
+    "Validate by content, cap size and store under a server-generated name"
   ],
   "validationType": "static_analysis",
   "validator": {

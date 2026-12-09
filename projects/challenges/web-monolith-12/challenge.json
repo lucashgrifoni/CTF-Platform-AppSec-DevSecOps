@@ -1,5 +1,6 @@
 {
   "id": "web-monolith-12",
+  "format": "mission",
   "projectId": "web-monolith-security",
   "title": "Vulnerable dependency: triage and patch",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "secure-coding"
   ],
   "learningObjectives": [
-    "Identify vulnerable dependency",
-    "Apply fix and validate without breaking changes"
+    "Trace a vulnerable package through direct and transitive dependencies",
+    "Patch to fixed versions with an override and keep package.json and the lockfile consistent"
   ],
   "validationType": "static_analysis",
   "validator": {
