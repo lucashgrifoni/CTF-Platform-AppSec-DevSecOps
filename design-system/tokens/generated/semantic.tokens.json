@@ -92,6 +92,10 @@
     "inverse": {
       "$type": "color",
       "$value": "{color.ink.12}"
+    },
+    "frame": {
+      "$type": "color",
+      "$value": "{color.ink.6}"
     }
   },
   "accent": {
@@ -109,11 +113,11 @@
     },
     "border": {
       "$type": "color",
-      "$value": "{color.amber.9}"
+      "$value": "{color.amber.8}"
     },
     "borderHover": {
       "$type": "color",
-      "$value": "{color.amber.9}"
+      "$value": "{color.amber.8}"
     },
     "solid": {
       "$type": "color",
@@ -142,6 +146,10 @@
     "textStrong": {
       "$type": "color",
       "$value": "{color.amber.12}"
+    },
+    "phosphor": {
+      "$type": "color",
+      "$value": "{color.amber.9}"
     }
   },
   "focus": {
@@ -169,7 +177,7 @@
     },
     "border": {
       "$type": "color",
-      "$value": "{color.crimson.9}"
+      "$value": "{color.crimson.8}"
     },
     "solid": {
       "$type": "color",
@@ -181,11 +189,11 @@
     },
     "solidText": {
       "$type": "color",
-      "$value": "{color.crimson.10}"
+      "$value": "{color.crimson.9}"
     },
     "solidHover": {
       "$type": "color",
-      "$value": "{color.crimson.11}"
+      "$value": "{color.crimson.10}"
     },
     "text": {
       "$type": "color",
@@ -194,6 +202,10 @@
     "textStrong": {
       "$type": "color",
       "$value": "{color.crimson.12}"
+    },
+    "phosphor": {
+      "$type": "color",
+      "$value": "{color.crimson.9}"
     }
   },
   "warning": {
@@ -207,7 +219,7 @@
     },
     "border": {
       "$type": "color",
-      "$value": "{color.flame.9}"
+      "$value": "{color.flame.8}"
     },
     "solid": {
       "$type": "color",
@@ -232,6 +244,10 @@
     "textStrong": {
       "$type": "color",
       "$value": "{color.flame.12}"
+    },
+    "phosphor": {
+      "$type": "color",
+      "$value": "{color.flame.10}"
     }
   },
   "caution": {
@@ -245,7 +261,7 @@
     },
     "border": {
       "$type": "color",
-      "$value": "{color.amber.9}"
+      "$value": "{color.amber.8}"
     },
     "solid": {
       "$type": "color",
@@ -270,6 +286,10 @@
     "textStrong": {
       "$type": "color",
       "$value": "{color.amber.12}"
+    },
+    "phosphor": {
+      "$type": "color",
+      "$value": "{color.amber.9}"
     }
   },
   "success": {
@@ -295,11 +315,11 @@
     },
     "solidText": {
       "$type": "color",
-      "$value": "{color.jade.10}"
+      "$value": "{color.jade.9}"
     },
     "solidHover": {
       "$type": "color",
-      "$value": "{color.jade.11}"
+      "$value": "{color.jade.10}"
     },
     "text": {
       "$type": "color",
@@ -308,6 +328,10 @@
     "textStrong": {
       "$type": "color",
       "$value": "{color.jade.12}"
+    },
+    "phosphor": {
+      "$type": "color",
+      "$value": "{color.jade.9}"
     }
   },
   "info": {
@@ -346,6 +370,10 @@
     "textStrong": {
       "$type": "color",
       "$value": "{color.ink.12}"
+    },
+    "phosphor": {
+      "$type": "color",
+      "$value": "{color.ink.11}"
     }
   },
   "neutral": {
@@ -384,6 +412,10 @@
     "textStrong": {
       "$type": "color",
       "$value": "{color.ink.12}"
+    },
+    "phosphor": {
+      "$type": "color",
+      "$value": "{color.ink.11}"
     }
   },
   "muted": {
@@ -397,7 +429,7 @@
     },
     "border": {
       "$type": "color",
-      "$value": "{color.rose.9}"
+      "$value": "{color.rose.8}"
     },
     "solid": {
       "$type": "color",
@@ -422,6 +454,10 @@
     "textStrong": {
       "$type": "color",
       "$value": "{color.rose.12}"
+    },
+    "phosphor": {
+      "$type": "color",
+      "$value": "{color.rose.9}"
     }
   },
   "earth": {
@@ -435,7 +471,7 @@
     },
     "border": {
       "$type": "color",
-      "$value": "{color.rust.11}"
+      "$value": "{color.rust.8}"
     },
     "solid": {
       "$type": "color",
@@ -460,6 +496,10 @@
     "textStrong": {
       "$type": "color",
       "$value": "{color.rust.12}"
+    },
+    "phosphor": {
+      "$type": "color",
+      "$value": "{color.rust.11}"
     }
   },
   "severity": {
@@ -470,7 +510,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.crimson.9}"
+        "$value": "{color.crimson.8}"
       },
       "solid": {
         "$type": "color",
@@ -492,7 +532,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.flame.9}"
+        "$value": "{color.flame.8}"
       },
       "solid": {
         "$type": "color",
@@ -514,7 +554,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.amber.9}"
+        "$value": "{color.amber.8}"
       },
       "solid": {
         "$type": "color",
@@ -536,7 +576,7 @@
       },
       "border": {
         "$type": "color",
-        "$value": "{color.rose.9}"
+        "$value": "{color.rose.8}"
       },
       "solid": {
         "$type": "color",

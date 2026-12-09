@@ -97,6 +97,18 @@ for (const theme of THEMES) {
     check(theme, 'text', `${role}.text`, 'surface.raised');
   }
 
+  /* ---- phosphor: the hue itself used as text on the page ----
+   * Scores, terminal lines, status words and outline-button labels are set in
+   * the pure hue rather than its tinted text step, so they are held to the
+   * body-text floor on every page surface they are rendered on (the canvas,
+   * panels and raised panels, plus the subtle well).
+   */
+  for (const role of ROLES) {
+    for (const surface of ['surface.canvas', 'surface.raised', 'surface.overlay', 'surface.subtle']) {
+      check(theme, 'text', `${role}.phosphor`, surface);
+    }
+  }
+
   /* ---- text on solid fills (buttons, badges) ----
    * Checked against solidText, not solid. Some anchors (crimson at full purity)
    * cannot carry a 4.5:1 label, so the system escalates one step for the
@@ -115,6 +127,10 @@ for (const theme of THEMES) {
   check(theme, 'nonText', 'border.subtle', 'surface.canvas', {
     enforced: false,
     note: 'decorative separator, not a control boundary',
+  });
+  check(theme, 'nonText', 'border.frame', 'surface.canvas', {
+    enforced: false,
+    note: 'decorative pixel panel frame, not a control boundary',
   });
 
   /* ---- non-text: focus ring against every surface it can appear over ----

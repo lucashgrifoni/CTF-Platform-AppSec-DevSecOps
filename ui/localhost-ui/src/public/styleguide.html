@@ -21,9 +21,13 @@
         } catch (e) {}
       })();
     </script>
+    <link rel="stylesheet" href="./fonts/fonts.css" />
     <link rel="stylesheet" href="./tokens.css" />
     <link rel="stylesheet" href="./styles.css" />
     <style>
+      .sg-grid--wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: var(--space-8); }
+      .sg-id-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--space-4); }
+      .sg-id-swatch__chip { display: block; height: 52px; box-shadow: 0 0 0 3px var(--color-border-frame); }
       .sg-wrap { max-width: 1180px; margin: 0 auto; padding: var(--space-6) var(--space-5) var(--space-16); }
       .sg-head { position: sticky; top: 0; z-index: 50; background: var(--color-surface-canvas);
         border-bottom: 1px solid var(--color-border-default); padding: var(--space-4) var(--space-5);
@@ -77,7 +81,7 @@
       <div>
         <h1>CTF Platform Design System</h1>
         <p class="muted" style="margin:2px 0 0;font-size:var(--text-sm)">
-          v1.0.0 &middot; 84 ramp steps &middot; 148 semantic tokens &middot; WCAG 2.2 AA
+          v2.0.0 &middot; 84 ramp steps &middot; 158 semantic tokens &middot; WCAG 2.2 AA
         </p>
       </div>
       <div class="sg-controls">
@@ -88,6 +92,7 @@
 
     <div class="sg-wrap">
       <nav class="sg-toc" aria-label="Sections">
+        <a class="tab" href="#identity">Amber on ink</a>
         <a class="tab" href="#ramps">Ramps</a>
         <a class="tab" href="#severity">Severity</a>
         <a class="tab" href="#semantic">Semantic tokens</a>
@@ -96,6 +101,114 @@
         <a class="tab" href="#type">Typography</a>
         <a class="tab" href="#scales">Space, radius, elevation</a>
       </nav>
+
+      <section class="sg-section" id="identity">
+        <h2>Amber on ink</h2>
+        <p class="sg-lede">
+          The same six palette anchors, pushed to a CRT terminal: in the dark theme the ink
+          becomes the void, amber the phosphor, the warm fan the severity ladder, and jade stays
+          the only pass colour. The light theme keeps the same pixel layout in light colours.
+        </p>
+        <div class="sg-grid sg-grid--wide">
+  <div>
+    <h3 class="kicker">Colour (dark theme values)</h3>
+    <div class="sg-id-swatches"><div class="sg-id-swatch">
+      <span class="sg-id-swatch__chip" style="background:#00090C"></span>
+      <p class="kicker" style="margin:var(--space-2) 0 0">Void</p>
+      <p class="sg-note" style="margin:0"><code>#00090C</code> · page ground</p>
+    </div><div class="sg-id-swatch">
+      <span class="sg-id-swatch__chip" style="background:#001C24"></span>
+      <p class="kicker" style="margin:var(--space-2) 0 0">Ink</p>
+      <p class="sg-note" style="margin:0"><code>#001C24</code> · panels</p>
+    </div><div class="sg-id-swatch">
+      <span class="sg-id-swatch__chip" style="background:#06303B"></span>
+      <p class="kicker" style="margin:var(--space-2) 0 0">Ink+</p>
+      <p class="sg-note" style="margin:0"><code>#06303B</code> · raised, bars</p>
+    </div><div class="sg-id-swatch">
+      <span class="sg-id-swatch__chip" style="background:#0E4654"></span>
+      <p class="kicker" style="margin:var(--space-2) 0 0">Grid</p>
+      <p class="sg-note" style="margin:0"><code>#0E4654</code> · frames, off cells</p>
+    </div><div class="sg-id-swatch">
+      <span class="sg-id-swatch__chip" style="background:#FE9402"></span>
+      <p class="kicker" style="margin:var(--space-2) 0 0">Phosphor</p>
+      <p class="sg-note" style="margin:0"><code>#FE9402</code> · primary, glow</p>
+    </div><div class="sg-id-swatch">
+      <span class="sg-id-swatch__chip" style="background:#FD5602"></span>
+      <p class="kicker" style="margin:var(--space-2) 0 0">Flame</p>
+      <p class="sg-note" style="margin:0"><code>#FD5602</code> · high</p>
+    </div><div class="sg-id-swatch">
+      <span class="sg-id-swatch__chip" style="background:#FF5A5E"></span>
+      <p class="kicker" style="margin:var(--space-2) 0 0">Signal red</p>
+      <p class="sg-note" style="margin:0"><code>#FF5A5E</code> · critical, fail</p>
+    </div><div class="sg-id-swatch">
+      <span class="sg-id-swatch__chip" style="background:#D17A7A"></span>
+      <p class="kicker" style="margin:var(--space-2) 0 0">Rose</p>
+      <p class="sg-note" style="margin:0"><code>#D17A7A</code> · low, locked</p>
+    </div><div class="sg-id-swatch">
+      <span class="sg-id-swatch__chip" style="background:#7A3427"></span>
+      <p class="kicker" style="margin:var(--space-2) 0 0">Rust</p>
+      <p class="sg-note" style="margin:0"><code>#7A3427</code> · button shadow</p>
+    </div><div class="sg-id-swatch">
+      <span class="sg-id-swatch__chip" style="background:#2BD9A0"></span>
+      <p class="kicker" style="margin:var(--space-2) 0 0">Jade</p>
+      <p class="sg-note" style="margin:0"><code>#2BD9A0</code> · pass, online</p>
+    </div><div class="sg-id-swatch">
+      <span class="sg-id-swatch__chip" style="background:#E8F1EE"></span>
+      <p class="kicker" style="margin:var(--space-2) 0 0">Text</p>
+      <p class="sg-note" style="margin:0"><code>#E8F1EE</code> · reading</p>
+    </div><div class="sg-id-swatch">
+      <span class="sg-id-swatch__chip" style="background:#8FB3B4"></span>
+      <p class="kicker" style="margin:var(--space-2) 0 0">Dim</p>
+      <p class="sg-note" style="margin:0"><code>#8FB3B4</code> · labels</p>
+    </div></div>
+  </div>
+  <div>
+    <h3 class="kicker">Type</h3>
+    <p class="px-title" style="font-size:var(--text-2xl);margin:0">Mission board</p>
+    <p class="sg-note">Press Start 2P · titles only, never body</p>
+    <p style="font-family:var(--font-label);letter-spacing:0.16em;text-transform:uppercase;margin:var(--space-4) 0 0">Severity high · in progress</p>
+    <p class="sg-note">Silkscreen · labels, buttons, tabs</p>
+    <p class="num" style="font-size:2rem;margin:var(--space-4) 0 0"><span class="word-ok">&#10003; PASS · points=70</span> · 0094</p>
+    <p class="sg-note">VT323 · terminal output, scores, numbers</p>
+    <p style="margin:var(--space-4) 0 0">Keep every download inside the reports folder without breaking normal requests.</p>
+    <p class="sg-note">JetBrains Mono · reading text, briefings, write-ups, 15px or more</p>
+  </div>
+  <div>
+    <h3 class="kicker">Buttons &amp; badges</h3>
+    <div class="sg-row">
+      <button class="primary">&#9654; Validate my fix</button>
+      <button class="secondary">Browse missions</button>
+      <button class="danger">Reset</button>
+    </div>
+    <div class="sg-row" style="margin-top:var(--space-4)">
+      <span class="chip chip--critical">Critical</span>
+      <span class="chip chip--high">High</span>
+      <span class="chip chip--medium">Medium</span>
+      <span class="chip chip--low">Low</span>
+      <span class="chip chip--pass">Cleared</span>
+      <span class="chip chip--concept">Concept · 0 pts</span>
+    </div>
+  </div>
+  <div>
+    <h3 class="kicker">Panels, progress &amp; icons</h3>
+    <div class="sg-row" style="align-items:stretch">
+      <div class="panel panel--focus" style="flex:1 1 200px">Focus panel · amber pixel frame + glow. One per screen.</div>
+      <div class="panel" style="flex:1 1 200px">Standard panel · stepped ink frame, no radius.</div>
+    </div>
+    <div class="xp" style="margin-top:var(--space-4)"><div class="xp__bar" aria-hidden="true"><span class="xp__seg xp__seg--on"></span><span class="xp__seg xp__seg--on"></span><span class="xp__seg xp__seg--on"></span><span class="xp__seg xp__seg--on"></span><span class="xp__seg xp__seg--on"></span><span class="xp__seg xp__seg--on"></span><span class="xp__seg xp__seg--on"></span><span class="xp__seg xp__seg--on"></span><span class="xp__seg"></span><span class="xp__seg"></span><span class="xp__seg"></span><span class="xp__seg"></span><span class="xp__seg"></span><span class="xp__seg"></span><span class="xp__seg"></span><span class="xp__seg"></span><span class="xp__seg"></span><span class="xp__seg"></span><span class="xp__seg"></span><span class="xp__seg"></span></div></div>
+    <div class="sg-row" style="font-size:2rem;gap:var(--space-5)">
+      <span class="word-amber"><svg class="px-icon" viewBox="0 0 10 9" aria-hidden="true"><rect x="0" y="0" width="2" height="9"/><rect x="2" y="1" width="6" height="1"/><rect x="2" y="2" width="5" height="1"/><rect x="2" y="3" width="6" height="1"/></svg></span><span class="word-locked"><svg class="px-icon" viewBox="0 0 10 8" aria-hidden="true"><rect x="3" y="0" width="4" height="1"/><rect x="2" y="1" width="1" height="2"/><rect x="7" y="1" width="1" height="2"/><rect x="1" y="3" width="8" height="1"/><rect x="1" y="4" width="3" height="2"/><rect x="6" y="4" width="3" height="2"/><rect x="1" y="6" width="8" height="2"/></svg></span><span class="word-ok"><svg class="px-icon" viewBox="0 0 10 8" aria-hidden="true"><rect x="9" y="0" width="1" height="1"/><rect x="8" y="1" width="2" height="1"/><rect x="7" y="2" width="2" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="0" y="4" width="2" height="1"/><rect x="5" y="4" width="2" height="1"/><rect x="1" y="5" width="2" height="1"/><rect x="4" y="5" width="2" height="1"/><rect x="2" y="6" width="3" height="1"/><rect x="3" y="7" width="1" height="1"/></svg></span>
+    </div>
+  </div>
+</div>
+<h3 class="kicker" style="margin-top:var(--space-8)">Rules that keep it readable</h3>
+<div class="sg-grid">
+  <div class="panel">Pixel fonts only for titles, labels and terminal text. Briefings and write-ups stay in JetBrains Mono at 15px or more.</div>
+  <div class="panel">Scanlines and glow sit behind content at low strength and switch off with prefers-reduced-motion and the "calm" setting.</div>
+  <div class="panel">Severity always pairs colour with a word. Colour-blind players read CRITICAL, not red.</div>
+  <div class="panel">Every colour pair still runs through the design:check contrast gate (WCAG 2.x) before it ships.</div>
+</div>
+      </section>
 
       <section class="sg-section" id="ramps">
         <h2>Colour ramps</h2>
@@ -175,30 +288,30 @@
       </div>
   </div>
   <div class="sg-steps sg-steps--dark" role="list" aria-label="ink ramp, dark theme">
-    <div class="sg-step" role="listitem" style="--sw:#001C24" title="ink 1 dark - #001C24">
+    <div class="sg-step" role="listitem" style="--sw:#00090C" title="ink 1 dark - #00090C">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">1</span>
-        <code class="sg-step__hex">#001C24</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#082229" title="ink 2 dark - #082229">
+        <code class="sg-step__hex">#00090C</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#001C24" title="ink 2 dark - #001C24">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">2</span>
-        <code class="sg-step__hex">#082229</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#152b32" title="ink 3 dark - #152b32">
+        <code class="sg-step__hex">#001C24</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#06303B" title="ink 3 dark - #06303B">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">3</span>
-        <code class="sg-step__hex">#152b32</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#1d3239" title="ink 4 dark - #1d3239">
+        <code class="sg-step__hex">#06303B</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#083743" title="ink 4 dark - #083743">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">4</span>
-        <code class="sg-step__hex">#1d3239</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#253940" title="ink 5 dark - #253940">
+        <code class="sg-step__hex">#083743</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#0b3f4c" title="ink 5 dark - #0b3f4c">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">5</span>
-        <code class="sg-step__hex">#253940</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#304349" title="ink 6 dark - #304349">
+        <code class="sg-step__hex">#0b3f4c</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#0E4654" title="ink 6 dark - #0E4654">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">6</span>
-        <code class="sg-step__hex">#304349</code>
+        <code class="sg-step__hex">#0E4654</code>
       </div><div class="sg-step" role="listitem" style="--sw:#3f5157" title="ink 7 dark - #3f5157">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">7</span>
@@ -215,14 +328,14 @@
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">10</span>
         <code class="sg-step__hex">#7d8c91</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#b1bfc3" title="ink 11 dark - #b1bfc3">
+      </div><div class="sg-step" role="listitem" style="--sw:#8FB3B4" title="ink 11 dark - #8FB3B4">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">11</span>
-        <code class="sg-step__hex">#b1bfc3</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#eaf3f6" title="ink 12 dark - #eaf3f6">
+        <code class="sg-step__hex">#8FB3B4</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#E8F1EE" title="ink 12 dark - #E8F1EE">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">12</span>
-        <code class="sg-step__hex">#eaf3f6</code>
+        <code class="sg-step__hex">#E8F1EE</code>
       </div>
   </div>
 </article>
@@ -538,54 +651,54 @@
       </div>
   </div>
   <div class="sg-steps sg-steps--dark" role="list" aria-label="crimson ramp, dark theme">
-    <div class="sg-step" role="listitem" style="--sw:#190d0b" title="crimson 1 dark - #190d0b">
+    <div class="sg-step" role="listitem" style="--sw:#180d0d" title="crimson 1 dark - #180d0d">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">1</span>
-        <code class="sg-step__hex">#190d0b</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#26120f" title="crimson 2 dark - #26120f">
+        <code class="sg-step__hex">#180d0d</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#231312" title="crimson 2 dark - #231312">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">2</span>
-        <code class="sg-step__hex">#26120f</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#3c1510" title="crimson 3 dark - #3c1510">
+        <code class="sg-step__hex">#231312</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#381817" title="crimson 3 dark - #381817">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">3</span>
-        <code class="sg-step__hex">#3c1510</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#4e150f" title="crimson 4 dark - #4e150f">
+        <code class="sg-step__hex">#381817</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#491a1a" title="crimson 4 dark - #491a1a">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">4</span>
-        <code class="sg-step__hex">#4e150f</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#5f150f" title="crimson 5 dark - #5f150f">
+        <code class="sg-step__hex">#491a1a</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#581d1e" title="crimson 5 dark - #581d1e">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">5</span>
-        <code class="sg-step__hex">#5f150f</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#751711" title="crimson 6 dark - #751711">
+        <code class="sg-step__hex">#581d1e</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#6d2224" title="crimson 6 dark - #6d2224">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">6</span>
-        <code class="sg-step__hex">#751711</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#951b14" title="crimson 7 dark - #951b14">
+        <code class="sg-step__hex">#6d2224</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#8b2b2d" title="crimson 7 dark - #8b2b2d">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">7</span>
-        <code class="sg-step__hex">#951b14</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#c41f18" title="crimson 8 dark - #c41f18">
+        <code class="sg-step__hex">#8b2b2d</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#b7373c" title="crimson 8 dark - #b7373c">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">8</span>
-        <code class="sg-step__hex">#c41f18</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#ED0106" title="crimson 9 dark - #ED0106">
+        <code class="sg-step__hex">#b7373c</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#FF5A5E" title="crimson 9 dark - #FF5A5E">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">9</span>
-        <code class="sg-step__hex">#ED0106</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#ff2e24" title="crimson 10 dark - #ff2e24">
+        <code class="sg-step__hex">#FF5A5E</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#ff7d7b" title="crimson 10 dark - #ff7d7b">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">10</span>
-        <code class="sg-step__hex">#ff2e24</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#ff9a8b" title="crimson 11 dark - #ff9a8b">
+        <code class="sg-step__hex">#ff7d7b</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#ff9994" title="crimson 11 dark - #ff9994">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">11</span>
-        <code class="sg-step__hex">#ff9a8b</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#ffe2dd" title="crimson 12 dark - #ffe2dd">
+        <code class="sg-step__hex">#ff9994</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#ffe2df" title="crimson 12 dark - #ffe2df">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">12</span>
-        <code class="sg-step__hex">#ffe2dd</code>
+        <code class="sg-step__hex">#ffe2df</code>
       </div>
   </div>
 </article>
@@ -901,54 +1014,54 @@
       </div>
   </div>
   <div class="sg-steps sg-steps--dark" role="list" aria-label="jade ramp, dark theme">
-    <div class="sg-step" role="listitem" style="--sw:#0c1210" title="jade 1 dark - #0c1210">
+    <div class="sg-step" role="listitem" style="--sw:#0b130f" title="jade 1 dark - #0b130f">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">1</span>
-        <code class="sg-step__hex">#0c1210</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#111a17" title="jade 2 dark - #111a17">
+        <code class="sg-step__hex">#0b130f</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#0e1b15" title="jade 2 dark - #0e1b15">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">2</span>
-        <code class="sg-step__hex">#111a17</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#142721" title="jade 3 dark - #142721">
+        <code class="sg-step__hex">#0e1b15</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#0c291e" title="jade 3 dark - #0c291e">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">3</span>
-        <code class="sg-step__hex">#142721</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#153228" title="jade 4 dark - #153228">
+        <code class="sg-step__hex">#0c291e</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#053424" title="jade 4 dark - #053424">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">4</span>
-        <code class="sg-step__hex">#153228</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#163c30" title="jade 5 dark - #163c30">
+        <code class="sg-step__hex">#053424</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#003e2b" title="jade 5 dark - #003e2b">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">5</span>
-        <code class="sg-step__hex">#163c30</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#1a493a" title="jade 6 dark - #1a493a">
+        <code class="sg-step__hex">#003e2b</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#004c35" title="jade 6 dark - #004c35">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">6</span>
-        <code class="sg-step__hex">#1a493a</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#1f5e4a" title="jade 7 dark - #1f5e4a">
+        <code class="sg-step__hex">#004c35</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#006044" title="jade 7 dark - #006044">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">7</span>
-        <code class="sg-step__hex">#1f5e4a</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#287c63" title="jade 8 dark - #287c63">
+        <code class="sg-step__hex">#006044</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#007f5b" title="jade 8 dark - #007f5b">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">8</span>
-        <code class="sg-step__hex">#287c63</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#0F8A6B" title="jade 9 dark - #0F8A6B">
+        <code class="sg-step__hex">#007f5b</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#2BD9A0" title="jade 9 dark - #2BD9A0">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">9</span>
-        <code class="sg-step__hex">#0F8A6B</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#2b997a" title="jade 10 dark - #2b997a">
+        <code class="sg-step__hex">#2BD9A0</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#46eab0" title="jade 10 dark - #46eab0">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">10</span>
-        <code class="sg-step__hex">#2b997a</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#80c5ac" title="jade 11 dark - #80c5ac">
+        <code class="sg-step__hex">#46eab0</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#7ce2b7" title="jade 11 dark - #7ce2b7">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">11</span>
-        <code class="sg-step__hex">#80c5ac</code>
-      </div><div class="sg-step" role="listitem" style="--sw:#ccf4e4" title="jade 12 dark - #ccf4e4">
+        <code class="sg-step__hex">#7ce2b7</code>
+      </div><div class="sg-step" role="listitem" style="--sw:#c0f8de" title="jade 12 dark - #c0f8de">
         <span class="sg-step__sw"></span>
         <span class="sg-step__n">12</span>
-        <code class="sg-step__hex">#ccf4e4</code>
+        <code class="sg-step__hex">#c0f8de</code>
       </div>
   </div>
 </article>
@@ -1019,57 +1132,57 @@
           <td><code>surface.canvas</code></td>
           <td><code class="muted">--color-surface-canvas</code></td>
           <td><span class="sg-chip" style="background:#f4f9fa"></span><code>#f4f9fa</code></td>
-          <td><span class="sg-chip" style="background:#001C24"></span><code>#001C24</code></td>
+          <td><span class="sg-chip" style="background:#00090C"></span><code>#00090C</code></td>
         </tr><tr>
           <td><code>surface.subtle</code></td>
           <td><code class="muted">--color-surface-subtle</code></td>
           <td><span class="sg-chip" style="background:#ebf2f4"></span><code>#ebf2f4</code></td>
-          <td><span class="sg-chip" style="background:#082229"></span><code>#082229</code></td>
+          <td><span class="sg-chip" style="background:#001C24"></span><code>#001C24</code></td>
         </tr><tr>
           <td><code>surface.raised</code></td>
           <td><code class="muted">--color-surface-raised</code></td>
           <td><span class="sg-chip" style="background:#fafdfe"></span><code>#fafdfe</code></td>
-          <td><span class="sg-chip" style="background:#082229"></span><code>#082229</code></td>
+          <td><span class="sg-chip" style="background:#001C24"></span><code>#001C24</code></td>
         </tr><tr>
           <td><code>surface.overlay</code></td>
           <td><code class="muted">--color-surface-overlay</code></td>
           <td><span class="sg-chip" style="background:#fafdfe"></span><code>#fafdfe</code></td>
-          <td><span class="sg-chip" style="background:#152b32"></span><code>#152b32</code></td>
+          <td><span class="sg-chip" style="background:#06303B"></span><code>#06303B</code></td>
         </tr><tr>
           <td><code>surface.sunken</code></td>
           <td><code class="muted">--color-surface-sunken</code></td>
           <td><span class="sg-chip" style="background:#ebf2f4"></span><code>#ebf2f4</code></td>
-          <td><span class="sg-chip" style="background:#001C24"></span><code>#001C24</code></td>
+          <td><span class="sg-chip" style="background:#00090C"></span><code>#00090C</code></td>
         </tr><tr>
           <td><code>surface.inset</code></td>
           <td><code class="muted">--color-surface-inset</code></td>
           <td><span class="sg-chip" style="background:#fafdfe"></span><code>#fafdfe</code></td>
-          <td><span class="sg-chip" style="background:#082229"></span><code>#082229</code></td>
+          <td><span class="sg-chip" style="background:#001C24"></span><code>#001C24</code></td>
         </tr><tr>
           <td><code>surface.hover</code></td>
           <td><code class="muted">--color-surface-hover</code></td>
           <td><span class="sg-chip" style="background:#e2ebed"></span><code>#e2ebed</code></td>
-          <td><span class="sg-chip" style="background:#1d3239"></span><code>#1d3239</code></td>
+          <td><span class="sg-chip" style="background:#083743"></span><code>#083743</code></td>
         </tr><tr>
           <td><code>surface.active</code></td>
           <td><code class="muted">--color-surface-active</code></td>
           <td><span class="sg-chip" style="background:#d9e3e7"></span><code>#d9e3e7</code></td>
-          <td><span class="sg-chip" style="background:#253940"></span><code>#253940</code></td>
+          <td><span class="sg-chip" style="background:#0b3f4c"></span><code>#0b3f4c</code></td>
         </tr><tr>
           <td><code>surface.disabled</code></td>
           <td><code class="muted">--color-surface-disabled</code></td>
           <td><span class="sg-chip" style="background:#ebf2f4"></span><code>#ebf2f4</code></td>
-          <td><span class="sg-chip" style="background:#152b32"></span><code>#152b32</code></td>
+          <td><span class="sg-chip" style="background:#06303B"></span><code>#06303B</code></td>
         </tr><tr>
           <td><code>surface.inverse</code></td>
           <td><code class="muted">--color-surface-inverse</code></td>
-          <td><span class="sg-chip" style="background:#001C24"></span><code>#001C24</code></td>
-          <td><span class="sg-chip" style="background:#152b32"></span><code>#152b32</code></td>
+          <td><span class="sg-chip" style="background:#00090C"></span><code>#00090C</code></td>
+          <td><span class="sg-chip" style="background:#06303B"></span><code>#06303B</code></td>
         </tr><tr>
           <td><code>surface.inverseRaised</code></td>
           <td><code class="muted">--color-surface-inverse-raised</code></td>
-          <td><span class="sg-chip" style="background:#152b32"></span><code>#152b32</code></td>
-          <td><span class="sg-chip" style="background:#1d3239"></span><code>#1d3239</code></td>
+          <td><span class="sg-chip" style="background:#06303B"></span><code>#06303B</code></td>
+          <td><span class="sg-chip" style="background:#083743"></span><code>#083743</code></td>
         </tr>
     </tbody>
   </table>
@@ -1083,12 +1196,12 @@
           <td><code>content.primary</code></td>
           <td><code class="muted">--color-content-primary</code></td>
           <td><span class="sg-chip" style="background:#001C24"></span><code>#001C24</code></td>
-          <td><span class="sg-chip" style="background:#eaf3f6"></span><code>#eaf3f6</code></td>
+          <td><span class="sg-chip" style="background:#E8F1EE"></span><code>#E8F1EE</code></td>
         </tr><tr>
           <td><code>content.secondary</code></td>
           <td><code class="muted">--color-content-secondary</code></td>
           <td><span class="sg-chip" style="background:#5f7177"></span><code>#5f7177</code></td>
-          <td><span class="sg-chip" style="background:#b1bfc3"></span><code>#b1bfc3</code></td>
+          <td><span class="sg-chip" style="background:#8FB3B4"></span><code>#8FB3B4</code></td>
         </tr><tr>
           <td><code>content.tertiary</code></td>
           <td><code class="muted">--color-content-tertiary</code></td>
@@ -1102,13 +1215,13 @@
         </tr><tr>
           <td><code>content.onInverse</code></td>
           <td><code class="muted">--color-content-on-inverse</code></td>
-          <td><span class="sg-chip" style="background:#eaf3f6"></span><code>#eaf3f6</code></td>
-          <td><span class="sg-chip" style="background:#eaf3f6"></span><code>#eaf3f6</code></td>
+          <td><span class="sg-chip" style="background:#E8F1EE"></span><code>#E8F1EE</code></td>
+          <td><span class="sg-chip" style="background:#E8F1EE"></span><code>#E8F1EE</code></td>
         </tr><tr>
           <td><code>content.onInverseMuted</code></td>
           <td><code class="muted">--color-content-on-inverse-muted</code></td>
-          <td><span class="sg-chip" style="background:#b1bfc3"></span><code>#b1bfc3</code></td>
-          <td><span class="sg-chip" style="background:#b1bfc3"></span><code>#b1bfc3</code></td>
+          <td><span class="sg-chip" style="background:#8FB3B4"></span><code>#8FB3B4</code></td>
+          <td><span class="sg-chip" style="background:#8FB3B4"></span><code>#8FB3B4</code></td>
         </tr><tr>
           <td><code>content.placeholder</code></td>
           <td><code class="muted">--color-content-placeholder</code></td>
@@ -1119,7 +1232,7 @@
   </table>
 </details>
 <details class="sg-group">
-  <summary><strong>border</strong> <span class="muted">(4 tokens)</span></summary>
+  <summary><strong>border</strong> <span class="muted">(5 tokens)</span></summary>
   <table class="data-table">
     <thead><tr><th>Token</th><th>CSS variable</th><th>Light</th><th>Dark</th></tr></thead>
     <tbody>
@@ -1127,7 +1240,7 @@
           <td><code>border.subtle</code></td>
           <td><code class="muted">--color-border-subtle</code></td>
           <td><span class="sg-chip" style="background:#cddadf"></span><code>#cddadf</code></td>
-          <td><span class="sg-chip" style="background:#304349"></span><code>#304349</code></td>
+          <td><span class="sg-chip" style="background:#0E4654"></span><code>#0E4654</code></td>
         </tr><tr>
           <td><code>border.default</code></td>
           <td><code class="muted">--color-border-default</code></td>
@@ -1142,13 +1255,18 @@
           <td><code>border.inverse</code></td>
           <td><code class="muted">--color-border-inverse</code></td>
           <td><span class="sg-chip" style="background:#fafdfe"></span><code>#fafdfe</code></td>
-          <td><span class="sg-chip" style="background:#eaf3f6"></span><code>#eaf3f6</code></td>
+          <td><span class="sg-chip" style="background:#E8F1EE"></span><code>#E8F1EE</code></td>
+        </tr><tr>
+          <td><code>border.frame</code></td>
+          <td><code class="muted">--color-border-frame</code></td>
+          <td><span class="sg-chip" style="background:#abbdc3"></span><code>#abbdc3</code></td>
+          <td><span class="sg-chip" style="background:#0E4654"></span><code>#0E4654</code></td>
         </tr>
     </tbody>
   </table>
 </details>
 <details class="sg-group">
-  <summary><strong>accent</strong> <span class="muted">(13 tokens)</span></summary>
+  <summary><strong>accent</strong> <span class="muted">(14 tokens)</span></summary>
   <table class="data-table">
     <thead><tr><th>Token</th><th>CSS variable</th><th>Light</th><th>Dark</th></tr></thead>
     <tbody>
@@ -1171,12 +1289,12 @@
           <td><code>accent.border</code></td>
           <td><code class="muted">--color-accent-border</code></td>
           <td><span class="sg-chip" style="background:#a25c00"></span><code>#a25c00</code></td>
-          <td><span class="sg-chip" style="background:#FE9402"></span><code>#FE9402</code></td>
+          <td><span class="sg-chip" style="background:#9c5800"></span><code>#9c5800</code></td>
         </tr><tr>
           <td><code>accent.borderHover</code></td>
           <td><code class="muted">--color-accent-border-hover</code></td>
           <td><span class="sg-chip" style="background:#a25c00"></span><code>#a25c00</code></td>
-          <td><span class="sg-chip" style="background:#FE9402"></span><code>#FE9402</code></td>
+          <td><span class="sg-chip" style="background:#9c5800"></span><code>#9c5800</code></td>
         </tr><tr>
           <td><code>accent.solid</code></td>
           <td><code class="muted">--color-accent-solid</code></td>
@@ -1213,6 +1331,11 @@
           <td><span class="sg-chip" style="background:#422300"></span><code>#422300</code></td>
           <td><span class="sg-chip" style="background:#ffe5d0"></span><code>#ffe5d0</code></td>
         </tr><tr>
+          <td><code>accent.phosphor</code></td>
+          <td><code class="muted">--color-accent-phosphor</code></td>
+          <td><span class="sg-chip" style="background:#a25c00"></span><code>#a25c00</code></td>
+          <td><span class="sg-chip" style="background:#FE9402"></span><code>#FE9402</code></td>
+        </tr><tr>
           <td><code>accent.onSolid</code></td>
           <td><code class="muted">--color-accent-on-solid</code></td>
           <td><span class="sg-chip" style="background:#001C24"></span><code>#001C24</code></td>
@@ -1235,18 +1358,18 @@
           <td><code>focus.ringContrast</code></td>
           <td><code class="muted">--color-focus-ring-contrast</code></td>
           <td><span class="sg-chip" style="background:#001C24"></span><code>#001C24</code></td>
-          <td><span class="sg-chip" style="background:#eaf3f6"></span><code>#eaf3f6</code></td>
+          <td><span class="sg-chip" style="background:#E8F1EE"></span><code>#E8F1EE</code></td>
         </tr><tr>
           <td><code>focus.ringOffset</code></td>
           <td><code class="muted">--color-focus-ring-offset</code></td>
           <td><span class="sg-chip" style="background:#f4f9fa"></span><code>#f4f9fa</code></td>
-          <td><span class="sg-chip" style="background:#001C24"></span><code>#001C24</code></td>
+          <td><span class="sg-chip" style="background:#00090C"></span><code>#00090C</code></td>
         </tr>
     </tbody>
   </table>
 </details>
 <details class="sg-group">
-  <summary><strong>danger</strong> <span class="muted">(10 tokens)</span></summary>
+  <summary><strong>danger</strong> <span class="muted">(11 tokens)</span></summary>
   <table class="data-table">
     <thead><tr><th>Token</th><th>CSS variable</th><th>Light</th><th>Dark</th></tr></thead>
     <tbody>
@@ -1254,47 +1377,52 @@
           <td><code>danger.surface</code></td>
           <td><code class="muted">--color-danger-surface</code></td>
           <td><span class="sg-chip" style="background:#ffebe8"></span><code>#ffebe8</code></td>
-          <td><span class="sg-chip" style="background:#3c1510"></span><code>#3c1510</code></td>
+          <td><span class="sg-chip" style="background:#381817"></span><code>#381817</code></td>
         </tr><tr>
           <td><code>danger.surfaceHover</code></td>
           <td><code class="muted">--color-danger-surface-hover</code></td>
           <td><span class="sg-chip" style="background:#ffe1dc"></span><code>#ffe1dc</code></td>
-          <td><span class="sg-chip" style="background:#4e150f"></span><code>#4e150f</code></td>
+          <td><span class="sg-chip" style="background:#491a1a"></span><code>#491a1a</code></td>
         </tr><tr>
           <td><code>danger.border</code></td>
           <td><code class="muted">--color-danger-border</code></td>
           <td><span class="sg-chip" style="background:#ED0106"></span><code>#ED0106</code></td>
-          <td><span class="sg-chip" style="background:#ED0106"></span><code>#ED0106</code></td>
+          <td><span class="sg-chip" style="background:#b7373c"></span><code>#b7373c</code></td>
         </tr><tr>
           <td><code>danger.solid</code></td>
           <td><code class="muted">--color-danger-solid</code></td>
           <td><span class="sg-chip" style="background:#ED0106"></span><code>#ED0106</code></td>
-          <td><span class="sg-chip" style="background:#ED0106"></span><code>#ED0106</code></td>
+          <td><span class="sg-chip" style="background:#FF5A5E"></span><code>#FF5A5E</code></td>
         </tr><tr>
           <td><code>danger.indicator</code></td>
           <td><code class="muted">--color-danger-indicator</code></td>
           <td><span class="sg-chip" style="background:#ED0106"></span><code>#ED0106</code></td>
-          <td><span class="sg-chip" style="background:#ED0106"></span><code>#ED0106</code></td>
+          <td><span class="sg-chip" style="background:#FF5A5E"></span><code>#FF5A5E</code></td>
         </tr><tr>
           <td><code>danger.solidText</code></td>
           <td><code class="muted">--color-danger-solid-text</code></td>
           <td><span class="sg-chip" style="background:#d60004"></span><code>#d60004</code></td>
-          <td><span class="sg-chip" style="background:#ff2e24"></span><code>#ff2e24</code></td>
+          <td><span class="sg-chip" style="background:#FF5A5E"></span><code>#FF5A5E</code></td>
         </tr><tr>
           <td><code>danger.solidHover</code></td>
           <td><code class="muted">--color-danger-solid-hover</code></td>
           <td><span class="sg-chip" style="background:#cc2a20"></span><code>#cc2a20</code></td>
-          <td><span class="sg-chip" style="background:#ff9a8b"></span><code>#ff9a8b</code></td>
+          <td><span class="sg-chip" style="background:#ff7d7b"></span><code>#ff7d7b</code></td>
         </tr><tr>
           <td><code>danger.text</code></td>
           <td><code class="muted">--color-danger-text</code></td>
           <td><span class="sg-chip" style="background:#cc2a20"></span><code>#cc2a20</code></td>
-          <td><span class="sg-chip" style="background:#ff9a8b"></span><code>#ff9a8b</code></td>
+          <td><span class="sg-chip" style="background:#ff9994"></span><code>#ff9994</code></td>
         </tr><tr>
           <td><code>danger.textStrong</code></td>
           <td><code class="muted">--color-danger-text-strong</code></td>
           <td><span class="sg-chip" style="background:#5c0101"></span><code>#5c0101</code></td>
-          <td><span class="sg-chip" style="background:#ffe2dd"></span><code>#ffe2dd</code></td>
+          <td><span class="sg-chip" style="background:#ffe2df"></span><code>#ffe2df</code></td>
+        </tr><tr>
+          <td><code>danger.phosphor</code></td>
+          <td><code class="muted">--color-danger-phosphor</code></td>
+          <td><span class="sg-chip" style="background:#cc2a20"></span><code>#cc2a20</code></td>
+          <td><span class="sg-chip" style="background:#FF5A5E"></span><code>#FF5A5E</code></td>
         </tr><tr>
           <td><code>danger.onSolid</code></td>
           <td><code class="muted">--color-danger-on-solid</code></td>
@@ -1305,7 +1433,7 @@
   </table>
 </details>
 <details class="sg-group">
-  <summary><strong>warning</strong> <span class="muted">(10 tokens)</span></summary>
+  <summary><strong>warning</strong> <span class="muted">(11 tokens)</span></summary>
   <table class="data-table">
     <thead><tr><th>Token</th><th>CSS variable</th><th>Light</th><th>Dark</th></tr></thead>
     <tbody>
@@ -1323,7 +1451,7 @@
           <td><code>warning.border</code></td>
           <td><code class="muted">--color-warning-border</code></td>
           <td><span class="sg-chip" style="background:#FD5602"></span><code>#FD5602</code></td>
-          <td><span class="sg-chip" style="background:#FD5602"></span><code>#FD5602</code></td>
+          <td><span class="sg-chip" style="background:#b73c00"></span><code>#b73c00</code></td>
         </tr><tr>
           <td><code>warning.solid</code></td>
           <td><code class="muted">--color-warning-solid</code></td>
@@ -1355,6 +1483,11 @@
           <td><span class="sg-chip" style="background:#511600"></span><code>#511600</code></td>
           <td><span class="sg-chip" style="background:#ffe3d9"></span><code>#ffe3d9</code></td>
         </tr><tr>
+          <td><code>warning.phosphor</code></td>
+          <td><code class="muted">--color-warning-phosphor</code></td>
+          <td><span class="sg-chip" style="background:#c34103"></span><code>#c34103</code></td>
+          <td><span class="sg-chip" style="background:#ff7849"></span><code>#ff7849</code></td>
+        </tr><tr>
           <td><code>warning.onSolid</code></td>
           <td><code class="muted">--color-warning-on-solid</code></td>
           <td><span class="sg-chip" style="background:#001C24"></span><code>#001C24</code></td>
@@ -1364,7 +1497,7 @@
   </table>
 </details>
 <details class="sg-group">
-  <summary><strong>caution</strong> <span class="muted">(10 tokens)</span></summary>
+  <summary><strong>caution</strong> <span class="muted">(11 tokens)</span></summary>
   <table class="data-table">
     <thead><tr><th>Token</th><th>CSS variable</th><th>Light</th><th>Dark</th></tr></thead>
     <tbody>
@@ -1382,7 +1515,7 @@
           <td><code>caution.border</code></td>
           <td><code class="muted">--color-caution-border</code></td>
           <td><span class="sg-chip" style="background:#a25c00"></span><code>#a25c00</code></td>
-          <td><span class="sg-chip" style="background:#FE9402"></span><code>#FE9402</code></td>
+          <td><span class="sg-chip" style="background:#9c5800"></span><code>#9c5800</code></td>
         </tr><tr>
           <td><code>caution.solid</code></td>
           <td><code class="muted">--color-caution-solid</code></td>
@@ -1414,6 +1547,11 @@
           <td><span class="sg-chip" style="background:#422300"></span><code>#422300</code></td>
           <td><span class="sg-chip" style="background:#ffe5d0"></span><code>#ffe5d0</code></td>
         </tr><tr>
+          <td><code>caution.phosphor</code></td>
+          <td><code class="muted">--color-caution-phosphor</code></td>
+          <td><span class="sg-chip" style="background:#a25c00"></span><code>#a25c00</code></td>
+          <td><span class="sg-chip" style="background:#FE9402"></span><code>#FE9402</code></td>
+        </tr><tr>
           <td><code>caution.onSolid</code></td>
           <td><code class="muted">--color-caution-on-solid</code></td>
           <td><span class="sg-chip" style="background:#001C24"></span><code>#001C24</code></td>
@@ -1423,7 +1561,7 @@
   </table>
 </details>
 <details class="sg-group">
-  <summary><strong>success</strong> <span class="muted">(10 tokens)</span></summary>
+  <summary><strong>success</strong> <span class="muted">(11 tokens)</span></summary>
   <table class="data-table">
     <thead><tr><th>Token</th><th>CSS variable</th><th>Light</th><th>Dark</th></tr></thead>
     <tbody>
@@ -1431,47 +1569,52 @@
           <td><code>success.surface</code></td>
           <td><code class="muted">--color-success-surface</code></td>
           <td><span class="sg-chip" style="background:#e5f5ee"></span><code>#e5f5ee</code></td>
-          <td><span class="sg-chip" style="background:#142721"></span><code>#142721</code></td>
+          <td><span class="sg-chip" style="background:#0c291e"></span><code>#0c291e</code></td>
         </tr><tr>
           <td><code>success.surfaceHover</code></td>
           <td><code class="muted">--color-success-surface-hover</code></td>
           <td><span class="sg-chip" style="background:#d8efe6"></span><code>#d8efe6</code></td>
-          <td><span class="sg-chip" style="background:#153228"></span><code>#153228</code></td>
+          <td><span class="sg-chip" style="background:#053424"></span><code>#053424</code></td>
         </tr><tr>
           <td><code>success.border</code></td>
           <td><code class="muted">--color-success-border</code></td>
           <td><span class="sg-chip" style="background:#0F8A6B"></span><code>#0F8A6B</code></td>
-          <td><span class="sg-chip" style="background:#287c63"></span><code>#287c63</code></td>
+          <td><span class="sg-chip" style="background:#007f5b"></span><code>#007f5b</code></td>
         </tr><tr>
           <td><code>success.solid</code></td>
           <td><code class="muted">--color-success-solid</code></td>
           <td><span class="sg-chip" style="background:#0F8A6B"></span><code>#0F8A6B</code></td>
-          <td><span class="sg-chip" style="background:#0F8A6B"></span><code>#0F8A6B</code></td>
+          <td><span class="sg-chip" style="background:#2BD9A0"></span><code>#2BD9A0</code></td>
         </tr><tr>
           <td><code>success.indicator</code></td>
           <td><code class="muted">--color-success-indicator</code></td>
           <td><span class="sg-chip" style="background:#0F8A6B"></span><code>#0F8A6B</code></td>
-          <td><span class="sg-chip" style="background:#0F8A6B"></span><code>#0F8A6B</code></td>
+          <td><span class="sg-chip" style="background:#2BD9A0"></span><code>#2BD9A0</code></td>
         </tr><tr>
           <td><code>success.solidText</code></td>
           <td><code class="muted">--color-success-solid-text</code></td>
           <td><span class="sg-chip" style="background:#007b5f"></span><code>#007b5f</code></td>
-          <td><span class="sg-chip" style="background:#2b997a"></span><code>#2b997a</code></td>
+          <td><span class="sg-chip" style="background:#2BD9A0"></span><code>#2BD9A0</code></td>
         </tr><tr>
           <td><code>success.solidHover</code></td>
           <td><code class="muted">--color-success-solid-hover</code></td>
           <td><span class="sg-chip" style="background:#247960"></span><code>#247960</code></td>
-          <td><span class="sg-chip" style="background:#80c5ac"></span><code>#80c5ac</code></td>
+          <td><span class="sg-chip" style="background:#46eab0"></span><code>#46eab0</code></td>
         </tr><tr>
           <td><code>success.text</code></td>
           <td><code class="muted">--color-success-text</code></td>
           <td><span class="sg-chip" style="background:#247960"></span><code>#247960</code></td>
-          <td><span class="sg-chip" style="background:#80c5ac"></span><code>#80c5ac</code></td>
+          <td><span class="sg-chip" style="background:#7ce2b7"></span><code>#7ce2b7</code></td>
         </tr><tr>
           <td><code>success.textStrong</code></td>
           <td><code class="muted">--color-success-text-strong</code></td>
           <td><span class="sg-chip" style="background:#033225"></span><code>#033225</code></td>
-          <td><span class="sg-chip" style="background:#ccf4e4"></span><code>#ccf4e4</code></td>
+          <td><span class="sg-chip" style="background:#c0f8de"></span><code>#c0f8de</code></td>
+        </tr><tr>
+          <td><code>success.phosphor</code></td>
+          <td><code class="muted">--color-success-phosphor</code></td>
+          <td><span class="sg-chip" style="background:#247960"></span><code>#247960</code></td>
+          <td><span class="sg-chip" style="background:#2BD9A0"></span><code>#2BD9A0</code></td>
         </tr><tr>
           <td><code>success.onSolid</code></td>
           <td><code class="muted">--color-success-on-solid</code></td>
@@ -1482,7 +1625,7 @@
   </table>
 </details>
 <details class="sg-group">
-  <summary><strong>info</strong> <span class="muted">(10 tokens)</span></summary>
+  <summary><strong>info</strong> <span class="muted">(11 tokens)</span></summary>
   <table class="data-table">
     <thead><tr><th>Token</th><th>CSS variable</th><th>Light</th><th>Dark</th></tr></thead>
     <tbody>
@@ -1490,12 +1633,12 @@
           <td><code>info.surface</code></td>
           <td><code class="muted">--color-info-surface</code></td>
           <td><span class="sg-chip" style="background:#ebf2f4"></span><code>#ebf2f4</code></td>
-          <td><span class="sg-chip" style="background:#152b32"></span><code>#152b32</code></td>
+          <td><span class="sg-chip" style="background:#06303B"></span><code>#06303B</code></td>
         </tr><tr>
           <td><code>info.surfaceHover</code></td>
           <td><code class="muted">--color-info-surface-hover</code></td>
           <td><span class="sg-chip" style="background:#e2ebed"></span><code>#e2ebed</code></td>
-          <td><span class="sg-chip" style="background:#1d3239"></span><code>#1d3239</code></td>
+          <td><span class="sg-chip" style="background:#083743"></span><code>#083743</code></td>
         </tr><tr>
           <td><code>info.border</code></td>
           <td><code class="muted">--color-info-border</code></td>
@@ -1520,17 +1663,22 @@
           <td><code>info.solidHover</code></td>
           <td><code class="muted">--color-info-solid-hover</code></td>
           <td><span class="sg-chip" style="background:#6e8389"></span><code>#6e8389</code></td>
-          <td><span class="sg-chip" style="background:#b1bfc3"></span><code>#b1bfc3</code></td>
+          <td><span class="sg-chip" style="background:#8FB3B4"></span><code>#8FB3B4</code></td>
         </tr><tr>
           <td><code>info.text</code></td>
           <td><code class="muted">--color-info-text</code></td>
           <td><span class="sg-chip" style="background:#5f7177"></span><code>#5f7177</code></td>
-          <td><span class="sg-chip" style="background:#b1bfc3"></span><code>#b1bfc3</code></td>
+          <td><span class="sg-chip" style="background:#8FB3B4"></span><code>#8FB3B4</code></td>
         </tr><tr>
           <td><code>info.textStrong</code></td>
           <td><code class="muted">--color-info-text-strong</code></td>
           <td><span class="sg-chip" style="background:#001C24"></span><code>#001C24</code></td>
-          <td><span class="sg-chip" style="background:#eaf3f6"></span><code>#eaf3f6</code></td>
+          <td><span class="sg-chip" style="background:#E8F1EE"></span><code>#E8F1EE</code></td>
+        </tr><tr>
+          <td><code>info.phosphor</code></td>
+          <td><code class="muted">--color-info-phosphor</code></td>
+          <td><span class="sg-chip" style="background:#5f7177"></span><code>#5f7177</code></td>
+          <td><span class="sg-chip" style="background:#8FB3B4"></span><code>#8FB3B4</code></td>
         </tr><tr>
           <td><code>info.onSolid</code></td>
           <td><code class="muted">--color-info-on-solid</code></td>
@@ -1541,7 +1689,7 @@
   </table>
 </details>
 <details class="sg-group">
-  <summary><strong>neutral</strong> <span class="muted">(10 tokens)</span></summary>
+  <summary><strong>neutral</strong> <span class="muted">(11 tokens)</span></summary>
   <table class="data-table">
     <thead><tr><th>Token</th><th>CSS variable</th><th>Light</th><th>Dark</th></tr></thead>
     <tbody>
@@ -1549,12 +1697,12 @@
           <td><code>neutral.surface</code></td>
           <td><code class="muted">--color-neutral-surface</code></td>
           <td><span class="sg-chip" style="background:#ebf2f4"></span><code>#ebf2f4</code></td>
-          <td><span class="sg-chip" style="background:#152b32"></span><code>#152b32</code></td>
+          <td><span class="sg-chip" style="background:#06303B"></span><code>#06303B</code></td>
         </tr><tr>
           <td><code>neutral.surfaceHover</code></td>
           <td><code class="muted">--color-neutral-surface-hover</code></td>
           <td><span class="sg-chip" style="background:#e2ebed"></span><code>#e2ebed</code></td>
-          <td><span class="sg-chip" style="background:#1d3239"></span><code>#1d3239</code></td>
+          <td><span class="sg-chip" style="background:#083743"></span><code>#083743</code></td>
         </tr><tr>
           <td><code>neutral.border</code></td>
           <td><code class="muted">--color-neutral-border</code></td>
@@ -1579,17 +1727,22 @@
           <td><code>neutral.solidHover</code></td>
           <td><code class="muted">--color-neutral-solid-hover</code></td>
           <td><span class="sg-chip" style="background:#6e8389"></span><code>#6e8389</code></td>
-          <td><span class="sg-chip" style="background:#b1bfc3"></span><code>#b1bfc3</code></td>
+          <td><span class="sg-chip" style="background:#8FB3B4"></span><code>#8FB3B4</code></td>
         </tr><tr>
           <td><code>neutral.text</code></td>
           <td><code class="muted">--color-neutral-text</code></td>
           <td><span class="sg-chip" style="background:#5f7177"></span><code>#5f7177</code></td>
-          <td><span class="sg-chip" style="background:#b1bfc3"></span><code>#b1bfc3</code></td>
+          <td><span class="sg-chip" style="background:#8FB3B4"></span><code>#8FB3B4</code></td>
         </tr><tr>
           <td><code>neutral.textStrong</code></td>
           <td><code class="muted">--color-neutral-text-strong</code></td>
           <td><span class="sg-chip" style="background:#001C24"></span><code>#001C24</code></td>
-          <td><span class="sg-chip" style="background:#eaf3f6"></span><code>#eaf3f6</code></td>
+          <td><span class="sg-chip" style="background:#E8F1EE"></span><code>#E8F1EE</code></td>
+        </tr><tr>
+          <td><code>neutral.phosphor</code></td>
+          <td><code class="muted">--color-neutral-phosphor</code></td>
+          <td><span class="sg-chip" style="background:#5f7177"></span><code>#5f7177</code></td>
+          <td><span class="sg-chip" style="background:#8FB3B4"></span><code>#8FB3B4</code></td>
         </tr><tr>
           <td><code>neutral.onSolid</code></td>
           <td><code class="muted">--color-neutral-on-solid</code></td>
@@ -1600,7 +1753,7 @@
   </table>
 </details>
 <details class="sg-group">
-  <summary><strong>muted</strong> <span class="muted">(10 tokens)</span></summary>
+  <summary><strong>muted</strong> <span class="muted">(11 tokens)</span></summary>
   <table class="data-table">
     <thead><tr><th>Token</th><th>CSS variable</th><th>Light</th><th>Dark</th></tr></thead>
     <tbody>
@@ -1618,7 +1771,7 @@
           <td><code>muted.border</code></td>
           <td><code class="muted">--color-muted-border</code></td>
           <td><span class="sg-chip" style="background:#c26c6d"></span><code>#c26c6d</code></td>
-          <td><span class="sg-chip" style="background:#D17A7A"></span><code>#D17A7A</code></td>
+          <td><span class="sg-chip" style="background:#985555"></span><code>#985555</code></td>
         </tr><tr>
           <td><code>muted.solid</code></td>
           <td><code class="muted">--color-muted-solid</code></td>
@@ -1650,6 +1803,11 @@
           <td><span class="sg-chip" style="background:#432021"></span><code>#432021</code></td>
           <td><span class="sg-chip" style="background:#ffe3e1"></span><code>#ffe3e1</code></td>
         </tr><tr>
+          <td><code>muted.phosphor</code></td>
+          <td><code class="muted">--color-muted-phosphor</code></td>
+          <td><span class="sg-chip" style="background:#9e5a5b"></span><code>#9e5a5b</code></td>
+          <td><span class="sg-chip" style="background:#D17A7A"></span><code>#D17A7A</code></td>
+        </tr><tr>
           <td><code>muted.onSolid</code></td>
           <td><code class="muted">--color-muted-on-solid</code></td>
           <td><span class="sg-chip" style="background:#001C24"></span><code>#001C24</code></td>
@@ -1659,7 +1817,7 @@
   </table>
 </details>
 <details class="sg-group">
-  <summary><strong>earth</strong> <span class="muted">(10 tokens)</span></summary>
+  <summary><strong>earth</strong> <span class="muted">(11 tokens)</span></summary>
   <table class="data-table">
     <thead><tr><th>Token</th><th>CSS variable</th><th>Light</th><th>Dark</th></tr></thead>
     <tbody>
@@ -1677,7 +1835,7 @@
           <td><code>earth.border</code></td>
           <td><code class="muted">--color-earth-border</code></td>
           <td><span class="sg-chip" style="background:#7A3427"></span><code>#7A3427</code></td>
-          <td><span class="sg-chip" style="background:#e3a89b"></span><code>#e3a89b</code></td>
+          <td><span class="sg-chip" style="background:#95594c"></span><code>#95594c</code></td>
         </tr><tr>
           <td><code>earth.solid</code></td>
           <td><code class="muted">--color-earth-solid</code></td>
@@ -1709,6 +1867,11 @@
           <td><span class="sg-chip" style="background:#41211b"></span><code>#41211b</code></td>
           <td><span class="sg-chip" style="background:#ffe3dc"></span><code>#ffe3dc</code></td>
         </tr><tr>
+          <td><code>earth.phosphor</code></td>
+          <td><code class="muted">--color-earth-phosphor</code></td>
+          <td><span class="sg-chip" style="background:#652e23"></span><code>#652e23</code></td>
+          <td><span class="sg-chip" style="background:#e3a89b"></span><code>#e3a89b</code></td>
+        </tr><tr>
           <td><code>earth.onSolid</code></td>
           <td><code class="muted">--color-earth-on-solid</code></td>
           <td><span class="sg-chip" style="background:#fafdfe"></span><code>#fafdfe</code></td>
@@ -1726,27 +1889,27 @@
           <td><code>severity.critical.surface</code></td>
           <td><code class="muted">--color-severity-critical-surface</code></td>
           <td><span class="sg-chip" style="background:#ffebe8"></span><code>#ffebe8</code></td>
-          <td><span class="sg-chip" style="background:#3c1510"></span><code>#3c1510</code></td>
+          <td><span class="sg-chip" style="background:#381817"></span><code>#381817</code></td>
         </tr><tr>
           <td><code>severity.critical.border</code></td>
           <td><code class="muted">--color-severity-critical-border</code></td>
           <td><span class="sg-chip" style="background:#ED0106"></span><code>#ED0106</code></td>
-          <td><span class="sg-chip" style="background:#ED0106"></span><code>#ED0106</code></td>
+          <td><span class="sg-chip" style="background:#b7373c"></span><code>#b7373c</code></td>
         </tr><tr>
           <td><code>severity.critical.solid</code></td>
           <td><code class="muted">--color-severity-critical-solid</code></td>
           <td><span class="sg-chip" style="background:#ED0106"></span><code>#ED0106</code></td>
-          <td><span class="sg-chip" style="background:#ED0106"></span><code>#ED0106</code></td>
+          <td><span class="sg-chip" style="background:#FF5A5E"></span><code>#FF5A5E</code></td>
         </tr><tr>
           <td><code>severity.critical.indicator</code></td>
           <td><code class="muted">--color-severity-critical-indicator</code></td>
           <td><span class="sg-chip" style="background:#ED0106"></span><code>#ED0106</code></td>
-          <td><span class="sg-chip" style="background:#ED0106"></span><code>#ED0106</code></td>
+          <td><span class="sg-chip" style="background:#FF5A5E"></span><code>#FF5A5E</code></td>
         </tr><tr>
           <td><code>severity.critical.text</code></td>
           <td><code class="muted">--color-severity-critical-text</code></td>
           <td><span class="sg-chip" style="background:#cc2a20"></span><code>#cc2a20</code></td>
-          <td><span class="sg-chip" style="background:#ff9a8b"></span><code>#ff9a8b</code></td>
+          <td><span class="sg-chip" style="background:#ff9994"></span><code>#ff9994</code></td>
         </tr><tr>
           <td><code>severity.high.surface</code></td>
           <td><code class="muted">--color-severity-high-surface</code></td>
@@ -1756,7 +1919,7 @@
           <td><code>severity.high.border</code></td>
           <td><code class="muted">--color-severity-high-border</code></td>
           <td><span class="sg-chip" style="background:#FD5602"></span><code>#FD5602</code></td>
-          <td><span class="sg-chip" style="background:#FD5602"></span><code>#FD5602</code></td>
+          <td><span class="sg-chip" style="background:#b73c00"></span><code>#b73c00</code></td>
         </tr><tr>
           <td><code>severity.high.solid</code></td>
           <td><code class="muted">--color-severity-high-solid</code></td>
@@ -1781,7 +1944,7 @@
           <td><code>severity.medium.border</code></td>
           <td><code class="muted">--color-severity-medium-border</code></td>
           <td><span class="sg-chip" style="background:#a25c00"></span><code>#a25c00</code></td>
-          <td><span class="sg-chip" style="background:#FE9402"></span><code>#FE9402</code></td>
+          <td><span class="sg-chip" style="background:#9c5800"></span><code>#9c5800</code></td>
         </tr><tr>
           <td><code>severity.medium.solid</code></td>
           <td><code class="muted">--color-severity-medium-solid</code></td>
@@ -1806,7 +1969,7 @@
           <td><code>severity.low.border</code></td>
           <td><code class="muted">--color-severity-low-border</code></td>
           <td><span class="sg-chip" style="background:#c26c6d"></span><code>#c26c6d</code></td>
-          <td><span class="sg-chip" style="background:#D17A7A"></span><code>#D17A7A</code></td>
+          <td><span class="sg-chip" style="background:#985555"></span><code>#985555</code></td>
         </tr><tr>
           <td><code>severity.low.solid</code></td>
           <td><code class="muted">--color-severity-low-solid</code></td>
@@ -1826,7 +1989,7 @@
           <td><code>severity.info.surface</code></td>
           <td><code class="muted">--color-severity-info-surface</code></td>
           <td><span class="sg-chip" style="background:#ebf2f4"></span><code>#ebf2f4</code></td>
-          <td><span class="sg-chip" style="background:#152b32"></span><code>#152b32</code></td>
+          <td><span class="sg-chip" style="background:#06303B"></span><code>#06303B</code></td>
         </tr><tr>
           <td><code>severity.info.border</code></td>
           <td><code class="muted">--color-severity-info-border</code></td>
@@ -1846,32 +2009,32 @@
           <td><code>severity.info.text</code></td>
           <td><code class="muted">--color-severity-info-text</code></td>
           <td><span class="sg-chip" style="background:#5f7177"></span><code>#5f7177</code></td>
-          <td><span class="sg-chip" style="background:#b1bfc3"></span><code>#b1bfc3</code></td>
+          <td><span class="sg-chip" style="background:#8FB3B4"></span><code>#8FB3B4</code></td>
         </tr><tr>
           <td><code>severity.resolved.surface</code></td>
           <td><code class="muted">--color-severity-resolved-surface</code></td>
           <td><span class="sg-chip" style="background:#e5f5ee"></span><code>#e5f5ee</code></td>
-          <td><span class="sg-chip" style="background:#142721"></span><code>#142721</code></td>
+          <td><span class="sg-chip" style="background:#0c291e"></span><code>#0c291e</code></td>
         </tr><tr>
           <td><code>severity.resolved.border</code></td>
           <td><code class="muted">--color-severity-resolved-border</code></td>
           <td><span class="sg-chip" style="background:#0F8A6B"></span><code>#0F8A6B</code></td>
-          <td><span class="sg-chip" style="background:#287c63"></span><code>#287c63</code></td>
+          <td><span class="sg-chip" style="background:#007f5b"></span><code>#007f5b</code></td>
         </tr><tr>
           <td><code>severity.resolved.solid</code></td>
           <td><code class="muted">--color-severity-resolved-solid</code></td>
           <td><span class="sg-chip" style="background:#0F8A6B"></span><code>#0F8A6B</code></td>
-          <td><span class="sg-chip" style="background:#0F8A6B"></span><code>#0F8A6B</code></td>
+          <td><span class="sg-chip" style="background:#2BD9A0"></span><code>#2BD9A0</code></td>
         </tr><tr>
           <td><code>severity.resolved.indicator</code></td>
           <td><code class="muted">--color-severity-resolved-indicator</code></td>
           <td><span class="sg-chip" style="background:#0F8A6B"></span><code>#0F8A6B</code></td>
-          <td><span class="sg-chip" style="background:#0F8A6B"></span><code>#0F8A6B</code></td>
+          <td><span class="sg-chip" style="background:#2BD9A0"></span><code>#2BD9A0</code></td>
         </tr><tr>
           <td><code>severity.resolved.text</code></td>
           <td><code class="muted">--color-severity-resolved-text</code></td>
           <td><span class="sg-chip" style="background:#247960"></span><code>#247960</code></td>
-          <td><span class="sg-chip" style="background:#80c5ac"></span><code>#80c5ac</code></td>
+          <td><span class="sg-chip" style="background:#7ce2b7"></span><code>#7ce2b7</code></td>
         </tr>
     </tbody>
   </table>
@@ -1882,11 +2045,11 @@
         <h2>Contrast evidence</h2>
         <p class="sg-lede">
           Computed from the token values at build time, not asserted. The full report covers
-          208 enforced pairs - see <code>design-system/reports/contrast-report.md</code>.
+          every enforced pair - see <code>design-system/reports/contrast-report.md</code>.
         </p>
         <table class="data-table">
   <thead><tr><th>Pair</th><th>Floor</th><th>Light</th><th>Dark</th></tr></thead>
-  <tbody><tr><td><code>content.primary</code> on <code>surface.canvas</code></td><td>4.5:1</td><td><strong>16.60:1</strong> <span class="ok">pass</span></td><td><strong>15.65:1</strong> <span class="ok">pass</span></td></tr><tr><td><code>content.secondary</code> on <code>surface.canvas</code></td><td>4.5:1</td><td><strong>4.81:1</strong> <span class="ok">pass</span></td><td><strong>9.32:1</strong> <span class="ok">pass</span></td></tr><tr><td><code>content.tertiary</code> on <code>surface.canvas</code></td><td>3:1</td><td><strong>3.75:1</strong> <span class="ok">pass</span></td><td><strong>5.06:1</strong> <span class="ok">pass</span></td></tr><tr><td><code>accent.on-solid</code> on <code>accent.solid-text</code></td><td>4.5:1</td><td><strong>7.93:1</strong> <span class="ok">pass</span></td><td><strong>7.93:1</strong> <span class="ok">pass</span></td></tr><tr><td><code>danger.on-solid</code> on <code>danger.solid-text</code></td><td>4.5:1</td><td><strong>5.32:1</strong> <span class="ok">pass</span></td><td><strong>4.76:1</strong> <span class="ok">pass</span></td></tr><tr><td><code>accent.text</code> on <code>accent.surface</code></td><td>4.5:1</td><td><strong>4.53:1</strong> <span class="ok">pass</span></td><td><strong>8.65:1</strong> <span class="ok">pass</span></td></tr><tr><td><code>border.default</code> on <code>surface.canvas</code></td><td>3:1</td><td><strong>3.15:1</strong> <span class="ok">pass</span></td><td><strong>4.16:1</strong> <span class="ok">pass</span></td></tr><tr><td><code>focus.ring</code> on <code>surface.canvas</code></td><td>3:1</td><td><strong>4.86:1</strong> <span class="ok">pass</span></td><td><strong>7.93:1</strong> <span class="ok">pass</span></td></tr></tbody>
+  <tbody><tr><td><code>content.primary</code> on <code>surface.canvas</code></td><td>4.5:1</td><td><strong>16.60:1</strong> <span class="ok">pass</span></td><td><strong>17.47:1</strong> <span class="ok">pass</span></td></tr><tr><td><code>content.secondary</code> on <code>surface.canvas</code></td><td>4.5:1</td><td><strong>4.81:1</strong> <span class="ok">pass</span></td><td><strong>8.88:1</strong> <span class="ok">pass</span></td></tr><tr><td><code>content.tertiary</code> on <code>surface.canvas</code></td><td>3:1</td><td><strong>3.75:1</strong> <span class="ok">pass</span></td><td><strong>5.78:1</strong> <span class="ok">pass</span></td></tr><tr><td><code>accent.on-solid</code> on <code>accent.solid-text</code></td><td>4.5:1</td><td><strong>7.93:1</strong> <span class="ok">pass</span></td><td><strong>7.93:1</strong> <span class="ok">pass</span></td></tr><tr><td><code>danger.on-solid</code> on <code>danger.solid-text</code></td><td>4.5:1</td><td><strong>5.32:1</strong> <span class="ok">pass</span></td><td><strong>5.77:1</strong> <span class="ok">pass</span></td></tr><tr><td><code>accent.text</code> on <code>accent.surface</code></td><td>4.5:1</td><td><strong>4.53:1</strong> <span class="ok">pass</span></td><td><strong>8.65:1</strong> <span class="ok">pass</span></td></tr><tr><td><code>border.default</code> on <code>surface.canvas</code></td><td>3:1</td><td><strong>3.15:1</strong> <span class="ok">pass</span></td><td><strong>4.75:1</strong> <span class="ok">pass</span></td></tr><tr><td><code>focus.ring</code> on <code>surface.canvas</code></td><td>3:1</td><td><strong>4.86:1</strong> <span class="ok">pass</span></td><td><strong>9.05:1</strong> <span class="ok">pass</span></td></tr></tbody>
 </table>
       </section>
 
@@ -1955,13 +2118,13 @@
           </div>
 
           <div class="sg-demo">
-            <h4>Inverse surface</h4>
+            <h4>Project card</h4>
             <div class="card project-card">
               <div class="project-card__header">
                 <span class="project-card__logo-shell"><span class="project-card__glyph">K8</span></span>
                 <h3 class="project-card__title">Kubernetes Security</h3>
               </div>
-              <p class="muted">Always dark in both themes - a brand device, not an elevation level.</p>
+              <p class="muted">Pixel panel with the glyph in a phosphor frame.</p>
               <div class="project-card__meta"><span class="badge badge--accent">12 challenges</span></div>
             </div>
           </div>
@@ -2038,7 +2201,7 @@
         <h2>Space, radius, elevation</h2>
         <div class="sg-grid">
           <div class="sg-demo"><h4>Space (4px grid)</h4><div class="sg-scale-row"><code>--space-0</code><span class="sg-bar" style="width:0px"></span><span class="muted">0px</span></div><div class="sg-scale-row"><code>--space-1</code><span class="sg-bar" style="width:4px"></span><span class="muted">4px</span></div><div class="sg-scale-row"><code>--space-2</code><span class="sg-bar" style="width:8px"></span><span class="muted">8px</span></div><div class="sg-scale-row"><code>--space-3</code><span class="sg-bar" style="width:12px"></span><span class="muted">12px</span></div><div class="sg-scale-row"><code>--space-4</code><span class="sg-bar" style="width:16px"></span><span class="muted">16px</span></div><div class="sg-scale-row"><code>--space-5</code><span class="sg-bar" style="width:20px"></span><span class="muted">20px</span></div><div class="sg-scale-row"><code>--space-6</code><span class="sg-bar" style="width:24px"></span><span class="muted">24px</span></div><div class="sg-scale-row"><code>--space-7</code><span class="sg-bar" style="width:28px"></span><span class="muted">28px</span></div><div class="sg-scale-row"><code>--space-8</code><span class="sg-bar" style="width:32px"></span><span class="muted">32px</span></div><div class="sg-scale-row"><code>--space-10</code><span class="sg-bar" style="width:40px"></span><span class="muted">40px</span></div><div class="sg-scale-row"><code>--space-12</code><span class="sg-bar" style="width:48px"></span><span class="muted">48px</span></div><div class="sg-scale-row"><code>--space-16</code><span class="sg-bar" style="width:64px"></span><span class="muted">64px</span></div><div class="sg-scale-row"><code>--space-20</code><span class="sg-bar" style="width:80px"></span><span class="muted">80px</span></div><div class="sg-scale-row"><code>--space-24</code><span class="sg-bar" style="width:96px"></span><span class="muted">96px</span></div><div class="sg-scale-row"><code>--space-px</code><span class="sg-bar" style="width:1px"></span><span class="muted">1px</span></div></div>
-          <div class="sg-demo"><h4>Radius</h4><div class="sg-scale-row"><code>--radius-none</code><span class="sg-radius" style="border-radius:0px"></span><span class="muted">0px</span></div><div class="sg-scale-row"><code>--radius-sm</code><span class="sg-radius" style="border-radius:6px"></span><span class="muted">6px</span></div><div class="sg-scale-row"><code>--radius-md</code><span class="sg-radius" style="border-radius:10px"></span><span class="muted">10px</span></div><div class="sg-scale-row"><code>--radius-lg</code><span class="sg-radius" style="border-radius:14px"></span><span class="muted">14px</span></div><div class="sg-scale-row"><code>--radius-xl</code><span class="sg-radius" style="border-radius:20px"></span><span class="muted">20px</span></div><div class="sg-scale-row"><code>--radius-full</code><span class="sg-radius" style="border-radius:9999px"></span><span class="muted">9999px</span></div></div>
+          <div class="sg-demo"><h4>Radius</h4><div class="sg-scale-row"><code>--radius-none</code><span class="sg-radius" style="border-radius:0px"></span><span class="muted">0px</span></div><div class="sg-scale-row"><code>--radius-sm</code><span class="sg-radius" style="border-radius:0px"></span><span class="muted">0px</span></div><div class="sg-scale-row"><code>--radius-md</code><span class="sg-radius" style="border-radius:0px"></span><span class="muted">0px</span></div><div class="sg-scale-row"><code>--radius-lg</code><span class="sg-radius" style="border-radius:0px"></span><span class="muted">0px</span></div><div class="sg-scale-row"><code>--radius-xl</code><span class="sg-radius" style="border-radius:0px"></span><span class="muted">0px</span></div><div class="sg-scale-row"><code>--radius-full</code><span class="sg-radius" style="border-radius:9999px"></span><span class="muted">9999px</span></div></div>
           <div class="sg-demo"><h4>Elevation</h4><div style="display:grid;gap:var(--space-4)"><div class="sg-elev" style="box-shadow:var(--shadow-none)"><code>--shadow-none</code></div><div class="sg-elev" style="box-shadow:var(--shadow-sm)"><code>--shadow-sm</code></div><div class="sg-elev" style="box-shadow:var(--shadow-md)"><code>--shadow-md</code></div><div class="sg-elev" style="box-shadow:var(--shadow-lg)"><code>--shadow-lg</code></div><div class="sg-elev" style="box-shadow:var(--shadow-xl)"><code>--shadow-xl</code></div></div></div>
         </div>
       </section>

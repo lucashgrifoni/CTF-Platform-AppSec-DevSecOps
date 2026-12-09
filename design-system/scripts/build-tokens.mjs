@@ -69,7 +69,47 @@ function lightnessTargets(theme, anchorL, isNeutral) {
   return [...base, step9, step10, null, null];
 }
 
-function buildRamp({ name, anchor, theme, chromaCeiling, isNeutral }) {
+/**
+ * Pins approved hex values onto steps 1-10 of a ramp (dark theme only, see
+ * source.darkTheme). A step that sits between two pinned steps is interpolated
+ * in OKLCH so hover/active surfaces stay on the line between the approved
+ * colours instead of jumping back to the generic curve. The result must still
+ * get lighter step by step from 1 to 10: an inverted ramp would make "hover"
+ * darker than "rest", so the build stops instead of emitting it.
+ */
+function applySurfacePins(ramp, pins, name, theme) {
+  const pinned = Object.keys(pins)
+    .map(Number)
+    .filter((s) => s >= 1 && s <= 10)
+    .sort((x, y) => x - y);
+  if (!pinned.length) return;
+  for (const s of pinned) ramp[s - 1] = pins[s];
+  for (let i = 0; i < pinned.length - 1; i += 1) {
+    const lo = pinned[i];
+    const hi = pinned[i + 1];
+    const from = hexToOklch(pins[lo]);
+    const to = hexToOklch(pins[hi]);
+    for (let s = lo + 1; s < hi; s += 1) {
+      const t = (s - lo) / (hi - lo);
+      ramp[s - 1] = oklchToHex({
+        L: from.L + (to.L - from.L) * t,
+        C: from.C + (to.C - from.C) * t,
+        H: from.H + (to.H - from.H) * t,
+      });
+    }
+  }
+  const lightness = ramp.slice(0, 10).map((hex) => hexToOklch(hex).L);
+  for (let i = 1; i < lightness.length; i += 1) {
+    if (lightness[i] <= lightness[i - 1]) {
+      throw new Error(
+        `${name}/${theme}: pinned ramp is not monotonic at step ${i + 1} ` +
+          `(L ${lightness[i - 1].toFixed(3)} -> ${lightness[i].toFixed(3)}). Adjust source.darkTheme.pins.`,
+      );
+    }
+  }
+}
+
+function buildRamp({ name, anchor, theme, chromaCeiling, isNeutral, pins = {} }) {
   const a = hexToOklch(anchor);
   const chromaScale = isNeutral ? source.neutralChromaScale[theme] : source.chromaScale[theme];
   const targets = lightnessTargets(theme, a.L, isNeutral);
@@ -87,6 +127,8 @@ function buildRamp({ name, anchor, theme, chromaCeiling, isNeutral }) {
     const pinnedNeutral = isNeutral && theme === 'dark' && i === 0;
     ramp.push(pinned || pinnedNeutral ? anchor : oklchToHex({ L, C, H: a.H }));
   }
+
+  applySurfacePins(ramp, pins, name, theme);
 
   // Solve the text steps against step 3, not step 2.
   //
@@ -128,9 +170,24 @@ function buildRamp({ name, anchor, theme, chromaCeiling, isNeutral }) {
   const solidExtreme = darkening ? Math.min(step9L, step10L) : Math.max(step9L, step10L);
 
   // The neutral's light-theme step 12 is the ink anchor itself, by definition.
-  const s11 = solveStep(11, solidExtreme);
-  const s12 =
-    isNeutral && theme === 'light'
+  // A pinned text step is taken as approved, not solved. Its ratio is still
+  // measured against step 3 and compared with the same floor the solver aims
+  // for, so a pin below that floor surfaces as a build warning.
+  const pinnedText = (step) => {
+    const hex = pins[step];
+    const ratio = contrastRatio(hex, bgForText);
+    return {
+      hex,
+      L: hexToOklch(hex).L,
+      ratio,
+      achieved: ratio >= source.contrastTargets[`step${step}`][theme].wcag,
+      pinned: true,
+    };
+  };
+  const s11 = pins[11] ? pinnedText(11) : solveStep(11, solidExtreme);
+  const s12 = pins[12]
+    ? pinnedText(12)
+    : isNeutral && theme === 'light'
       ? { hex: anchor, L: a.L, ratio: contrastRatio(anchor, bgForText), achieved: true }
       : solveStep(12, s11.L);
 
@@ -141,8 +198,8 @@ function buildRamp({ name, anchor, theme, chromaCeiling, isNeutral }) {
     theme,
     steps: ramp,
     solved: {
-      11: { ratio: s11.ratio, achieved: s11.achieved },
-      12: { ratio: s12.ratio, achieved: s12.achieved },
+      11: { ratio: s11.ratio, achieved: s11.achieved, pinned: Boolean(s11.pinned) },
+      12: { ratio: s12.ratio, achieved: s12.achieved, pinned: Boolean(s12.pinned) },
     },
   };
 }
@@ -155,17 +212,19 @@ const solveWarnings = [];
 
 for (const [name, def] of Object.entries(source.hues)) {
   for (const theme of themes) {
+    const dark = theme === 'dark' ? source.darkTheme ?? {} : {};
     const built = buildRamp({
       name,
-      anchor: def.anchor,
+      anchor: dark.anchors?.[name] ?? def.anchor,
       theme,
       chromaCeiling: def.chromaCeiling,
       isNeutral: def.role === 'neutral',
+      pins: dark.pins?.[name] ?? {},
     });
     ramps[theme][name] = built.steps;
     for (const step of [11, 12]) {
       if (!built.solved[step].achieved) {
-        solveWarnings.push({ hue: name, theme, step, ratio: built.solved[step].ratio });
+        solveWarnings.push({ hue: name, theme, step, ratio: built.solved[step].ratio, pinned: built.solved[step].pinned });
       }
     }
   }
@@ -331,6 +390,13 @@ function semanticMap(theme) {
     'border.default': [N, borderStep(N, 7)],
     'border.strong': [N, borderStep(N, 8)],
     'border.inverse': [N, dark ? 12 : 1],
+    /**
+     * Pixel panel frame. Decorative like border.subtle - a panel is not a
+     * control, so 1.4.11 does not apply - but it has to read as a frame: in the
+     * dark theme it is the approved grid colour (step 6, #0E4654); on the much
+     * lighter canvas step 6 vanishes, so the light theme takes step 8.
+     */
+    'border.frame': [N, dark ? 6 : 8],
 
     'accent.surface': ['amber', 3],
     'accent.surfaceHover': ['amber', 4],
@@ -393,6 +459,26 @@ function semanticMap(theme) {
     // label, so the indicator variant is the one components should reach for.
     map[`severity.${level}.indicator`] = [hue, indicatorStep(hue)];
     map[`severity.${level}.text`] = [hue, 11];
+  }
+
+  /**
+   * Phosphor: the hue itself used as text on the page - scores, terminal
+   * output, status words, outline buttons. In the dark theme this is the
+   * purest step (from 9, the anchor) that still reads at 4.5:1 on the
+   * lowest-contrast text surface, so #FE9402 stays #FE9402 where it can. In
+   * the light theme it starts at the AA text step, escalated the same way.
+   */
+  const phosphorStep = (hue) =>
+    pickStep(
+      hue,
+      theme,
+      dark ? 9 : 11,
+      (hex) => contrastRatio(hex, textWorstBg) >= 4.5 && contrastRatio(hex, canvasHex) >= 4.5,
+      OUT,
+    );
+  map['accent.phosphor'] = ['amber', phosphorStep('amber')];
+  for (const [role, hue] of Object.entries(families)) {
+    map[`${role}.phosphor`] = [hue, phosphorStep(hue)];
   }
 
   return map;
@@ -607,7 +693,9 @@ if (solveWarnings.length) {
   console.log('--- contrast solve warnings ---');
   for (const w of solveWarnings) {
     console.log(
-      `  ${w.hue}/${w.theme} step ${w.step}: could not reach target, best ${w.ratio.toFixed(2)}:1`,
+      w.pinned
+        ? `  ${w.hue}/${w.theme} step ${w.step}: pinned by source.darkTheme at ${w.ratio.toFixed(2)}:1 on step 3, below the solver target (WCAG pairs are enforced by verify-contrast.mjs)`
+        : `  ${w.hue}/${w.theme} step ${w.step}: could not reach target, best ${w.ratio.toFixed(2)}:1`,
     );
   }
   console.log('');

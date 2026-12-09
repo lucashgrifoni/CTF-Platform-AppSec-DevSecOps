@@ -3,25 +3,31 @@ const DOC_TITLE_BASE = "AppSec & DevSecOps CTF — Local UI";
 const ROUTE_DOC_TITLE = {
   home: "Home",
   projects: "Projects catalog",
-  challenges: "Challenges catalog",
-  challenge: "Challenge details",
-  submission: "Submission validation",
+  challenges: "Mission board",
+  challenge: "Briefing",
+  submission: "Submit evidence",
+  progress: "Progress",
+  complete: "Mission complete",
   dashboard: "Progress dashboard",
-  leaderboard: "Local leaderboard",
+  leaderboard: "High scores",
   workshop: "Workshop",
   health: "System status",
 };
 
+/*
+ * Navigation. `primary` tabs stay on the mobile bottom bar; the others move
+ * into its MORE menu, so every route stays reachable at every width.
+ * `routes` lists the route names a tab is current for.
+ */
 const tabs = [
-  { path: "#/home", label: "Home / Overview" },
-  { path: "#/projects", label: "Projects Catalog" },
-  { path: "#/challenges", label: "Challenge Catalog" },
-  { path: "#/challenge", label: "Challenge Details" },
-  { path: "#/submission", label: "Submission Validation Result" },
-  { path: "#/dashboard", label: "Progress Dashboard" },
-  { path: "#/leaderboard", label: "Local Leaderboard" },
-  { path: "#/workshop", label: "Workshop Overview" },
-  { path: "#/health", label: "System Health / Setup Status" },
+  { path: "#/home", label: "Home", primary: true, routes: ["home"] },
+  { path: "#/challenges", label: "Missions", primary: true, routes: ["challenges", "projects"] },
+  { path: "#/challenge", label: "Briefing", routes: ["challenge"] },
+  { path: "#/submission", label: "Submit", routes: ["submission", "complete"] },
+  { path: "#/progress", label: "Progress", routes: ["progress", "dashboard"] },
+  { path: "#/leaderboard", label: "Ranking", primary: true, routes: ["leaderboard"] },
+  { path: "#/workshop", label: "Workshop", routes: ["workshop"] },
+  { path: "#/health", label: "System", primary: true, routes: ["health"] },
 ];
 
 function $(id) {
@@ -39,21 +45,26 @@ const api =
         throw new Error("API client not initialized.");
       };
 
-function currentHashPath() {
-  return (location.hash || "#/home").split("?")[0] || "#/home";
-}
+const router =
+  typeof globalThis.appsecRouter?.parseRoute === "function" && typeof globalThis.appsecRouter?.isKnownRoute === "function"
+    ? globalThis.appsecRouter
+    : {
+        parseRoute: () => ({ name: "home", params: {} }),
+        isKnownRoute: (name) => name === "home",
+      };
 
 function renderTabs() {
   const nav = $("tabs");
-  const pathOnly = currentHashPath();
+  const current = router.parseRoute().name;
   nav.setAttribute("aria-label", "Main navigation");
-  nav.innerHTML = tabs
-    .map((t) => {
-      const current = pathOnly === t.path;
-      const aria = current ? ' aria-current="page"' : "";
-      return `<a class="tab ${current ? "active" : ""}" href="${t.path}"${aria}>${esc(t.label)}</a>`;
-    })
-    .join("");
+  const link = (t, extraClass = "") => {
+    const on = t.routes.includes(current);
+    const aria = on ? ' aria-current="page"' : "";
+    return `<a class="tab${on ? " active" : ""}${extraClass}" href="${t.path}"${aria}>${esc(t.label)}</a>`;
+  };
+  const inline = tabs.map((t) => link(t, t.primary ? "" : " tab--secondary")).join("");
+  const more = tabs.filter((t) => !t.primary).map((t) => link(t)).join("");
+  nav.innerHTML = `${inline}<details class="tabs__more"><summary class="tab">More</summary><div class="tabs__more-panel">${more}</div></details>`;
 }
 
 /**
@@ -68,41 +79,55 @@ function card(title, bodyHtml, options = {}) {
   return `<section class="${cls}"${sectionAttrs}><${safeTag} class="card__title">${esc(title)}</${safeTag}><div class="card__body">${bodyHtml}</div></section>`;
 }
 
-const router =
-  typeof globalThis.appsecRouter?.parseRoute === "function" && typeof globalThis.appsecRouter?.isKnownRoute === "function"
-    ? globalThis.appsecRouter
-    : {
-        parseRoute: () => ({ name: "home", params: {} }),
-        isKnownRoute: (name) => name === "home",
-      };
+const pixel = globalThis.appsecPixel;
+
+// Set once the progression views exist; the submit wiring hands results to it.
+let rememberSubmission = () => {};
 
 const formWiring =
   typeof globalThis.appsecFormWiring?.createFormWiring === "function"
-    ? globalThis.appsecFormWiring.createFormWiring({ $, esc, api })
+    ? globalThis.appsecFormWiring.createFormWiring({
+        $,
+        esc,
+        api,
+        onSubmitted: (id, payload) => rememberSubmission(id, payload),
+        afterMutation: () => {
+          void render();
+        },
+      })
     : {
         challengeFiltersUi: () => '<section class="card"><p class="muted">Filters not initialized.</p></section>',
         wireChallengeFilters: () => {},
+        wireChallengeActions: () => {},
         submissionForm: () => '<section class="card"><p class="muted">Submission not initialized.</p></section>',
         wireSubmission: () => {},
       };
 
-const { challengeFiltersUi, wireChallengeFilters, submissionForm, wireSubmission } = formWiring;
+const { challengeFiltersUi, wireChallengeFilters, wireChallengeActions, submissionForm, wireSubmission } = formWiring;
 
-const viewsFactory =
-  typeof globalThis.appsecViews?.createViews === "function"
-    ? globalThis.appsecViews.createViews
-    : () => ({
-        renderHome: async () => `<section class="card"><p class="muted">Views not initialized.</p></section>`,
-        renderHealth: async () => `<section class="card"><p class="muted">Views not initialized.</p></section>`,
-        renderProjects: async () => `<section class="card"><p class="muted">Views not initialized.</p></section>`,
-        renderChallengeDetails: async () => `<section class="card"><p class="muted">Views not initialized.</p></section>`,
-        renderLeaderboard: async () => `<section class="card"><p class="muted">Views not initialized.</p></section>`,
-        renderChallenges: async () => `<section class="card"><p class="muted">Views not initialized.</p></section>`,
-        renderDashboard: async () => `<section class="card"><p class="muted">Views not initialized.</p></section>`,
-        renderWorkshop: async () => `<section class="card"><p class="muted">Views not initialized.</p></section>`,
-      });
+const notReady = async () => `<section class="card"><p class="muted">Views not initialized.</p></section>`;
 
-const views = viewsFactory({ api, esc, card, challengeFiltersUi });
+const views =
+  typeof globalThis.appsecViews?.createViews === "function" && pixel
+    ? globalThis.appsecViews.createViews({ api, esc, card, challengeFiltersUi, pixel })
+    : {
+        renderHome: notReady,
+        renderHealth: notReady,
+        renderProjects: notReady,
+        renderChallengeDetails: notReady,
+        renderLeaderboard: notReady,
+        renderChallenges: notReady,
+        renderDashboard: notReady,
+        renderWorkshop: notReady,
+        helpers: null,
+      };
+
+const progressionViews =
+  typeof globalThis.appsecProgressionViews?.createProgressionViews === "function" && views.helpers
+    ? globalThis.appsecProgressionViews.createProgressionViews({ api, esc, pixel, helpers: views.helpers })
+    : { renderProgress: notReady, renderComplete: notReady, rememberSubmission: () => {} };
+
+rememberSubmission = progressionViews.rememberSubmission;
 
 const workshopWiring =
   typeof globalThis.appsecWorkshopWiring?.createWorkshopWiring === "function"
@@ -138,13 +163,16 @@ async function render() {
     else if (route.name === "projects") app.innerHTML = await views.renderProjects();
     else if (route.name === "challenges") app.innerHTML = await views.renderChallenges(route.params);
     else if (route.name === "challenge") app.innerHTML = await views.renderChallengeDetails(route.params);
-    else if (route.name === "submission") app.innerHTML = submissionForm();
+    else if (route.name === "submission") app.innerHTML = submissionForm(route.params);
+    else if (route.name === "progress") app.innerHTML = await progressionViews.renderProgress();
+    else if (route.name === "complete") app.innerHTML = await progressionViews.renderComplete(route.params);
     else if (route.name === "dashboard") app.innerHTML = await views.renderDashboard();
     else if (route.name === "leaderboard") app.innerHTML = await views.renderLeaderboard();
     else if (route.name === "workshop") app.innerHTML = await views.renderWorkshop();
     else if (route.name === "health") app.innerHTML = await views.renderHealth();
     else if (!router.isKnownRoute(route.name)) app.innerHTML = `<section class="card"><p class="muted">Unknown route.</p></section>`;
     if (route.name === "challenges") wireChallengeFilters();
+    if (route.name === "challenge") wireChallengeActions();
     if (route.name === "submission") wireSubmission();
     if (route.name === "workshop") workshopWiring.wireWorkshopActions();
     setDocumentTitleForRoute(route.name, router.isKnownRoute(route.name));
@@ -153,6 +181,31 @@ async function render() {
     document.title = `Error · ${DOC_TITLE_BASE}`;
   } finally {
     app.setAttribute("aria-busy", "false");
+  }
+}
+
+/**
+ * Header status: host, version and whether the doctor checks pass. Written
+ * with textContent - the version string comes from the API.
+ */
+async function renderHeaderStatus() {
+  const flag = $("brandFlag");
+  if (flag && pixel) flag.innerHTML = pixel.icon("flag");
+  const sub = $("brandSub");
+  const status = $("sysStatus");
+  try {
+    const health = await api("/api/system/health");
+    if (sub) sub.textContent = `${location.host} · local lab only · v${String(health.version ?? "")}`;
+    if (status) {
+      status.textContent = health.ok ? "System online" : "System check failed";
+      status.className = `sys-status ${health.ok ? "sys-status--ok" : "sys-status--fail"}`;
+    }
+  } catch {
+    if (sub) sub.textContent = `${location.host} · local lab only`;
+    if (status) {
+      status.textContent = "System unreachable";
+      status.className = "sys-status sys-status--fail";
+    }
   }
 }
 
@@ -166,3 +219,4 @@ document.querySelector(".skip-link")?.addEventListener("click", () => {
 globalThis.addEventListener("hashchange", render);
 if (!location.hash) location.hash = "#/home";
 render();
+void renderHeaderStatus();
