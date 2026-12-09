@@ -8,10 +8,17 @@ Older entries cite internal working reports under `docs/` by name. Those reports
 
 ## [Unreleased]
 
+## [4.0.1] — 2026-12-09
+
 ### Fixed
 
 - **`ctf --version` works.** The CLI had no version flag; `--version` and `-V` now print the platform version from the root `package.json`, the same value the localhost UI health endpoint reports.
 - **`doctor` and its alias are described in English** in `ctf --help`; two descriptions were still in Portuguese.
+
+### Dependencies
+
+- CI actions: `actions/setup-node` 7.2.0 and `step-security/harden-runner` 2.24.0.
+- Development tools: `@playwright/test` 1.65.2 and `prettier` 3.10.2.
 
 ## [4.0.0] — 2026-12-04
 

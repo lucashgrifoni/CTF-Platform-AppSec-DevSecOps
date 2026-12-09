@@ -10,6 +10,7 @@
 
 ## Milestones (reference)
 
+- **4.0.1** (2026-12-09): patch on the 4.0 line — `ctf --version`, the `doctor` help text in English, and minor updates to CI actions and development tools.
 - **4.0.0** (2026-12-04): major release — 33 missions with discovery steps, the Expert operation Glass Bank, scoring that pays only for authored evidence, Node 22.12 or newer required, dependencies on current majors (zod 4, commander 15, TypeScript 7, chalk 6, vitest 5, Express 5), the GitHub Pages site and the Azure pipeline removed.
 - **3.1.2** (2026-05-05): patch on the 3.1.x line — starter-path fix in the validators of all 120 challenges, CLI/UX and i18n improvements (score breakdown on `submit`, `workshop next` without arguments, enriched `catalog show`, structured `/api/*` 404). No breaking changes — see `CHANGELOG.md`.
 - **3.1.1** (2026-04-28): stabilization patch — CTF-aware security CI restored (Semgrep/CodeQL/Trivy/Snyk/Gitleaks with excludes for intentional fixtures), clean `npm audit` (postcss 8.5.12), strict CI with `ci:full` and a job dedicated to `gitpage/`, code-splitting of the 3D hero, sanitized docs and links — see `CHANGELOG.md`.
