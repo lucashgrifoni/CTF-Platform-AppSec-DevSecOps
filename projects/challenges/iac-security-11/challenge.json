@@ -1,5 +1,6 @@
 {
   "id": "iac-security-11",
+  "format": "mission",
   "projectId": "iac-security",
   "title": "Secrets manager: rotation baseline",
   "category": "secrets",
@@ -12,8 +13,8 @@
     "identity"
   ],
   "learningObjectives": [
-    "Define rotation",
-    "Avoid long-lived keys"
+    "Identify a secret that never rotates, cannot be recovered and is readable by any role",
+    "Configure rotation, a customer-managed key, a recovery window and a restrictive resource policy"
   ],
   "validationType": "static_analysis",
   "validator": {

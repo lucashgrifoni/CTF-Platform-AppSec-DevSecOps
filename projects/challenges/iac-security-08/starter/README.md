@@ -1,13 +1,17 @@
-# Terraform state secrets hygiene
+# The state file is a secret
 
-## Reference code (lab target)
+`main.tf` creates the `orders` database. A review found three problems:
 
-- Related project: `projects/lab-targets/terraform-state-secrets-plaintext-weak-lab-v1/` (**Terraform** **state** with **secrets** without **hygiene**; the **remediation** stays in this package).
+- the state is kept in a local `terraform.tfstate` on whichever laptop ran the last apply, unencrypted, and two people applying at once corrupted it;
+- the database password is a variable default committed to Git;
+- an output prints the password in every pipeline log.
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+Edit `main.tf` so that:
 
-## Expected evidence
+- state lives in the S3 backend (bucket `lab-terraform-state`, key `orders/terraform.tfstate`, region `us-east-1`), encrypted with the KMS alias `alias/lab-terraform-state`, with state locking;
+- no password is committed or printed. Either let AWS manage the master password (`manage_master_user_password = true`), or take it from a `sensitive` variable without a default;
+- the database keeps its identifier, engine and user.
 
-- Objective description of the scenario and the risk (**terraform** **state**; **secrets**; storage **hygiene**).
-- Concrete and verifiable **remediation** proposal (**mitigation**; **validate** pipelines and backends).
-- **Hardening** strategy with regression test; **deny** policies for insecure state/backends.
+The value `change-me-lab` is a fictional lab value. The lab reads `main.tf` as text.
+
+Validate your workspace with `ctf challenge validate iac-security-08`.

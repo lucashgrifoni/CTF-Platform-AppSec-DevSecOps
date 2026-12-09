@@ -1,5 +1,6 @@
 {
   "id": "iac-security-12",
+  "format": "mission",
   "projectId": "iac-security",
   "title": "Breakglass: secure emergency access",
   "category": "iam",
@@ -12,8 +13,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Define breakglass",
-    "Audit usage and expiration"
+    "Recognize an emergency admin role that anyone can assume quietly",
+    "Restrict breakglass to named users with fresh MFA, short sessions and an alert on every use"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -1,13 +1,13 @@
-# IaC drift detection (educational)
+# Catch changes made outside Terraform
 
-## Reference code (lab target)
+A nightly job compares what Terraform expects with what the cloud reports, using `detectDrift(desired, actual)` in `drift.cjs`. Both arguments map a resource address to its attributes. Last week someone opened SSH to the world in the console, and the job reported nothing.
 
-- Related project: `projects/lab-targets/iac-drift-undetected-weak-lab-v1/` (baseline without **drift** **detection**; **educational** content — the **remediation** stays in this package).
+Edit `drift.cjs` so it returns a finding for:
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+- any changed attribute, including inside nested objects and lists (`kind: "changed"`, with `path` starting at the top attribute, for example `ingress` or `versioning.enabled`);
+- a managed resource that no longer exists (`kind: "missing"`);
+- a resource that exists but Terraform does not manage (`kind: "unmanaged"`).
 
-## Expected evidence
+Do not report noise: the order of rules in a list, and the provider-managed attributes `last_modified`, `arn`, `id` and `etag`, are not drift.
 
-- Objective description of the scenario and the risk (**IaC** vs reality; **drift**; **detection**).
-- Concrete and verifiable **remediation** proposal (**mitigation**: reconciliation; **validate** with plan/diff).
-- **Hardening** strategy with regression test; **deny** policies or blocks when critical drift is detected.
+Validate your workspace with `ctf challenge validate iac-security-05`.

@@ -2104,6 +2104,7 @@
     },
     {
       "id": "iac-security-05",
+      "format": "mission",
       "projectId": "iac-security",
       "title": "IaC drift detection (educational)",
       "category": "devsecops",
@@ -2116,8 +2117,8 @@
         "observability"
       ],
       "learningObjectives": [
-        "Detect drift",
-        "Define a remediation workflow"
+        "Explain why manual console changes are a security risk for infrastructure managed as code",
+        "Detect changed, missing and unmanaged resources with a deep comparison that ignores noise"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2130,6 +2131,7 @@
     },
     {
       "id": "iac-security-06",
+      "format": "mission",
       "projectId": "iac-security",
       "title": "Cloud logging: enable audit logs",
       "category": "logging",
@@ -2142,8 +2144,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Enable essential logs",
-        "Avoid excessive PII"
+        "Identify CloudTrail settings that leave regions, global services or log integrity uncovered",
+        "Configure a multi-region, validated and encrypted audit trail"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2156,6 +2158,7 @@
     },
     {
       "id": "iac-security-07",
+      "format": "mission",
       "projectId": "iac-security",
       "title": "Private networking baseline",
       "category": "network",
@@ -2168,8 +2171,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Reduce exposure",
-        "Apply private subnets"
+        "Recognize the three settings that put a database on the internet",
+        "Keep the database private and reachable only from the application tier"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2182,6 +2185,7 @@
     },
     {
       "id": "iac-security-08",
+      "format": "mission",
       "projectId": "iac-security",
       "title": "Terraform state secrets hygiene",
       "category": "secrets",
@@ -2194,8 +2198,8 @@
         "supply-chain"
       ],
       "learningObjectives": [
-        "Avoid secrets in state",
-        "Apply data sources and vault patterns"
+        "Explain why Terraform state and outputs must be treated as secrets",
+        "Move state to an encrypted, locked backend and keep passwords out of code, outputs and state"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2208,6 +2212,7 @@
     },
     {
       "id": "iac-security-09",
+      "format": "mission",
       "projectId": "iac-security",
       "title": "Policy-as-code for IaC (pack)",
       "category": "devsecops",
@@ -2220,8 +2225,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Create policies",
-        "Apply automated guardrails"
+        "Write policy rules that inspect a Terraform plan before apply",
+        "Cover the common misconfigurations while ignoring deletions and compliant resources"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2261,6 +2266,7 @@
     },
     {
       "id": "iac-security-11",
+      "format": "mission",
       "projectId": "iac-security",
       "title": "Secrets manager: rotation baseline",
       "category": "secrets",
@@ -2273,8 +2279,8 @@
         "identity"
       ],
       "learningObjectives": [
-        "Define rotation",
-        "Avoid long-lived keys"
+        "Identify a secret that never rotates, cannot be recovered and is readable by any role",
+        "Configure rotation, a customer-managed key, a recovery window and a restrictive resource policy"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2287,6 +2293,7 @@
     },
     {
       "id": "iac-security-12",
+      "format": "mission",
       "projectId": "iac-security",
       "title": "Breakglass: secure emergency access",
       "category": "iam",
@@ -2299,8 +2306,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Define breakglass",
-        "Audit usage and expiration"
+        "Recognize an emergency admin role that anyone can assume quietly",
+        "Restrict breakglass to named users with fresh MFA, short sessions and an alert on every use"
       ],
       "validationType": "static_analysis",
       "validator": {

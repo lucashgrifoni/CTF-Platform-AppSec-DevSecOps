@@ -1,5 +1,6 @@
 {
   "id": "iac-security-06",
+  "format": "mission",
   "projectId": "iac-security",
   "title": "Cloud logging: enable audit logs",
   "category": "logging",
@@ -12,8 +13,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Enable essential logs",
-    "Avoid excessive PII"
+    "Identify CloudTrail settings that leave regions, global services or log integrity uncovered",
+    "Configure a multi-region, validated and encrypted audit trail"
   ],
   "validationType": "static_analysis",
   "validator": {
