@@ -1,5 +1,6 @@
 {
   "id": "supply-chain-10",
+  "format": "mission",
   "projectId": "software-supply-chain-security",
   "title": "Package scripts: risk and mitigation",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Identify dangerous scripts",
-    "Apply policies and sandbox"
+    "Know which npm lifecycle scripts run on install and why they are the main way malicious packages execute",
+    "Gate install scripts with an allowlist of exact, reviewed releases"
   ],
   "validationType": "static_analysis",
   "validator": {

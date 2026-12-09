@@ -1,5 +1,6 @@
 {
   "id": "supply-chain-08",
+  "format": "mission",
   "projectId": "software-supply-chain-security",
   "title": "Integrity: signature verification",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "ci-cd"
   ],
   "learningObjectives": [
-    "Verify signatures",
-    "Block untrusted artifacts"
+    "Find the shortcuts that let a tampered package pass an integrity check",
+    "Verify Subresource Integrity strings with strong algorithms only and fail closed"
   ],
   "validationType": "static_analysis",
   "validator": {

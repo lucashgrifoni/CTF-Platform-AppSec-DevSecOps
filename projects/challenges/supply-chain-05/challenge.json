@@ -1,5 +1,6 @@
 {
   "id": "supply-chain-05",
+  "format": "mission",
   "projectId": "software-supply-chain-security",
   "title": "Dependency confusion: mitigation",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Model attack",
-    "Apply registry scopes"
+    "Explain how an internal package name resolved from the public registry lets anyone publish code into the build",
+    "Route the company scope to the internal registry and stop using unscoped internal names"
   ],
   "validationType": "static_analysis",
   "validator": {

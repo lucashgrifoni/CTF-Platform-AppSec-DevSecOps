@@ -1,5 +1,6 @@
 {
   "id": "supply-chain-02",
+  "format": "mission",
   "projectId": "software-supply-chain-security",
   "title": "Typosquatting: detection and prevention",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Recognize risk",
-    "Apply allowlists and tooling"
+    "Recognize the naming tricks typosquatted packages use",
+    "Detect look-alike names by distance and normalization while keeping false positives low"
   ],
   "validationType": "static_analysis",
   "validator": {

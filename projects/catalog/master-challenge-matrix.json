@@ -2985,6 +2985,7 @@
     },
     {
       "id": "supply-chain-02",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "Typosquatting: detection and prevention",
       "category": "devsecops",
@@ -2997,8 +2998,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Recognize the risk",
-        "Apply allowlists and tooling"
+        "Recognize the naming tricks typosquatted packages use",
+        "Detect look-alike names by distance and normalization while keeping false positives low"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3054,6 +3055,7 @@
     },
     {
       "id": "supply-chain-05",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "Dependency confusion: mitigation",
       "category": "devsecops",
@@ -3066,8 +3068,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Model the attack",
-        "Apply registry scopes"
+        "Explain how an internal package name resolved from the public registry lets anyone publish code into the build",
+        "Route the company scope to the internal registry and stop using unscoped internal names"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3123,6 +3125,7 @@
     },
     {
       "id": "supply-chain-08",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "Integrity: signature verification",
       "category": "devsecops",
@@ -3135,8 +3138,8 @@
         "ci-cd"
       ],
       "learningObjectives": [
-        "Verify signatures",
-        "Block untrusted artifacts"
+        "Find the shortcuts that let a tampered package pass an integrity check",
+        "Verify Subresource Integrity strings with strong algorithms only and fail closed"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -3169,6 +3172,7 @@
     },
     {
       "id": "supply-chain-10",
+      "format": "mission",
       "projectId": "software-supply-chain-security",
       "title": "Package scripts: risk and mitigation",
       "category": "devsecops",
@@ -3181,8 +3185,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Identify dangerous scripts",
-        "Apply policies and sandbox"
+        "Know which npm lifecycle scripts run on install and why they are the main way malicious packages execute",
+        "Gate install scripts with an allowlist of exact, reviewed releases"
       ],
       "validationType": "static_analysis",
       "validator": {
