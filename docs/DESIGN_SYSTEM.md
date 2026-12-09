@@ -59,11 +59,10 @@ The light theme keeps the same pixel layout in light colours.
 | VT323 | `--font-terminal` | terminal output, scores, numbers |
 | JetBrains Mono | `--font-mono` | reading text (briefings, write-ups), 15px or more |
 
-All four are meant to be self-hosted under `ui/localhost-ui/src/public/fonts/` with their OFL
-licences. **The WOFF2 files are not in the repository yet** - see
-`ui/localhost-ui/src/public/fonts/README.md`. Until they are added, each `@font-face` resolves only a
-locally installed copy and every role falls back to a local monospace. The UI never requests a font,
-or anything else, from outside localhost (asserted in `e2e/progression.spec.ts`).
+All four are self-hosted under `ui/localhost-ui/src/public/fonts/` as WOFF2, each next to its OFL
+licence; `ui/localhost-ui/src/public/fonts/README.md` lists the sources and how to update them. The UI
+never requests a font, or anything else, from outside localhost (asserted in
+`e2e/progression.spec.ts`).
 
 ### Pixel frames and effects
 
