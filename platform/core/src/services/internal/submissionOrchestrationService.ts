@@ -1,11 +1,20 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 
-import { validateEvidenceBundle, type EvidenceBundle as EvidenceBundleT, type Leaderboard, type LeaderboardEntry } from "@appsec/contracts";
+import {
+  validateEvidenceBundle,
+  type EvidenceBundle as EvidenceBundleT,
+  type Leaderboard,
+  type LeaderboardEntry,
+  type ScoreResult,
+  type SubmissionProgressionDelta,
+} from "@appsec/contracts";
 import { calculateScore } from "@appsec/scoring-engine";
 import { loadLeaderboard, mergeLeaderboardEntry, saveLeaderboard } from "@appsec/leaderboard-store";
 
+import { buildSubmissionProgressionDelta } from "../../domain/progression";
 import { hashJsonDeterministic } from "../../infrastructure/crypto/hash";
+import { prepareProgressionSnapshot } from "../progressionApplication";
 import { getChallengeManifest } from "./catalogService";
 import { getProgress, upsertProgress } from "./progressService";
 
@@ -53,7 +62,7 @@ export async function submitEvidence(params: {
   evidenceBundlePath: string;
   nowIso: () => string;
   dryRun?: boolean;
-}): Promise<{ points: number; leaderboard: Leaderboard; score: import("@appsec/contracts").ScoreResult }> {
+}): Promise<{ points: number; leaderboard: Leaderboard; score: ScoreResult; progression?: SubmissionProgressionDelta }> {
   const progress = await getProgress({
     stateDir: params.stateDir,
     profileId: params.profileId,
@@ -113,6 +122,11 @@ export async function submitEvidence(params: {
     return { points: score.totalPoints, leaderboard: await loadLeaderboard(params.stateDir), score };
   }
 
+  // Progression before the write, so the response can tell what this submission changed.
+  // One read of the stored data serves both sides; "after" adds this bundle to it.
+  const progressionOf = await prepareProgressionSnapshot({ stateDir: params.stateDir, profileId: params.profileId });
+  const before = progressionOf();
+
   await fs.mkdir(submissionDir, { recursive: true });
   await fs.writeFile(storedPath, JSON.stringify(evidence, null, 2), "utf8");
 
@@ -145,5 +159,13 @@ export async function submitEvidence(params: {
     : current;
 
   await saveLeaderboard(params.stateDir, merged);
-  return { points: score.totalPoints, leaderboard: merged, score };
+
+  const after = progressionOf([evidence]);
+  const progression = buildSubmissionProgressionDelta({
+    before: before.progression,
+    after: after.progression,
+    rankBefore: before.rank,
+    rankAfter: after.rank,
+  });
+  return { points: score.totalPoints, leaderboard: merged, score, progression };
 }

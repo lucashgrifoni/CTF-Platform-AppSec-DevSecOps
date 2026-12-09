@@ -140,6 +140,54 @@ ctf completions fish > ~/.config/fish/completions/ctf.fish
 | Command                     | Description                  |
 | --------------------------- | ---------------------------- |
 | `profile set <displayName>` | Creates or activates a local profile. |
+| `profile show`              | Active profile's level and title, XP and XP to the next level, missions cleared/total, unlocked badges and the locked count. `--json` emits the `PlayerProgression` document. No active profile: exit `2`. |
+
+### Progression (XP, levels, badges)
+
+Progression is derived from data the platform already stores (submissions, progress and the catalog); there is no
+separate state file. `ctf profile show` and the localhost UI `GET /api/progression` return it.
+
+- **XP** is the player's score: the sum of the best points per challenge, the same number `ctf leaderboard show`
+  shows. Concept cards award 0 points, so 0 XP.
+- **Cleared** means the challenge has a passing submission for the profile (best points above 0). A **mission** is a
+  challenge with `format` `mission` or `operation`; concept cards never count.
+
+| Level | Title      | Minimum XP |
+| ----- | ---------- | ---------- |
+| 1     | Recruit    | 0          |
+| 2     | Trainee    | 100        |
+| 3     | Analyst    | 250        |
+| 4     | Defender   | 500        |
+| 5     | Hunter     | 900        |
+| 6     | Specialist | 1400       |
+| 7     | Architect  | 2000       |
+| 8     | Warden     | 2800       |
+
+`progressToNext` is `(xp - minXp) / (nextLevelXp - minXp)`, and `1` at level 8.
+
+All 16 badges are always listed, locked or unlocked, in this order:
+
+| Badge id                        | Name                        | Unlocked when                                                                                    |
+| ------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------ |
+| `first-blood`                   | First Blood                 | The first mission is cleared.                                                                    |
+| `clean-run`                     | Clean Run                   | A mission is cleared while its progress shows exactly 1 validation attempt.                      |
+| `flag-hunter`                   | Flag Hunter                 | The first Hunt + Fix flag is captured.                                                           |
+| `hunt-master`                   | Hunt Master                 | Every mission with a Hunt + Fix step in the catalog is cleared.                                  |
+| `glass-bank`                    | Glass Bank                  | The Expert operation is cleared.                                                                 |
+| `full-clear`                    | Full Clear                  | Every mission and operation in the catalog is cleared.                                           |
+| `sector-<projectId>` (10 badges) | `<Sector>` Warden          | Every mission of that project is cleared. One per project with missions, except Expert operations. |
+
+The sector badges follow the catalog's project order: Web Monolith, API Security, Identity & Session, Business Logic,
+CI/CD, IaC, Logging & Detection, Kubernetes & Containers, Supply Chain and AI Review (for example
+`sector-web-monolith-security`, "Web Monolith Warden").
+
+`unlockedAt` is the submission time that completed the condition (the flag capture time for Flag Hunter), and is
+omitted when the data cannot tell.
+
+`ctf challenge submit` prints the new level and XP after its usual lines (with `LEVEL UP` when the level rose) and
+one line per badge the submission unlocked. Its `--json` document gains a `progression` field
+(`SubmissionProgressionDelta`: progression before and after, `newBadges`, `leveledUp`, and the leaderboard rank
+before and after).
 
 ### Compatibility (legacy)
 

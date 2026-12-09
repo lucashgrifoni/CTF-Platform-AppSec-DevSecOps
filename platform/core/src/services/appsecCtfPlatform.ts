@@ -206,7 +206,13 @@ export async function submitEvidence(params: {
   challengeId: string;
   evidenceBundlePath: string;
   dryRun?: boolean;
-}): Promise<{ points: number; leaderboard: Leaderboard; score: import("@appsec/contracts").ScoreResult }> {
+}): Promise<{
+  points: number;
+  leaderboard: Leaderboard;
+  score: import("@appsec/contracts").ScoreResult;
+  /** Progression before and after; absent on a dry run, which writes nothing. */
+  progression?: import("@appsec/contracts").SubmissionProgressionDelta;
+}> {
   const stateDir = getStateDir();
   return submitEvidenceOrchestration({
     stateDir,

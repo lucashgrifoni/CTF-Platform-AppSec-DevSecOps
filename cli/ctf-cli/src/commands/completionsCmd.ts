@@ -102,7 +102,7 @@ _ctf_complete() {
       ;;
     profile)
       if [[ \${cword} -eq 2 ]]; then
-        COMPREPLY=( $(compgen -W "set" -- "\${cur}") )
+        COMPREPLY=( $(compgen -W "set show" -- "\${cur}") )
       fi
       ;;
     matrix)

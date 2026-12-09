@@ -118,6 +118,21 @@ describe("ctf cli (smoke)", () => {
       }
     });
 
+    it("profile show without an active profile exits 2 with an actionable message", () => {
+      const emptyHome = fs.mkdtempSync(path.join(os.tmpdir(), "appsec-ctf-noprofile-"));
+      try {
+        const r = runCli(["profile", "show"], { APPSEC_CTF_HOME: emptyHome });
+        expect(r.status).toBe(2);
+        expect(r.stderr).toMatch(/no active profile/i);
+        expect(r.stderr).toMatch(/profile set/i);
+        const j = runCli(["--json", "profile", "show"], { APPSEC_CTF_HOME: emptyHome });
+        expect(j.status).toBe(2);
+        expect(JSON.parse(j.stdout)).toEqual({ ok: false, error: expect.stringMatching(/profile set/) });
+      } finally {
+        fs.rmSync(emptyHome, { recursive: true, force: true });
+      }
+    });
+
     it("challenge show with a non-existent id exits 2 without a stack trace", () => {
       const r = runCli(["challenge", "show", "challenge-that-does-not-exist-xyz-smoke"]);
       expect(r.status).toBe(2);
@@ -295,6 +310,26 @@ describe("ctf cli (smoke)", () => {
       expect(prof.status).toBe(0);
     });
 
+    it("profile show prints level, XP, missions and badges for a fresh profile", () => {
+      const r = runCli(["profile", "show"]);
+      expect(r.status).toBe(0);
+      expect(r.stdout).toContain("Profile: SmokeTester");
+      expect(r.stdout).toContain("Level 1 · Recruit");
+      expect(r.stdout).toContain("XP: 0 | 100 XP to Trainee");
+      expect(r.stdout).toMatch(/Missions cleared: 0\/\d+/);
+      expect(r.stdout).toContain("Badges: 0 unlocked, 16 locked");
+    });
+
+    it("profile show --json emits the PlayerProgression document", () => {
+      const r = runCli(["--json", "profile", "show"]);
+      expect(r.status).toBe(0);
+      const p = JSON.parse(r.stdout) as { displayName: string; xp: number; level: { level: number }; badges: unknown[] };
+      expect(p.displayName).toBe("SmokeTester");
+      expect(p.xp).toBe(0);
+      expect(p.level.level).toBe(1);
+      expect(p.badges).toHaveLength(16);
+    });
+
     it("challenge start with a non-existent id exits 1 with a clean message and no stack trace", () => {
       const r = runCli(["challenge", "start", "challenge-that-does-not-exist-xyz-smoke"]);
       expect(r.status).toBe(1);
@@ -349,6 +384,31 @@ describe("ctf cli (smoke)", () => {
       expect(parsed.ok).toBe(false);
       expect(parsed.error).toMatch(/challenge start/i);
     });
+
+    it("challenge submit reports level, XP and new badges after a passing submission", () => {
+      const id = "fix-path-traversal-01";
+      const start = runCli(["--json", "challenge", "start", id]);
+      expect(start.status).toBe(0);
+      const { workspacePath } = JSON.parse(start.stdout) as { workspacePath: string };
+      fs.copyFileSync(
+        path.join(repoRoot, "projects", "challenges", id, "solution", "fixed", "lib", "pathResolver.js"),
+        path.join(workspacePath, "lib", "pathResolver.js"),
+      );
+      expect(runCli(["challenge", "validate", id]).status).toBe(0);
+      const bundle = path.join(stateDir, "progression-bundle.json");
+      expect(runCli(["submission", "init", "--challenge", id, "--out", bundle]).status).toBe(0);
+
+      const r = runCli(["challenge", "submit", id, "--evidence", bundle]);
+      expect(r.status).toBe(0);
+      expect(r.stdout).toMatch(/Level \d \w+ \| XP \d+/);
+      expect(r.stdout).toContain("New badge: First Blood");
+      expect(r.stdout).toContain("New badge: Clean Run");
+
+      const shown = JSON.parse(runCli(["--json", "profile", "show"]).stdout) as { xp: number; missions: { cleared: number } };
+      expect(shown.xp).toBeGreaterThan(0);
+      expect(shown.missions.cleared).toBe(1);
+      // Six CLI processes in a row; the default 5 s is too tight when the suite runs in parallel.
+    }, 60_000);
   });
 
   describe("templates generate destination safety", () => {

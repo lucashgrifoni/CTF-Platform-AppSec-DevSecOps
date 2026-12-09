@@ -2,6 +2,12 @@ export const EN = {
   // Profile
   NO_ACTIVE_PROFILE: 'No active profile. Run: ctf profile set "Your Name"',
   PROFILE_ACTIVE: (name: string, id: string) => `Active profile: ${name} (${id})`,
+  PROFILE_NAME: (name: string, id: string) => `Profile: ${name} (${id})`,
+  PROFILE_LEVEL: (level: number, title: string) => `Level ${level} · ${title}`,
+  PROFILE_XP: (xp: number, toNext: number, nextTitle: string) => `XP: ${xp} | ${toNext} XP to ${nextTitle}`,
+  PROFILE_XP_MAX: (xp: number) => `XP: ${xp} | top level reached`,
+  PROFILE_MISSIONS: (cleared: number, total: number) => `Missions cleared: ${cleared}/${total}`,
+  PROFILE_BADGES: (unlocked: number, locked: number) => `Badges: ${unlocked} unlocked, ${locked} locked`,
 
   // Challenge lifecycle
   WORKSPACE_READY: (path: string) => `Workspace ready: ${path}`,
@@ -52,6 +58,9 @@ export const EN = {
   EVIDENCE_NOT_FOUND: (path: string) => `Evidence bundle not found: ${path}`,
   SUBMISSION_RECORDED: "Submission recorded.",
   NEXT_LEADERBOARD: "  → View ranking: ctf leaderboard show",
+  SUBMIT_PROGRESSION: (level: number, title: string, xp: number) => `Level ${level} ${title} | XP ${xp}`,
+  SUBMIT_LEVEL_UP: "LEVEL UP",
+  SUBMIT_NEW_BADGE: (name: string) => `New badge: ${name}`,
   DRY_RUN_SCORE: (pts: number) => `[dry-run] Score calculated: ${pts} pts`,
   DRY_RUN_HINT: "  → Run without --dry-run to submit and record to leaderboard.",
   BUNDLE_INVALID: "Invalid bundle — submission would not be accepted.",
