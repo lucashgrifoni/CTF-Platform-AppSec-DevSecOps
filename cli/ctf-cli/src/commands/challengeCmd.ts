@@ -309,7 +309,13 @@ export function registerChallenge(parent: Command) {
         if (err instanceof Error) return cliExitFail(this, err.message, 1);
         throw err;
       }
-      w.emitJson({ ok: true, points: res.points, score: res.score, leaderboardVersion: res.leaderboard.version });
+      w.emitJson({
+        ok: true,
+        points: res.points,
+        score: res.score,
+        leaderboardVersion: res.leaderboard.version,
+        progression: res.progression,
+      });
       w.line(`${fmt.success(msg.SUBMISSION_RECORDED)} points=${fmt.points(res.points)}`);
       const base = res.score.breakdown?.basePoints ?? 0;
       w.line(fmt.muted(`  base: ${base}`));
@@ -321,6 +327,15 @@ export function registerChallenge(parent: Command) {
         w.line(fmt.muted(`  -${Math.abs(d.points)} ${d.code}: ${d.reason}`));
       }
       w.line(fmt.muted(msg.NEXT_LEADERBOARD));
+      if (res.progression) {
+        const { after, leveledUp, newBadges } = res.progression;
+        const level = msg.SUBMIT_PROGRESSION(after.level.level, after.level.title, after.xp);
+        w.line(leveledUp ? `${fmt.success(msg.SUBMIT_LEVEL_UP)} ${level}` : level);
+        for (const id of newBadges) {
+          const badge = after.badges.find((b) => b.id === id);
+          w.line(fmt.success(msg.SUBMIT_NEW_BADGE(badge?.name ?? id)));
+        }
+      }
     });
 
   ch.command("reset")

@@ -17,7 +17,9 @@
 
 ## E2E tests (Playwright)
 
-- **Command:** `npm run test:e2e` — starts the UI on `127.0.0.1:3100` (via Playwright's `webServer`) and runs `e2e/ui-localhost.spec.ts`.
+- **Command:** `npm run test:e2e` — starts the UI on `127.0.0.1:3100` (via Playwright's `webServer`) and runs every `e2e/*.spec.ts`.
+- **Progression and mission complete:** [`e2e/progression.spec.ts`](../e2e/progression.spec.ts) covers the progress page, the submit → mission-complete flow, calm mode and reduced motion, the no-request-outside-localhost rule and the 375px layout. `GET /api/progression` and the progression part of the submit response are mocked with `page.route` in the contract shapes ([`e2e/progressionFixtures.ts`](../e2e/progressionFixtures.ts)), so the specs exercise the UI on its own.
+- **Untrusted text:** [`e2e/security.spec.ts`](../e2e/security.spec.ts) checks that API error text, progression strings and mission-complete strings render as text, never as markup.
 - **Chromium installation (one-off per machine/CI):** `npm run test:e2e:install`.
 - **Interactive UI mode:** `npm run test:e2e:ui`.
 - **CORS:** the server accepts the `Origin` matching the effective port (`PORT`); required for the browser to talk to the API on the same origin on ports ≠ 3000.
@@ -31,25 +33,34 @@ Every UI action must map to the **same** application layer as the CLI (`@appsec/
 ## Incremental modularization (current state)
 
 - `ui/localhost-ui/src/public/apiClient.js` centralizes HTTP calls and the local mutation token.
-- `ui/localhost-ui/src/public/router.js` centralizes parsing/validation of the hash route (`#/...`).
-- `ui/localhost-ui/src/public/formWiring.js` centralizes the HTML and event handlers for the catalog filters and the submission form (`createFormWiring` → `appsecFormWiring`).
+- `ui/localhost-ui/src/public/router.js` centralizes parsing/validation of the hash route (`#/name?query`, plus one optional path segment: `#/complete/<challengeId>` → `params.pathId`).
+- `ui/localhost-ui/src/public/pixel.js` holds the shared pixel helpers: fixed pixel icons, zero-padded counters, the segmented XP bar, difficulty pips and the severity whitelist used for class names (`appsecPixel`).
+- `ui/localhost-ui/src/public/formWiring.js` centralizes the HTML and event handlers for the mission board filters, the challenge start/validate actions and the submission form, including "Submit evidence" (`createFormWiring` → `appsecFormWiring`).
 - `ui/localhost-ui/src/public/workshopWiring.js` centralizes the start/validate/export handlers for the workshop (`createWorkshopWiring` → `appsecWorkshopWiring`).
-- `ui/localhost-ui/src/public/views.js` centralizes views extracted by domain (currently: `home`, `health`, `projects`, `challenges`, `challenge details`, `dashboard`, `leaderboard`, `workshop`).
-- `ui/localhost-ui/src/public/app.js` remains the orchestrator for routing/rendering and wiring (workshop actions, tabs, title).
-- Goal: reduce coupling without changing the public behavior of the UI.
+- `ui/localhost-ui/src/public/views.js` centralizes views extracted by domain (`home`, `health`, `projects`, `challenges`, `challenge details`, `dashboard`, `leaderboard`, `workshop`).
+- `ui/localhost-ui/src/public/progressionViews.js` renders the Progress page and the Mission Complete screen (`createProgressionViews` → `appsecProgressionViews`). The last submission result is kept in memory only.
+- `ui/localhost-ui/src/public/theme.js` handles the theme toggle (system / light / dark) and the **Calm** toggle that turns off grid, scanlines, glow and animation.
+- `ui/localhost-ui/src/public/app.js` remains the orchestrator for routing/rendering and wiring (actions, tabs, header status, title).
 - Light QoL / accessibility: skip link, visible focus, `aria-busy` / `aria-current`, per-route title.
+- Every API string is rendered through `esc()` or `textContent`; class names built from data are whitelisted.
 
-## v1 views
+## Views (amber on ink, v2)
 
-- Home / Overview
-- Projects Catalog
-- Challenge Catalog
-- Challenge Details
-- Submission Validation Result
-- Progress Dashboard
-- Local Leaderboard
-- Workshop Overview
-- System Health / Setup Status
+| Route | Tab | Screen |
+|---|---|---|
+| `#/home` | Home | Operator card (name, `LVL n · TITLE`, XP bar), last-validation terminal, stat tiles (score, cleared, in progress, hit rate), sectors, doctor strip |
+| `#/challenges` | Missions | Mission board: search, format chips (missions / concept / all), difficulty chips, "More filters", mission cards with severity ribbon and status, concept cards (`CONCEPT · 0 PTS`) |
+| `#/challenge?id=` | Briefing | Breadcrumb, chips, briefing with objectives, start/validate actions, last-run terminal, run stats, write-up locked until the first pass |
+| `#/submission` | Submit | Bundle validation, score preview and **Submit evidence** (`POST /api/challenges/:id/submit`) |
+| `#/complete/<id>` | Submit | Mission complete: points, score breakdown, lab test, unlocked badges / write-up / rank, XP before → after |
+| `#/progress` | Progress | Level card, XP bar, the badge grid (locked badges show how to earn them) |
+| `#/leaderboard` | Ranking | High scores table |
+| `#/workshop` | Workshop | Workshop sessions and export |
+| `#/health` | System | Doctor checks |
+| `#/projects`, `#/dashboard` | (Missions, Progress) | Project catalog and per-project stats, linked from the board and the progress page |
+
+Below 640px the navigation becomes a bottom bar: Home, Missions, Ranking and System stay one tap
+away and the other routes move into **More**.
 
 ## Supported filters in the challenge catalog
 
@@ -58,6 +69,8 @@ Every UI action must map to the **same** application layer as the CLI (`@appsec/
 - `difficulty`
 - `tag` (technical profile tags; can repeat)
 - `status`
+- `q` (search on title, id, project and tags; applied in the browser)
+- `format` (`missions` or `concepts`; applied in the browser)
 
 ## Local API (thin layer)
 
@@ -79,6 +92,10 @@ See `ui/localhost-ui/src/server.ts` for the current list. Main endpoints:
 - `POST /api/workshop/:challengeId/validate`
 - `POST /api/submission/validate`
 - `POST /api/submission/score`
+- `POST /api/challenges/:challengeId/start`
+- `POST /api/challenges/:challengeId/validate`
+- `POST /api/challenges/:challengeId/submit` (body `{ evidenceBundlePath }`; the success response carries `score` and `progression`, see `shared/contracts/src/progression.ts`)
+- `GET /api/progression` (level, XP and badges for the active profile)
 - `GET /api/system/health`
 
 ### Contract note for the leaderboard

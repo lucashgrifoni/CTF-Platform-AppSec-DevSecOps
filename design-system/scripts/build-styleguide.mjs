@@ -79,6 +79,93 @@ function ramps() {
   return html;
 }
 
+/**
+ * The "amber on ink" visual guide (owner-approved 24/11/2026). Every swatch is
+ * read from the resolved dark-theme tokens, so the guide cannot drift from what
+ * the product ships.
+ */
+const IDENTITY_SWATCHES = [
+  ['Void', 'surface.canvas', 'page ground'],
+  ['Ink', 'surface.raised', 'panels'],
+  ['Ink+', 'surface.overlay', 'raised, bars'],
+  ['Grid', 'border.frame', 'frames, off cells'],
+  ['Phosphor', 'accent.solid', 'primary, glow'],
+  ['Flame', 'warning.solid', 'high'],
+  ['Signal red', 'danger.solid', 'critical, fail'],
+  ['Rose', 'muted.solid', 'low, locked'],
+  ['Rust', 'earth.solid', 'button shadow'],
+  ['Jade', 'success.solid', 'pass, online'],
+  ['Text', 'content.primary', 'reading'],
+  ['Dim', 'content.secondary', 'labels'],
+];
+
+const PX_FLAG = '<svg class="px-icon" viewBox="0 0 10 9" aria-hidden="true"><rect x="0" y="0" width="2" height="9"/><rect x="2" y="1" width="6" height="1"/><rect x="2" y="2" width="5" height="1"/><rect x="2" y="3" width="6" height="1"/></svg>';
+const PX_LOCK = '<svg class="px-icon" viewBox="0 0 10 8" aria-hidden="true"><rect x="3" y="0" width="4" height="1"/><rect x="2" y="1" width="1" height="2"/><rect x="7" y="1" width="1" height="2"/><rect x="1" y="3" width="8" height="1"/><rect x="1" y="4" width="3" height="2"/><rect x="6" y="4" width="3" height="2"/><rect x="1" y="6" width="8" height="2"/></svg>';
+const PX_CHECK = '<svg class="px-icon" viewBox="0 0 10 8" aria-hidden="true"><rect x="9" y="0" width="1" height="1"/><rect x="8" y="1" width="2" height="1"/><rect x="7" y="2" width="2" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="0" y="4" width="2" height="1"/><rect x="5" y="4" width="2" height="1"/><rect x="1" y="5" width="2" height="1"/><rect x="4" y="5" width="2" height="1"/><rect x="2" y="6" width="3" height="1"/><rect x="3" y="7" width="1" height="1"/></svg>';
+
+function identity() {
+  const swatches = IDENTITY_SWATCHES.map(([name, token, use]) => {
+    const hex = data.semantic.dark[token];
+    return `<div class="sg-id-swatch">
+      <span class="sg-id-swatch__chip" style="background:${hex}"></span>
+      <p class="kicker" style="margin:var(--space-2) 0 0">${esc(name)}</p>
+      <p class="sg-note" style="margin:0"><code>${hex}</code> · ${esc(use)}</p>
+    </div>`;
+  }).join('');
+  const segs = Array.from({ length: 20 }, (_, i) => `<span class="xp__seg${i < 8 ? ' xp__seg--on' : ''}"></span>`).join('');
+  return `<div class="sg-grid sg-grid--wide">
+  <div>
+    <h3 class="kicker">Colour (dark theme values)</h3>
+    <div class="sg-id-swatches">${swatches}</div>
+  </div>
+  <div>
+    <h3 class="kicker">Type</h3>
+    <p class="px-title" style="font-size:var(--text-2xl);margin:0">Mission board</p>
+    <p class="sg-note">Press Start 2P · titles only, never body</p>
+    <p style="font-family:var(--font-label);letter-spacing:0.16em;text-transform:uppercase;margin:var(--space-4) 0 0">Severity high · in progress</p>
+    <p class="sg-note">Silkscreen · labels, buttons, tabs</p>
+    <p class="num" style="font-size:2rem;margin:var(--space-4) 0 0"><span class="word-ok">&#10003; PASS · points=70</span> · 0094</p>
+    <p class="sg-note">VT323 · terminal output, scores, numbers</p>
+    <p style="margin:var(--space-4) 0 0">Keep every download inside the reports folder without breaking normal requests.</p>
+    <p class="sg-note">JetBrains Mono · reading text, briefings, write-ups, 15px or more</p>
+  </div>
+  <div>
+    <h3 class="kicker">Buttons &amp; badges</h3>
+    <div class="sg-row">
+      <button class="primary">&#9654; Validate my fix</button>
+      <button class="secondary">Browse missions</button>
+      <button class="danger">Reset</button>
+    </div>
+    <div class="sg-row" style="margin-top:var(--space-4)">
+      <span class="chip chip--critical">Critical</span>
+      <span class="chip chip--high">High</span>
+      <span class="chip chip--medium">Medium</span>
+      <span class="chip chip--low">Low</span>
+      <span class="chip chip--pass">Cleared</span>
+      <span class="chip chip--concept">Concept · 0 pts</span>
+    </div>
+  </div>
+  <div>
+    <h3 class="kicker">Panels, progress &amp; icons</h3>
+    <div class="sg-row" style="align-items:stretch">
+      <div class="panel panel--focus" style="flex:1 1 200px">Focus panel · amber pixel frame + glow. One per screen.</div>
+      <div class="panel" style="flex:1 1 200px">Standard panel · stepped ink frame, no radius.</div>
+    </div>
+    <div class="xp" style="margin-top:var(--space-4)"><div class="xp__bar" aria-hidden="true">${segs}</div></div>
+    <div class="sg-row" style="font-size:2rem;gap:var(--space-5)">
+      <span class="word-amber">${PX_FLAG}</span><span class="word-locked">${PX_LOCK}</span><span class="word-ok">${PX_CHECK}</span>
+    </div>
+  </div>
+</div>
+<h3 class="kicker" style="margin-top:var(--space-8)">Rules that keep it readable</h3>
+<div class="sg-grid">
+  <div class="panel">Pixel fonts only for titles, labels and terminal text. Briefings and write-ups stay in JetBrains Mono at 15px or more.</div>
+  <div class="panel">Scanlines and glow sit behind content at low strength and switch off with prefers-reduced-motion and the "calm" setting.</div>
+  <div class="panel">Severity always pairs colour with a word. Colour-blind players read CRITICAL, not red.</div>
+  <div class="panel">Every colour pair still runs through the design:check contrast gate (WCAG 2.x) before it ships.</div>
+</div>`;
+}
+
 function severityLadder() {
   const rows = Object.entries(source.severity)
     .filter(([k]) => k !== 'comment')
@@ -237,9 +324,13 @@ const html = `<!doctype html>
         } catch (e) {}
       })();
     </script>
+    <link rel="stylesheet" href="./fonts/fonts.css" />
     <link rel="stylesheet" href="./tokens.css" />
     <link rel="stylesheet" href="./styles.css" />
     <style>
+      .sg-grid--wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: var(--space-8); }
+      .sg-id-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--space-4); }
+      .sg-id-swatch__chip { display: block; height: 52px; box-shadow: 0 0 0 3px var(--color-border-frame); }
       .sg-wrap { max-width: 1180px; margin: 0 auto; padding: var(--space-6) var(--space-5) var(--space-16); }
       .sg-head { position: sticky; top: 0; z-index: 50; background: var(--color-surface-canvas);
         border-bottom: 1px solid var(--color-border-default); padding: var(--space-4) var(--space-5);
@@ -304,6 +395,7 @@ const html = `<!doctype html>
 
     <div class="sg-wrap">
       <nav class="sg-toc" aria-label="Sections">
+        <a class="tab" href="#identity">Amber on ink</a>
         <a class="tab" href="#ramps">Ramps</a>
         <a class="tab" href="#severity">Severity</a>
         <a class="tab" href="#semantic">Semantic tokens</a>
@@ -312,6 +404,16 @@ const html = `<!doctype html>
         <a class="tab" href="#type">Typography</a>
         <a class="tab" href="#scales">Space, radius, elevation</a>
       </nav>
+
+      <section class="sg-section" id="identity">
+        <h2>Amber on ink</h2>
+        <p class="sg-lede">
+          The same six palette anchors, pushed to a CRT terminal: in the dark theme the ink
+          becomes the void, amber the phosphor, the warm fan the severity ladder, and jade stays
+          the only pass colour. The light theme keeps the same pixel layout in light colours.
+        </p>
+        ${identity()}
+      </section>
 
       <section class="sg-section" id="ramps">
         <h2>Colour ramps</h2>
@@ -346,7 +448,7 @@ const html = `<!doctype html>
         <h2>Contrast evidence</h2>
         <p class="sg-lede">
           Computed from the token values at build time, not asserted. The full report covers
-          208 enforced pairs - see <code>design-system/reports/contrast-report.md</code>.
+          every enforced pair - see <code>design-system/reports/contrast-report.md</code>.
         </p>
         ${contrastEvidence()}
       </section>
@@ -416,13 +518,13 @@ const html = `<!doctype html>
           </div>
 
           <div class="sg-demo">
-            <h4>Inverse surface</h4>
+            <h4>Project card</h4>
             <div class="card project-card">
               <div class="project-card__header">
                 <span class="project-card__logo-shell"><span class="project-card__glyph">K8</span></span>
                 <h3 class="project-card__title">Kubernetes Security</h3>
               </div>
-              <p class="muted">Always dark in both themes - a brand device, not an elevation level.</p>
+              <p class="muted">Pixel panel with the glyph in a phosphor frame.</p>
               <div class="project-card__meta"><span class="badge badge--accent">12 challenges</span></div>
             </div>
           </div>

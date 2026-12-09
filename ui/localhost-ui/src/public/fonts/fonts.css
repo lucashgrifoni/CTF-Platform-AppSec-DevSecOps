@@ -1,0 +1,41 @@
+/**
+ * Self-hosted typefaces for the localhost UI. Never link a font CDN: the UI
+ * must make no request outside localhost.
+ *
+ * Each family sits in its own folder next to its SIL Open Font License
+ * (OFL.txt). The files are the Google Fonts releases converted to WOFF2
+ * without subsetting or any other change; see ./README.md.
+ */
+
+@font-face {
+  font-family: "Press Start 2P";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./press-start-2p/PressStart2P-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Silkscreen";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./silkscreen/Silkscreen-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "VT323";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./vt323/VT323-Regular.woff2") format("woff2");
+}
+
+/* Variable font: one file covers every weight the UI uses. */
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("./jetbrains-mono/JetBrainsMono-Variable.woff2") format("woff2");
+}

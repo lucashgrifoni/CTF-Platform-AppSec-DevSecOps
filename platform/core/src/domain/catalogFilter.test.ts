@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import type { ChallengeManifest } from "@appsec/contracts";
 
-import { filterChallengeManifests } from "./catalogFilter";
+import { filterChallengeManifests, filterProjectsByChallengeFilter } from "./catalogFilter";
 
 const sample: ChallengeManifest[] = [
   {
@@ -44,5 +44,17 @@ describe("filterChallengeManifests", () => {
   it("filters tags with OR", () => {
     const r = filterChallengeManifests(sample, { technicalTagsAny: ["y"] });
     expect(r.map((c) => c.id)).toEqual(["c-b-01"]);
+  });
+});
+
+describe("filterProjectsByChallengeFilter", () => {
+  it("keeps the catalog matrix order instead of sorting by id", () => {
+    const projects = [
+      { id: "web", challengeIds: ["c-a-01"] },
+      { id: "ai", challengeIds: ["c-b-01"] },
+      { id: "empty", challengeIds: ["c-z-01"] },
+    ] as unknown as Parameters<typeof filterProjectsByChallengeFilter>[0];
+    const out = filterProjectsByChallengeFilter(projects, sample);
+    expect(out.map((p) => p.id)).toEqual(["web", "ai"]);
   });
 });

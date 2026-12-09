@@ -10,6 +10,12 @@ export const PT = {
   // Profile
   NO_ACTIVE_PROFILE: 'Nenhum perfil ativo. Execute: ctf profile set "O Seu Nome"',
   PROFILE_ACTIVE: (name: string, id: string) => `Perfil ativo: ${name} (${id})`,
+  PROFILE_NAME: (name: string, id: string) => `Perfil: ${name} (${id})`,
+  PROFILE_LEVEL: (level: number, title: string) => `Nível ${level} · ${title}`,
+  PROFILE_XP: (xp: number, toNext: number, nextTitle: string) => `XP: ${xp} | faltam ${toNext} XP para ${nextTitle}`,
+  PROFILE_XP_MAX: (xp: number) => `XP: ${xp} | nível máximo atingido`,
+  PROFILE_MISSIONS: (cleared: number, total: number) => `Missões concluídas: ${cleared}/${total}`,
+  PROFILE_BADGES: (unlocked: number, locked: number) => `Insígnias: ${unlocked} desbloqueadas, ${locked} bloqueadas`,
 
   // Challenge lifecycle
   WORKSPACE_READY: (path: string) => `Área de trabalho pronta: ${path}`,
@@ -62,6 +68,9 @@ export const PT = {
   EVIDENCE_NOT_FOUND: (path: string) => `Pacote de evidências não encontrado: ${path}`,
   SUBMISSION_RECORDED: "Submissão registada.",
   NEXT_LEADERBOARD: "  → Ver classificação: ctf leaderboard show",
+  SUBMIT_PROGRESSION: (level: number, title: string, xp: number) => `Nível ${level} ${title} | XP ${xp}`,
+  SUBMIT_LEVEL_UP: "SUBIU DE NÍVEL",
+  SUBMIT_NEW_BADGE: (name: string) => `Nova insígnia: ${name}`,
   DRY_RUN_SCORE: (pts: number) => `[dry-run] Pontuação calculada: ${pts} pts`,
   DRY_RUN_HINT: "  → Execute sem --dry-run para submeter e registar na classificação.",
   BUNDLE_INVALID: "Pacote inválido — a submissão não seria aceite.",

@@ -50,7 +50,7 @@
     var icon = button.querySelector('.theme-toggle__icon');
     var label = button.querySelector('.theme-toggle__label');
     if (icon) icon.textContent = ICON[mode];
-    if (label) label.textContent = CURRENT_LABEL[mode];
+    if (label) label.textContent = 'Theme: ' + CURRENT_LABEL[mode];
     // The accessible name describes what pressing it DOES, while the visible
     // label shows the current state. aria-label wins for assistive tech, so the
     // two never contradict each other.
@@ -58,20 +58,67 @@
     button.setAttribute('title', NEXT_LABEL[mode]);
   }
 
+  /*
+   * Calm mode: switches off the decorative effects (grid, scanlines, glow,
+   * blinking, confetti) for anyone who finds them distracting, independent of
+   * the OS reduced-motion setting. Stored as 'ctf-calm' = 'on'; the inline
+   * script in index.html applies it before first paint.
+   */
+  var CALM_KEY = 'ctf-calm';
+
+  function readCalm() {
+    try {
+      return localStorage.getItem(CALM_KEY) === 'on';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function writeCalm(on) {
+    try {
+      if (on) localStorage.setItem(CALM_KEY, 'on');
+      else localStorage.removeItem(CALM_KEY);
+    } catch (e) {
+      /* Storage unavailable - the choice still applies for this page view. */
+    }
+  }
+
+  function applyCalm(button, on) {
+    if (on) document.documentElement.setAttribute('data-calm', 'on');
+    else document.documentElement.removeAttribute('data-calm');
+    if (button) {
+      // The name stays "Calm"; aria-pressed (and the filled style) carry the
+      // state, so assistive tech never hears a label that contradicts it.
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+      button.setAttribute('title', 'Calm mode turns off scanlines, glow and animation');
+    }
+  }
+
   function init() {
     var button = document.getElementById('themeToggle');
-    if (!button) return;
-
-    var mode = read();
-    apply(mode);
-    render(button, mode);
-
-    button.addEventListener('click', function () {
-      mode = ORDER[(ORDER.indexOf(mode) + 1) % ORDER.length];
+    if (button) {
+      var mode = read();
       apply(mode);
-      write(mode);
       render(button, mode);
-    });
+
+      button.addEventListener('click', function () {
+        mode = ORDER[(ORDER.indexOf(mode) + 1) % ORDER.length];
+        apply(mode);
+        write(mode);
+        render(button, mode);
+      });
+    }
+
+    var calmButton = document.getElementById('calmToggle');
+    var calm = readCalm();
+    applyCalm(calmButton, calm);
+    if (calmButton) {
+      calmButton.addEventListener('click', function () {
+        calm = !calm;
+        applyCalm(calmButton, calm);
+        writeCalm(calm);
+      });
+    }
   }
 
   if (document.readyState === 'loading') {

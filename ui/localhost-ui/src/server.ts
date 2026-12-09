@@ -14,6 +14,7 @@ import {
   createOrActivateProfile,
   getActiveProfile,
   getLeaderboardSnapshot,
+  getPlayerProgression,
   getWorkshopState,
   listProgressForProfile,
   queryCatalogList,
@@ -261,6 +262,12 @@ async function main() {
     res.json({ profile, dashboard });
   }));
 
+  app.get("/api/progression", route(async (_req: Request, res: Response) => {
+    const profile = await requireProfile(res);
+    if (!profile) return;
+    res.json(await getPlayerProgression({ profileId: profile.profileId }));
+  }));
+
   app.get("/api/dashboard/cohort", route(async (_req: Request, res: Response) => {
     const view = await buildDashboardCohortView();
     res.json(view);
@@ -436,7 +443,13 @@ async function main() {
     }
     try {
       const result = await submitEvidence({ profileId: profile.profileId, challengeId, evidenceBundlePath: safeBundle });
-      return res.json({ ok: true, points: result.points, leaderboardVersion: result.leaderboard.version });
+      return res.json({
+        ok: true,
+        points: result.points,
+        leaderboardVersion: result.leaderboard.version,
+        score: result.score,
+        progression: result.progression,
+      });
     } catch (err) {
       return res.status(422).json({ error: err instanceof Error ? err.message : String(err) });
     }

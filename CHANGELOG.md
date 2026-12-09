@@ -8,6 +8,16 @@ Older entries cite internal working reports under `docs/` by name. Those reports
 
 ## [Unreleased]
 
+### Added
+
+- **Player progression: XP, levels and badges.** XP is the player's score (best points per challenge, the number the leaderboard shows), so concept cards add none. Eight levels run from Recruit (0 XP) to Warden (2800 XP), and 16 badges cover the first clear, a clean first-try run, the first Hunt + Fix flag, every Hunt + Fix mission, the Expert operation, the full catalog and each of the 10 sectors. Everything is derived from data the platform already stores, so existing players see their level at once and no state file is added. `ctf profile show` prints it, `ctf challenge submit` adds the level and any new badge, and the localhost UI reads it from `GET /api/progression`.
+- **Mission complete screen.** The localhost UI can submit an evidence bundle from the Submit view and then shows the result: points and score breakdown, the lab test, new badges, the write-up unlock, the leaderboard rank, and the XP bar before and after.
+
+### Changed
+
+- **The localhost UI uses the "amber on ink" visual identity.** Pixel frames, a background grid and low-strength scanlines and glow, which turn off with `prefers-reduced-motion` and with the new Calm toggle. The dark theme moves to the amber-on-ink palette and the light theme keeps the same layout; both pass the contrast gate (290 enforced pairs). Home, mission board, briefing, high scores, a new Progress page and the mobile layout were rebuilt. The design system moves to 2.0.0.
+- **Projects keep the catalog order.** `ctf catalog list` and the catalog API list projects in catalog order (Web first, Expert last) instead of alphabetically.
+
 ## [4.0.1] — 2026-12-09
 
 ### Fixed
