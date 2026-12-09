@@ -1,5 +1,6 @@
 {
   "id": "k8s-container-06",
+  "format": "mission",
   "projectId": "kubernetes-and-container-security",
   "title": "Admission controls: basic policies",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Define rules",
-    "Apply minimum enforcement"
+    "Write a validating admission check that rejects unsafe pods before they run",
+    "Cover every container type and keep compliant pods admissible"
   ],
   "validationType": "static_analysis",
   "validator": {

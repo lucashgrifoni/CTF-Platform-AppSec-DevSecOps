@@ -1,17 +1,17 @@
-const fs = require("node:fs/promises");
+const { execFileSync } = require("node:child_process");
 const path = require("node:path");
-async function safeRead(filePath) { try { return await fs.readFile(filePath, "utf8"); } catch { return ""; } }
-module.exports.validate = async function validate(workspacePath) {
-  const readme = (await safeRead(path.join(workspacePath || "",  "README.md"))).toLowerCase();
-  const findings = [];
-  if (!readme.includes("image")) findings.push({ code: "missing-keyword-image", message: "Starter must mention 'image' in the challenge context.", severity: "medium" });
-  if (!readme.includes("pinning")) findings.push({ code: "missing-keyword-pinning", message: "Starter must mention 'pinning' in the challenge context.", severity: "medium" });
-  if (!readme.includes("tags")) findings.push({ code: "missing-keyword-tags", message: "Starter must mention 'tags' in the challenge context.", severity: "medium" });
-  if (!readme.includes("digests")) findings.push({ code: "missing-keyword-digests", message: "Starter must mention 'digests' in the challenge context.", severity: "medium" });
-  return {
-    ok: findings.length === 0,
-    findings,
-    evidenceHints: findings.length ? ["Update the starter README with the challenge context and mitigation."] : [],
-    details: { challengeId: "k8s-container-02", check: "starter-readme-keywords" },
-  };
+
+exports.validate = function validate(workspacePath) {
+  try {
+    // Keep the player's files and any module cache outside the validator process.
+    const output = execFileSync(process.execPath, [require.resolve("../lab-tests/run"), path.resolve(workspacePath)], {
+      env: {}, timeout: 5000, maxBuffer: 8192, windowsHide: true, stdio: ["ignore", "pipe", "pipe"],
+    });
+    if (output.toString() === "pass") return { ok: true, findings: [] };
+  } catch {
+    return { ok: false, findings: [{ code: "invalid-artifact", severity: "medium",
+      message: "Check that deployment.yaml is present and is valid YAML." }] };
+  }
+  return { ok: false, findings: [{ code: "mission-policy", severity: "medium",
+    message: "Check that each container image is pinned to its approved digest." }] };
 };

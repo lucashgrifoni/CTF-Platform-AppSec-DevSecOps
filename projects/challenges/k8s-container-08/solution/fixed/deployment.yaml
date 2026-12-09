@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: docs-site
+  namespace: web
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: docs-site }
+  template:
+    metadata:
+      labels: { app: docs-site }
+    spec:
+      containers:
+        - name: nginx
+          image: registry.lab.local/nginx-unprivileged:1.27.3
+          ports:
+            - containerPort: 8080
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+            - { name: cache, mountPath: /var/cache/nginx }
+            - { name: run, mountPath: /var/run }
+      volumes:
+        - { name: tmp, emptyDir: {} }
+        - { name: cache, emptyDir: {} }
+        - { name: run, emptyDir: { medium: Memory } }

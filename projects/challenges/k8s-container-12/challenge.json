@@ -1,5 +1,6 @@
 {
   "id": "k8s-container-12",
+  "format": "mission",
   "projectId": "kubernetes-and-container-security",
   "title": "Cluster baseline: CIS-inspired checks",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Apply baseline",
-    "Document gaps and mitigation"
+    "Recognize the kubelet and API server settings that expose the whole cluster",
+    "Apply CIS-inspired authentication, authorization, admission and audit settings"
   ],
   "validationType": "static_analysis",
   "validator": {

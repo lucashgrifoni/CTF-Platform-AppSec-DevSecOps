@@ -2657,6 +2657,7 @@
     },
     {
       "id": "k8s-container-02",
+      "format": "mission",
       "projectId": "kubernetes-and-container-security",
       "title": "Image pinning: tags vs digests",
       "category": "devsecops",
@@ -2669,8 +2670,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Pin by digest",
-        "Avoid mutable tags"
+        "Explain why tags are mutable references and what that means for what actually runs",
+        "Pin every container image to the digest that was scanned and approved"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2710,6 +2711,7 @@
     },
     {
       "id": "k8s-container-04",
+      "format": "mission",
       "projectId": "kubernetes-and-container-security",
       "title": "NetworkPolicy baseline",
       "category": "devsecops",
@@ -2722,8 +2724,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Define deny-by-default",
-        "Allow only necessary traffic"
+        "Explain why a namespace without NetworkPolicies is a flat network",
+        "Write a default-deny baseline plus the exact flows each tier needs, including DNS"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2763,6 +2765,7 @@
     },
     {
       "id": "k8s-container-06",
+      "format": "mission",
       "projectId": "kubernetes-and-container-security",
       "title": "Admission controls: basic policies",
       "category": "devsecops",
@@ -2775,8 +2778,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Define rules",
-        "Apply minimum enforcement"
+        "Write a validating admission check that rejects unsafe pods before they run",
+        "Cover every container type and keep compliant pods admissible"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2816,6 +2819,7 @@
     },
     {
       "id": "k8s-container-08",
+      "format": "mission",
       "projectId": "kubernetes-and-container-security",
       "title": "Runtime: readOnlyRootFilesystem",
       "category": "devsecops",
@@ -2828,8 +2832,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Apply readonly FS",
-        "Reduce persistence"
+        "Explain what a writable root filesystem gives an attacker inside a container",
+        "Make the root filesystem read-only and mount only the paths the process must write"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2842,6 +2846,7 @@
     },
     {
       "id": "k8s-container-09",
+      "format": "mission",
       "projectId": "kubernetes-and-container-security",
       "title": "Container scanning gate",
       "category": "devsecops",
@@ -2854,8 +2859,8 @@
         "ci-cd"
       ],
       "learningObjectives": [
-        "Interpret CVEs",
-        "Define a proportional gate"
+        "Turn a scan report into a release decision that fails closed",
+        "Block critical and fixable high findings, honoring only current, exact exceptions"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2895,6 +2900,7 @@
     },
     {
       "id": "k8s-container-11",
+      "format": "mission",
       "projectId": "kubernetes-and-container-security",
       "title": "Egress control + SSRF mitigation",
       "category": "devsecops",
@@ -2907,8 +2913,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Control egress",
-        "Mitigate SSRF via network policy"
+        "Explain how open egress turns an SSRF bug into access to metadata credentials and internal services",
+        "Restrict a pod's egress to the partner network over HTTPS plus DNS"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2921,6 +2927,7 @@
     },
     {
       "id": "k8s-container-12",
+      "format": "mission",
       "projectId": "kubernetes-and-container-security",
       "title": "Cluster baseline: CIS-inspired checks",
       "category": "devsecops",
@@ -2933,8 +2940,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Apply baseline",
-        "Document gaps and mitigation"
+        "Recognize the kubelet and API server settings that expose the whole cluster",
+        "Apply CIS-inspired authentication, authorization, admission and audit settings"
       ],
       "validationType": "static_analysis",
       "validator": {

@@ -1,5 +1,6 @@
 {
   "id": "k8s-container-04",
+  "format": "mission",
   "projectId": "kubernetes-and-container-security",
   "title": "NetworkPolicy baseline",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Define deny-by-default",
-    "Allow only necessary traffic"
+    "Explain why a namespace without NetworkPolicies is a flat network",
+    "Write a default-deny baseline plus the exact flows each tier needs, including DNS"
   ],
   "validationType": "static_analysis",
   "validator": {

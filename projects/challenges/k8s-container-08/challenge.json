@@ -1,5 +1,6 @@
 {
   "id": "k8s-container-08",
+  "format": "mission",
   "projectId": "kubernetes-and-container-security",
   "title": "Runtime: readOnlyRootFilesystem",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Apply readonly FS",
-    "Reduce persistence"
+    "Explain what a writable root filesystem gives an attacker inside a container",
+    "Make the root filesystem read-only and mount only the paths the process must write"
   ],
   "validationType": "static_analysis",
   "validator": {

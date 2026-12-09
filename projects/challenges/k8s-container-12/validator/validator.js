@@ -1,18 +1,17 @@
-const fs = require("node:fs/promises");
+const { execFileSync } = require("node:child_process");
 const path = require("node:path");
-async function safeRead(filePath) { try { return await fs.readFile(filePath, "utf8"); } catch { return ""; } }
-module.exports.validate = async function validate(workspacePath) {
-  const readme = (await safeRead(path.join(workspacePath || "",  "README.md"))).toLowerCase();
-  const findings = [];
-  if (!readme.includes("cluster")) findings.push({ code: "missing-keyword-cluster", message: "Starter must mention 'cluster' in the challenge context.", severity: "medium" });
-  if (!readme.includes("baseline")) findings.push({ code: "missing-keyword-baseline", message: "Starter must mention 'baseline' in the challenge context.", severity: "medium" });
-  if (!readme.includes("cis")) findings.push({ code: "missing-keyword-cis", message: "Starter must mention 'cis' in the challenge context.", severity: "medium" });
-  if (!readme.includes("inspired")) findings.push({ code: "missing-keyword-inspired", message: "Starter must mention 'inspired' in the challenge context.", severity: "medium" });
-  if (!readme.includes("checks")) findings.push({ code: "missing-keyword-checks", message: "Starter must mention 'checks' in the challenge context.", severity: "medium" });
-  return {
-    ok: findings.length === 0,
-    findings,
-    evidenceHints: findings.length ? ["Update the starter README with the challenge context and mitigation."] : [],
-    details: { challengeId: "k8s-container-12", check: "starter-readme-keywords" },
-  };
+
+exports.validate = function validate(workspacePath) {
+  try {
+    // Keep the player's files and any module cache outside the validator process.
+    const output = execFileSync(process.execPath, [require.resolve("../lab-tests/run"), path.resolve(workspacePath)], {
+      env: {}, timeout: 5000, maxBuffer: 8192, windowsHide: true, stdio: ["ignore", "pipe", "pipe"],
+    });
+    if (output.toString() === "pass") return { ok: true, findings: [] };
+  } catch {
+    return { ok: false, findings: [{ code: "invalid-artifact", severity: "medium",
+      message: "Check that kubelet-config.yaml and kube-apiserver.yaml are present and are valid YAML." }] };
+  }
+  return { ok: false, findings: [{ code: "mission-policy", severity: "critical",
+    message: "Check kubelet and API server authentication, authorization, admission and audit settings." }] };
 };

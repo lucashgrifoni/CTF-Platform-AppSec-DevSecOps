@@ -1,5 +1,6 @@
 {
   "id": "k8s-container-02",
+  "format": "mission",
   "projectId": "kubernetes-and-container-security",
   "title": "Image pinning: tags vs digests",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Pin by digest",
-    "Avoid mutable tags"
+    "Explain why tags are mutable references and what that means for what actually runs",
+    "Pin every container image to the digest that was scanned and approved"
   ],
   "validationType": "static_analysis",
   "validator": {
