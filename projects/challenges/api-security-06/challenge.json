@@ -1,5 +1,6 @@
 {
   "id": "api-security-06",
+  "format": "mission",
   "projectId": "api-security-fundamentals",
   "title": "Excessive data exposure",
   "category": "appsec",
@@ -12,8 +13,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Reduce exposed fields",
-    "Apply DTO/view models"
+    "Recognize an API that returns database objects and lets the client filter",
+    "Serialize per audience with field allowlists"
   ],
   "validationType": "static_analysis",
   "validator": {

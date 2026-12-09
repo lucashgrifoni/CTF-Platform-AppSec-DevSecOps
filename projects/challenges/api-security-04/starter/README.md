@@ -1,13 +1,11 @@
-# Broken authentication: token handling
+# Tokens that expire and cannot be shortened
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+Partners call the lab API with tokens `<userId>.<expiresAtMs>.<signature>`, where the signature is an HMAC-SHA256 of the first two parts in hex. `authenticate(secret, req, now)` in `tokens.cjs` returns the user ID or `null`. A pentest found that:
 
-## Reference code (lab target)
+- expired tokens still work;
+- a token with an empty or truncated signature passes, because the check uses `startsWith`;
+- tokens are also accepted from `?token=` in the URL, so they leak into access logs.
 
-- Related target project: `projects/lab-targets/api-token-querystring-lab-v1/` (read-only scenario; the main work remains in `starter/`).
+Edit `authenticate` so it accepts a token only from `Authorization: Bearer ...`, only in the exact three-part format with a 64-character hex signature, compares the signature in constant time, and rejects tokens whose expiry is not after `now`. Valid tokens keep working; `issueToken` stays as it is.
 
-## Expected evidence
-
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- Hardening strategy with regression test.
+Validate your workspace with `ctf challenge validate api-security-04`.

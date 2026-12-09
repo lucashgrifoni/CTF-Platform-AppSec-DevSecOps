@@ -1,5 +1,6 @@
 {
   "id": "api-security-11",
+  "format": "mission",
   "projectId": "api-security-fundamentals",
   "title": "Security headers for APIs (cache/no-store)",
   "category": "appsec",
@@ -12,8 +13,8 @@
     "secure-coding"
   ],
   "learningObjectives": [
-    "Apply no-store when appropriate",
-    "Avoid caching sensitive data"
+    "Know which response headers matter for a JSON API and why",
+    "Prevent caching of personal data while keeping public endpoints cacheable"
   ],
   "validationType": "static_analysis",
   "validator": {

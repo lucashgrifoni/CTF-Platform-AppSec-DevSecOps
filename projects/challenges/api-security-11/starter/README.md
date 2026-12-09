@@ -1,13 +1,13 @@
-# Security headers for APIs (cache/no-store)
+# Headers that keep API data where it belongs
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+`apiHeaders(route)` in `apiHeaders.cjs` sets the response headers of the lab API. A user reported seeing someone else's account page on a shared office computer: the browser had cached `/api/me`. The scan also flagged that the API advertises its framework and lets browsers sniff content types.
 
-## Reference code (lab target)
+Edit `apiHeaders.cjs` so every response has:
 
-- Related target project: `projects/lab-targets/sensitive-api-cache-public-lab-v1/` (read-only scenario; the main work remains in `starter/`).
+- `Content-Type: application/json; charset=utf-8` and `X-Content-Type-Options: nosniff`;
+- `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'`;
+- `Strict-Transport-Security` with a max-age of at least a year;
+- no `X-Powered-By` (or `Server`) header;
+- `Cache-Control: no-store`, except routes with `publicCache: true` that are **not** authenticated, which may use `public, max-age=300`.
 
-## Expected evidence
-
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- Hardening strategy with regression test.
+Validate your workspace with `ctf challenge validate api-security-11`.

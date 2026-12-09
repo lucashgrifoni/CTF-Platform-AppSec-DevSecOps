@@ -1,13 +1,12 @@
-# API gateway policy pack
+# Every route through the gateway follows the policy
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+All lab APIs are published through a gateway configured in `gateway.json`. Each route has `path`, `methods`, `auth` (`none`, `jwt` or `api-key`), an optional `requiredScope`, `rateLimitPerMinute`, `maxBodyKb` and an `upstream`. The platform policy says:
 
-## Reference code (lab target)
+- every route except `/health` requires authentication; `/admin/*` requires a JWT with `requiredScope: "admin"`;
+- methods are listed explicitly from `GET`, `POST`, `PUT`, `PATCH`, `DELETE` (no `*`, no `TRACE`);
+- every route has a rate limit and a body limit (at most 10 MB, i.e. 10240 KB, for uploads);
+- every upstream uses HTTPS.
 
-- Related target project: `projects/lab-targets/gateway-policy-bypass-lab-v1/` (read-only scenario; the main work remains in `starter/`).
+Fix `gateway.json` so every route complies. `/health` stays public, and `/orders/*` keeps its methods, auth and upstream.
 
-## Expected evidence
-
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- Hardening strategy with regression test.
+Validate your workspace with `ctf challenge validate api-security-12`.

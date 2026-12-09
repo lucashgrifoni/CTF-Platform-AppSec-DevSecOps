@@ -1,5 +1,6 @@
 {
   "id": "api-security-12",
+  "format": "mission",
   "projectId": "api-security-fundamentals",
   "title": "API gateway policy pack",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Model policies",
-    "Apply automated guardrails"
+    "Review gateway route configuration as a security control",
+    "Require authentication, method allowlists, rate and size limits and TLS upstreams on every route"
   ],
   "validationType": "static_analysis",
   "validator": {

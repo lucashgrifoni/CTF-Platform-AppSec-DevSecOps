@@ -658,6 +658,7 @@
     },
     {
       "id": "api-security-03",
+      "format": "mission",
       "projectId": "api-security-fundamentals",
       "title": "Rate limiting and abuse throttling",
       "category": "devsecops",
@@ -670,8 +671,8 @@
         "observability"
       ],
       "learningObjectives": [
-        "Define safe limits",
-        "Instrument metrics and blocking"
+        "Explain how trusting client-controlled headers defeats a rate limiter",
+        "Key limits on API keys or the real client address and return 429 with Retry-After"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -681,6 +682,7 @@
     },
     {
       "id": "api-security-04",
+      "format": "mission",
       "projectId": "api-security-fundamentals",
       "title": "Broken authentication: token handling",
       "category": "appsec",
@@ -693,8 +695,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Avoid weak tokens",
-        "Apply validation and rotation"
+        "Find the token checks that let expired, truncated or leaked tokens authenticate",
+        "Verify signatures in constant time, enforce expiry and accept tokens only from the header"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -704,8 +706,9 @@
     },
     {
       "id": "api-security-05",
+      "format": "mission",
       "projectId": "api-security-fundamentals",
-      "title": "Parameter injection (NoSQL/SQL)",
+      "title": "Injection in parameters (NoSQL/SQL)",
       "category": "appsec",
       "difficulty": "medium",
       "severity": "critical",
@@ -716,8 +719,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Identify injection patterns",
-        "Apply parameterization/escapes"
+        "Show how JSON objects in request fields become query operators in a NoSQL login",
+        "Accept only string values for query fields and compare password hashes in the application"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -727,6 +730,7 @@
     },
     {
       "id": "api-security-06",
+      "format": "mission",
       "projectId": "api-security-fundamentals",
       "title": "Excessive data exposure",
       "category": "appsec",
@@ -739,8 +743,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Reduce exposed fields",
-        "Apply DTO/view models"
+        "Recognize an API that returns database objects and lets the client filter",
+        "Serialize per audience with field allowlists"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -750,6 +754,7 @@
     },
     {
       "id": "api-security-07",
+      "format": "mission",
       "projectId": "api-security-fundamentals",
       "title": "Idempotency and replay protection",
       "category": "appsec",
@@ -762,8 +767,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Define idempotency keys",
-        "Avoid double-spend/replays"
+        "Explain how retries and replays double-charge a payment API",
+        "Implement idempotency keys scoped per user, bound to the request and stored with the result"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -773,8 +778,9 @@
     },
     {
       "id": "api-security-08",
+      "format": "mission",
       "projectId": "api-security-fundamentals",
-      "title": "Safe CORS and origins allowlist",
+      "title": "Secure CORS and origins allowlist",
       "category": "devsecops",
       "difficulty": "easy",
       "severity": "low",
@@ -785,8 +791,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Avoid CORS wildcard",
-        "Apply a consistent allowlist"
+        "Explain why reflecting the Origin header with credentials lets any site read user data",
+        "Allow exact origins only and vary responses on Origin"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -796,6 +802,7 @@
     },
     {
       "id": "api-security-09",
+      "format": "mission",
       "projectId": "api-security-fundamentals",
       "title": "API schema drift and contract (OpenAPI)",
       "category": "devsecops",
@@ -808,8 +815,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Detect drift",
-        "Apply contract-first"
+        "Explain how drift between the OpenAPI contract and real traffic hides shadow endpoints and data leaks",
+        "Match templated paths and compare methods, fields and types against the contract"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -819,8 +826,9 @@
     },
     {
       "id": "api-security-10",
+      "format": "mission",
       "projectId": "api-security-fundamentals",
-      "title": "Safe logging of requests/responses",
+      "title": "Secure logging of requests/responses",
       "category": "devsecops",
       "difficulty": "easy",
       "severity": "high",
@@ -831,8 +839,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Avoid logging PII/secrets",
-        "Apply redaction"
+        "Find the parts of an HTTP exchange that must never reach access logs",
+        "Log an allowlist of headers, redact query secrets, omit sensitive bodies and responses, and truncate"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -842,6 +850,7 @@
     },
     {
       "id": "api-security-11",
+      "format": "mission",
       "projectId": "api-security-fundamentals",
       "title": "Security headers for APIs (cache/no-store)",
       "category": "appsec",
@@ -854,8 +863,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Apply no-store when appropriate",
-        "Avoid caching sensitive data"
+        "Know which response headers matter for a JSON API and why",
+        "Prevent caching of personal data while keeping public endpoints cacheable"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -865,6 +874,7 @@
     },
     {
       "id": "api-security-12",
+      "format": "mission",
       "projectId": "api-security-fundamentals",
       "title": "API gateway policy pack",
       "category": "devsecops",
@@ -877,8 +887,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Model policies",
-        "Apply automated guardrails"
+        "Review gateway route configuration as a security control",
+        "Require authentication, method allowlists, rate and size limits and TLS upstreams on every route"
       ],
       "validationType": "static_analysis",
       "validator": {

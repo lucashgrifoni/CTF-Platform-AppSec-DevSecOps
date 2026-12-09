@@ -1,13 +1,13 @@
-# Idempotency and replay protection
+# A retried payment is charged once
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+Mobile clients retry `POST /api/payments` when the network drops, and support keeps refunding double charges. The handler in `payments.cjs` charges the card on every call.
 
-## Reference code (lab target)
+Edit `payments.cjs` so that:
 
-- Related target project: `projects/lab-targets/idempotency-key-ignored-lab-v1/` (read-only scenario; the main work remains in `starter/`).
+- every request must carry an `Idempotency-Key` header of 16 to 128 letters, digits, `_` or `-` (otherwise 400, no charge);
+- the first request with a key charges and stores its response; a repeat with the same key and the same body returns the **same** response without charging again;
+- the same key with a different body returns 422 without charging;
+- keys are scoped to the user, so another user's identical key is an independent request;
+- a key older than 24 hours is forgotten.
 
-## Expected evidence
-
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- Hardening strategy with regression test.
+Validate your workspace with `ctf challenge validate api-security-07`.

@@ -1,5 +1,6 @@
 {
   "id": "api-security-04",
+  "format": "mission",
   "projectId": "api-security-fundamentals",
   "title": "Broken authentication: token handling",
   "category": "appsec",
@@ -12,8 +13,8 @@
     "appsec"
   ],
   "learningObjectives": [
-    "Avoid weak tokens",
-    "Apply validation and rotation"
+    "Find the token checks that let expired, truncated or leaked tokens authenticate",
+    "Verify signatures in constant time, enforce expiry and accept tokens only from the header"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -1,0 +1,61 @@
+{
+  "routes": [
+    {
+      "path": "/health",
+      "methods": [
+        "GET"
+      ],
+      "auth": "none",
+      "rateLimitPerMinute": 600,
+      "maxBodyKb": 0,
+      "upstream": "https://orders.internal.lab.test"
+    },
+    {
+      "path": "/orders/*",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "auth": "jwt",
+      "rateLimitPerMinute": 120,
+      "maxBodyKb": 64,
+      "upstream": "https://orders.internal.lab.test"
+    },
+    {
+      "path": "/admin/*",
+      "methods": [
+        "GET",
+        "POST",
+        "PATCH"
+      ],
+      "auth": "jwt",
+      "requiredScope": "admin",
+      "rateLimitPerMinute": 30,
+      "maxBodyKb": 64,
+      "upstream": "https://admin.internal.lab.test"
+    },
+    {
+      "path": "/uploads",
+      "methods": [
+        "POST"
+      ],
+      "auth": "jwt",
+      "rateLimitPerMinute": 30,
+      "maxBodyKb": 10240,
+      "upstream": "https://files.internal.lab.test"
+    },
+    {
+      "path": "/legacy/*",
+      "methods": [
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE"
+      ],
+      "auth": "api-key",
+      "rateLimitPerMinute": 60,
+      "maxBodyKb": 64,
+      "upstream": "https://legacy.internal.lab.test"
+    }
+  ]
+}

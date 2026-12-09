@@ -1,13 +1,11 @@
-# Secure CORS and origins allowlist
+# CORS for exactly two origins
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+The lab API uses cookies, and its responses carry account data. `corsHeaders(origin)` in `cors.cjs` decides which web origins may read those responses from JavaScript. Right now it reflects any origin with `Access-Control-Allow-Credentials: true`, so any website a user visits can read their data.
 
-## Reference code (lab target)
+Edit `cors.cjs` so that:
 
-- Related target project: `projects/lab-targets/cors-origin-echo-lab-v1/` (read-only scenario; the main work remains in `starter/`).
+- only `https://app.lab.test` and `https://admin.lab.test`, exactly, receive `Access-Control-Allow-Origin` (with their own origin) and `Access-Control-Allow-Credentials: true`;
+- every other origin, including `null`, `http://app.lab.test`, look-alike suffixes and other subdomains, receives no allow headers;
+- every response includes `Vary: Origin`.
 
-## Expected evidence
-
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- Hardening strategy with regression test.
+Validate your workspace with `ctf challenge validate api-security-08`.
