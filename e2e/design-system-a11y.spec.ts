@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+import { completeSubmitResponse, mockProgression, progressionFixture } from "./progressionFixtures";
+
 /**
  * Rendered-DOM accessibility guard for the design system.
  *
@@ -19,6 +21,9 @@ const ROUTES = [
   "#/home",
   "#/projects",
   "#/challenges",
+  "#/challenge?id=fix-path-traversal-01",
+  "#/submission",
+  "#/progress",
   "#/dashboard",
   "#/leaderboard",
   "#/workshop",
@@ -167,6 +172,9 @@ test.describe("design system - rendered contrast", () => {
     test(`every route meets WCAG 2.2 AA in the ${theme} theme`, async ({ page }) => {
       const failures: Failure[] = [];
 
+      // The progress page and the home operator card read /api/progression;
+      // a contract-shaped mock keeps the audit on the populated layout.
+      await mockProgression(page, progressionFixture({ xp: 204, unlocked: ["first-blood", "clean-run"] }));
       await page.goto("/");
       await page.addStyleTag({ content: DISABLE_TRANSITIONS });
       await page.evaluate((t) => {
@@ -242,6 +250,36 @@ test.describe("design system - rendered contrast", () => {
     });
   }
 
+  /**
+   * The mission-complete screen only exists after a submission, so it is not
+   * reachable by hash alone. The submit response is mocked in the contract
+   * shape and the audit runs on what that renders.
+   */
+  for (const theme of THEMES) {
+    test(`mission complete meets WCAG 2.2 AA in the ${theme} theme`, async ({ page }) => {
+      await page.route("**/api/challenges/*/submit", (route) =>
+        route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(completeSubmitResponse()) }),
+      );
+      await page.goto("/#/submission?id=fix-path-traversal-01");
+      await page.addStyleTag({ content: DISABLE_TRANSITIONS });
+      await page.evaluate((t) => {
+        document.documentElement.setAttribute("data-theme", t);
+      }, theme);
+      await page.getByLabel("Bundle path", { exact: true }).fill("submissions/e2e.json");
+      await page.getByRole("button", { name: /Submit evidence/ }).click();
+      await expect(page.getByRole("heading", { name: "Mission complete" })).toBeVisible();
+
+      const found = await page.evaluate(auditContrast);
+      expect(
+        found,
+        found.length
+          ? `Mission complete contrast failures (${theme}):\n` +
+              found.map((f) => `  ${f.selector}  ${f.ratio}:1 (needs ${f.required}:1)  "${f.text}"`).join("\n")
+          : undefined,
+      ).toEqual([]);
+    });
+  }
+
   test("focus indicator survives on every interactive control", async ({ page }) => {
     await page.goto("/#/challenges");
     await page.waitForTimeout(400);
@@ -255,6 +293,10 @@ test.describe("design system - rendered contrast", () => {
       const controls = Array.from(document.querySelectorAll("button, a[href], input, select, textarea"));
       const withoutIndicator: string[] = [];
       controls.forEach((el) => {
+        // A control that is not rendered (inside a closed menu, a collapsed
+        // list or a display:none breakpoint variant) cannot take focus, so it
+        // cannot show a ring either; it is checked where it is rendered.
+        if (el.getClientRects().length === 0) return;
         (el as HTMLElement).focus();
         const cs = getComputedStyle(el);
         const hasRing = cs.boxShadow !== "none" && cs.boxShadow !== "";

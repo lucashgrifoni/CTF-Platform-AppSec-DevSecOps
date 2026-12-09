@@ -6,11 +6,12 @@
     <meta name="color-scheme" content="light dark" />
     <title>AppSec &amp; DevSecOps CTF Platform - Local UI</title>
     <!--
-      Theme applied before first paint.
+      Theme and calm mode applied before first paint.
 
       This runs inline and synchronously on purpose: reading the stored
-      preference from an external script would let the default light theme paint
-      first, producing a white flash for dark-theme users on every navigation.
+      preference from an external script would let the default theme paint
+      first, producing a flash on every navigation - and, for calm mode, a burst
+      of scanlines and glow the user asked not to see.
     -->
     <script>
       (function () {
@@ -23,12 +24,16 @@
           if (density === 'compact' || density === 'spacious') {
             document.documentElement.setAttribute('data-density', density);
           }
+          if (localStorage.getItem('ctf-calm') === 'on') {
+            document.documentElement.setAttribute('data-calm', 'on');
+          }
         } catch (e) {
           /* localStorage unavailable (private mode, file://) - fall back to the
-             OS preference, which the stylesheet already handles. */
+             OS preferences, which the stylesheet already handles. */
         }
       })();
     </script>
+    <link rel="stylesheet" href="./fonts/fonts.css" />
     <link rel="stylesheet" href="./tokens.css" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
@@ -36,19 +41,30 @@
     <a class="skip-link" href="#app">Skip to content</a>
     <header class="topbar">
       <div class="topbar__inner">
-        <div class="topbar__row">
-          <div class="topbar__titles">
-            <h1>AppSec &amp; DevSecOps CTF Platform</h1>
-            <p class="topbar__sub">
-              Operational dashboard on <code>127.0.0.1</code> · local lab only
-            </p>
+        <div class="brand">
+          <span class="brand__flag" id="brandFlag" aria-hidden="true"></span>
+          <div>
+            <h1 class="brand__title">
+              <span aria-hidden="true">CTF//LAB</span>
+              <span class="sr-only">AppSec &amp; DevSecOps CTF Platform</span>
+            </h1>
+            <p class="brand__sub" id="brandSub">Local lab only</p>
           </div>
+        </div>
+        <div class="topbar__tools">
+          <p class="sys-status" id="sysStatus" role="status">System check</p>
           <!--
-            Label and aria-label are written by theme.js so they always describe
-            the action ("Switch to dark theme"), never the current state - a
-            button labelled with its state is the classic screen-reader trap.
+            Calm mode switches off the grid, scanlines, glow and animation
+            (prefers-reduced-motion does the same). aria-pressed carries the
+            state; the label never changes meaning.
           -->
-          <button type="button" id="themeToggle" class="theme-toggle">
+          <button type="button" id="calmToggle" class="tool-toggle" aria-pressed="false">Calm</button>
+          <!--
+            Label and aria-label are written by theme.js so the accessible name
+            always describes the action ("Switch to dark theme") while the
+            visible label shows the current state.
+          -->
+          <button type="button" id="themeToggle" class="tool-toggle theme-toggle">
             <span class="theme-toggle__icon" aria-hidden="true"></span>
             <span class="theme-toggle__label">Theme</span>
           </button>
@@ -60,15 +76,17 @@
     <main id="app" class="app-shell" tabindex="-1" aria-label="Main content"></main>
 
     <template id="loadingTpl">
-      <div class="loading-state" role="status" aria-live="polite">Loading content…</div>
+      <div class="loading-state" role="status" aria-live="polite">Loading...</div>
     </template>
 
     <script src="./theme.js"></script>
     <script src="./apiClient.js"></script>
     <script src="./router.js"></script>
+    <script src="./pixel.js"></script>
     <script src="./formWiring.js"></script>
     <script src="./workshopWiring.js"></script>
     <script src="./views.js"></script>
+    <script src="./progressionViews.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>

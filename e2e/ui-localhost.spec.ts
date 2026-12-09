@@ -17,15 +17,53 @@ test.describe("UI localhost (hash router)", () => {
     await expect(page.getByRole("heading", { name: "Home" })).toBeVisible();
   });
 
-  test("hash navigation: Challenges → catalog heading", async ({ page }) => {
+  test("hash navigation: Missions → mission board", async ({ page }) => {
     await page.goto("/#/home");
     await page
       .getByRole("navigation", { name: "Main navigation" })
-      .getByRole("link", { name: "Challenge Catalog", exact: true })
+      .getByRole("link", { name: "Missions", exact: true })
       .click();
     await expect(page).toHaveURL(/#\/challenges/);
-    await expect(page.getByRole("heading", { name: "Challenge catalog" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Catalog filters" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Mission board" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Catalog filters" })).toBeAttached();
+    // Missions and concept cards are separate sections; concept cards score 0.
+    await expect(page.locator(".mission-card").first()).toBeVisible();
+    await expect(page.locator(".concept-card").first()).toContainText(/Concept · 0 pts/i);
+  });
+
+  test("mission board: format chips filter the list, extra concept cards are behind a toggle", async ({ page }) => {
+    await page.goto("/#/challenges?format=missions");
+    await expect(page.locator(".mission-card").first()).toBeVisible();
+    await expect(page.locator(".concept-card")).toHaveCount(0);
+    await expect(page.locator('.fchip[aria-current="true"]')).toContainText(/Missions/i);
+
+    await page.goto("/#/challenges?format=concepts");
+    await expect(page.locator(".mission-card")).toHaveCount(0);
+    const more = page.getByRole("button", { name: /more concept cards/i });
+    await expect(more).toHaveAttribute("aria-expanded", "false");
+    await expect(page.locator("#conceptMore")).toBeHidden();
+    await more.click();
+    await expect(page.locator("#conceptMore")).toBeVisible();
+    await expect(page.getByRole("button", { name: /fewer concept cards/i })).toHaveAttribute("aria-expanded", "true");
+  });
+
+  test("mission board: search narrows the list by title, id or tag", async ({ page }) => {
+    await page.goto("/#/challenges");
+    await page.getByRole("searchbox", { name: "Search" }).fill("path-traversal");
+    await page.getByRole("button", { name: "Search", exact: true }).click();
+    await expect(page).toHaveURL(/q=path-traversal/);
+    await expect(page.locator(".mission-card")).toHaveCount(1);
+    await expect(page.locator(".mission-card")).toContainText("fix-path-traversal-01");
+  });
+
+  test("briefing: objectives, run panel and a locked write-up before the first pass", async ({ page }) => {
+    await page.goto("/#/challenge?id=fix-path-traversal-01");
+    await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toContainText("fix-path-traversal-01");
+    await expect(page.getByRole("heading", { name: "Briefing" })).toBeVisible();
+    await expect(page.locator(".objectives li").first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Write-up locked" })).toBeVisible();
+    // Severity is a word as well as a colour.
+    await expect(page.locator(".chip-row")).toContainText(/Severity high/i);
   });
 
   test("navigation: Projects → grid renders the seeded catalog", async ({ page }) => {
@@ -50,10 +88,33 @@ test.describe("UI localhost (hash router)", () => {
     await expect(page.locator(".check-list")).toBeVisible();
   });
 
-  test("leaderboard: panel with meta or empty", async ({ page }) => {
+  test("leaderboard: high scores panel with table or empty state", async ({ page }) => {
     await page.goto("/#/leaderboard");
-    await expect(page.getByRole("heading", { name: "Local leaderboard" })).toBeVisible();
-    await expect(page.locator(".leaderboard")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "High scores" })).toBeVisible();
+    await expect(page.locator(".hiscore")).toBeVisible();
+  });
+
+  test("leaderboard: arcade table renders entries and marks the active operator", async ({ page }) => {
+    await page.route("**/api/leaderboard", (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          contractVersion: 1,
+          generatedAt: "2026-12-09T10:00:00.000Z",
+          entries: [
+            { profileId: "p-other", displayName: "Other Operator", totalScore: 410, submissionsCount: 3, passedSubmissionsCount: 3, validationSuccessRate: 1,
+              completedChallenges: [{ challengeId: "fix-path-traversal-01", bestPoints: 94, bestSubmittedAt: "2026-12-08T10:00:00.000Z" }] },
+          ],
+        }),
+      }),
+    );
+    await page.goto("/#/leaderboard");
+    const table = page.getByRole("table", { name: "Local ranking" });
+    await expect(table).toBeVisible();
+    await expect(table).toContainText("Other Operator");
+    await expect(table).toContainText("0410");
+    await expect(table).toContainText("01");
   });
 
   // The seeded profile from global-setup makes these deterministic. Previously

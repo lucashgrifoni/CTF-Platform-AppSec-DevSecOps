@@ -54,16 +54,16 @@
       "$value": "0px"
     },
     "sm": {
-      "$value": "6px"
+      "$value": "0px"
     },
     "md": {
-      "$value": "10px"
+      "$value": "0px"
     },
     "lg": {
-      "$value": "14px"
+      "$value": "0px"
     },
     "xl": {
-      "$value": "20px"
+      "$value": "0px"
     },
     "full": {
       "$value": "9999px"

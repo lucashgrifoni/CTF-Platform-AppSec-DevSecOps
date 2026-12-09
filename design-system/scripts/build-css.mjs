@@ -35,7 +35,8 @@ const BANNER = `/*
  *
  * Accessibility floor: ${source.meta.accessibilityFloor}.
  * Every foreground/background pair below is verified by
- * design-system/scripts/verify-contrast.mjs (208 enforced pairs, 0 failing).
+ * design-system/scripts/verify-contrast.mjs; the pair count and every ratio
+ * are in design-system/reports/contrast-report.md.
  */`;
 
 /* -------------------------------------------------------------------------- */

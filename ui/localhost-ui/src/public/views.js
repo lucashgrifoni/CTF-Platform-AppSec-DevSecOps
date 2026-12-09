@@ -1,81 +1,275 @@
 /**
  * View module: per-route views (static HTML + escaped data).
+ *
+ * Every value that comes from the API goes through `esc` (or is a number that
+ * is formatted locally before being escaped). Class names derived from data
+ * are whitelisted (`sevKey`, `badge`), never interpolated raw.
  */
 (function exposeViews(globalScope) {
   function createViews(deps) {
-    const { api, esc, card, challengeFiltersUi } = deps;
+    const { api, esc, card, challengeFiltersUi, pixel } = deps;
+    const { icon, pad, sevKey, difficulty, xpBar, levelLabel, xpText } = pixel;
 
     function badge(label, variant) {
       const v = variant && String(variant).match(/^[a-z-]+$/) ? variant : "neutral";
       return `<span class="badge badge--${v}">${esc(label)}</span>`;
     }
 
-    function severityBadge(sev) {
-      const s = String(sev || "").toLowerCase();
-      if (s === "critical") return badge(s, "danger");
-      if (s === "high") return badge(s, "warn");
-      if (s === "medium") return badge(s, "earth");
-      if (s === "low") return badge(s, "accent");
-      return badge(sev || "-", "rose");
+    /** Solid severity chip: colour plus the word, never colour alone. */
+    function severityChip(sev, prefix = "") {
+      const k = sevKey(sev);
+      return `<span class="chip chip--${k}">${esc(prefix)}${esc(String(sev || "info"))}</span>`;
     }
 
-    function statusBadge(st) {
-      const s = String(st || "").toLowerCase();
-      if (s === "published") return badge(s, "ok");
-      if (s === "draft") return badge(s, "warn");
-      if (s === "deprecated") return badge(s, "danger");
-      return badge(st || "-", "neutral");
+    function pageHead(title, lead, { center = false } = {}) {
+      return `<header class="page-head${center ? " page-head--center" : ""}"><h2>${esc(title)}</h2>${lead ? `<p class="page-head__lead">${esc(lead)}</p>` : ""}</header>`;
     }
 
-    function pageHead(title, lead) {
-      return `<header class="page-head"><h2>${esc(title)}</h2><p class="page-head__lead">${esc(lead)}</p></header>`;
+    /* ---------------------------------------------------------------------- */
+    /* Shared data helpers                                                    */
+    /* ---------------------------------------------------------------------- */
+
+    const PLAYABLE = new Set(["mission", "operation"]);
+    const isPlayable = (c) => PLAYABLE.has(String(c?.format || ""));
+
+    /** "S-01" from the project's position in the catalog. */
+    function sectorIndex(projects) {
+      const map = new Map();
+      (projects || []).forEach((p, i) => map.set(p.id, `S-${pad(i + 1, 2)}`));
+      return map;
     }
+
+    /** First word of a project title, for the compact "S-01 · WEB" label. */
+    function sectorShort(project) {
+      const first = String(project?.title || "").trim().split(/\s+/)[0] || "";
+      return first.toUpperCase();
+    }
+
+    /** Progress rows by challenge id; null when there is no active profile. */
+    async function loadProgress() {
+      try {
+        const data = await api("/api/progress");
+        const map = new Map();
+        (data.progress || []).forEach((row) => map.set(row.challengeId, row));
+        return { profile: data.profile, rows: data.progress || [], byId: map };
+      } catch {
+        return null;
+      }
+    }
+
+    /** "cleared" | "progress" | "new", from the stored progress row. */
+    function missionState(row) {
+      if (!row) return "new";
+      if (row.lastValidation?.finalDecision === "pass") return "cleared";
+      return "progress";
+    }
+
+    function stateWord(state) {
+      if (state === "cleared") return `<span class="word-ok">Cleared</span>`;
+      if (state === "progress") return `<span class="word-warn">In progress</span>`;
+      return `<span class="muted">New</span>`;
+    }
+
+    function stateChip(state) {
+      if (state === "cleared") return `<span class="chip chip--pass">${icon("check")} Cleared</span>`;
+      if (state === "progress") return `<span class="chip chip--progress">&#9654; In progress</span>`;
+      return `<span class="chip chip--info">New</span>`;
+    }
+
+    const validatedAt = (row) => String(row?.lastValidation?.executedAt || row?.updatedAt || "");
+
+    /** Most recent progress row that has a validation, or undefined. */
+    function lastValidated(rows) {
+      return (rows || [])
+        .filter((r) => r.lastValidation)
+        .sort((a, b) => validatedAt(b).localeCompare(validatedAt(a)))[0];
+    }
+
+    /** Most recently touched row that is not cleared yet. */
+    function lastInProgress(rows) {
+      return (rows || [])
+        .filter((r) => missionState(r) === "progress")
+        .sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")))[0];
+    }
+
+    const PHASES = [
+      ["structural", "structural"],
+      ["challengeSpecific", "challenge"],
+      ["policy", "policy"],
+      ["executableTest", "lab-test"],
+    ];
+
+    function phaseWord(status) {
+      const s = String(status || "").toLowerCase();
+      if (s === "passed") return `<span class="word-ok">OK</span>`;
+      if (s === "failed") return `<span class="word-fail">FAIL</span>`;
+      return `<span class="muted">SKIP</span>`;
+    }
+
+    /** Terminal lines for one validation result: phases, then the verdict. */
+    function validationLines(v) {
+      const lines = PHASES.map(([key, label]) => {
+        const dots = ".".repeat(Math.max(3, 13 - label.length));
+        return `<li>[${esc(label)}] <span class="muted">${dots}</span> ${phaseWord(v?.[key]?.phaseStatus)}</li>`;
+      });
+      const pass = v?.finalDecision === "pass";
+      lines.push(
+        `<li>${pass ? `<span class="word-ok">&#10003; PASS</span>` : `<span class="word-fail">&#10007; FAIL</span>`} <span class="muted">· ${esc(String(v?.executedAt || "").replace("T", " ").slice(0, 16))}</span></li>`,
+      );
+      return lines.join("");
+    }
+
+    function terminal(title, linesHtml, { label } = {}) {
+      return `<section class="term" aria-label="${esc(label || title)}">
+  <p class="term__bar"><span>${esc(title)}</span><span class="term__dots" aria-hidden="true"><span></span><span></span><span></span></span></p>
+  <ul class="term__body">${linesHtml}</ul>
+</section>`;
+    }
+
+    const prompt = (cmd) => `<li><span class="term__prompt">$</span> ${esc(cmd)}</li>`;
+    const cursorLine = `<li><span class="term__prompt">$</span> <span class="cursor" aria-hidden="true"></span></li>`;
+
+    /* ---------------------------------------------------------------------- */
+    /* Home                                                                   */
+    /* ---------------------------------------------------------------------- */
 
     async function renderHome() {
-      const data = await api("/api/overview");
-      const profile = data.activeProfile
-        ? `<div class="alert alert--info"><p class="alert__title">Active profile</p><p><strong>${esc(data.activeProfile.displayName)}</strong> <span class="mono">(${esc(data.activeProfile.profileId)})</span></p></div>`
-        : `<div class="alert alert--warning"><p class="alert__title">No active profile</p><p>Set one with the CLI: <span class="mono">npm run ctf -- profile set "Name"</span>. Without a profile, dashboard and workshop are limited.</p></div>`;
+      const [overviewR, progressionR, progress, catalogR, healthR] = await Promise.all([
+        api("/api/overview").then((v) => ({ ok: true, v }), (e) => ({ ok: false, e })),
+        api("/api/progression").then((v) => ({ ok: true, v }), (e) => ({ ok: false, e })),
+        loadProgress(),
+        api("/api/catalog/challenges").then((v) => ({ ok: true, v }), (e) => ({ ok: false, e })),
+        api("/api/system/health").then((v) => ({ ok: true, v }), (e) => ({ ok: false, e })),
+      ]);
+      if (!overviewR.ok) throw overviewR.e;
+      const data = overviewR.v;
+      const catalog = catalogR.ok ? catalogR.v : { projects: [], challenges: [] };
+      const challenges = catalog.challenges || [];
+      const byId = new Map(challenges.map((c) => [c.id, c]));
+      const titleOf = (id) => byId.get(id)?.title || id;
+      const rows = progress?.rows || [];
+      const missions = challenges.filter(isPlayable);
+      const nextNew = missions.find((c) => !progress?.byId.has(c.id));
+      const inProgress = lastInProgress(rows);
+      const recent = lastValidated(rows);
 
-      const metrics = `<div class="metrics" role="group" aria-label="Catalog summary">
-  <div class="metric"><div class="metric__label">Projects</div><div class="metric__value">${esc(String(data.projectsCount))}</div></div>
-  <div class="metric"><div class="metric__label">Challenges</div><div class="metric__value">${esc(String(data.challengesCount))}</div></div>
-  <div class="metric"><div class="metric__label">Leaderboard</div><div class="metric__value">${esc(String(data.leaderboardEntries))}</div><div class="metric__hint">local entries</div></div>
+      /* --- operator profile --- */
+      let profileCard;
+      if (!data.activeProfile) {
+        profileCard = `<section class="panel panel--focus" aria-labelledby="opTitle">
+  <h3 class="panel__title" id="opTitle">Operator profile</h3>
+  <p class="operator__name">No active profile</p>
+  <p class="operator__lead">Create one with the CLI: <span class="mono">npm run ctf -- profile set "Name"</span>. Without a profile, progress, ranking and the workshop are limited.</p>
+  <div class="actions-row"><a class="btn-outline" href="#/challenges">Browse missions</a></div>
+</section>`;
+      } else {
+        const prog = progressionR.ok ? progressionR.v : null;
+        const name = prog?.displayName || data.activeProfile.displayName;
+        const levelBlock = prog
+          ? `${xpBar(esc, { label: "XP to next rank", valueText: xpText(prog.xp, prog.level), fromRatio: prog.level?.progressToNext ?? 0, toRatio: prog.level?.progressToNext ?? 0 })}`
+          : `<p class="muted">Progression unavailable: ${esc(progressionR.e?.message || "no data")}</p>`;
+        const levelChip = prog ? ` <span class="chip chip--amber">${esc(levelLabel(prog.level))}</span>` : "";
+        let lead;
+        if (recent) {
+          const passed = recent.lastValidation.finalDecision === "pass";
+          lead = `Last mission: <strong>${esc(titleOf(recent.challengeId))}</strong> ${passed ? "passed" : "failed"} validation.`;
+        } else {
+          lead = "No validation yet. Pick a mission, fix the code and validate it.";
+        }
+        const openCount = rows.filter((r) => missionState(r) === "progress").length;
+        if (openCount) lead += ` ${openCount === 1 ? "One mission is" : `${openCount} missions are`} in progress.`;
+        const target = inProgress?.challengeId || nextNew?.id;
+        const continueBtn = target
+          ? `<a class="btn-link" href="#/challenge?id=${esc(encodeURIComponent(target))}">&#9654; ${inProgress ? "Continue mission" : "Start a mission"}</a>`
+          : "";
+        profileCard = `<section class="panel panel--focus" aria-labelledby="opTitle">
+  <h3 class="panel__title" id="opTitle">Operator profile</h3>
+  <p class="operator__name"><span>${esc(name)}</span>${levelChip}</p>
+  ${levelBlock}
+  <p class="operator__lead">${lead}</p>
+  <div class="actions-row">${continueBtn}<a class="btn-outline" href="#/challenges">Browse missions</a></div>
+</section>`;
+      }
+
+      /* --- terminal: last validation --- */
+      let termLines;
+      if (recent) {
+        termLines = `${prompt(`ctf challenge validate ${recent.challengeId}`)}${validationLines(recent.lastValidation)}${cursorLine}`;
+      } else {
+        const hintId = inProgress?.challengeId || nextNew?.id;
+        termLines = `${hintId ? prompt(`ctf challenge start ${hintId}`) : ""}<li class="muted">no validation recorded yet</li>${cursorLine}`;
+      }
+      const term = terminal("~/appsec-ctf - ctf-cli", termLines, { label: "Last validation" });
+
+      /* --- stat tiles --- */
+      const dash = data.dashboard;
+      const prog = progressionR.ok ? progressionR.v : null;
+      const missionsTotal = prog?.missions?.total ?? missions.length;
+      const clearedCount =
+        prog?.missions?.cleared ?? missions.filter((c) => missionState(progress?.byId.get(c.id)) === "cleared").length;
+      const started = data.progress?.started ?? 0;
+      const passedCount = data.progress?.passed ?? 0;
+      const tile = (label, value, hint) => `<section class="panel" aria-label="${esc(label)}">
+  <h3 class="panel__title">${esc(label)}</h3>
+  <p class="num stat__value">${esc(value)}</p>
+  <p class="stat__hint">${esc(hint)}</p>
+</section>`;
+      const tiles = `<div class="grid grid--stats">
+  ${tile("Score", dash ? pad(dash.accumulatedScore) : "----", dash ? "best points per challenge" : "no active profile")}
+  ${tile("Cleared", `${clearedCount}/${missionsTotal}`, "playable missions")}
+  ${tile("In progress", pad(Math.max(0, started - passedCount), 2), inProgress ? inProgress.challengeId : "none open")}
+  ${tile("Hit rate", dash ? `${Math.round((dash.validationSuccessRate || 0) * 100)}%` : "--", `${passedCount} passed of ${started} started`)}
 </div>`;
 
-      const progress =
-        data.progress &&
-        `<div class="metrics" role="group" aria-label="Profile progress">
-  <div class="metric"><div class="metric__label">Progress (profile)</div><div class="metric__value">${esc(String(data.progress.passed))}<span class="muted" style="font-size:1rem;font-weight:500"> / ${esc(String(data.progress.started))}</span></div><div class="metric__hint">passed · started</div></div>
-</div>`;
+      /* --- sectors --- */
+      const projects = catalog.projects || [];
+      const codes = sectorIndex(projects);
+      const playableTotal = missions.length;
+      const conceptTotal = challenges.filter((c) => c.format === "concept").length;
+      const sectors = projects
+        .map((p) => {
+          const playable = challenges.filter((c) => c.projectId === p.id && isPlayable(c)).length;
+          const state = playable
+            ? `<span class="word-ok">&#9632; ${esc(String(playable))} playable</span>`
+            : `<span class="word-locked">Concepts only</span>`;
+          return `<a class="panel sector" href="#/challenges?project=${esc(encodeURIComponent(p.id))}">
+  <span class="sector__code">${esc(codes.get(p.id) || "")}</span>
+  <span class="sector__title">${esc(p.title)}</span>
+  <span class="sector__state">${state}</span>
+</a>`;
+        })
+        .join("");
 
-      const dashSnippet =
-        data.dashboard &&
-        `<div class="metrics" role="group" aria-label="Profile indicators">
-  <div class="metric"><div class="metric__label">Accumulated score</div><div class="metric__value">${esc(String(data.dashboard.accumulatedScore))}</div></div>
-  <div class="metric"><div class="metric__label">Success rate</div><div class="metric__value">${esc((data.dashboard.validationSuccessRate * 100).toFixed(1))}<span class="muted" style="font-size:1rem;font-weight:500">%</span></div></div>
-</div>`;
+      /* --- doctor --- */
+      const checks = healthR.ok ? healthR.v.checks || [] : [];
+      const doctor = healthR.ok
+        ? checks
+            .map(
+              (c) =>
+                `<li>${esc(String(c.id).toUpperCase())} ${c.ok ? `<span class="word-ok">[OK]</span>` : `<span class="word-fail">[FAIL]</span>`}</li>`,
+            )
+            .join("")
+        : `<li class="word-fail">health check unavailable</li>`;
 
-      const quick = `<div class="quick-actions" role="navigation" aria-label="Shortcuts">
-  <a class="tab" href="#/projects">Project catalog</a>
-  <a class="tab" href="#/challenges">Challenge catalog</a>
-  <a class="tab" href="#/submission">Bundle validation</a>
-  <a class="tab" href="#/dashboard">Dashboard</a>
-  <a class="tab" href="#/workshop">Workshop</a>
-  <a class="tab" href="#/health">Health / Setup</a>
-</div>`;
-
-      return `${pageHead("Home", "Local lab overview: catalog, progress and operational shortcuts.")}
-<div class="grid grid--stack">
-  ${card("Environment status", `${profile}${metrics}${progress || ""}${dashSnippet || ""}${quick}`, { className: "card--emphasis" })}
-  ${card("Operation", `<p class="muted">This UI is a thin panel over the same services as the CLI. Use the top tabs to navigate; POST mutations may require a local token (<span class="mono">APPSEC_CTF_UI_TOKEN</span> + <span class="mono">localStorage.appsecUiToken</span>).</p>`, { className: "card--muted" })}
-</div>`;
+      return `<h2 class="sr-only">Home</h2>
+<div class="grid grid--two">
+  ${profileCard}
+  ${term}
+</div>
+<div style="margin-top:var(--space-8)">${tiles}</div>
+<div class="section-head"><h3>Sectors</h3><p>${esc(String(projects.length))} projects · ${esc(String(playableTotal))} playable · ${esc(String(conceptTotal))} concept cards</p></div>
+<div class="sectors">${sectors}</div>
+<section aria-label="Doctor checks"><ul class="doctor"><li class="doctor__label" aria-hidden="true">DOCTOR&gt;</li>${doctor}</ul></section>`;
     }
+
+    /* ---------------------------------------------------------------------- */
+    /* System health                                                          */
+    /* ---------------------------------------------------------------------- */
 
     async function renderHealth() {
       const data = await api("/api/system/health");
       const overall = data.ok
-        ? `<div class="alert alert--success" role="status"><p class="alert__title">System operational</p><p>Mode <span class="mono">${esc(data.mode)}</span> · localhost-only: ${String(data.localhostOnly)}</p></div>`
+        ? `<div class="alert alert--success" role="status"><p class="alert__title">System operational</p><p>Mode <span class="mono">${esc(data.mode)}</span> · localhost-only: ${esc(String(data.localhostOnly))}</p></div>`
         : `<div class="alert alert--danger" role="alert"><p class="alert__title">Attention</p><p>One or more checks failed. Fix them before relying on validations or scoring.</p></div>`;
 
       const profileLine = data.activeProfile
@@ -86,7 +280,7 @@
         .map((c) => {
           const ok = Boolean(c.ok);
           return `<li class="check-item check-item--${ok ? "ok" : "fail"}" role="listitem">
-  <span class="check-item__icon" aria-hidden="true">${ok ? "OK" : "X"}</span>
+  <span class="check-item__icon">${ok ? "[OK]" : "[FAIL]"}</span>
   <div class="check-item__body">
     <div class="check-item__id">${esc(c.id)}</div>
     <p class="check-item__detail">${esc(c.detail)}</p>
@@ -101,6 +295,10 @@
   ${card("Checks", `<ul class="check-list" role="list">${checks}</ul>`, { titleTag: "h3" })}
 </div>`;
     }
+
+    /* ---------------------------------------------------------------------- */
+    /* Projects                                                               */
+    /* ---------------------------------------------------------------------- */
 
     function projectGlyph(p) {
       const title = String(p.title || "").trim();
@@ -127,10 +325,11 @@
     </div>
     <h3 class="project-card__title">${label}</h3>
   </div>
-  <p class="mono">${esc(p.id)}</p>
-  <p class="muted">${esc(p.description || "")}</p>
+  <p class="mono muted">${esc(p.id)}</p>
+  <p>${esc(p.description || "")}</p>
   <div class="project-card__meta">
     ${badge(`${chCount} challenges`, "accent")}
+    <a class="link-inline" href="#/challenges?project=${esc(encodeURIComponent(p.id))}">Open missions</a>
   </div>
 </section>`;
     }
@@ -144,65 +343,30 @@
       return `${pageHead("Project catalog", "AppSec / DevSecOps training packs and their challenges.")}${body}`;
     }
 
-    async function renderChallengeDetails(params) {
-      const id = params.id || "";
-      if (!id) {
-        return `${pageHead("Challenge detail", "Select a challenge from the catalog.")}${card("No identifier", `<p class="muted">Open via the catalog or use <span class="mono">#/challenge?id=&lt;challengeId&gt;</span>.</p>`)}`;
-      }
-      const detail = await api(`/api/challenges/${encodeURIComponent(id)}`);
-      const c = detail.challenge;
-      const badges = `<div class="challenge-card__badges" aria-label="Classification">${severityBadge(c.severity)} ${badge(String(c.difficulty || ""), "earth")} ${statusBadge(c.status)} ${badge(String(c.category || ""), "rose")}</div>`;
+    /* ---------------------------------------------------------------------- */
+    /* Mission board (catalog)                                                */
+    /* ---------------------------------------------------------------------- */
 
-      const metaCard = card(
-        "Context",
-        `${badges}
-<p><strong>${esc(c.title)}</strong></p>
-<p><span class="muted">ID</span> <span class="mono">${esc(c.id)}</span></p>
-<p><span class="muted">Project</span> <span class="mono">${esc(c.projectId)}</span></p>
-<p><span class="muted">Validation</span> ${esc(c.validationType)} · <span class="muted">Tags</span> ${esc((c.technicalTags || []).join(", "))}</p>`,
-        { className: "card--emphasis" },
-      );
+    const API_FILTER_KEYS = new Set(["project", "challenge", "severity", "difficulty", "status", "tag"]);
 
-      const objectivesFixed = card(
-        "Learning objectives",
-        `<ul class="detail-list">${(c.learningObjectives || []).map((o) => `<li>${esc(o)}</li>`).join("") || "<li class='muted'>No objectives listed.</li>"}</ul>`,
-      );
-
-      const cta = `<div class="challenge-card__actions"><a class="btn-link" href="#/submission">Validate evidence bundle</a> <a class="link-inline" href="#/challenges">Back to catalog</a></div>`;
-
-      return `${pageHead(c.title, "Metadata, objectives and actions for this challenge in the local lab.")}
-<div class="grid grid--challenge-detail">
-  ${metaCard}
-  ${objectivesFixed}
-</div>
-${card("Submission / evidence", `<p class="muted">In the lab, validation operates over a local JSON bundle. Use the <strong>Submission</strong> tab or the button below.</p>${cta}`, { className: "card--muted" })}`;
+    function missionCard(c, codes, projectsById, state) {
+      const k = sevKey(c.severity);
+      const code = codes.get(c.projectId) || "";
+      const short = sectorShort(projectsById.get(c.projectId));
+      const kind = c.format === "operation" ? " · Operation" : "";
+      return `<a class="panel mission-card mission-card--${k}" href="#/challenge?id=${esc(encodeURIComponent(c.id))}">
+  <div class="mission-card__top"><span>${esc(code)} ${esc(short)}${esc(kind)}</span>${state ? stateWord(state) : ""}</div>
+  <h4 class="mission-card__title">${esc(c.title)}</h4>
+  <p class="mission-card__id">${esc(c.id)}</p>
+  <div class="mission-card__foot"><span class="sev sev--${k}">${esc(String(c.severity || "info"))}</span>${difficulty(esc, c.difficulty, { showWord: false })}</div>
+</a>`;
     }
 
-    async function renderLeaderboard() {
-      const data = await api("/api/leaderboard");
-      const entries = data.entries || [];
-      const rows = entries
-        .map((e, idx) => {
-          const rank = idx + 1;
-          const top = rank <= 3 ? " leaderboard__row--top" : "";
-          return `<li class="leaderboard__row${top}">
-  <div class="leaderboard__rank" aria-label="Position ${rank}">#${rank}</div>
-  <div class="leaderboard__name">${esc(e.displayName)}</div>
-  <div class="metric__hint leaderboard__stats" style="margin:0;text-align:inherit">${esc(String(e.totalScore))} pts · ${esc(String(e.completedChallenges.length))} completed · success ${esc((e.validationSuccessRate * 100).toFixed(1))}%</div>
-</li>`;
-        })
-        .join("");
-
-      const panel =
-        entries.length === 0
-          ? `<div class="leaderboard__empty muted">No entries in the local leaderboard.</div>`
-          : `<ol class="leaderboard__list" aria-label="Local ranking">${rows}</ol>`;
-
-      return `${pageHead("Local leaderboard", "Read-model of ranking and aggregated progress (same contract documented for the API).")}
-<section class="leaderboard card card--flush">
-  <div class="leaderboard__meta"><span class="muted">Generated at</span> <span class="mono">${esc(data.generatedAt)}</span></div>
-  ${panel}
-</section>`;
+    function conceptCard(c, codes) {
+      return `<a class="panel concept-card" href="#/challenge?id=${esc(encodeURIComponent(c.id))}">
+  <p class="concept-card__code">${esc(codes.get(c.projectId) || "")} · Concept · 0 pts</p>
+  <h4 class="concept-card__title">${esc(c.title)}</h4>
+</a>`;
     }
 
     async function renderChallenges(params) {
@@ -211,29 +375,225 @@ ${card("Submission / evidence", `<p class="muted">In the lab, validation operate
       // URLSearchParams stringify it, so two tags went out as the single value
       // "appsec,devsecops" — which matches no challenge, and the filter that should have
       // widened the result set silently emptied it. Append one entry per value.
+      // Only the keys the API understands are forwarded; search and format are
+      // applied here, on the returned list.
       Object.entries(params).forEach(([k, v]) => {
+        if (!API_FILTER_KEYS.has(k)) return;
         if (Array.isArray(v)) v.forEach((item) => q.append(k, item));
         else if (v !== undefined && v !== null) q.append(k, v);
       });
-      const data = await api(`/api/catalog/challenges?${q.toString()}`);
-      const current = { ...params, tags: (Array.isArray(params.tag) ? params.tag : params.tag ? [params.tag] : []).join(", ") };
-      const cards = data.challenges
-        .map((c) =>
-          card(
-            c.title,
-            `<p class="mono">${esc(c.id)}</p>
-         <div class="challenge-card__badges">${severityBadge(c.severity)} ${badge(String(c.difficulty || ""), "earth")} ${statusBadge(c.status)}</div>
-         <p><span class="muted">${esc(c.projectId)}</span></p>
-         <p class="muted">${esc((c.technicalTags || []).join(", "))}</p>
-         <div class="challenge-card__actions"><a class="btn-link" href="#/challenge?id=${encodeURIComponent(c.id)}">Open details</a></div>`,
-            { className: "challenge-card" },
-          ),
-        )
-        .join("");
-      const body =
-        cards || card("No results", `<p class="muted">No challenge found with these filters.</p>`, { className: "card--muted" });
-      return `${pageHead("Challenge catalog", "Filter by project, severity, difficulty, status and technical tags.")}${challengeFiltersUi(current)}<div class="grid">${body}</div>`;
+      const [data, progress] = await Promise.all([api(`/api/catalog/challenges?${q.toString()}`), loadProgress()]);
+
+      const search = String(params.q || "").trim().toLowerCase();
+      const format = ["missions", "concepts"].includes(params.format) ? params.format : "all";
+      const matches = (c) =>
+        !search ||
+        [c.title, c.id, c.projectId, ...(c.technicalTags || [])].some((s) => String(s || "").toLowerCase().includes(search));
+      const listed = (data.challenges || []).filter(matches);
+      const missions = listed.filter(isPlayable);
+      const concepts = listed.filter((c) => c.format === "concept");
+
+      const projects = data.projects || [];
+      const codes = sectorIndex(projects);
+      const projectsById = new Map(projects.map((p) => [p.id, p]));
+
+      const current = {
+        ...params,
+        tags: (Array.isArray(params.tag) ? params.tag : params.tag ? [params.tag] : []).join(", "),
+        format,
+        counts: { missions: missions.length, concepts: concepts.length, all: missions.length + concepts.length },
+      };
+
+      let body = "";
+      if (format !== "concepts") {
+        const cards = missions
+          .map((c) => missionCard(c, codes, projectsById, progress ? missionState(progress.byId.get(c.id)) : ""))
+          .join("");
+        body += `<section aria-labelledby="missionsHead">
+  <div class="section-head"><h3 id="missionsHead">Missions</h3><p>Lab test · write-up · points</p></div>
+  ${cards ? `<div class="grid">${cards}</div>` : `<p class="muted">No mission matches these filters.</p>`}
+</section>`;
+      }
+      if (format !== "missions") {
+        const FIRST = 8;
+        const head = concepts.slice(0, FIRST).map((c) => conceptCard(c, codes)).join("");
+        const rest = concepts.slice(FIRST).map((c) => conceptCard(c, codes)).join("");
+        body += `<section aria-labelledby="conceptsHead">
+  <div class="section-head"><h3 id="conceptsHead">Concept cards</h3><p>Study only · 0 pts · ${esc(String(concepts.length))} cards</p></div>
+  ${head ? `<div class="grid grid--dense">${head}</div>` : `<p class="muted">No concept card matches these filters.</p>`}
+  ${
+    rest
+      ? `<div id="conceptMore" class="grid grid--dense" style="margin-top:calc(var(--space-4) + 2 * var(--px))" hidden>${rest}</div>
+  <div class="concept-more"><button type="button" class="secondary" id="conceptMoreBtn" aria-expanded="false" aria-controls="conceptMore">Show ${esc(String(concepts.length - FIRST))} more concept cards</button></div>`
+      : ""
+  }
+</section>`;
+      }
+
+      return `${pageHead("Mission board", "Missions ship vulnerable code, an exploit test and a write-up. Concept cards explain a topic and award no points until they become missions.")}${challengeFiltersUi(current)}${body}`;
     }
+
+    /* ---------------------------------------------------------------------- */
+    /* Challenge detail                                                       */
+    /* ---------------------------------------------------------------------- */
+
+    async function renderChallengeDetails(params) {
+      const id = params.id || "";
+      if (!id) {
+        return `${pageHead("Briefing", "Select a mission from the mission board.")}${card("No mission selected", `<p class="muted">Open one from the <a class="link-inline" href="#/challenges">mission board</a>, or use <span class="mono">#/challenge?id=&lt;challengeId&gt;</span>.</p>`)}`;
+      }
+      const [detail, progress, catalogR, boardR] = await Promise.all([
+        api(`/api/challenges/${encodeURIComponent(id)}`),
+        loadProgress(),
+        api("/api/catalog/projects").then((v) => v, () => null),
+        api("/api/leaderboard").then((v) => v, () => null),
+      ]);
+      const c = detail.challenge;
+      const project = detail.project;
+      const codes = sectorIndex(catalogR?.projects || []);
+      const code = codes.get(c.projectId) || "";
+      const row = progress?.byId.get(c.id);
+      const state = progress ? missionState(row) : "new";
+      const concept = c.format === "concept";
+
+      const formatChip = concept
+        ? `<span class="chip chip--concept">Concept · 0 pts</span>`
+        : `<span class="chip chip--info">${esc(c.format === "operation" ? "Operation" : "Mission")}</span>`;
+      const chips = `<div class="chip-row" aria-label="Classification">
+  ${severityChip(c.severity, "Severity ")}
+  <span class="chip chip--info">${difficulty(esc, c.difficulty)}</span>
+  ${formatChip}
+  ${c.labTargetProjectId ? `<span class="chip chip--info">Lab test</span>` : ""}
+  ${progress ? stateChip(state) : ""}
+</div>`;
+
+      const objectives = (c.learningObjectives || []).map((o) => `<li>${esc(o)}</li>`).join("");
+      const briefing = `<section class="panel panel--focus" aria-labelledby="briefHead">
+  <h3 class="panel__title" id="briefHead">Briefing</h3>
+  ${project?.description ? `<p>${esc(project.description)}</p>` : ""}
+  <p class="muted">Category ${esc(c.category || "-")} · validation ${esc(c.validationType || "-")}${(c.technicalTags || []).length ? ` · tags ${esc(c.technicalTags.join(", "))}` : ""}</p>
+  <h4 class="kicker" style="margin-top:var(--space-5)">Objectives</h4>
+  ${objectives ? `<ul class="objectives">${objectives}</ul>` : `<p class="muted">No objectives listed.</p>`}
+</section>`;
+
+      const enc = esc(encodeURIComponent(c.id));
+      const actions = concept
+        ? `<section class="panel" aria-labelledby="actHead">
+  <h3 class="panel__title" id="actHead">Study card</h3>
+  <p>Concept cards are study material: no lab test, no write-up gate and 0 points.</p>
+  <div class="actions-row"><a class="btn-outline" href="#/challenges">Back to mission board</a></div>
+</section>`
+        : `<section class="panel" aria-labelledby="actHead">
+  <h3 class="panel__title" id="actHead">Actions</h3>
+  <p class="muted">${row ? "Your workspace is ready. Fix the code, validate, then submit your evidence bundle." : "Start the mission to create your local workspace."}</p>
+  <div class="actions-row">
+    ${row ? `<button type="button" class="primary" data-challenge-action="validate" data-challenge-id="${esc(c.id)}">&#9654; Validate my fix</button>` : `<button type="button" class="primary" data-challenge-action="start" data-challenge-id="${esc(c.id)}">&#9654; Start mission</button>`}
+    <a class="btn-outline" href="#/submission?id=${enc}">Submit evidence</a>
+  </div>
+  <div id="challengeActionResult" class="submission-result__banner" role="status" aria-live="polite" style="margin-top:var(--space-4)"></div>
+</section>`;
+
+      const v = row?.lastValidation;
+      const feedback = (v?.feedback || [])
+        .slice(0, 12)
+        .map((f) => `<li><span class="${f.severity === "low" ? "muted" : "word-warn"}">-</span> ${esc(f.message)}</li>`)
+        .join("");
+      const lastRun = concept
+        ? ""
+        : terminal(
+            v ? `Last run · ${String(v.executedAt || "").replace("T", " ").slice(0, 16)}` : "Last run",
+            v
+              ? `${prompt(`ctf challenge validate ${c.id}`)}${validationLines(v)}${feedback}`
+              : `<li class="muted">No run recorded yet for this mission.</li>${cursorLine}`,
+            { label: "Last validation run" },
+          );
+
+      // Best points for the active profile, from the local leaderboard.
+      const mine = (boardR?.entries || []).find((e) => e.profileId === progress?.profile?.profileId);
+      const best = (mine?.completedChallenges || []).find((x) => x.challengeId === c.id);
+      const run = concept
+        ? ""
+        : `<section class="panel" aria-labelledby="runHead">
+  <h3 class="panel__title" id="runHead">Run</h3>
+  <div class="run-stats">
+    <div><span class="kicker">Attempts</span><span class="num">${esc(pad(row?.attempts ?? 0, 2))}</span></div>
+    <div><span class="kicker">Best</span><span class="num">${best ? esc(pad(best.bestPoints)) : "----"}</span></div>
+  </div>
+</section>`;
+
+      const writeup = concept
+        ? ""
+        : state === "cleared"
+          ? `<section class="panel panel--pass" aria-labelledby="wuHead" id="writeup">
+  <h3 class="lock-card__title word-ok" id="wuHead">${icon("unlock")} Write-up open</h3>
+  <p>Root cause, the reference fix and common mistakes. Read it in your terminal:</p>
+  <code class="cmd">ctf challenge writeup ${esc(c.id)}</code>
+</section>`
+          : `<section class="panel" aria-labelledby="wuHead" id="writeup">
+  <h3 class="lock-card__title word-locked" id="wuHead">${icon("lock")} Write-up locked</h3>
+  <p>Root cause, the reference fix and common mistakes open after your first pass.</p>
+</section>`;
+
+      return `<nav class="crumbs" aria-label="Breadcrumb"><a href="#/challenges">Missions</a> / ${esc(code)} ${esc(project?.title || c.projectId)} / ${esc(c.id)}</nav>
+${pageHead(c.title, "")}
+${chips}
+<div class="detail-layout">
+  <div class="detail-main">${briefing}${actions}${lastRun}</div>
+  <div class="detail-side">${run}${writeup}</div>
+</div>`;
+    }
+
+    /* ---------------------------------------------------------------------- */
+    /* High scores                                                            */
+    /* ---------------------------------------------------------------------- */
+
+    async function renderLeaderboard() {
+      const [data, progress, catalog] = await Promise.all([
+        api("/api/leaderboard"),
+        loadProgress(),
+        api("/api/catalog/challenges").then((v) => v, () => null),
+      ]);
+      const entries = data.entries || [];
+      const playableIds = new Set((catalog?.challenges || []).filter(isPlayable).map((c) => c.id));
+      const missionsTotal = playableIds.size;
+      const me = progress?.profile?.profileId;
+
+      const rows = entries
+        .map((e, idx) => {
+          const completed = e.completedChallenges || [];
+          const cleared = completed.filter((x) => playableIds.has(x.challengeId)).length;
+          const last = [...completed].sort((a, b) => String(b.bestSubmittedAt).localeCompare(String(a.bestSubmittedAt)))[0];
+          const you = e.profileId === me;
+          return `<tr class="${you ? "hiscore__you" : ""}">
+  <td class="hiscore__rank">${esc(pad(idx + 1, 2))}</td>
+  <td>${esc(e.displayName)}${you ? ` <span class="chip chip--amber">You</span>` : ""}</td>
+  <td class="num-cell hiscore__score">${esc(pad(e.totalScore))}</td>
+  <td class="num-cell">${esc(String(cleared))}/${esc(String(missionsTotal))}</td>
+  <td class="hide-narrow">${last ? esc(last.challengeId) : "-"}</td>
+</tr>`;
+        })
+        .join("");
+
+      const table = entries.length
+        ? `<div class="data-table-wrap" style="box-shadow:none;background:transparent"><table aria-label="Local ranking">
+  <thead><tr><th scope="col">Rank</th><th scope="col">Operator</th><th scope="col" class="num-cell">Score</th><th scope="col" class="num-cell">Missions</th><th scope="col" class="hide-narrow">Last clear</th></tr></thead>
+  <tbody>${rows}</tbody>
+</table></div>`
+        : `<p class="muted" style="text-align:center">No scores yet. Clear a mission and submit your evidence to enter the table.</p>`;
+
+      const plural = entries.length === 1 ? "operator" : "operators";
+      return `${pageHead("High scores", "", { center: true })}
+<p class="crumbs" style="text-align:center">Local machine · ${esc(String(entries.length))} ${plural} · generated ${esc(String(data.generatedAt || "").replace("T", " ").slice(0, 16))}</p>
+<section class="panel panel--focus hiscore" aria-label="High scores table">${table}</section>
+<div class="grid" style="max-width:1000px;margin:var(--space-8) auto 0">
+  ${card("Score rule", "<p>Your score is the sum of your best points per challenge. Concept cards score zero.</p>")}
+  ${card("Export", `<p>Print the same table in the terminal:</p><code class="cmd">ctf leaderboard show</code>`)}
+</div>`;
+    }
+
+    /* ---------------------------------------------------------------------- */
+    /* Dashboard (detailed stats)                                             */
+    /* ---------------------------------------------------------------------- */
 
     async function renderDashboard() {
       const data = await api("/api/dashboard");
@@ -245,7 +605,7 @@ ${card("Submission / evidence", `<p class="muted">In the lab, validation operate
           .join("");
       const overall = d.overall
         ? `<div class="metrics" role="group" aria-label="Overall summary">
-  <div class="metric"><div class="metric__label">Passed / scope</div><div class="metric__value">${esc(String(d.overall.passed))}<span class="muted">/${esc(String(d.overall.totalInScope))}</span></div></div>
+  <div class="metric"><div class="metric__label">Passed / scope</div><div class="metric__value">${esc(String(d.overall.passed))}/${esc(String(d.overall.totalInScope))}</div></div>
   <div class="metric"><div class="metric__label">Attempts</div><div class="metric__value">${esc(String(d.overall.attempted))}</div></div>
 </div>`
         : "";
@@ -253,7 +613,7 @@ ${card("Submission / evidence", `<p class="muted">In the lab, validation operate
 
       const topMetrics = `<div class="metrics" role="group" aria-label="Dashboard indicators">
   <div class="metric"><div class="metric__label">Accumulated score</div><div class="metric__value">${esc(String(d.accumulatedScore))}</div></div>
-  <div class="metric"><div class="metric__label">Success rate</div><div class="metric__value">${esc((d.validationSuccessRate * 100).toFixed(1))}<span class="muted" style="font-size:1rem">%</span></div></div>
+  <div class="metric"><div class="metric__label">Success rate</div><div class="metric__value">${esc((d.validationSuccessRate * 100).toFixed(1))}%</div></div>
 </div>`;
 
       const cohortHtml = cohort
@@ -272,7 +632,7 @@ ${card("Submission / evidence", `<p class="muted">In the lab, validation operate
 
       return `${pageHead("Progress dashboard", "Metrics by project, severity and difficulty for the active profile.")}
 <div class="grid grid--stack">
-  ${card("Profile summary", `<p><strong>${esc(data.profile.displayName)}</strong> <span class="mono">(${esc(data.profile.profileId)})</span></p>${overall}${completed}${topMetrics}`, { className: "card--emphasis" })}
+  ${card("Profile summary", `<p><strong>${esc(data.profile.displayName)}</strong> <span class="mono muted">(${esc(data.profile.profileId)})</span></p>${overall}${completed}${topMetrics}`, { className: "card--emphasis" })}
   ${card(
     "By project",
     `<div class="data-table-wrap"><table class="data-table"><thead><tr><th>Project</th><th>Attempts</th><th>Passes</th><th>Scope</th></tr></thead><tbody>${rows(d.byProject)}</tbody></table></div>`,
@@ -288,6 +648,10 @@ ${card("Submission / evidence", `<p class="muted">In the lab, validation operate
   ${cohortHtml}
 </div>`;
     }
+
+    /* ---------------------------------------------------------------------- */
+    /* Workshop                                                               */
+    /* ---------------------------------------------------------------------- */
 
     async function renderWorkshop() {
       const data = await api("/api/workshop");
@@ -345,6 +709,8 @@ ${card("Submission / evidence", `<p class="muted">In the lab, validation operate
       renderChallenges,
       renderDashboard,
       renderWorkshop,
+      // Shared with the progression views.
+      helpers: { loadProgress, missionState, isPlayable, sectorIndex, sectorShort, pageHead },
     };
   }
 

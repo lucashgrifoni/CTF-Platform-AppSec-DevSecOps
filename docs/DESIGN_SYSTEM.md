@@ -1,9 +1,80 @@
 # CTF Platform Design System
 
-**Version 1.0.0** · Accessibility floor **WCAG 2.2 Level AA** · Palette source `Paleta_Cores_CTF_Plataform.png`
+**Version 2.0.0** · Accessibility floor **WCAG 2.2 Level AA** (WCAG 2.x contrast only) · Palette source `Paleta_Cores_CTF_Plataform.png`
 
 The design system for the local operations UI (`ui/localhost-ui`, vanilla HTML/CSS/JS), which
 consumes generated tokens rather than hand-written colours.
+
+---
+
+## 0. Visual identity: "amber on ink" (v2.0.0)
+
+Owner-approved 24/11/2026 (scope confirmed 09/12/2026). The same six anchors, pushed to a pixel CRT
+terminal. v2.0.0 is a **major** bump under §9: the dark theme's crimson and jade ramps are built from
+new anchors, and the display typeface and radius values change. No token was renamed or removed.
+
+### Dark theme
+
+The dark theme is realised in `source.json` → `darkTheme`, not in CSS:
+
+| Role | Hex | Token |
+|---|---|---|
+| Void (page ground) | `#00090C` | `surface.canvas` (ink step 1, pinned) |
+| Ink (panels) | `#001C24` | `surface.raised` (ink step 2, pinned) |
+| Ink+ (raised, bars) | `#06303B` | `surface.overlay` (ink step 3, pinned) |
+| Grid (frames, off cells) | `#0E4654` | `border.frame`, `border.subtle` (ink step 6, pinned) |
+| Phosphor (primary, glow) | `#FE9402` | `accent.solid`, `accent.phosphor` |
+| Flame (high) | `#FD5602` | `warning.solid` |
+| Signal red (critical, fail) | `#FF5A5E` | `danger.solid` (dark crimson anchor) |
+| Rose (low, locked) | `#D17A7A` | `muted.solid` |
+| Rust (button shadow) | `#7A3427` | `earth.solid` |
+| Jade (pass, online - the only pass colour) | `#2BD9A0` | `success.solid` (dark jade anchor) |
+| Text | `#E8F1EE` | `content.primary` (ink step 12, pinned) |
+| Dim (labels) | `#8FB3B4` | `content.secondary` (ink step 11, pinned) |
+
+`darkTheme.pins` fixes ink ramp steps to approved values; a step between two pins (4 and 5, hover and
+active) is interpolated in OKLCH, and the build refuses a pinned ramp that is not monotonic.
+`darkTheme.anchors` swaps the anchor a dark ramp is built from; the light theme keeps the six palette
+anchors. Pinned text steps are not solved: the build prints their ratio (dim `6.21:1`, text `12.22:1`
+on step 3, below the old solver targets of 7.8 and 13.1) and `verify-contrast.mjs` enforces every pair
+that uses them at the WCAG floor.
+
+The light theme keeps the same pixel layout in light colours.
+
+### New tokens
+
+- `{role}.phosphor` and `accent.phosphor`: the hue itself used as text (scores, terminal lines, status
+  words, outline buttons). Dark: the purest step from 9 that reads at 4.5:1 on the lowest-contrast text
+  surface, so `#FE9402` stays `#FE9402`. Light: from step 11, escalated the same way. Enforced as body
+  text on canvas, raised, overlay and subtle in both themes.
+- `border.frame`: the decorative pixel panel frame. Not a control boundary, so measured and reported,
+  not enforced (§8).
+
+### Type
+
+| Family | Token | Use |
+|---|---|---|
+| Press Start 2P | `--font-display` | titles only |
+| Silkscreen | `--font-label` | labels, buttons, tabs |
+| VT323 | `--font-terminal` | terminal output, scores, numbers |
+| JetBrains Mono | `--font-mono` | reading text (briefings, write-ups), 15px or more |
+
+All four are meant to be self-hosted under `ui/localhost-ui/src/public/fonts/` with their OFL
+licences. **The WOFF2 files are not in the repository yet** - see
+`ui/localhost-ui/src/public/fonts/README.md`. Until they are added, each `@font-face` resolves only a
+locally installed copy and every role falls back to a local monospace. The UI never requests a font,
+or anything else, from outside localhost (asserted in `e2e/progression.spec.ts`).
+
+### Pixel frames and effects
+
+- No rounded corners: every `radius.*` step except `full` is `0`.
+- Panels get a stepped frame: four hard box-shadows, one per side, so each corner is cut by one pixel.
+  One focus panel per screen gets the phosphor frame and glow.
+- Background grid, scanlines, glow, the blinking cursor and the mission-complete confetti are **off**
+  unless the user has no reduced-motion preference **and** has not switched on the header's **Calm**
+  toggle (`html[data-calm="on"]`, stored as `localStorage['ctf-calm']`, applied before first paint).
+  The cursor blinks five times and stops (SC 2.2.2).
+- Severity always pairs colour with a word: chips read `CRITICAL`, never only red.
 
 ---
 
@@ -147,6 +218,10 @@ crimson receives near-white.
 
 ### `surface.inverse` / `content.onInverse`
 
+Since v2.0.0 the localhost UI no longer paints these: the topbar and project cards follow the theme
+like every other panel. The tokens stay (removing them would be a breaking change) and are still
+verified. Their original contract:
+
 Deliberately dark surfaces that stay dark in **both** themes — the topbar, project cards, code wells.
 They are a brand device, not an elevation level, so they reference the dark ramp explicitly rather
 than following the theme. Without this, a topbar painted with the ink colour would invert to
@@ -252,14 +327,16 @@ via `--density`. Comfortable is the default; compact exists for long challenge a
 | Target size | 24×24 minimum, 44×44 for primary | 2.5.8 / 2.5.5 |
 | Disabled text | exempt | 1.4.3 inactive-component exception |
 
-**218 enforced pairs, 0 failing**, across both themes. Full evidence:
+**290 enforced pairs, 0 failing**, across both themes (v2.0.0; 218 before the `phosphor` text
+pairs were added). Full evidence:
 [`design-system/reports/contrast-report.md`](../design-system/reports/contrast-report.md) — regenerate
 with `npm run design:report`. Every row is computed from the token values, never hand-recorded.
 
-Three pairs are measured but **not enforced**, each with a stated reason:
+These pairs are measured but **not enforced**, each with a stated reason:
 
-- `border.subtle` on the canvas — a decorative separator between same-level surfaces, not a control
-  boundary. 1.4.11 applies to boundaries needed to *identify* a control.
+- `border.subtle` and `border.frame` on the canvas — decorative separators and pixel panel frames, not
+  control boundaries. 1.4.11 applies to boundaries needed to *identify* a control; inputs and buttons
+  use `border.default` / their own enforced colours.
 - `{severity}.border` on its own surface — a chip is not a control; its meaning comes from the label
   (held to 4.5:1) plus the 1.4.1 non-colour cue. Enforcing 3:1 between a step-3 fill and a step-7
   border of the same hue would force every chip to shout.
@@ -324,6 +401,10 @@ Currently deprecated: nothing. The Tailwind legacy aliases (`deep`, `mist`, `acc
 - Never use a raw ramp step where a semantic token exists.
 - Never remove a focus indicator without replacing it.
 - Never convey state by colour alone.
+- Never gate content on an effect: grid, scanlines, glow and animation sit behind
+  `prefers-reduced-motion: no-preference` and `:root:not([data-calm="on"])`, and the page must read the
+  same without them.
+- Never link a font or asset from outside localhost.
 
 ---
 

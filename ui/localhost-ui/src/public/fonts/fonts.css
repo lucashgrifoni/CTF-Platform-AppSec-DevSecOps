@@ -1,0 +1,54 @@
+/**
+ * Self-hosted typefaces for the localhost UI. Never link a font CDN: the UI
+ * must make no request outside localhost.
+ *
+ * The WOFF2 files are not in the repository yet (see ./README.md). Until they
+ * are, each rule resolves only a locally installed copy and otherwise falls
+ * through to the monospace fallbacks in the --font-* tokens. When a file is
+ * added, uncomment its url(...) line.
+ */
+
+@font-face {
+  font-family: "Press Start 2P";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Press Start 2P"), local("PressStart2P-Regular");
+  /* src: local("Press Start 2P"), url("./press-start-2p/PressStart2P-Regular.woff2") format("woff2"); */
+}
+
+@font-face {
+  font-family: "Silkscreen";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Silkscreen"), local("Silkscreen-Regular");
+  /* src: local("Silkscreen"), url("./silkscreen/Silkscreen-Regular.woff2") format("woff2"); */
+}
+
+@font-face {
+  font-family: "VT323";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local("VT323"), local("VT323-Regular");
+  /* src: local("VT323"), url("./vt323/VT323-Regular.woff2") format("woff2"); */
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local("JetBrains Mono"), local("JetBrainsMono-Regular");
+  /* src: local("JetBrains Mono"), url("./jetbrains-mono/JetBrainsMono-Regular.woff2") format("woff2"); */
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local("JetBrains Mono Bold"), local("JetBrainsMono-Bold");
+  /* src: local("JetBrains Mono Bold"), url("./jetbrains-mono/JetBrainsMono-Bold.woff2") format("woff2"); */
+}

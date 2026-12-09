@@ -3,45 +3,45 @@
   "color": {
     "ink": {
       "1": {
-        "$value": "#001C24",
+        "$value": "#00090C",
         "$description": "App background",
+        "$extensions": {
+          "org.ctf-platform.oklch": "oklch(12.84% 0.0224 212.47)"
+        }
+      },
+      "2": {
+        "$value": "#001C24",
+        "$description": "Subtle background",
         "$extensions": {
           "org.ctf-platform.oklch": "oklch(20.94% 0.0380 219.53)"
         }
       },
-      "2": {
-        "$value": "#082229",
-        "$description": "Subtle background",
-        "$extensions": {
-          "org.ctf-platform.oklch": "oklch(23.56% 0.0340 218.59)"
-        }
-      },
       "3": {
-        "$value": "#152b32",
+        "$value": "#06303B",
         "$description": "Component background - rest",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(27.41% 0.0308 220.54)"
+          "org.ctf-platform.oklch": "oklch(28.73% 0.0479 219.89)"
         }
       },
       "4": {
-        "$value": "#1d3239",
+        "$value": "#083743",
         "$description": "Component background - hover",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(30.26% 0.0296 221.06)"
+          "org.ctf-platform.oklch": "oklch(31.29% 0.0519 219.52)"
         }
       },
       "5": {
-        "$value": "#253940",
+        "$value": "#0b3f4c",
         "$description": "Component background - active/selected",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(33.06% 0.0283 221.78)"
+          "org.ctf-platform.oklch": "oklch(34.16% 0.0561 219.01)"
         }
       },
       "6": {
-        "$value": "#304349",
+        "$value": "#0E4654",
         "$description": "Border - subtle, non-interactive",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(36.92% 0.0261 219.27)"
+          "org.ctf-platform.oklch": "oklch(36.63% 0.0598 218.87)"
         }
       },
       "7": {
@@ -73,17 +73,17 @@
         }
       },
       "11": {
-        "$value": "#b1bfc3",
+        "$value": "#8FB3B4",
         "$description": "Text - AA body (solved >= 4.5:1 on step 2)",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(79.51% 0.0165 216.70)"
+          "org.ctf-platform.oklch": "oklch(74.07% 0.0390 198.44)"
         }
       },
       "12": {
-        "$value": "#eaf3f6",
+        "$value": "#E8F1EE",
         "$description": "Text - AAA high contrast (solved >= 7:1 on step 2)",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(95.83% 0.0104 219.59)"
+          "org.ctf-platform.oklch": "oklch(95.05% 0.0103 174.27)"
         }
       },
       "$type": "color",
@@ -267,87 +267,87 @@
     },
     "crimson": {
       "1": {
-        "$value": "#190d0b",
+        "$value": "#180d0d",
         "$description": "App background",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(17.54% 0.0214 29.80)"
+          "org.ctf-platform.oklch": "oklch(17.45% 0.0191 19.17)"
         }
       },
       "2": {
-        "$value": "#26120f",
+        "$value": "#231312",
         "$description": "Subtle background",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(21.02% 0.0341 29.34)"
+          "org.ctf-platform.oklch": "oklch(20.85% 0.0268 23.54)"
         }
       },
       "3": {
-        "$value": "#3c1510",
+        "$value": "#381817",
         "$description": "Component background - rest",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(25.57% 0.0629 29.48)"
+          "org.ctf-platform.oklch": "oklch(25.57% 0.0512 23.16)"
         }
       },
       "4": {
-        "$value": "#4e150f",
+        "$value": "#491a1a",
         "$description": "Component background - hover",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(28.99% 0.0870 29.39)"
+          "org.ctf-platform.oklch": "oklch(29.01% 0.0721 22.66)"
         }
       },
       "5": {
-        "$value": "#5f150f",
+        "$value": "#581d1e",
         "$description": "Component background - active/selected",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(32.35% 0.1073 29.03)"
+          "org.ctf-platform.oklch": "oklch(32.29% 0.0874 22.41)"
         }
       },
       "6": {
-        "$value": "#751711",
+        "$value": "#6d2224",
         "$description": "Border - subtle, non-interactive",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(36.93% 0.1293 28.81)"
+          "org.ctf-platform.oklch": "oklch(36.92% 0.1066 22.51)"
         }
       },
       "7": {
-        "$value": "#951b14",
+        "$value": "#8b2b2d",
         "$description": "Border - interactive element",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(43.53% 0.1583 28.93)"
+          "org.ctf-platform.oklch": "oklch(43.57% 0.1303 23.21)"
         }
       },
       "8": {
-        "$value": "#c41f18",
+        "$value": "#b7373c",
         "$description": "Border - interactive hover / strong",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(52.76% 0.1991 28.85)"
+          "org.ctf-platform.oklch": "oklch(52.82% 0.1642 22.72)"
         }
       },
       "9": {
-        "$value": "#ED0106",
+        "$value": "#FF5A5E",
         "$description": "Solid fill - the pure anchor colour",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(59.45% 0.2434 28.88)"
+          "org.ctf-platform.oklch": "oklch(68.90% 0.2005 22.72)"
         }
       },
       "10": {
-        "$value": "#ff2e24",
+        "$value": "#ff7d7b",
         "$description": "Solid fill - hover",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(64.46% 0.2414 28.92)"
+          "org.ctf-platform.oklch": "oklch(73.91% 0.1591 22.60)"
         }
       },
       "11": {
-        "$value": "#ff9a8b",
+        "$value": "#ff9994",
         "$description": "Text - AA body (solved >= 4.5:1 on step 2)",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(78.70% 0.1239 29.19)"
+          "org.ctf-platform.oklch": "oklch(78.73% 0.1232 23.24)"
         }
       },
       "12": {
-        "$value": "#ffe2dd",
+        "$value": "#ffe2df",
         "$description": "Text - AAA high contrast (solved >= 7:1 on step 2)",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(93.52% 0.0328 29.37)"
+          "org.ctf-platform.oklch": "oklch(93.57% 0.0324 24.79)"
         }
       },
       "$type": "color",
@@ -531,87 +531,87 @@
     },
     "jade": {
       "1": {
-        "$value": "#0c1210",
+        "$value": "#0b130f",
         "$description": "App background",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(17.50% 0.0102 172.76)"
+          "org.ctf-platform.oklch": "oklch(17.70% 0.0147 162.73)"
         }
       },
       "2": {
-        "$value": "#111a17",
+        "$value": "#0e1b15",
         "$description": "Subtle background",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(20.77% 0.0145 172.36)"
+          "org.ctf-platform.oklch": "oklch(20.77% 0.0220 163.83)"
         }
       },
       "3": {
-        "$value": "#142721",
+        "$value": "#0c291e",
         "$description": "Component background - rest",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(25.41% 0.0276 171.90)"
+          "org.ctf-platform.oklch": "oklch(25.49% 0.0409 165.49)"
         }
       },
       "4": {
-        "$value": "#153228",
+        "$value": "#053424",
         "$description": "Component background - hover",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(29.10% 0.0400 168.76)"
+          "org.ctf-platform.oklch": "oklch(28.98% 0.0570 164.89)"
         }
       },
       "5": {
-        "$value": "#163c30",
+        "$value": "#003e2b",
         "$description": "Component background - active/selected",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(32.46% 0.0487 169.76)"
+          "org.ctf-platform.oklch": "oklch(32.25% 0.0674 165.46)"
         }
       },
       "6": {
-        "$value": "#1a493a",
+        "$value": "#004c35",
         "$description": "Border - subtle, non-interactive",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(36.82% 0.0577 169.12)"
+          "org.ctf-platform.oklch": "oklch(36.90% 0.0776 164.97)"
         }
       },
       "7": {
-        "$value": "#1f5e4a",
+        "$value": "#006044",
         "$description": "Border - interactive element",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(43.56% 0.0724 168.54)"
+          "org.ctf-platform.oklch": "oklch(43.33% 0.0910 165.06)"
         }
       },
       "8": {
-        "$value": "#287c63",
+        "$value": "#007f5b",
         "$description": "Border - interactive hover / strong",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(52.90% 0.0895 169.50)"
+          "org.ctf-platform.oklch": "oklch(52.85% 0.1111 164.99)"
         }
       },
       "9": {
-        "$value": "#0F8A6B",
+        "$value": "#2BD9A0",
         "$description": "Solid fill - the pure anchor colour",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(56.46% 0.1094 169.33)"
+          "org.ctf-platform.oklch": "oklch(78.83% 0.1576 164.76)"
         }
       },
       "10": {
-        "$value": "#2b997a",
+        "$value": "#46eab0",
         "$description": "Solid fill - hover",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(61.39% 0.1084 169.79)"
+          "org.ctf-platform.oklch": "oklch(83.91% 0.1577 164.79)"
         }
       },
       "11": {
-        "$value": "#80c5ac",
+        "$value": "#7ce2b7",
         "$description": "Text - AA body (solved >= 4.5:1 on step 2)",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(77.03% 0.0789 169.36)"
+          "org.ctf-platform.oklch": "oklch(83.90% 0.1146 164.57)"
         }
       },
       "12": {
-        "$value": "#ccf4e4",
+        "$value": "#c0f8de",
         "$description": "Text - AAA high contrast (solved >= 7:1 on step 2)",
         "$extensions": {
-          "org.ctf-platform.oklch": "oklch(93.44% 0.0466 169.11)"
+          "org.ctf-platform.oklch": "oklch(93.37% 0.0669 164.91)"
         }
       },
       "$type": "color",
