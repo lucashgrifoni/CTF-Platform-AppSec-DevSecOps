@@ -1,13 +1,15 @@
-# Negative testing: abuse cases pack
+# Tests that catch abuse, not only success
 
-Objective: treat **abuse** **cases** as first-class citizens in the test **pack** — automated **negative** **testing** (not just documented) for expected failures, limits, and malicious flows.
+The lab bank's `transfer(balances, from, to, amountCents)` must follow these rules:
 
-## Reference code (lab target)
+- the amount is a positive whole number of cents, at most 500,000 per transfer;
+- the sender has at least that balance;
+- sender and recipient are two different accounts that both exist.
 
-- Related target project: `projects/lab-targets/abuse-case-pack-happy-only-lab-v1/` (read-only scenario; the main work remains in `starter/`).
+`abuse-cases.json` is the test pack the team runs against every new version of `transfer`. Today it only checks that normal transfers succeed, so a version that accepted negative amounts shipped and passed.
 
-## Expected evidence
+Add cases to `abuse-cases.json` so that the pack fails on any implementation that breaks one of the rules. Each case has `balances`, `from`, `to`, `amountCents` and `expect` (`"accepted"` or `"refused"`). Every case must pass on a correct implementation, and the pack must still check that a normal transfer is accepted.
 
-- List of abuse **cases** mapped to tests that must fail or reject.
-- Minimum coverage criteria (e.g., at least N **negative** paths per critical module).
-- CI integration: the **pack** cannot pass with happy path alone.
+The lab runs your pack against a correct implementation and against six broken ones you cannot see.
+
+Validate your workspace with `ctf challenge validate business-logic-12`.

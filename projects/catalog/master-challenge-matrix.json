@@ -1440,6 +1440,7 @@
     },
     {
       "id": "business-logic-04",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Limits: per-user quotas and burst",
       "category": "other",
@@ -1452,8 +1453,8 @@
         "observability"
       ],
       "learningObjectives": [
-        "Define quotas",
-        "Instrument alerts"
+        "Explain how fixed windows and missing daily caps let a client exceed a quota",
+        "Enforce sliding per-minute and per-day limits per user"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1487,6 +1488,7 @@
     },
     {
       "id": "business-logic-06",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Fraud signals: logging and detection",
       "category": "devsecops",
@@ -1499,8 +1501,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Define signals",
-        "Reduce log noise and PII"
+        "Recognize fraud patterns that a single amount threshold cannot see",
+        "Compute card-testing, velocity, geo-mismatch and new-account signals over recent history"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1510,6 +1512,7 @@
     },
     {
       "id": "business-logic-07",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Refund abuse: rules and auditing",
       "category": "other",
@@ -1522,8 +1525,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Model abuse",
-        "Apply audit trail"
+        "Find the refund rules a self-service flow forgot to enforce",
+        "Limit refunds by amount already refunded, time window, owner and original payment method"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1533,6 +1536,7 @@
     },
     {
       "id": "business-logic-08",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Inventory abuse: oversell prevention",
       "category": "other",
@@ -1545,8 +1549,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Avoid oversell",
-        "Apply transactions/locking"
+        "Explain how checking stock without holding it lets a limited drop oversell",
+        "Take stock at reservation, release it on cancel or expiry, and sell each hold once"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1580,6 +1584,7 @@
     },
     {
       "id": "business-logic-10",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Business invariants: consistency validation",
       "category": "other",
@@ -1592,8 +1597,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Define invariants",
-        "Apply server-side validation"
+        "Identify the invariants an order total must satisfy before charging",
+        "Recompute subtotal, tax and total on the server and reject inconsistent orders"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1603,6 +1608,7 @@
     },
     {
       "id": "business-logic-11",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Admin actions: dual control and logging",
       "category": "other",
@@ -1615,8 +1621,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Reduce admin risk",
-        "Apply controls and auditing"
+        "Find the ways a single admin can bypass a four-eyes approval",
+        "Require a different admin's fresh approval and execute each approved action once"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1626,6 +1632,7 @@
     },
     {
       "id": "business-logic-12",
+      "format": "mission",
       "projectId": "business-logic-security",
       "title": "Negative testing: abuse cases pack",
       "category": "devsecops",
@@ -1638,8 +1645,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Create abuse tests",
-        "Automate minimal checks"
+        "Turn business rules into negative test cases, not only happy paths",
+        "Write an abuse-case pack that catches each broken rule in an implementation"
       ],
       "validationType": "static_analysis",
       "validator": {

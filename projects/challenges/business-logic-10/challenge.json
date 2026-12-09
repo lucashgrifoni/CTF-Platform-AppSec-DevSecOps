@@ -1,5 +1,6 @@
 {
   "id": "business-logic-10",
+  "format": "mission",
   "projectId": "business-logic-security",
   "title": "Business invariants: consistency validation",
   "category": "other",
@@ -12,8 +13,8 @@
     "appsec"
   ],
   "learningObjectives": [
-    "Define invariants",
-    "Apply server-side validation"
+    "Identify the invariants an order total must satisfy before charging",
+    "Recompute subtotal, tax and total on the server and reject inconsistent orders"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -1,5 +1,6 @@
 {
   "id": "business-logic-06",
+  "format": "mission",
   "projectId": "business-logic-security",
   "title": "Fraud signals: logging and detection",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Define signals",
-    "Reduce log noise and PII"
+    "Recognize fraud patterns that a single amount threshold cannot see",
+    "Compute card-testing, velocity, geo-mismatch and new-account signals over recent history"
   ],
   "validationType": "static_analysis",
   "validator": {

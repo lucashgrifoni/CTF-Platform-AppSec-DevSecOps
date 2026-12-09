@@ -1,5 +1,6 @@
 {
   "id": "business-logic-04",
+  "format": "mission",
   "projectId": "business-logic-security",
   "title": "Limits: per-user quotas and burst",
   "category": "other",
@@ -12,8 +13,8 @@
     "observability"
   ],
   "learningObjectives": [
-    "Define quotas",
-    "Instrument alerts"
+    "Explain how fixed windows and missing daily caps let a client exceed a quota",
+    "Enforce sliding per-minute and per-day limits per user"
   ],
   "validationType": "static_analysis",
   "validator": {
