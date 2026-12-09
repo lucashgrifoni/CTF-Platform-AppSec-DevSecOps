@@ -6,7 +6,7 @@
 [![Node](https://img.shields.io/badge/Node-%E2%89%A522-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Challenge packages](https://img.shields.io/badge/challenge%20packages-139-blue)](./projects/catalog/master-challenge-matrix.json)
-[![Playable](https://img.shields.io/badge/playable-34%2F139-orange)](./docs/ROADMAP.md#largest-open-item--challenge-content)
+[![Playable](https://img.shields.io/badge/playable-54%2F139-orange)](./docs/ROADMAP.md#largest-open-item--challenge-content)
 [![Lab-only](https://img.shields.io/badge/scope-lab--only-orange)](./SECURITY.md)
 
 A **defensive**, **local-first** educational platform with a **mandatory CLI** and a **localhost UI**. It is not an offensive exploitation tool against real systems.
@@ -69,8 +69,8 @@ A working **local-first / lab-only** monorepo: bootstrap, catalog at `projects/c
 
 > **Read this before running a session.** The catalog holds three kinds of package:
 >
-> - **33 missions** ship runnable vulnerable code with lab tests. They fail validation until you fix the code, and they award points. Some add a discovery step (find the flag before fixing).
-> - **105 concept cards** are study material: metadata, learning objectives and a linked lab target. They award no points.
+> - **53 missions** ship runnable vulnerable code with lab tests. They fail validation until you fix the code, and they award points. Some add a discovery step (find the flag before fixing).
+> - **85 concept cards** are study material: metadata, learning objectives and a linked lab target. They award no points.
 > - **1 Expert operation**, Operation Glass Bank, chains eight stages and unlocks after three advanced missions pass.
 >
 > `npm run quality:check` prints this split on every run and checks every mission: the starter must fail, the reference fix must pass, and each package needs hints, a write-up and enough lab cases.
