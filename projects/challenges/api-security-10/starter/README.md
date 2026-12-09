@@ -1,13 +1,13 @@
-# Secure logging of requests/responses
+# Access logs without credentials or customer data
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+After each request the lab API logs `accessLogEntry(req, res, ms)` from `accessLog.cjs`. It copies everything: all headers, the query string, the request body and the response body. The log platform now holds passwords, session cookies, card numbers and customer addresses, and one 1 MB upload filled a disk.
 
-## Reference code (lab target)
+Edit `accessLog.cjs` so the entry:
 
-- Related target project: `projects/lab-targets/request-log-no-redaction-lab-v1/` (read-only scenario; the main work remains in `starter/`).
+- keeps `method`, `path`, `status`, `ms`;
+- keeps only the headers `user-agent`, `content-type`, `content-length` and `x-request-id`;
+- keeps the query with values of `token`, `access_token`, `api_key`, `key`, `password`, `code`, `signature` and `sig` replaced by `[REDACTED]`;
+- omits the request body on `/api/login`, `/api/users/:id/password`, `/api/payments...` and `/api/tokens...`, and truncates other bodies to 1 KB;
+- never includes the response body.
 
-## Expected evidence
-
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- Hardening strategy with regression test.
+Validate your workspace with `ctf challenge validate api-security-10`.

@@ -1,5 +1,6 @@
 {
   "id": "identity-session-10",
+  "format": "mission",
   "projectId": "identity-and-session-basics",
   "title": "Authentication audit trail",
   "category": "logging",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Log key events",
-    "Reduce PII and false positives"
+    "Identify the authentication events an investigation needs",
+    "Record them in one structured shape with context and no secrets"
   ],
   "validationType": "static_analysis",
   "validator": {

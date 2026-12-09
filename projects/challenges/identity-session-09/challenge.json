@@ -1,5 +1,6 @@
 {
   "id": "identity-session-09",
+  "format": "mission",
   "projectId": "identity-and-session-basics",
   "title": "JWT storage: avoid localStorage",
   "category": "iam",
@@ -12,8 +13,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Choose secure storage",
-    "Mitigate XSS/session theft"
+    "Explain why tokens readable by JavaScript turn any XSS into session theft",
+    "Issue the session only as a __Host-, HttpOnly, Secure, SameSite cookie"
   ],
   "validationType": "static_analysis",
   "validator": {

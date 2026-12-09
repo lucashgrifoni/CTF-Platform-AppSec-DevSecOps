@@ -1,13 +1,13 @@
-# File upload: validation and secure storage
+# Avatars that are only images
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+`acceptUpload(file)` in `upload.cjs` stores forum avatars under `/uploads`, which is served from the same origin as the forum. It checks only the `Content-Type` the browser sent and keeps the client's file name. A tester uploaded an HTML page labelled `image/png` (stored XSS on the forum's origin) and another file named `../../app/views/index.ejs`.
 
-## Reference code (lab target)
+Edit `upload.cjs` so that:
 
-- Related target project: `projects/lab-targets/unsafe-upload-filename-lab-v1/` (read-only scenario; the main work remains in `starter/`).
+- the file is accepted only if its **bytes** start like a PNG, JPEG or WebP image (no SVG);
+- it is at most 2 MB;
+- it is stored as `/uploads/<random-id>.<png|jpg|webp>`, with the extension from the detected type, never from the client's name.
 
-## Expected evidence
+The browser's `type` and `name` may be ignored.
 
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- Hardening strategy with regression test.
+Validate your workspace with `ctf challenge validate web-monolith-06`.

@@ -1,13 +1,14 @@
-# CSRF protection in a critical flow
+# A transfer only the bank's own form can make
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+`handleTransfer(req, transfer)` in `transfer.cjs` moves money for the lab bank's server-rendered pages. It accepts GET (so a hidden image on any web page moves money), honors a `_method` override, and never checks a CSRF token or where the request came from.
 
-## Reference code (lab target)
+Edit `transfer.cjs` so money moves only when:
 
-- Related target project: `projects/lab-targets/csrf-missing-token-lab-v1/` (read-only scenario; the main work remains in `starter/`).
+- the request is a real `POST` (no GET, no `_method` override);
+- `Origin` is `https://bank.lab.test`, or, when the browser sent no `Origin`, the `Referer` is on that origin (neither header means refuse);
+- `body.csrfToken` equals `session.csrf`, compared in constant time;
+- `amountCents` is a positive whole number and `to` is a string.
 
-## Expected evidence
+Refusals return 403, 405 or 400 and call no transfer. The token in the lab is fictional.
 
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- Hardening strategy with regression test.
+Validate your workspace with `ctf challenge validate web-monolith-05`.

@@ -1,13 +1,11 @@
-# OAuth: redirect_uri allowlist
+# Codes go only to registered callbacks
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+The lab OAuth server sends authorization codes to the `redirect_uri` in the request, after `validateRedirect(clients, clientId, redirectUri)` in `redirect.cjs` approves it. The check uses `startsWith`, so `https://app.lab.test/oauth/callback/../../redirect?to=...` passes for the web app: the path climbs out of the callback into an open redirect, and the attacker receives the user's code. The CLI, meanwhile, cannot use the random local port it needs.
 
-## Reference code (lab target)
+The registered clients are in `clients.json`. Edit `redirect.cjs` so that:
 
-- Related target project: `projects/lab-targets/oauth-redirect-prefix-only-lab-v1/` (read-only scenario; the main work remains in `starter/`).
+- a redirect URI is accepted only if it is **exactly** one of the client's registered URIs;
+- for a `native` client registered with `http://127.0.0.1/<path>`, any port on `127.0.0.1` with the same path is also accepted (RFC 8252), with no query, fragment or credentials;
+- unknown client IDs, including names like `__proto__`, are refused.
 
-## Expected evidence
-
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- Hardening strategy with regression test.
+Validate your workspace with `ctf challenge validate identity-session-08`.

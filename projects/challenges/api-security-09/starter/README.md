@@ -1,13 +1,14 @@
-# API schema drift and contract (OpenAPI)
+# Traffic that does not match the contract
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+The security review of the Orders API uses `openapi.json` as the source of truth. `findDrift(spec, observed)` in `contractTest.cjs` replays captured traffic against it in CI. It only compares literal paths, so `/orders/42` looks undocumented while a real debug endpoint and a response leaking a customer's SSN went unnoticed.
 
-## Reference code (lab target)
+Edit `contractTest.cjs` so it reports, as `{ kind, method, path, detail }`:
 
-- Related target project: `projects/lab-targets/openapi-drift-ignored-lab-v1/` (read-only scenario; the main work remains in `starter/`).
+- `undocumented-endpoint`: a path that matches no template (`/orders/{id}` matches `/orders/42`), a method the path does not document, or a status with no documented response;
+- `undocumented-field`: a response field not in the schema's `properties`, including inside arrays and nested objects;
+- `wrong-type`: a value whose type differs from the schema (`integer`, `string`, `object`, `array`...);
+- `missing-required`: a required field that is absent.
 
-## Expected evidence
+Conforming traffic produces no findings. The values in the lab are fictional.
 
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- Hardening strategy with regression test.
+Validate your workspace with `ctf challenge validate api-security-09`.

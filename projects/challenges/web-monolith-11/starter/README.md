@@ -1,13 +1,12 @@
-# SSR/templating: protection against data leakage
+# Embed only what the page needs
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+The lab app renders pages on the server and embeds the initial state for the client with `window.__INITIAL_STATE__ = JSON.stringify(state)` in `ssr.cjs`. The whole state goes in: the user's session token and email, a server config object with a payment secret and the database URL, and user-written post titles. One post titled `</script><script>...` ran its own script for everyone who opened the feed.
 
-## Reference code (lab target)
+Edit `ssr.cjs` so that:
 
-- Related target project: `projects/lab-targets/ssr-overexposed-context-lab-v1/` (read-only scenario; the main work remains in `starter/`).
+- only `user.id`, `user.displayName`, `user.avatarUrl` and, for each feed post, `id`, `title` and `author` are embedded;
+- the JSON is escaped so `<`, `>` and `&` (and the line separators U+2028 and U+2029) cannot end the script element, while the client still reads the same values.
 
-## Expected evidence
+The secrets in the lab are fictional.
 
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- Hardening strategy with regression test.
+Validate your workspace with `ctf challenge validate web-monolith-11`.

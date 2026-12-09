@@ -1,5 +1,6 @@
 {
   "id": "web-monolith-05",
+  "format": "mission",
   "projectId": "web-monolith-security",
   "title": "CSRF protection in a critical flow",
   "category": "appsec",
@@ -12,8 +13,8 @@
     "secure-coding"
   ],
   "learningObjectives": [
-    "Explain CSRF",
-    "Apply token/headers and validate origin"
+    "Recognize state changes reachable by GET, method override and cross-site forms",
+    "Require POST, a same-site Origin and a session CSRF token on the transfer"
   ],
   "validationType": "static_analysis",
   "validator": {

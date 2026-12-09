@@ -1,10 +1,17 @@
-const fs = require("node:fs/promises");
+const { execFileSync } = require("node:child_process");
 const path = require("node:path");
-async function safeRead(filePath) { try { return await fs.readFile(filePath, "utf8"); } catch { return ""; } }
-module.exports.validate = async function validate(workspacePath) {
-  const readme = await safeRead(path.join(workspacePath || "",  "README.md"));
-  const findings = [];
-  if (!readme.toLowerCase().includes("jwt")) findings.push({ code: "missing-jwt-guidance", message: "Starter must mention JWT and the risks of insufficient validation.", severity: "high" });
-  if (!readme.toLowerCase().includes("claims")) findings.push({ code: "missing-claims-guidance", message: "Starter must cover claims validation (iss/aud/exp).", severity: "critical" });
-  return { ok: findings.length === 0, findings, evidenceHints: findings.length ? ["Describe algorithm validation and required claims."] : [], details: { challengeId: "identity-session-03" } };
+
+exports.validate = function validate(workspacePath) {
+  try {
+    // Keep the player's files and any module cache outside the validator process.
+    const output = execFileSync(process.execPath, [require.resolve("../lab-tests/run"), path.resolve(workspacePath)], {
+      env: {}, timeout: 5000, maxBuffer: 8192, windowsHide: true, stdio: ["ignore", "pipe", "pipe"],
+    });
+    if (output.toString() === "pass") return { ok: true, findings: [] };
+  } catch {
+    return { ok: false, findings: [{ code: "invalid-artifact", severity: "medium",
+      message: "Check that jwt.cjs is present, exports verifyJwt(token, options) and runs without errors." }] };
+  }
+  return { ok: false, findings: [{ code: "mission-policy", severity: "critical",
+    message: "Check the algorithm, signature and claim validation." }] };
 };

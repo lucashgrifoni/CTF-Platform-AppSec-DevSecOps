@@ -1,43 +1,17 @@
-const fs = require("node:fs/promises");
+const { execFileSync } = require("node:child_process");
 const path = require("node:path");
 
-async function safeRead(filePath) {
+exports.validate = function validate(workspacePath) {
   try {
-    return await fs.readFile(filePath, "utf8");
+    // Keep the player's files and any module cache outside the validator process.
+    const output = execFileSync(process.execPath, [require.resolve("../lab-tests/run"), path.resolve(workspacePath)], {
+      env: {}, timeout: 5000, maxBuffer: 8192, windowsHide: true, stdio: ["ignore", "pipe", "pipe"],
+    });
+    if (output.toString() === "pass") return { ok: true, findings: [] };
   } catch {
-    return "";
+    return { ok: false, findings: [{ code: "invalid-artifact", severity: "medium",
+      message: "Check that profileCard.cjs is present, exports renderProfile(profile) and runs without errors." }] };
   }
-}
-
-module.exports.validate = async function validate(workspacePath) {
-  const target = await safeRead(path.join(workspacePath || "",  "README.md"));
-  const findings = [];
-
-  if (!target.toLowerCase().includes("encoding")) {
-    findings.push({
-      code: "missing-context-output-encoding",
-      message: "Starter README must guide context-aware encoding to reduce XSS/reflected injection.",
-      severity: "medium",
-    });
-  }
-
-  if (!target.toLowerCase().includes("template")) {
-    findings.push({
-      code: "missing-template-safety-guidance",
-      message: "Starter README must mention safe templating practices (escape by default).",
-      severity: "low",
-    });
-  }
-
-  return {
-    ok: findings.length === 0,
-    findings,
-    evidenceHints: findings.length
-      ? ["Describe which output context requires encoding and which escape mechanism should be applied."]
-      : [],
-    details: {
-      challengeId: "web-monolith-02",
-      check: "starter-readme-guidance",
-    },
-  };
+  return { ok: false, findings: [{ code: "mission-policy", severity: "high",
+    message: "Check encoding in each output context." }] };
 };

@@ -1,5 +1,6 @@
 {
   "id": "api-security-03",
+  "format": "mission",
   "projectId": "api-security-fundamentals",
   "title": "Rate limiting and abuse throttling",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "observability"
   ],
   "learningObjectives": [
-    "Define safe limits",
-    "Instrument metrics and blocks"
+    "Explain how trusting client-controlled headers defeats a rate limiter",
+    "Key limits on API keys or the real client address and return 429 with Retry-After"
   ],
   "validationType": "static_analysis",
   "validator": {

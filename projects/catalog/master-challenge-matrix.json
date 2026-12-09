@@ -249,6 +249,7 @@
     },
     {
       "id": "web-monolith-02",
+      "format": "mission",
       "projectId": "web-monolith-security",
       "title": "Output encoding and templating baseline",
       "category": "appsec",
@@ -261,8 +262,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Understand the vector and the mitigation",
-        "Apply encoding/sanitization according to context"
+        "Explain why escaping < and > is not enough outside element text",
+        "Encode each value for its context: text, attribute, URL and JavaScript string"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -296,8 +297,9 @@
     },
     {
       "id": "web-monolith-04",
+      "format": "mission",
       "projectId": "web-monolith-security",
-      "title": "SSRF allowlist and DNS hardening",
+      "title": "SSRF allowlist e DNS hardening",
       "category": "appsec",
       "difficulty": "medium",
       "severity": "critical",
@@ -308,8 +310,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Model SSRF in a local scenario",
-        "Implement allowlist and robust validations"
+        "Show how hostname blocklists fail against DNS, encodings and IPv6",
+        "Validate the resolved addresses, pin the connection to them and restrict scheme and port"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -319,6 +321,7 @@
     },
     {
       "id": "web-monolith-05",
+      "format": "mission",
       "projectId": "web-monolith-security",
       "title": "CSRF protection in a critical flow",
       "category": "appsec",
@@ -331,8 +334,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Explain CSRF",
-        "Apply token/headers and validate origin"
+        "Recognize state changes reachable by GET, method override and cross-site forms",
+        "Require POST, a same-site Origin and a session CSRF token on the transfer"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -342,6 +345,7 @@
     },
     {
       "id": "web-monolith-06",
+      "format": "mission",
       "projectId": "web-monolith-security",
       "title": "File upload: validation and secure storage",
       "category": "appsec",
@@ -354,8 +358,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Apply type/size validation",
-        "Avoid execution and indirect path traversal"
+        "Show how trusting the client's file name and content type leads to stored XSS and path traversal",
+        "Validate by content, cap size and store under a server-generated name"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -389,6 +393,7 @@
     },
     {
       "id": "web-monolith-08",
+      "format": "mission",
       "projectId": "web-monolith-security",
       "title": "Open redirect and URL validation",
       "category": "appsec",
@@ -401,8 +406,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Explain impact",
-        "Apply allowlist and canonicalization"
+        "Show how browsers resolve URLs differently from naive string checks",
+        "Allow only same-site paths, validated by parsing as a browser would"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -412,6 +417,7 @@
     },
     {
       "id": "web-monolith-09",
+      "format": "mission",
       "projectId": "web-monolith-security",
       "title": "Insecure deserialization / type confusion",
       "category": "appsec",
@@ -424,8 +430,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Recognize insecure patterns",
-        "Apply safe formats and validation"
+        "Show how a recursive merge of untrusted JSON pollutes Object.prototype",
+        "Read untrusted data field by field with explicit types and ranges"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -435,6 +441,7 @@
     },
     {
       "id": "web-monolith-10",
+      "format": "mission",
       "projectId": "web-monolith-security",
       "title": "Security headers and hardening baseline",
       "category": "appsec",
@@ -447,8 +454,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Apply relevant headers",
-        "Avoid insecure configurations"
+        "Know the browser security headers an HTML application needs and what each one stops",
+        "Write a strict Content Security Policy that still lets the site load its own assets"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -458,6 +465,7 @@
     },
     {
       "id": "web-monolith-11",
+      "format": "mission",
       "projectId": "web-monolith-security",
       "title": "SSR/templating: protection against data leakage",
       "category": "appsec",
@@ -470,8 +478,8 @@
         "observability"
       ],
       "learningObjectives": [
-        "Avoid leakage in SSR",
-        "Instrument secure logging"
+        "Recognize server-side state embedding that leaks secrets and breaks out of the script element",
+        "Embed only public state, escaped for an HTML script context"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -481,6 +489,7 @@
     },
     {
       "id": "web-monolith-12",
+      "format": "mission",
       "projectId": "web-monolith-security",
       "title": "Vulnerable dependency: triage and patch",
       "category": "devsecops",
@@ -493,8 +502,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Identify vulnerable dependency",
-        "Apply fix and validate without breaking changes"
+        "Trace a vulnerable package through direct and transitive dependencies",
+        "Patch to fixed versions with an override and keep package.json and the lockfile consistent"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -658,6 +667,7 @@
     },
     {
       "id": "api-security-03",
+      "format": "mission",
       "projectId": "api-security-fundamentals",
       "title": "Rate limiting and abuse throttling",
       "category": "devsecops",
@@ -670,8 +680,8 @@
         "observability"
       ],
       "learningObjectives": [
-        "Define safe limits",
-        "Instrument metrics and blocking"
+        "Explain how trusting client-controlled headers defeats a rate limiter",
+        "Key limits on API keys or the real client address and return 429 with Retry-After"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -681,6 +691,7 @@
     },
     {
       "id": "api-security-04",
+      "format": "mission",
       "projectId": "api-security-fundamentals",
       "title": "Broken authentication: token handling",
       "category": "appsec",
@@ -693,8 +704,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Avoid weak tokens",
-        "Apply validation and rotation"
+        "Find the token checks that let expired, truncated or leaked tokens authenticate",
+        "Verify signatures in constant time, enforce expiry and accept tokens only from the header"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -704,8 +715,9 @@
     },
     {
       "id": "api-security-05",
+      "format": "mission",
       "projectId": "api-security-fundamentals",
-      "title": "Parameter injection (NoSQL/SQL)",
+      "title": "Injection in parameters (NoSQL/SQL)",
       "category": "appsec",
       "difficulty": "medium",
       "severity": "critical",
@@ -716,8 +728,8 @@
         "appsec"
       ],
       "learningObjectives": [
-        "Identify injection patterns",
-        "Apply parameterization/escapes"
+        "Show how JSON objects in request fields become query operators in a NoSQL login",
+        "Accept only string values for query fields and compare password hashes in the application"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -727,6 +739,7 @@
     },
     {
       "id": "api-security-06",
+      "format": "mission",
       "projectId": "api-security-fundamentals",
       "title": "Excessive data exposure",
       "category": "appsec",
@@ -739,8 +752,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Reduce exposed fields",
-        "Apply DTO/view models"
+        "Recognize an API that returns database objects and lets the client filter",
+        "Serialize per audience with field allowlists"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -750,6 +763,7 @@
     },
     {
       "id": "api-security-07",
+      "format": "mission",
       "projectId": "api-security-fundamentals",
       "title": "Idempotency and replay protection",
       "category": "appsec",
@@ -762,8 +776,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Define idempotency keys",
-        "Avoid double-spend/replays"
+        "Explain how retries and replays double-charge a payment API",
+        "Implement idempotency keys scoped per user, bound to the request and stored with the result"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -773,8 +787,9 @@
     },
     {
       "id": "api-security-08",
+      "format": "mission",
       "projectId": "api-security-fundamentals",
-      "title": "Safe CORS and origins allowlist",
+      "title": "Secure CORS and origins allowlist",
       "category": "devsecops",
       "difficulty": "easy",
       "severity": "low",
@@ -785,8 +800,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Avoid CORS wildcard",
-        "Apply a consistent allowlist"
+        "Explain why reflecting the Origin header with credentials lets any site read user data",
+        "Allow exact origins only and vary responses on Origin"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -796,6 +811,7 @@
     },
     {
       "id": "api-security-09",
+      "format": "mission",
       "projectId": "api-security-fundamentals",
       "title": "API schema drift and contract (OpenAPI)",
       "category": "devsecops",
@@ -808,8 +824,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Detect drift",
-        "Apply contract-first"
+        "Explain how drift between the OpenAPI contract and real traffic hides shadow endpoints and data leaks",
+        "Match templated paths and compare methods, fields and types against the contract"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -819,8 +835,9 @@
     },
     {
       "id": "api-security-10",
+      "format": "mission",
       "projectId": "api-security-fundamentals",
-      "title": "Safe logging of requests/responses",
+      "title": "Secure logging of requests/responses",
       "category": "devsecops",
       "difficulty": "easy",
       "severity": "high",
@@ -831,8 +848,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Avoid logging PII/secrets",
-        "Apply redaction"
+        "Find the parts of an HTTP exchange that must never reach access logs",
+        "Log an allowlist of headers, redact query secrets, omit sensitive bodies and responses, and truncate"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -842,6 +859,7 @@
     },
     {
       "id": "api-security-11",
+      "format": "mission",
       "projectId": "api-security-fundamentals",
       "title": "Security headers for APIs (cache/no-store)",
       "category": "appsec",
@@ -854,8 +872,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Apply no-store when appropriate",
-        "Avoid caching sensitive data"
+        "Know which response headers matter for a JSON API and why",
+        "Prevent caching of personal data while keeping public endpoints cacheable"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -865,6 +883,7 @@
     },
     {
       "id": "api-security-12",
+      "format": "mission",
       "projectId": "api-security-fundamentals",
       "title": "API gateway policy pack",
       "category": "devsecops",
@@ -877,8 +896,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Model policies",
-        "Apply automated guardrails"
+        "Review gateway route configuration as a security control",
+        "Require authentication, method allowlists, rate and size limits and TLS upstreams on every route"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1064,6 +1083,7 @@
     },
     {
       "id": "identity-session-03",
+      "format": "mission",
       "projectId": "identity-and-session-basics",
       "title": "JWT: alg and claims validation",
       "category": "iam",
@@ -1076,8 +1096,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Validate alg/iss/aud/exp",
-        "Avoid key confusion"
+        "Recognize JWT checks that let unsigned, expired or misdirected tokens through",
+        "Pin the algorithm and validate signature, exp, nbf, iss, aud and sub"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1087,6 +1107,7 @@
     },
     {
       "id": "identity-session-04",
+      "format": "mission",
       "projectId": "identity-and-session-basics",
       "title": "Logout and revocation (refresh tokens)",
       "category": "iam",
@@ -1099,8 +1120,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Define revocation",
-        "Avoid zombie sessions"
+        "Explain why refresh tokens must rotate and how reuse reveals theft",
+        "Make logout revoke a session family, and revoke it when an old token is replayed"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1110,6 +1131,7 @@
     },
     {
       "id": "identity-session-05",
+      "format": "mission",
       "projectId": "identity-and-session-basics",
       "title": "CSRF + session: double submit vs tokens",
       "category": "iam",
@@ -1122,8 +1144,8 @@
         "secure-coding"
       ],
       "learningObjectives": [
-        "Choose a strategy",
-        "Apply robust validation"
+        "Explain why a plain double-submit cookie fails when an attacker can set cookies",
+        "Bind CSRF tokens to the session with an HMAC and check Origin on state changes"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1133,8 +1155,9 @@
     },
     {
       "id": "identity-session-06",
+      "format": "mission",
       "projectId": "identity-and-session-basics",
-      "title": "MFA: enforcement and safe fallback",
+      "title": "MFA: enforcement and secure fallback",
       "category": "iam",
       "difficulty": "medium",
       "severity": "high",
@@ -1145,8 +1168,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Define enforcement",
-        "Avoid bypass through weak recovery"
+        "Find the shortcuts that let a password alone pass an MFA flow",
+        "Enforce MFA for admins, bind trusted devices, make recovery codes single-use and limit attempts"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1156,6 +1179,7 @@
     },
     {
       "id": "identity-session-07",
+      "format": "mission",
       "projectId": "identity-and-session-basics",
       "title": "Password policy and rate limits",
       "category": "iam",
@@ -1168,8 +1192,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Apply rate limiting",
-        "Avoid credential stuffing"
+        "Explain why composition rules and truncation weaken passwords",
+        "Apply NIST SP 800-63B rules: length, breached-password blocklist, no truncation, no composition rules"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1179,6 +1203,7 @@
     },
     {
       "id": "identity-session-08",
+      "format": "mission",
       "projectId": "identity-and-session-basics",
       "title": "OAuth: redirect_uri allowlist",
       "category": "iam",
@@ -1191,8 +1216,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Avoid open redirect in OAuth",
-        "Apply allowlist and state"
+        "Explain how a loose redirect_uri check sends authorization codes to an attacker",
+        "Compare redirect URIs exactly, with the RFC 8252 loopback exception for native apps"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1202,6 +1227,7 @@
     },
     {
       "id": "identity-session-09",
+      "format": "mission",
       "projectId": "identity-and-session-basics",
       "title": "JWT storage: avoid localStorage",
       "category": "iam",
@@ -1214,8 +1240,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Choose secure storage",
-        "Mitigate XSS/session theft"
+        "Explain why tokens readable by JavaScript turn any XSS into session theft",
+        "Issue the session only as a __Host-, HttpOnly, Secure, SameSite cookie"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1225,6 +1251,7 @@
     },
     {
       "id": "identity-session-10",
+      "format": "mission",
       "projectId": "identity-and-session-basics",
       "title": "Authentication audit trail",
       "category": "logging",
@@ -1237,8 +1264,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Record key events",
-        "Reduce PII and false positives"
+        "Identify the authentication events an investigation needs",
+        "Record them in one structured shape with context and no secrets"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1248,6 +1275,7 @@
     },
     {
       "id": "identity-session-11",
+      "format": "mission",
       "projectId": "identity-and-session-basics",
       "title": "Device/session management",
       "category": "iam",
@@ -1260,8 +1288,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "List and revoke sessions",
-        "Protect management endpoints"
+        "Find the session-management gaps that keep attackers signed in",
+        "Check ownership on revoke, end other sessions after a password change and cap session age"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1271,6 +1299,7 @@
     },
     {
       "id": "identity-session-12",
+      "format": "mission",
       "projectId": "identity-and-session-basics",
       "title": "SSO misconfig: claims mapping",
       "category": "iam",
@@ -1283,8 +1312,8 @@
         "product-security"
       ],
       "learningObjectives": [
-        "Avoid privilege escalation",
-        "Validate mapping and defaults"
+        "Recognize claim mappings that let a different tenant or a renamed group become admin",
+        "Map accounts by issuer and subject, require verified email, and map exact group names"
       ],
       "validationType": "static_analysis",
       "validator": {

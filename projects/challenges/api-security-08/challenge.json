@@ -1,5 +1,6 @@
 {
   "id": "api-security-08",
+  "format": "mission",
   "projectId": "api-security-fundamentals",
   "title": "Secure CORS and origins allowlist",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Avoid CORS wildcard",
-    "Apply consistent allowlist"
+    "Explain why reflecting the Origin header with credentials lets any site read user data",
+    "Allow exact origins only and vary responses on Origin"
   ],
   "validationType": "static_analysis",
   "validator": {

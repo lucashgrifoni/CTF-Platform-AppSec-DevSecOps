@@ -1,5 +1,6 @@
 {
   "id": "web-monolith-09",
+  "format": "mission",
   "projectId": "web-monolith-security",
   "title": "Insecure deserialization / type confusion",
   "category": "appsec",
@@ -12,8 +13,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Recognize insecure patterns",
-    "Apply safe formats and validation"
+    "Show how a recursive merge of untrusted JSON pollutes Object.prototype",
+    "Read untrusted data field by field with explicit types and ranges"
   ],
   "validationType": "static_analysis",
   "validator": {

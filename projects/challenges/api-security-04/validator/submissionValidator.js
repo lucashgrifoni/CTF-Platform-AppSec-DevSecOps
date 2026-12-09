@@ -2,23 +2,22 @@ function hasAny(text, words) {
   const t = String(text || "").toLowerCase();
   return words.some((w) => t.includes(String(w).toLowerCase()));
 }
+
 function validateSubmission({ bundle }) {
   const findings = [];
-  const kws = ["broken","authentication","token","handling"];
-  if (!hasAny(bundle.evidence, kws)) {
-    findings.push({
-      code: "missing-evidence-topic",
-      message: "Evidence must mention the core elements of the challenge.",
-      severity: "medium",
-    });
+  if (!hasAny(bundle.evidence, ["token", "signature", "expired", "startswith"])) {
+    findings.push({ code: "missing-evidence-topic", severity: "medium",
+      message: "Evidence must mention the token that should have been rejected." });
   }
-  if (!hasAny(bundle.remediationProposal, ["remedia", "mitig", "validate", "hardening", "deny"])) {
-    findings.push({
-      code: "remediation-not-aligned",
-      message: "Remediation must be concrete and aligned with defensive mitigation.",
-      severity: "high",
-    });
+  if (!hasAny(bundle.rootCauseExplanation, ["startswith", "prefix", "expiry", "query"])) {
+    findings.push({ code: "root-cause-not-aligned", severity: "high",
+      message: "Root cause must explain the prefix comparison, missing expiry or URL tokens." });
+  }
+  if (!hasAny(bundle.remediationProposal, ["timingsafeequal", "constant time", "expiry", "authorization header", "exact"])) {
+    findings.push({ code: "remediation-not-aligned", severity: "high",
+      message: "Remediation must compare in constant time, check expiry and read only the header." });
   }
   return { ok: findings.length === 0, findings, evidenceHints: [] };
 }
+
 module.exports = { validateSubmission };

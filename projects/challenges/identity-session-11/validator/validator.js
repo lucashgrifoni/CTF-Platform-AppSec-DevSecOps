@@ -1,16 +1,17 @@
-const fs = require("node:fs/promises");
+const { execFileSync } = require("node:child_process");
 const path = require("node:path");
-async function safeRead(filePath) { try { return await fs.readFile(filePath, "utf8"); } catch { return ""; } }
-module.exports.validate = async function validate(workspacePath) {
-  const readme = (await safeRead(path.join(workspacePath || "",  "README.md"))).toLowerCase();
-  const findings = [];
-  if (!readme.includes("device")) findings.push({ code: "missing-keyword-device", message: "Starter must mention 'device' in the challenge context.", severity: "medium" });
-  if (!readme.includes("session")) findings.push({ code: "missing-keyword-session", message: "Starter must mention 'session' in the challenge context.", severity: "medium" });
-  if (!readme.includes("management")) findings.push({ code: "missing-keyword-management", message: "Starter must mention 'management' in the challenge context.", severity: "medium" });
-  return {
-    ok: findings.length === 0,
-    findings,
-    evidenceHints: findings.length ? ["Update the starter README with the challenge context and mitigation."] : [],
-    details: { challengeId: "identity-session-11", check: "starter-readme-keywords" },
-  };
+
+exports.validate = function validate(workspacePath) {
+  try {
+    // Keep the player's files and any module cache outside the validator process.
+    const output = execFileSync(process.execPath, [require.resolve("../lab-tests/run"), path.resolve(workspacePath)], {
+      env: {}, timeout: 5000, maxBuffer: 8192, windowsHide: true, stdio: ["ignore", "pipe", "pipe"],
+    });
+    if (output.toString() === "pass") return { ok: true, findings: [] };
+  } catch {
+    return { ok: false, findings: [{ code: "invalid-artifact", severity: "medium",
+      message: "Check that deviceSessions.cjs is present, exports createSessionStore() and runs without errors." }] };
+  }
+  return { ok: false, findings: [{ code: "mission-policy", severity: "high",
+    message: "Check revoke ownership, password-change revocation, session age and returned copies." }] };
 };

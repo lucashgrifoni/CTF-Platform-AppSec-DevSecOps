@@ -1,5 +1,6 @@
 {
   "id": "api-security-09",
+  "format": "mission",
   "projectId": "api-security-fundamentals",
   "title": "API schema drift and contract (OpenAPI)",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "secure-coding"
   ],
   "learningObjectives": [
-    "Detect drift",
-    "Apply contract-first"
+    "Explain how drift between the OpenAPI contract and real traffic hides shadow endpoints and data leaks",
+    "Match templated paths and compare methods, fields and types against the contract"
   ],
   "validationType": "static_analysis",
   "validator": {

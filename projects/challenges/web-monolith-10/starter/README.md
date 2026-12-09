@@ -1,13 +1,14 @@
-# Security headers and hardening baseline
+# A hardened baseline for every page
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+`pageHeaders()` in `pageHeaders.cjs` sets the headers of every HTML page of the lab app. A scan flagged that pages have no Content Security Policy, can be framed by any site, do not enforce HTTPS, allow content sniffing and advertise the framework version.
 
-## Reference code (lab target)
+Edit `pageHeaders.cjs` so every page has:
 
-- Related target project: `projects/lab-targets/missing-security-headers-lab-v1/` (read-only scenario; the main work remains in `starter/`).
+- a `Content-Security-Policy` that allows scripts, styles and images only from `'self'` (images may also use `data:`), with no `'unsafe-inline'`, `'unsafe-eval'` or wildcards for scripts, and with `object-src 'none'`, `base-uri 'none'` (or `'self'`) and `frame-ancestors 'none'`;
+- `Strict-Transport-Security` with `max-age` of at least one year;
+- `X-Content-Type-Options: nosniff` and a `Referrer-Policy` such as `strict-origin-when-cross-origin`;
+- no `X-Powered-By`.
 
-## Expected evidence
+The app serves all its scripts and styles from its own files, so `'self'` is enough.
 
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- Hardening strategy with regression test.
+Validate your workspace with `ctf challenge validate web-monolith-10`.

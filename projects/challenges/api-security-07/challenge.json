@@ -1,5 +1,6 @@
 {
   "id": "api-security-07",
+  "format": "mission",
   "projectId": "api-security-fundamentals",
   "title": "Idempotency and replay protection",
   "category": "appsec",
@@ -12,8 +13,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Define idempotency keys",
-    "Avoid double-spend/replays"
+    "Explain how retries and replays double-charge a payment API",
+    "Implement idempotency keys scoped per user, bound to the request and stored with the result"
   ],
   "validationType": "static_analysis",
   "validator": {

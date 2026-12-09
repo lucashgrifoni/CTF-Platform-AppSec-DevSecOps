@@ -1,10 +1,17 @@
-const fs = require("node:fs/promises");
+const { execFileSync } = require("node:child_process");
 const path = require("node:path");
-async function safeRead(filePath) { try { return await fs.readFile(filePath, "utf8"); } catch { return ""; } }
-module.exports.validate = async function validate(workspacePath) {
-  const readme = await safeRead(path.join(workspacePath || "",  "README.md"));
-  const findings = [];
-  if (!readme.toLowerCase().includes("rate")) findings.push({ code: "missing-rate-limiting-guidance", message: "Starter must cover rate limiting for abuse.", severity: "medium" });
-  if (!readme.toLowerCase().includes("throttling")) findings.push({ code: "missing-throttling-guidance", message: "Starter must cover throttling and observability.", severity: "medium" });
-  return { ok: findings.length === 0, findings, evidenceHints: findings.length ? ["Define a limit per IP/token and a monitoring strategy."] : [], details: { challengeId: "api-security-03" } };
+
+exports.validate = function validate(workspacePath) {
+  try {
+    // Keep the player's files and any module cache outside the validator process.
+    const output = execFileSync(process.execPath, [require.resolve("../lab-tests/run"), path.resolve(workspacePath)], {
+      env: {}, timeout: 5000, maxBuffer: 8192, windowsHide: true, stdio: ["ignore", "pipe", "pipe"],
+    });
+    if (output.toString() === "pass") return { ok: true, findings: [] };
+  } catch {
+    return { ok: false, findings: [{ code: "invalid-artifact", severity: "medium",
+      message: "Check that rateLimit.cjs is present, exports createRateLimiter() and runs without errors." }] };
+  }
+  return { ok: false, findings: [{ code: "mission-policy", severity: "medium",
+    message: "Check how clients are identified and what a limited response returns." }] };
 };

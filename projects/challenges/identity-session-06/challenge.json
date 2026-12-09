@@ -1,5 +1,6 @@
 {
   "id": "identity-session-06",
+  "format": "mission",
   "projectId": "identity-and-session-basics",
   "title": "MFA: enforcement and secure fallback",
   "category": "iam",
@@ -12,8 +13,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Define enforcement",
-    "Avoid bypass via weak recovery"
+    "Find the shortcuts that let a password alone pass an MFA flow",
+    "Enforce MFA for admins, bind trusted devices, make recovery codes single-use and limit attempts"
   ],
   "validationType": "static_analysis",
   "validator": {

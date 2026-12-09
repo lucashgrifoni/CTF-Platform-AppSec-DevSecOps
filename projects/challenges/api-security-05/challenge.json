@@ -1,5 +1,6 @@
 {
   "id": "api-security-05",
+  "format": "mission",
   "projectId": "api-security-fundamentals",
   "title": "Injection in parameters (NoSQL/SQL)",
   "category": "appsec",
@@ -12,8 +13,8 @@
     "appsec"
   ],
   "learningObjectives": [
-    "Identify injection patterns",
-    "Apply parameterization/escaping"
+    "Show how JSON objects in request fields become query operators in a NoSQL login",
+    "Accept only string values for query fields and compare password hashes in the application"
   ],
   "validationType": "static_analysis",
   "validator": {

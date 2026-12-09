@@ -1,5 +1,6 @@
 {
   "id": "identity-session-05",
+  "format": "mission",
   "projectId": "identity-and-session-basics",
   "title": "CSRF + session: double submit vs tokens",
   "category": "iam",
@@ -12,8 +13,8 @@
     "secure-coding"
   ],
   "learningObjectives": [
-    "Choose strategy",
-    "Apply robust validation"
+    "Explain why a plain double-submit cookie fails when an attacker can set cookies",
+    "Bind CSRF tokens to the session with an HMAC and check Origin on state changes"
   ],
   "validationType": "static_analysis",
   "validator": {

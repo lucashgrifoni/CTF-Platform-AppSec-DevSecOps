@@ -1,19 +1,14 @@
-# Output encoding and templating baseline
+# Encode for the context, not once for all
 
-Challenge focused on reinforcing XSS mitigation through output encoding and template escaping.
+`renderProfile(profile)` in `profileCard.cjs` builds a forum profile card from four user-controlled values. It escapes `<` and `>` in two places and nothing elsewhere. A bug-bounty report showed four separate XSS payloads: one in the `theme` attribute, a `javascript:` website, and two through the display name inside the `<script>` block.
 
-## Objective
+Edit `profileCard.cjs` so that:
 
-- Identify the vulnerable output context.
-- Apply context-specific encoding/escape.
-- Record defensive evidence for validation and submission.
+- text inside elements and every quoted attribute is HTML-encoded (`& < > " '`);
+- the website link only accepts `http:` and `https:` URLs (anything else becomes `#`);
+- the display name inside the script becomes a safe JavaScript string literal that cannot close the string or the `<script>` element;
+- the theme is one of `light`, `dark`, `amber` (otherwise `light`).
 
-## Reference code (lab target)
+A normal profile, including `&` and accented characters, still renders correctly.
 
-- Related target project: `projects/lab-targets/web-output-encoding-lab-v1/` (read-only scenario; the main work remains in `starter/`).
-
-## Expected evidence
-
-- Reference to the risk of XSS/reflected injection.
-- Explanation of why encoding depends on context.
-- Hardening proposal with regression tests.
+Validate your workspace with `ctf challenge validate web-monolith-02`.

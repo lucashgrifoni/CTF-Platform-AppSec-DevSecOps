@@ -1,5 +1,6 @@
 {
   "id": "identity-session-07",
+  "format": "mission",
   "projectId": "identity-and-session-basics",
   "title": "Password policy and rate limits",
   "category": "iam",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Apply rate limiting",
-    "Avoid credential stuffing"
+    "Explain why composition rules and truncation weaken passwords",
+    "Apply NIST SP 800-63B rules: length, breached-password blocklist, no truncation, no composition rules"
   ],
   "validationType": "static_analysis",
   "validator": {

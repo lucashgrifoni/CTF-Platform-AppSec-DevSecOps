@@ -1,5 +1,6 @@
 {
   "id": "web-monolith-04",
+  "format": "mission",
   "projectId": "web-monolith-security",
   "title": "SSRF allowlist e DNS hardening",
   "category": "appsec",
@@ -12,8 +13,8 @@
     "secure-coding"
   ],
   "learningObjectives": [
-    "Model SSRF in a local scenario",
-    "Implement allowlist and robust validations"
+    "Show how hostname blocklists fail against DNS, encodings and IPv6",
+    "Validate the resolved addresses, pin the connection to them and restrict scheme and port"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -1,5 +1,6 @@
 {
   "id": "api-security-10",
+  "format": "mission",
   "projectId": "api-security-fundamentals",
   "title": "Secure logging of requests/responses",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Avoid logging PII/secrets",
-    "Apply redaction"
+    "Find the parts of an HTTP exchange that must never reach access logs",
+    "Log an allowlist of headers, redact query secrets, omit sensitive bodies and responses, and truncate"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -1,5 +1,6 @@
 {
   "id": "web-monolith-08",
+  "format": "mission",
   "projectId": "web-monolith-security",
   "title": "Open redirect and URL validation",
   "category": "appsec",
@@ -12,8 +13,8 @@
     "security-champion"
   ],
   "learningObjectives": [
-    "Explain impact",
-    "Apply allowlist and canonicalization"
+    "Show how browsers resolve URLs differently from naive string checks",
+    "Allow only same-site paths, validated by parsing as a browser would"
   ],
   "validationType": "static_analysis",
   "validator": {

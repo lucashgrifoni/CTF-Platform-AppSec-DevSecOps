@@ -1,13 +1,14 @@
-# Excessive data exposure
+# Return only what the caller may see
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+`GET /api/users/:id` in the lab API returns `serializeUser(user, viewer)` from `serializer.cjs`, which copies the whole database row. The web app only shows the name and avatar, so nobody noticed that the response also carries the password hash, the MFA secret, a reset token, internal notes and billing IDs.
 
-## Reference code (lab target)
+Edit `serializer.cjs` so that:
 
-- Related target project: `projects/lab-targets/api-raw-entity-response-lab-v1/` (read-only scenario; the main work remains in `starter/`).
+- anyone, including an anonymous caller (`viewer` is `null`), sees `id`, `displayName`, `avatarUrl`;
+- the user themself also sees `email`, `createdAt`, `plan`, `mfaEnabled`;
+- an admin also sees `role`, `status`, `lastLoginAt`;
+- nobody ever receives `passwordHash`, `mfaSecret`, `resetToken`, `internalNotes`, `stripeCustomerId` or `lastLoginIp`.
 
-## Expected evidence
+Use allowlists, so a column added later is private by default. Values in the lab are fictional.
 
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- Hardening strategy with regression test.
+Validate your workspace with `ctf challenge validate api-security-06`.

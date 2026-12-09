@@ -1,0 +1,13 @@
+{
+  "lab-web": {
+    "redirectUris": [
+      "https://app.lab.test/oauth/callback"
+    ]
+  },
+  "lab-cli": {
+    "redirectUris": [
+      "http://127.0.0.1/callback"
+    ],
+    "native": true
+  }
+}
