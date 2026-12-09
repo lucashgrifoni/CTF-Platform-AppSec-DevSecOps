@@ -1,5 +1,6 @@
 {
   "id": "cicd-security-04",
+  "format": "mission",
   "projectId": "cicd-security",
   "title": "Artifact integrity: checksums",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Generate/validate checksum",
-    "Avoid artifact swapping"
+    "Explain why a checksum file shipped inside the artifact proves nothing on its own",
+    "Anchor the checksum list to a digest passed through a separate channel and check every file"
   ],
   "validationType": "static_analysis",
   "validator": {

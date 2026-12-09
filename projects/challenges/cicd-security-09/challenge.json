@@ -1,5 +1,6 @@
 {
   "id": "cicd-security-09",
+  "format": "mission",
   "projectId": "cicd-security",
   "title": "Reproducible build: basic checks",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Introduce reproducibility",
-    "Detect drift de build"
+    "Explain why reproducible builds let anyone verify that an artifact matches its source",
+    "Remove time, user, path and ordering differences from the build output"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -5,22 +5,18 @@ function hasAny(text, words) {
 
 function validateSubmission({ bundle }) {
   const findings = [];
-
-  if (!hasAny(bundle.evidence, ["dependency", "scan", "cve", "pipeline"])) {
-    findings.push({
-      code: "missing-evidence-topic",
-      message: "Evidence must mention dependency scan and CVE risk in the pipeline.",
-      severity: "medium",
-    });
+  if (!hasAny(bundle.evidence, ["npm audit", "|| true", "continue-on-error", "gate"])) {
+    findings.push({ code: "missing-evidence-topic", severity: "medium",
+      message: "Evidence must mention why the gate never failed." });
   }
-  if (!hasAny(bundle.remediationProposal, ["gate", "threshold", "ci", "policy"])) {
-    findings.push({
-      code: "remediation-not-aligned",
-      message: "Remediation must propose a CI gate with an explicit threshold and policy.",
-      severity: "high",
-    });
+  if (!hasAny(bundle.rootCauseExplanation, ["|| true", "continue-on-error", "exit code", "critical only"])) {
+    findings.push({ code: "root-cause-not-aligned", severity: "high",
+      message: "Root cause must explain how the step's failure was swallowed." });
   }
-
+  if (!hasAny(bundle.remediationProposal, ["fail", "audit-level=high", "pull_request", "required check"])) {
+    findings.push({ code: "remediation-not-aligned", severity: "high",
+      message: "Remediation must let the step fail, lower the threshold and run on pull requests." });
+  }
   return { ok: findings.length === 0, findings, evidenceHints: [] };
 }
 

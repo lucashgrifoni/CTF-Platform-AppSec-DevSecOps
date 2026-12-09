@@ -1,13 +1,14 @@
-# SAST config: avoid noise, focus on high
+# Less noise without less scanning
 
-Objective: tune the **SAST** **config** in CI to **avoid** **noise** (documented false positives, justified excludes) and to **focus** action on **high** (and critical) findings with a reproducible gate.
+The SAST step used to block every pull request on findings in deliberately vulnerable test fixtures and minified vendor files. To make it quiet, someone edited `sast-config.json`: it now excludes `src/**` (all application code) and disables the SQL injection and eval rules. The build is green and the scanner checks nothing that matters.
 
-## Reference code (lab target)
+`sast-config.json` has `failOn` (severities that block), `exclude` (globs: `**` any depth, `*` within one segment) and `disabledRules`. Edit it so that:
 
-- Related project: `projects/lab-targets/sast-gate-no-high-block-lab-v1/` (read-only scenario; evidence and **SAST** policy continue in this `starter/`).
+- application code under `src/` is scanned and `ERROR` findings there block the merge;
+- only `test/fixtures/**`, `vendor/**` and minified files are excluded;
+- no security rule is disabled (disabling a `.style.` rule is fine);
+- warnings and style findings do not block.
 
-## Expected evidence
+The lab replays a list of findings through your configuration.
 
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- Revised **config** (baseline, rules, severities) with regression test in the pipeline.
+Validate your workspace with `ctf challenge validate cicd-security-06`.

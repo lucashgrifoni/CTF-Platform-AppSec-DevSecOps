@@ -1,13 +1,13 @@
-# Artifact integrity: checksums
+# Checksums that someone else cannot rewrite
 
-Objective: ensure artifact **integrity** in CI/CD with a **checksum** (or digest) generated, published, and **verified** before promotion or deploy.
+The build job uploads an artifact with the app files and a `SHA256SUMS` list. The deploy job downloads it and calls `verifyArtifact(artifact, buildDigest)` in `verifyArtifact.cjs`. A red-team exercise replaced `app.js` in the artifact storage and rewrote `SHA256SUMS` to match: the deploy went through.
 
-## Reference code (lab target)
+The build job also publishes `buildDigest`, the SHA-256 of `SHA256SUMS`, as a **job output**: a channel the artifact storage cannot change.
 
-- Related project: `projects/lab-targets/artifact-checksum-not-verified-lab-v1/` (read-only scenario; evidence and hardening continue in this `starter/`).
+Edit `verifyArtifact.cjs` so the artifact is accepted only when:
 
-## Expected evidence
+- the SHA-256 of `SHA256SUMS` equals `buildDigest`;
+- every file listed is present and matches its digest;
+- no file other than `SHA256SUMS` is present without being listed.
 
-- **Checksum** generation and verification (e.g., SHA-256) with explicit failure on mismatch.
-- Blocking gate when the binary's **integrity** does not match the release manifest.
-- Provenance traceability in the pipeline.
+Validate your workspace with `ctf challenge validate cicd-security-04`.

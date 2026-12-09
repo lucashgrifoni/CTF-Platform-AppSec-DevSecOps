@@ -1,19 +1,17 @@
-const fs = require("node:fs/promises");
+const { execFileSync } = require("node:child_process");
 const path = require("node:path");
-async function safeRead(filePath) { try { return await fs.readFile(filePath, "utf8"); } catch { return ""; } }
-module.exports.validate = async function validate(workspacePath) {
-  const readme = (await safeRead(path.join(workspacePath || "",  "README.md"))).toLowerCase();
-  const findings = [];
-  if (!readme.includes("sast")) findings.push({ code: "missing-keyword-sast", message: "Starter must mention 'sast' in the challenge context.", severity: "medium" });
-  if (!readme.includes("config")) findings.push({ code: "missing-keyword-config", message: "Starter must mention 'config' in the challenge context.", severity: "medium" });
-  if (!readme.includes("avoid")) findings.push({ code: "missing-keyword-avoid", message: "Starter must mention 'avoid' in the challenge context.", severity: "medium" });
-  if (!readme.includes("noise")) findings.push({ code: "missing-keyword-noise", message: "Starter must mention 'noise' in the challenge context.", severity: "medium" });
-  if (!readme.includes("focus")) findings.push({ code: "missing-keyword-focus", message: "Starter must mention 'focus' in the challenge context.", severity: "medium" });
-  if (!readme.includes("high")) findings.push({ code: "missing-keyword-high", message: "Starter must mention 'high' in the challenge context.", severity: "medium" });
-  return {
-    ok: findings.length === 0,
-    findings,
-    evidenceHints: findings.length ? ["Update the starter README with the challenge context and mitigation."] : [],
-    details: { challengeId: "cicd-security-06", check: "starter-readme-keywords" },
-  };
+
+exports.validate = function validate(workspacePath) {
+  try {
+    // Keep the player's files and any module cache outside the validator process.
+    const output = execFileSync(process.execPath, [require.resolve("../lab-tests/run"), path.resolve(workspacePath)], {
+      env: {}, timeout: 5000, maxBuffer: 8192, windowsHide: true, stdio: ["ignore", "pipe", "pipe"],
+    });
+    if (output.toString() === "pass") return { ok: true, findings: [] };
+  } catch {
+    return { ok: false, findings: [{ code: "invalid-artifact", severity: "medium",
+      message: "Check that sast-config.json is present and is valid JSON." }] };
+  }
+  return { ok: false, findings: [{ code: "mission-policy", severity: "low",
+    message: "Check exclusions, disabled rules and the blocking severity." }] };
 };

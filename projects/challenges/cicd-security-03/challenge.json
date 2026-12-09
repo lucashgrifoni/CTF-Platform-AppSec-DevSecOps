@@ -1,5 +1,6 @@
 {
   "id": "cicd-security-03",
+  "format": "mission",
   "projectId": "cicd-security",
   "title": "Dependency scanning gate (educational)",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Interpret findings",
-    "Define a proportional gate"
+    "Recognize the shell and workflow settings that make a security gate unable to fail",
+    "Run the dependency audit on pull requests with a threshold that blocks"
   ],
   "validationType": "static_analysis",
   "validator": {

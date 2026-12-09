@@ -1,0 +1,16 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions: write-all
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+      - run: npm ci && npm run build && tar -czf lab-cli.tgz dist
+      - name: Sign
+        run: echo "${{ secrets.SIGNING_PRIVATE_KEY }}" > key.pem && openssl dgst -sha256 -sign key.pem -out lab-cli.tgz.sig lab-cli.tgz
+      - run: gh release upload "$GITHUB_REF_NAME" lab-cli.tgz lab-cli.tgz.sig
+        env:
+          GH_TOKEN: ${{ github.token }}

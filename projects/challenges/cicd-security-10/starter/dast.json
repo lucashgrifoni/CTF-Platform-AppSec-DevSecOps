@@ -1,0 +1,11 @@
+{
+  "target": "https://shop.lab-production.test",
+  "scan": "full-active",
+  "authentication": {
+    "username": "admin@lab.test",
+    "passwordFromSecret": "PROD_ADMIN_PASSWORD"
+  },
+  "failOn": [],
+  "excludeUrls": [],
+  "maxDurationMinutes": 0
+}

@@ -1741,6 +1741,7 @@
     },
     {
       "id": "cicd-security-03",
+      "format": "mission",
       "projectId": "cicd-security",
       "title": "Dependency scanning gate (educational)",
       "category": "devsecops",
@@ -1753,8 +1754,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Interpret findings",
-        "Define a proportional gate"
+        "Recognize the shell and workflow settings that make a security gate unable to fail",
+        "Run the dependency audit on pull requests with a threshold that blocks"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1767,6 +1768,7 @@
     },
     {
       "id": "cicd-security-04",
+      "format": "mission",
       "projectId": "cicd-security",
       "title": "Artifact integrity: checksums",
       "category": "devsecops",
@@ -1779,8 +1781,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Generate/validate checksum",
-        "Avoid artifact swapping"
+        "Explain why a checksum file shipped inside the artifact proves nothing on its own",
+        "Anchor the checksum list to a digest passed through a separate channel and check every file"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1793,6 +1795,7 @@
     },
     {
       "id": "cicd-security-05",
+      "format": "mission",
       "projectId": "cicd-security",
       "title": "Runner hardening baseline",
       "category": "devsecops",
@@ -1805,8 +1808,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Isolate runners",
-        "Reduce escape risk"
+        "Explain why pull request code on a persistent self-hosted runner is a path into production",
+        "Isolate untrusted jobs, scope the token and restrict deploy runner egress"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1819,6 +1822,7 @@
     },
     {
       "id": "cicd-security-06",
+      "format": "mission",
       "projectId": "cicd-security",
       "title": "SAST config: avoid noise, focus on high",
       "category": "devsecops",
@@ -1831,8 +1835,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Configure baseline",
-        "Reduce false positives"
+        "Recognize when noise reduction has turned off the scanner itself",
+        "Exclude only test fixtures and vendored code, keep security rules on and block on high severity"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1845,6 +1849,7 @@
     },
     {
       "id": "cicd-security-07",
+      "format": "mission",
       "projectId": "cicd-security",
       "title": "Branch protections and required checks",
       "category": "devsecops",
@@ -1857,8 +1862,8 @@
         "security-champion"
       ],
       "learningObjectives": [
-        "Define minimal protections",
-        "Avoid bypass through permissions"
+        "Identify ruleset settings that let changes reach main without review or checks",
+        "Protect main with reviews, required checks, and no force pushes, deletions or bypass"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1871,6 +1876,7 @@
     },
     {
       "id": "cicd-security-08",
+      "format": "mission",
       "projectId": "cicd-security",
       "title": "OIDC and short-lived tokens",
       "category": "devsecops",
@@ -1883,8 +1889,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Avoid long-lived tokens",
-        "Apply OIDC and audience"
+        "Replace long-lived cloud keys in CI with OIDC federation",
+        "Scope the cloud trust policy to one repository, one environment and the right audience"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1897,6 +1903,7 @@
     },
     {
       "id": "cicd-security-09",
+      "format": "mission",
       "projectId": "cicd-security",
       "title": "Reproducible build: basic checks",
       "category": "devsecops",
@@ -1909,8 +1916,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Introduce reproducibility",
-        "Detect build drift"
+        "Explain why reproducible builds let anyone verify that an artifact matches its source",
+        "Remove time, user, path and ordering differences from the build output"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1923,6 +1930,7 @@
     },
     {
       "id": "cicd-security-10",
+      "format": "mission",
       "projectId": "cicd-security",
       "title": "DAST in a local environment (lab-only)",
       "category": "devsecops",
@@ -1935,8 +1943,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Run DAST locally",
-        "Interpret results and prioritize"
+        "Recognize why active scanning of production is dangerous and unauthorized by default",
+        "Run DAST against an ephemeral instance with test data, safe exclusions and a blocking threshold"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1949,6 +1957,7 @@
     },
     {
       "id": "cicd-security-11",
+      "format": "mission",
       "projectId": "cicd-security",
       "title": "Policies-as-code pack (educational)",
       "category": "devsecops",
@@ -1961,8 +1970,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Create minimal policies",
-        "Run locally as a gate"
+        "Know the GitHub Actions patterns behind real supply-chain compromises",
+        "Write policy checks for script injection, pull_request_target checkouts, unpinned actions and broad permissions"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -1975,6 +1984,7 @@
     },
     {
       "id": "cicd-security-12",
+      "format": "mission",
       "projectId": "cicd-security",
       "title": "Release signing: provenance baseline",
       "category": "devsecops",
@@ -1987,8 +1997,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Sign releases",
-        "Generate verifiable provenance"
+        "Explain the risks of long-lived signing keys in CI secrets",
+        "Publish keyless, signed build provenance with least-privilege release permissions"
       ],
       "validationType": "static_analysis",
       "validator": {

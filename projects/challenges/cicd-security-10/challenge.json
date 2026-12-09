@@ -1,5 +1,6 @@
 {
   "id": "cicd-security-10",
+  "format": "mission",
   "projectId": "cicd-security",
   "title": "DAST in a local environment (lab-only)",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Run DAST locally",
-    "Interpret results and prioritize"
+    "Recognize why active scanning of production is dangerous and unauthorized by default",
+    "Run DAST against an ephemeral instance with test data, safe exclusions and a blocking threshold"
   ],
   "validationType": "static_analysis",
   "validator": {

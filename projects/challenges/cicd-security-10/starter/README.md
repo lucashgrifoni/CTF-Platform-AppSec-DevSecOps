@@ -1,13 +1,14 @@
-# DAST in a local environment (lab-only)
+# Active scans run against a throwaway copy
 
-Objective: run **DAST** only against a **local** lab **environment** (**lab**-**only**), with an explicit and isolated target — without pointing scanners at shared systems or production.
+`dast.json` configures the dynamic scan in the shop's pipeline. It runs a full active scan, which submits forms and tries injections, against the **production** shop, logged in as a production admin. Last week it created hundreds of fake orders and triggered the fraud team. It also never fails the build.
 
-## Reference code (lab target)
+Edit `dast.json` so that:
 
-- Related project: `projects/lab-targets/dast-nonlocal-target-lab-v1/` (read-only scenario; evidence and **DAST** policy continue in this `starter/`).
+- `target` is the app started in the pipeline: `http://localhost:8080`, from an `environment.image` built from this commit (`${{ github.sha }}`) with `environment.seedData`;
+- the scanner logs in with a test account (not an `admin@` address) whose password comes from a test secret (no `PROD` in its name);
+- `/logout` and `/admin/delete-all` are excluded;
+- `High` and `Medium` alerts fail the job, and the scan is limited to at most 60 minutes.
 
-## Expected evidence
+Keep it an authenticated active scan. The lab reads the configuration.
 
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- How to prove that the scan is limited to **local** (e.g., `127.0.0.1` / lab container) and that the flow is **lab**-**only**.
+Validate your workspace with `ctf challenge validate cicd-security-10`.

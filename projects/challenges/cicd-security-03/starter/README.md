@@ -1,19 +1,14 @@
-# Dependency scanning gate (educational)
+# A dependency gate that can actually fail
 
-## Reference code (lab target)
+`dependencies.yml` is the GitHub Actions workflow that audits npm dependencies. It has been green for a year, including the week a high-severity advisory hit a direct dependency. Look at how the audit step runs.
 
-- Related project: `projects/lab-targets/dependency-scan-gate-always-pass-lab-v1/` (read-only scenario; **gate** criteria continue to be documented here).
+Edit `dependencies.yml` so that:
 
-Challenge focused on security gate criteria for **dependency** scanning in CI.
+- the audit step fails the job when it finds a problem: no `|| true`, no `exit 0`, no `continue-on-error`;
+- advisories of severity **high** or above fail (`--audit-level=high`; ignoring dev-only packages with `--omit=dev` is fine);
+- the workflow also runs on `pull_request`, so problems are caught before merge;
+- it still runs on pushes to `main`, after `npm ci`.
 
-## Objective
+The lab reads the workflow as YAML: nothing runs.
 
-- Evaluate the risk of dependency scan findings.
-- Define a proportional threshold to block the pipeline.
-- Record exceptions with traceability.
-
-## Expected evidence
-
-- Risk explanation by severity/CVE.
-- Clear gate rule (when to block and when to allow with justification).
-- Hardening proposal to reduce manual bypass.
+Validate your workspace with `ctf challenge validate cicd-security-03`.

@@ -1,13 +1,13 @@
-# Reproducible build: basic checks
+# Same source, same bytes
 
-Objective: make the **build** **reproducible** (same input -> same output) with **basic** **checks**: fixed toolchain, locked dependencies, images pinned by digest where applicable.
+The release process rebuilds every artifact on a second, independent runner and compares digests, to detect a compromised build machine. The comparison has never matched once, so people stopped looking. `pack(files, env)` in `pack.cjs` builds the manifest that gets hashed, and it records things that differ on every build.
 
-## Reference code (lab target)
+Edit `pack.cjs` so the digest depends only on the files' contents and their paths inside the project:
 
-- Related project: `projects/lab-targets/build-repro-nonpinned-base-lab-v1/` (read-only scenario; evidence and **build** policy continue in this `starter/`).
+- use `env.sourceDateEpoch` (seconds, the commit time, like `SOURCE_DATE_EPOCH`) for every time value; no wall clock;
+- no user name or machine-specific absolute paths: paths relative to `env.cwd`, with `/` separators;
+- entries in a fixed order (sorted by path).
 
-## Expected evidence
+A changed file must still change the digest.
 
-- Objective description of the scenario and the risk.
-- Concrete and verifiable remediation proposal.
-- How to detect **build** drift between machines or between CI and local (e.g., lockfile diff, image digest).
+Validate your workspace with `ctf challenge validate cicd-security-09`.
