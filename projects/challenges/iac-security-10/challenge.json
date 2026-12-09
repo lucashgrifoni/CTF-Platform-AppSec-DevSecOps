@@ -1,5 +1,6 @@
 {
   "id": "iac-security-10",
+  "format": "mission",
   "projectId": "iac-security",
   "title": "TLS config: min version/ciphers",
   "category": "network",
@@ -12,8 +13,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Configure minimum TLS",
-    "Avoid weak ciphers"
+    "Recognize a load balancer policy that still negotiates TLS 1.0 and 1.1",
+    "Choose a TLS 1.2+ policy and redirect plain HTTP to HTTPS"
   ],
   "validationType": "static_analysis",
   "validator": {

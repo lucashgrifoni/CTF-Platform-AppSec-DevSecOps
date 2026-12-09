@@ -1,5 +1,6 @@
 {
   "id": "iac-security-01",
+  "format": "mission",
   "projectId": "iac-security",
   "title": "S3/public bucket: block public access",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Identify exposure",
-    "Apply secure configuration"
+    "Identify how an ACL and disabled public-access guards expose an S3 bucket",
+    "Enable the four S3 Block Public Access settings and remove public ACLs"
   ],
   "validationType": "static_analysis",
   "validator": {

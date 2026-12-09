@@ -1,5 +1,6 @@
 {
   "id": "iac-security-03",
+  "format": "mission",
   "projectId": "iac-security",
   "title": "Encryption at rest: required by policy",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Configure encryption",
-    "Avoid insecure defaults"
+    "Find storage resources that keep data unencrypted at rest",
+    "Encrypt a database, a volume and a bucket with a customer-managed KMS key"
   ],
   "validationType": "static_analysis",
   "validator": {

@@ -1,17 +1,12 @@
-# TLS config: min version/ciphers
+# Modern TLS on the customer portal
 
-Objective: reinforce the TLS **config** by ensuring a secure **min** **version** and removing weak **ciphers**.
+The customer portal sits behind an AWS Application Load Balancer, configured in `main.tf`. An external scan reported two problems:
 
-## Scenario
+- the HTTPS listener still accepts TLS 1.0 and TLS 1.1;
+- port 80 serves the portal over plain HTTP.
 
-The service's **TLS** configuration does not enforce a minimum version (`minProtocolVersion`) and allows obsolete **ciphers** (RC4, DES, 3DES). Any client that negotiates old versions or weak **ciphers** can establish insecure sessions.
+Edit `main.tf` so the HTTPS listener only negotiates TLS 1.2 or newer, and port 80 sends every visitor to HTTPS with a permanent redirect. Browsers that use TLS 1.2 or TLS 1.3 must keep working, and the certificate and target group stay as they are.
 
-## Expected evidence
+The lab reads `main.tf` as text and knows the predefined AWS security policies: no plan or AWS account is needed.
 
-- Objective description of the scenario and the risk associated with the absence of **min** **version** and the presence of weak **ciphers**.
-- Concrete remediation proposal: set `minProtocolVersion: "TLSv1.2"` (or `"TLSv1.3"`), remove obsolete **ciphers** from the **config**.
-- Hardening strategy with regression test (e.g., protocol scan with `openssl s_client`, CI gate).
-
-## Reference
-
-Lab target: [`tls-min-version-ciphers-weak-lab-v1`](../../../lab-targets/tls-min-version-ciphers-weak-lab-v1/).
+Validate your workspace with `ctf challenge validate iac-security-10`.

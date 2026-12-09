@@ -1,18 +1,17 @@
-const fs = require("node:fs/promises");
+const { execFileSync } = require("node:child_process");
 const path = require("node:path");
-async function safeRead(filePath) { try { return await fs.readFile(filePath, "utf8"); } catch { return ""; } }
-module.exports.validate = async function validate(workspacePath) {
-  const readme = (await safeRead(path.join(workspacePath || "",  "README.md"))).toLowerCase();
-  const findings = [];
-  if (!readme.includes("public")) findings.push({ code: "missing-keyword-public", message: "Starter must mention 'public' in the challenge context.", severity: "medium" });
-  if (!readme.includes("bucket")) findings.push({ code: "missing-keyword-bucket", message: "Starter must mention 'bucket' in the challenge context.", severity: "medium" });
-  if (!readme.includes("block")) findings.push({ code: "missing-keyword-block", message: "Starter must mention 'block' in the challenge context.", severity: "medium" });
-  if (!readme.includes("access")) findings.push({ code: "missing-keyword-access", message: "Starter must mention 'access' in the challenge context.", severity: "medium" });
-  if (!readme.includes("public")) findings.push({ code: "missing-keyword-public", message: "Starter must mention 'public' in the challenge context.", severity: "medium" });
-  return {
-    ok: findings.length === 0,
-    findings,
-    evidenceHints: findings.length ? ["Update the starter README with the challenge context and mitigation."] : [],
-    details: { challengeId: "iac-security-01", check: "starter-readme-keywords" },
-  };
+
+exports.validate = function validate(workspacePath) {
+  try {
+    // Keep the player's files and any module cache outside the validator process.
+    const output = execFileSync(process.execPath, [require.resolve("../lab-tests/run"), path.resolve(workspacePath)], {
+      env: {}, timeout: 5000, maxBuffer: 8192, windowsHide: true, stdio: ["ignore", "pipe", "pipe"],
+    });
+    if (output.toString() === "pass") return { ok: true, findings: [] };
+  } catch {
+    return { ok: false, findings: [{ code: "invalid-artifact", severity: "medium",
+      message: "Check that main.tf is present and is valid Terraform text." }] };
+  }
+  return { ok: false, findings: [{ code: "mission-policy", severity: "high",
+    message: "Check the ACL, the four public-access settings and the reports bucket." }] };
 };

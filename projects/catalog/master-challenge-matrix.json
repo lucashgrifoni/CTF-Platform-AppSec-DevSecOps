@@ -1984,6 +1984,7 @@
     },
     {
       "id": "iac-security-01",
+      "format": "mission",
       "projectId": "iac-security",
       "title": "S3/public bucket: block public access",
       "category": "devsecops",
@@ -1996,8 +1997,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Identify exposure",
-        "Apply secure configuration"
+        "Identify how an ACL and disabled public-access guards expose an S3 bucket",
+        "Enable the four S3 Block Public Access settings and remove public ACLs"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2038,8 +2039,9 @@
     },
     {
       "id": "iac-security-03",
+      "format": "mission",
       "projectId": "iac-security",
-      "title": "Encryption at rest: required",
+      "title": "Encryption at rest: required by policy",
       "category": "devsecops",
       "difficulty": "medium",
       "severity": "medium",
@@ -2050,8 +2052,8 @@
         "devsecops"
       ],
       "learningObjectives": [
-        "Configure encryption",
-        "Avoid insecure defaults"
+        "Find storage resources that keep data unencrypted at rest",
+        "Encrypt a database, a volume and a bucket with a customer-managed KMS key"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2064,6 +2066,7 @@
     },
     {
       "id": "iac-security-04",
+      "format": "mission",
       "projectId": "iac-security",
       "title": "IAM policy: wildcard actions",
       "category": "iam",
@@ -2076,8 +2079,8 @@
         "identity"
       ],
       "learningObjectives": [
-        "Reduce permissions",
-        "Apply minimal scope"
+        "Recognize how Action \"*\" and Resource \"*\" turn a deploy role into an administrator",
+        "Write a least-privilege policy limited to the actions and resources the pipeline uses"
       ],
       "validationType": "static_analysis",
       "validator": {
@@ -2220,6 +2223,7 @@
     },
     {
       "id": "iac-security-10",
+      "format": "mission",
       "projectId": "iac-security",
       "title": "TLS config: min version/ciphers",
       "category": "network",
@@ -2232,8 +2236,8 @@
         "platform-security"
       ],
       "learningObjectives": [
-        "Configure minimal TLS",
-        "Avoid weak ciphers"
+        "Recognize a load balancer policy that still negotiates TLS 1.0 and 1.1",
+        "Choose a TLS 1.2+ policy and redirect plain HTTP to HTTPS"
       ],
       "validationType": "static_analysis",
       "validator": {

@@ -1,13 +1,13 @@
-# IAM policy: wildcard actions
+# Least privilege for the CI deploy role
 
-## Reference code (lab target)
+The pipeline's deploy role uses `ci-deploy-policy.json`. All the pipeline does is publish build artifacts to one bucket:
 
-- Related project: `projects/lab-targets/iam-wildcard-actions-weak-lab-v1/` (policy with `Action: *`; the **remediation** and analysis stay in this package).
+- list the bucket `arn:aws:s3:::lab-artifacts`;
+- upload objects to it (`s3:PutObject`);
+- download objects from it (`s3:GetObject`).
 
-Objective: reinforce the defensive practice for this challenge locally and reproducibly.
+The current policy allows every action on every resource. Rewrite it so the role can do exactly what the pipeline needs and nothing else: no IAM changes, no other buckets, no deleting objects or the bucket, no changes to the bucket policy.
 
-## Expected evidence
+The lab evaluates the policy locally, like IAM does for an identity policy (explicit deny first, then allow). The account ID and bucket names are fictional.
 
-- Objective description of the scenario and the risk (risk of **IAM** **policy** with **wildcard** in **actions**).
-- Concrete and verifiable **remediation** proposal (**mitigation**: explicit list of permissions; **validate** in CI).
-- **Hardening** strategy with regression test; **deny** policies for `Action: *` / `Resource: *` where applicable.
+Validate your workspace with `ctf challenge validate iac-security-04`.
