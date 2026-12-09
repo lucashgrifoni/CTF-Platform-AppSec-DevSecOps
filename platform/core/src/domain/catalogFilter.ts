@@ -39,9 +39,8 @@ export function filterChallengeManifests(challenges: ChallengeManifest[], f: Cat
   return [...out].sort((a, b) => a.id.localeCompare(b.id));
 }
 
+/** Keeps the catalog matrix order, so sectors read Web first and Expert last. */
 export function filterProjectsByChallengeFilter(projects: ProjectManifest[], filteredChallenges: ChallengeManifest[]): ProjectManifest[] {
   const idSet = new Set(filteredChallenges.map((c) => c.id));
-  return [...projects]
-    .filter((p) => p.challengeIds.some((cid) => idSet.has(cid)))
-    .sort((a, b) => a.id.localeCompare(b.id));
+  return projects.filter((p) => p.challengeIds.some((cid) => idSet.has(cid)));
 }

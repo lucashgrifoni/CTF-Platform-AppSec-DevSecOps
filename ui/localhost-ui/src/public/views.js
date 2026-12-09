@@ -389,11 +389,14 @@
       const matches = (c) =>
         !search ||
         [c.title, c.id, c.projectId, ...(c.technicalTags || [])].some((s) => String(s || "").toLowerCase().includes(search));
-      const listed = (data.challenges || []).filter(matches);
+      const projects = data.projects || [];
+      // Sector order (the projects list keeps the catalog order), then id.
+      const sectorRank = new Map(projects.map((p, i) => [p.id, i]));
+      const bySector = (a, b) => (sectorRank.get(a.projectId) ?? 99) - (sectorRank.get(b.projectId) ?? 99) || a.id.localeCompare(b.id);
+      const listed = (data.challenges || []).filter(matches).sort(bySector);
       const missions = listed.filter(isPlayable);
       const concepts = listed.filter((c) => c.format === "concept");
 
-      const projects = data.projects || [];
       const codes = sectorIndex(projects);
       const projectsById = new Map(projects.map((p) => [p.id, p]));
 

@@ -204,11 +204,12 @@
       const after = delta?.after;
       const points = Number(payload.points) || 0;
 
-      // Next mission: the first playable one in catalog order that is not
-      // cleared and is not this one.
-      const next = (catalog?.challenges || []).find(
-        (x) => isPlayable(x) && x.id !== id && missionState(progress?.byId.get(x.id)) !== "cleared",
-      );
+      // Next mission: the first playable one that is not cleared and is not
+      // this one, in sector order (the projects list keeps the catalog order).
+      const sectorRank = new Map((catalog?.projects || []).map((p, i) => [p.id, i]));
+      const next = (catalog?.challenges || [])
+        .filter((x) => isPlayable(x) && x.id !== id && missionState(progress?.byId.get(x.id)) !== "cleared")
+        .sort((a, b) => (sectorRank.get(a.projectId) ?? 99) - (sectorRank.get(b.projectId) ?? 99) || a.id.localeCompare(b.id))[0];
 
       const level = after?.level;
       const levelBar = after
