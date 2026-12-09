@@ -1,0 +1,31 @@
+{
+  "id": "lab-win-certutil-download",
+  "title": "Certutil used to download a file",
+  "level": "high",
+  "logsource": {
+    "product": "windows",
+    "category": "process_creation"
+  },
+  "detection": {
+    "all": [
+      {
+        "field": "Image",
+        "endswith": "\\certutil.exe"
+      },
+      {
+        "field": "CommandLine",
+        "containsAny": [
+          "urlcache",
+          "verifyctl"
+        ]
+      },
+      {
+        "field": "CommandLine",
+        "containsAny": [
+          "http://",
+          "https://"
+        ]
+      }
+    ]
+  }
+}

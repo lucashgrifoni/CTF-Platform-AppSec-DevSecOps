@@ -1,5 +1,6 @@
 {
   "id": "observability-10",
+  "format": "mission",
   "projectId": "logging-monitoring-and-detection",
   "title": "Incident timeline: audit correlation",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Correlate events",
-    "Generate explainable timeline"
+    "Show how mixed time zones and formats corrupt an incident timeline",
+    "Normalize every source to UTC before correlating events"
   ],
   "validationType": "static_analysis",
   "validator": {

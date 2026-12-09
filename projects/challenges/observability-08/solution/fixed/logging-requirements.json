@@ -1,0 +1,97 @@
+{
+  "service": "lab-payments-api",
+  "events": [
+    {
+      "name": "http.request",
+      "fields": [
+        "method",
+        "path",
+        "status",
+        "durationMs",
+        "requestId"
+      ],
+      "threats": []
+    },
+    {
+      "name": "auth.login.failed",
+      "fields": [
+        "timestamp",
+        "requestId",
+        "username",
+        "sourceIp",
+        "reason"
+      ],
+      "threats": [
+        "T1"
+      ]
+    },
+    {
+      "name": "auth.token.refreshed",
+      "fields": [
+        "timestamp",
+        "requestId",
+        "userId",
+        "sessionId",
+        "sourceIp"
+      ],
+      "threats": [
+        "T2"
+      ]
+    },
+    {
+      "name": "payment.refund.issued",
+      "fields": [
+        "timestamp",
+        "requestId",
+        "actorId",
+        "orderId",
+        "amountCents",
+        "outcome"
+      ],
+      "threats": [
+        "T3"
+      ]
+    },
+    {
+      "name": "authz.denied",
+      "fields": [
+        "timestamp",
+        "requestId",
+        "actorId",
+        "resource",
+        "action"
+      ],
+      "threats": [
+        "T4"
+      ]
+    },
+    {
+      "name": "admin.config.changed",
+      "fields": [
+        "timestamp",
+        "requestId",
+        "actorId",
+        "setting",
+        "oldValue",
+        "newValue"
+      ],
+      "threats": [
+        "T5"
+      ]
+    },
+    {
+      "name": "payout.account.changed",
+      "fields": [
+        "timestamp",
+        "requestId",
+        "actorId",
+        "merchantId",
+        "sourceIp",
+        "outcome"
+      ],
+      "threats": [
+        "T6"
+      ]
+    }
+  ]
+}

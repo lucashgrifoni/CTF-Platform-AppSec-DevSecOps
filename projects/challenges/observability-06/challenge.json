@@ -1,5 +1,6 @@
 {
   "id": "observability-06",
+  "format": "mission",
   "projectId": "logging-monitoring-and-detection",
   "title": "Tamper-evident logs baseline",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Avoid silent changes",
-    "Define retention and integrity"
+    "Explain why an attacker with write access to logs can erase their tracks",
+    "Chain entries with hashes and anchor the head in a keyed checkpoint stored elsewhere"
   ],
   "validationType": "static_analysis",
   "validator": {

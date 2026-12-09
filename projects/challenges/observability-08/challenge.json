@@ -1,5 +1,6 @@
 {
   "id": "observability-08",
+  "format": "mission",
   "projectId": "logging-monitoring-and-detection",
   "title": "Threat modeling: logging requirements",
   "category": "logging",
@@ -12,8 +13,8 @@
     "product-security"
   ],
   "learningObjectives": [
-    "Define requirements",
-    "Avoid oversharing"
+    "Derive logging requirements from the threats in a threat model",
+    "Specify events with the fields an investigation needs and none of the secrets"
   ],
   "validationType": "static_analysis",
   "validator": {

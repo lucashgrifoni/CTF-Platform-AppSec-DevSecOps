@@ -1,0 +1,17 @@
+{
+  "id": "lab-win-certutil-download",
+  "title": "Certutil used to download a file",
+  "level": "high",
+  "logsource": {
+    "product": "windows",
+    "category": "process_creation"
+  },
+  "detection": {
+    "all": [
+      {
+        "field": "CommandLine",
+        "contains": "certutil"
+      }
+    ]
+  }
+}

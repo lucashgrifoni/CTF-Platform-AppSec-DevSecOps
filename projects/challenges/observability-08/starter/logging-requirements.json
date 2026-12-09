@@ -1,0 +1,15 @@
+{
+  "service": "lab-payments-api",
+  "events": [
+    {
+      "name": "http.request",
+      "fields": [
+        "method",
+        "path",
+        "status",
+        "durationMs"
+      ],
+      "threats": []
+    }
+  ]
+}

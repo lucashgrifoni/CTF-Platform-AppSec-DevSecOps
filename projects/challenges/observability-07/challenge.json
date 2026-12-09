@@ -1,5 +1,6 @@
 {
   "id": "observability-07",
+  "format": "mission",
   "projectId": "logging-monitoring-and-detection",
   "title": "Sensitive actions: alerting",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "platform-security"
   ],
   "learningObjectives": [
-    "Alert on sensitive actions",
-    "Define severity and context"
+    "Identify the identity events that signal privilege abuse or account takeover",
+    "Alert on them without paging for routine activity"
   ],
   "validationType": "static_analysis",
   "validator": {

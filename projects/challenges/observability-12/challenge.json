@@ -1,5 +1,6 @@
 {
   "id": "observability-12",
+  "format": "mission",
   "projectId": "logging-monitoring-and-detection",
   "title": "Detection-as-code workflow",
   "category": "devsecops",
@@ -12,8 +13,8 @@
     "devsecops"
   ],
   "learningObjectives": [
-    "Version rules",
-    "Apply reviews and gates"
+    "Write a detection rule precise enough to alert on abuse and stay quiet on routine use",
+    "Test a detection against positive and negative samples like code"
   ],
   "validationType": "static_analysis",
   "validator": {
