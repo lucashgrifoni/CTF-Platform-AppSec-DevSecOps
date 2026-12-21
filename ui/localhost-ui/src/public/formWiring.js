@@ -6,7 +6,6 @@
  * (x-appsec-ui-token) when one is stored. API text is always rendered as text.
  */
 (function exposeFormWiring(globalScope) {
-  const severityValues = ["", "low", "medium", "high", "critical"];
   const difficultyValues = ["", "easy", "medium", "advanced", "expert"];
   const statusValues = ["", "draft", "published", "deprecated"];
 
@@ -16,7 +15,7 @@
     /** Hash for the mission board with one parameter changed (or removed). */
     function boardHash(current, changes) {
       const q = new URLSearchParams();
-      const keys = ["q", "format", "project", "challenge", "severity", "difficulty", "status"];
+      const keys = ["q", "format", "project", "challenge", "severity", "difficulty", "state", "status"];
       const merged = { ...current, ...changes };
       keys.forEach((k) => {
         const v = merged[k];
@@ -29,18 +28,33 @@
     }
 
     /**
-     * Mission board filter bar: search, format chips, difficulty chips, and the
-     * full filter set (project, severity, status, tags) behind "More filters".
+     * Mission board filter bar: search, format chips, one row of chips each for
+     * difficulty, severity and the player's mission status (rows combine, each chip
+     * shows how many missions it would leave), and project, catalog status and tags
+     * behind "More filters".
      */
     function challengeFiltersUi(current) {
       const counts = current.counts || { missions: 0, concepts: 0, all: 0 };
       const fmt = current.format || "all";
       const formatChip = (value, label, n) =>
         `<a class="fchip" href="${esc(boardHash(current, { format: value }))}"${fmt === value ? ' aria-current="true"' : ""}>${esc(label)} · ${esc(String(n))}</a>`;
-      const diff = current.difficulty || "";
-      const diffChip = (value) =>
-        `<a class="fchip" href="${esc(boardHash(current, { difficulty: diff === value ? "" : value }))}"${diff === value ? ' aria-current="true"' : ""}>${esc(value)}</a>`;
-      const moreOpen = Boolean(current.project || current.challenge || current.severity || current.status || current.tags);
+      const facets = current.facets || { difficulty: {}, severity: {}, state: null };
+      const count = (n) => `<span class="fchip__count">${esc(String(n ?? 0))}</span>`;
+      /** A chip that toggles one value of a facet; every row keeps the other rows' choices. */
+      const facetChip = (key, value, label, n, mark = "") => {
+        const on = (current[key] || "") === value;
+        return `<a class="fchip" href="${esc(boardHash(current, { [key]: on ? "" : value }))}"${on ? ' aria-current="true"' : ""}>${mark}${esc(label)}${count(n)}</a>`;
+      };
+      const sevMark = (value) => `<span class="sev sev--${esc(value)}" aria-hidden="true"></span>`;
+      const anyFacet = Boolean(current.difficulty || current.severity || current.state);
+      const stateRow = facets.state
+        ? `<div class="filter-row"><span class="filter-row__label" id="fl-state">Status</span><nav class="fchips" aria-labelledby="fl-state">${[
+            ["new", "not started"],
+            ["progress", "in progress"],
+            ["cleared", "cleared"],
+          ].map(([v, l]) => facetChip("state", v, l, facets.state[v])).join("")}</nav></div>`
+        : "";
+      const moreOpen = Boolean(current.project || current.challenge || current.status || current.tags);
 
       return `<section class="panel board-filters" aria-labelledby="filters-heading">
   <h3 id="filters-heading" class="sr-only">Catalog filters</h3>
@@ -50,7 +64,10 @@
     <button type="submit" class="secondary">Search</button>
   </form>
   <nav class="fchips" aria-label="Format">${formatChip("missions", "Missions", counts.missions)}${counts.concepts > 0 || fmt === "concepts" ? formatChip("concepts", "Concept", counts.concepts) : ""}${formatChip("all", "All", counts.all)}</nav>
-  <nav class="fchips" aria-label="Difficulty">${difficultyValues.filter(Boolean).map(diffChip).join("")}</nav>
+  <div class="filter-row"><span class="filter-row__label" id="fl-difficulty">Difficulty</span><nav class="fchips" aria-labelledby="fl-difficulty">${difficultyValues.filter(Boolean).map((v) => facetChip("difficulty", v, v, facets.difficulty[v])).join("")}</nav></div>
+  <div class="filter-row"><span class="filter-row__label" id="fl-severity">Severity</span><nav class="fchips" aria-labelledby="fl-severity">${["critical", "high", "medium", "low"].map((v) => facetChip("severity", v, v, facets.severity[v], sevMark(v))).join("")}</nav></div>
+  ${stateRow}
+  ${anyFacet ? `<p class="filter-clear"><a class="link-inline" href="${esc(boardHash(current, { difficulty: "", severity: "", state: "" }))}">Clear difficulty, severity and status</a></p>` : ""}
   <details class="more-filters"${moreOpen ? " open" : ""}>
     <summary>More filters</summary>
     <fieldset class="filters-fieldset">
@@ -58,8 +75,6 @@
       <div class="filters">
         <div><label class="field-label" for="fProject">Project</label><input id="fProject" name="fProject" type="text" autocomplete="off" value="${esc(current.project || "")}" /></div>
         <div><label class="field-label" for="fChallenge">Challenge</label><input id="fChallenge" name="fChallenge" type="text" autocomplete="off" value="${esc(current.challenge || "")}" /></div>
-        <div><label class="field-label" for="fSeverity">Severity</label><select id="fSeverity" name="fSeverity">${severityValues.map((v) => `<option ${v === (current.severity || "") ? "selected" : ""} value="${esc(v)}">${esc(v || "-")}</option>`).join("")}</select></div>
-        <div><label class="field-label" for="fDifficulty">Difficulty</label><select id="fDifficulty" name="fDifficulty">${difficultyValues.map((v) => `<option ${v === (current.difficulty || "") ? "selected" : ""} value="${esc(v)}">${esc(v || "-")}</option>`).join("")}</select></div>
         <div><label class="field-label" for="fStatus">Status</label><select id="fStatus" name="fStatus">${statusValues.map((v) => `<option ${v === (current.status || "") ? "selected" : ""} value="${esc(v)}">${esc(v || "-")}</option>`).join("")}</select></div>
         <div><label class="field-label" for="fTags">Technical tags (csv)</label><input id="fTags" name="fTags" type="text" autocomplete="off" value="${esc(current.tags || "")}" /></div>
       </div>
@@ -96,8 +111,6 @@
           location.hash = boardHash(currentBoardParams(), {
             project: $("fProject").value.trim(),
             challenge: $("fChallenge").value.trim(),
-            severity: $("fSeverity").value,
-            difficulty: $("fDifficulty").value,
             status: $("fStatus").value,
             tag: tags,
           });

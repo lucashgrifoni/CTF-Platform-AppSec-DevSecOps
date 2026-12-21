@@ -347,7 +347,12 @@
     /* Mission board (catalog)                                                */
     /* ---------------------------------------------------------------------- */
 
-    const API_FILTER_KEYS = new Set(["project", "challenge", "severity", "difficulty", "status", "tag"]);
+    // Difficulty, severity and mission status are applied here, on the full list, so every
+    // chip can show how many missions it would leave.
+    const API_FILTER_KEYS = new Set(["project", "challenge", "status", "tag"]);
+    const DIFFICULTIES = ["easy", "medium", "advanced", "expert"];
+    const SEVERITIES = ["critical", "high", "medium", "low"];
+    const STATES = ["new", "progress", "cleared"];
 
     function missionCard(c, codes, projectsById, state) {
       const k = sevKey(c.severity);
@@ -393,7 +398,35 @@
       // Sector order (the projects list keeps the catalog order), then id.
       const sectorRank = new Map(projects.map((p, i) => [p.id, i]));
       const bySector = (a, b) => (sectorRank.get(a.projectId) ?? 99) - (sectorRank.get(b.projectId) ?? 99) || a.id.localeCompare(b.id);
-      const listed = (data.challenges || []).filter(matches).sort(bySector);
+      const searched = (data.challenges || []).filter(matches).sort(bySector);
+      const pick = (value, allowed) => (allowed.includes(value) ? value : "");
+      const chosen = {
+        difficulty: pick(params.difficulty, DIFFICULTIES),
+        severity: pick(params.severity, SEVERITIES),
+        state: progress ? pick(params.state, STATES) : "",
+      };
+      const stateOf = (c) => missionState(progress?.byId.get(c.id));
+      const facetOk = {
+        difficulty: (c) => !chosen.difficulty || c.difficulty === chosen.difficulty,
+        severity: (c) => !chosen.severity || c.severity === chosen.severity,
+        state: (c) => !chosen.state || (isPlayable(c) && stateOf(c) === chosen.state),
+      };
+      /** Passes every chosen facet except `skip`, so a row's counts follow the other rows. */
+      const passes = (c, skip) => Object.entries(facetOk).every(([key, ok]) => key === skip || ok(c));
+      const countBy = (key, values, valueOf) => {
+        const counts = Object.fromEntries(values.map((v) => [v, 0]));
+        searched.filter((c) => isPlayable(c) && passes(c, key)).forEach((c) => {
+          const v = valueOf(c);
+          if (v in counts) counts[v] += 1;
+        });
+        return counts;
+      };
+      const facets = {
+        difficulty: countBy("difficulty", DIFFICULTIES, (c) => c.difficulty),
+        severity: countBy("severity", SEVERITIES, (c) => c.severity),
+        state: progress ? countBy("state", STATES, stateOf) : null,
+      };
+      const listed = searched.filter((c) => passes(c));
       const missions = listed.filter(isPlayable);
       const concepts = listed.filter((c) => c.format === "concept");
 
@@ -402,6 +435,8 @@
 
       const current = {
         ...params,
+        ...chosen,
+        facets,
         tags: (Array.isArray(params.tag) ? params.tag : params.tag ? [params.tag] : []).join(", "),
         format,
         counts: { missions: missions.length, concepts: concepts.length, all: missions.length + concepts.length },
@@ -434,7 +469,10 @@
 </section>`;
       }
 
-      return `${pageHead("Mission board", "Missions ship vulnerable code, an exploit test and a write-up. Concept cards explain a topic and award no points until they become missions.")}${challengeFiltersUi(current)}${body}`;
+      const lead = concepts.length > 0
+        ? "Missions ship vulnerable code, a lab test and a write-up. Concept cards explain a topic and award no points until they become missions."
+        : "Missions ship vulnerable code, a lab test and a write-up.";
+      return `${pageHead("Mission board", lead)}${challengeFiltersUi(current)}${body}`;
     }
 
     /* ---------------------------------------------------------------------- */

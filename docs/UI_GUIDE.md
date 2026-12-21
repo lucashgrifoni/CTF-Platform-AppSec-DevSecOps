@@ -49,11 +49,11 @@ Every UI action must map to the **same** application layer as the CLI (`@appsec/
 | Route | Tab | Screen |
 |---|---|---|
 | `#/home` | Home | Operator card (name, `LVL n · TITLE`, XP bar), last-validation terminal, stat tiles (score, cleared, in progress, hit rate), sectors, doctor strip |
-| `#/challenges` | Missions | Mission board: search, format chips (missions / all, plus concept when the catalog has concept cards), difficulty chips, "More filters", mission cards with severity ribbon and status, and concept cards (`CONCEPT · 0 PTS`) when there are any |
+| `#/challenges` | Missions | Mission board: search, format chips (missions / all, plus concept when the catalog has concept cards), one row of chips each for difficulty, severity and the player's mission status (rows combine; each chip shows how many missions it would leave), "More filters" (project, catalog status, tags), mission cards with severity ribbon and status, and concept cards (`CONCEPT · 0 PTS`) when there are any |
 | `#/challenge?id=` | Briefing | Breadcrumb, chips, briefing with objectives, start/validate actions, last-run terminal, run stats, write-up locked until the first pass |
 | `#/submission` | Submit | Bundle validation, score preview and **Submit evidence** (`POST /api/challenges/:id/submit`) |
 | `#/complete/<id>` | Submit | Mission complete: points, score breakdown, lab test, unlocked badges / write-up / rank, XP before → after |
-| `#/progress` | Progress | Level card, XP bar, the badge grid (locked badges show how to earn them) |
+| `#/progress` | Progress | Level card, XP bar, progress by sector (bars of cleared, in-progress and not-started missions; `?by=difficulty` or `?by=severity` regroups them and `?view=table` shows the same numbers as a table), activity over the last 30 days with a timeline of the latest events, and the badge grid (locked badges show how to earn them) |
 | `#/leaderboard` | Ranking | High scores table |
 | `#/workshop` | Workshop | Workshop sessions and export |
 | `#/health` | System | Doctor checks |
@@ -69,6 +69,7 @@ away and the other routes move into **More**.
 - `difficulty`
 - `tag` (technical profile tags; can repeat)
 - `status`
+- `state` (the player's mission status: `new`, `progress` or `cleared`; applied in the browser)
 - `q` (search on title, id, project and tags; applied in the browser)
 - `format` (`missions` or `concepts`; applied in the browser)
 
@@ -96,6 +97,7 @@ See `ui/localhost-ui/src/server.ts` for the current list. Main endpoints:
 - `POST /api/challenges/:challengeId/validate`
 - `POST /api/challenges/:challengeId/submit` (body `{ evidenceBundlePath }`; the success response carries `score` and `progression`, see `shared/contracts/src/progression.ts`)
 - `GET /api/progression` (level, XP and badges for the active profile)
+- `GET /api/activity` (the active profile's activity, newest first: mission starts, latest validations, flag captures, best passing submissions and badge unlocks; see `shared/contracts/src/activity.ts`)
 - `GET /api/system/health`
 
 ### Contract note for the leaderboard
