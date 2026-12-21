@@ -20,3 +20,4 @@ export * from "./policy";
 export * from "./lab-tests";
 export * from "./workshop-track";
 export * from "./progression";
+export * from "./activity";

@@ -14,6 +14,7 @@ import {
   createOrActivateProfile,
   getActiveProfile,
   getLeaderboardSnapshot,
+  getPlayerActivity,
   getPlayerProgression,
   getWorkshopState,
   listProgressForProfile,
@@ -266,6 +267,12 @@ async function main() {
     const profile = await requireProfile(res);
     if (!profile) return;
     res.json(await getPlayerProgression({ profileId: profile.profileId }));
+  }));
+
+  app.get("/api/activity", route(async (_req: Request, res: Response) => {
+    const profile = await requireProfile(res);
+    if (!profile) return;
+    res.json(await getPlayerActivity({ profileId: profile.profileId }));
   }));
 
   app.get("/api/dashboard/cohort", route(async (_req: Request, res: Response) => {
