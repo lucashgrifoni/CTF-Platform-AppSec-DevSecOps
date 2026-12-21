@@ -17,4 +17,4 @@ The points engine uses `severity` (and `difficulty`) **after** the `ValidationRe
 
 ## Global catalog distribution
 
-The canonical matrix in [`projects/catalog/master-challenge-matrix.json`](../projects/catalog/master-challenge-matrix.json) fixes the distribution by severity and difficulty. Current effective distribution: 26 critical, 56 high, 47 medium, 22 low (151 published packages).
+The canonical matrix in [`projects/catalog/master-challenge-matrix.json`](../projects/catalog/master-challenge-matrix.json) fixes the distribution by severity and difficulty. Current effective distribution: 28 critical, 60 high, 51 medium, 24 low (163 published packages).

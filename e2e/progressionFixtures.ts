@@ -24,6 +24,7 @@ const BADGES: Array<[string, string, string]> = [
   ["sector-supply-chain", "Sector Supply Chain", "Clear every mission in a sector."],
   ["sector-ai", "Sector AI", "Clear every mission in a sector."],
   ["sector-cloud", "Sector Cloud", "Clear every mission in a sector."],
+  ["sector-llm", "Sector LLM", "Clear every mission in a sector."],
 ];
 
 const LEVELS = [

@@ -10,7 +10,7 @@ Items are **not claimed** as completed until they exist in code and are tested.
 
 ## Challenge content
 
-All 151 published packages are playable: 150 missions and 1 Expert operation. The 105 concept cards that remained after 4.0 were promoted to missions in December 2026, sector by sector, and a Cloud Security sector followed with 12 new missions. Concept cards are still supported for new topics: they award no points until they become missions.
+All 163 published packages are playable: 162 missions and 1 Expert operation. The 105 concept cards that remained after 4.0 were promoted to missions in December 2026, sector by sector, and the Cloud Security and LLM Application Security sectors followed with 12 new missions each. Concept cards are still supported for new topics: they award no points until they become missions.
 
 Promoting a concept card to a mission starts with these three pieces, plus three hints and a write-up (see the [mission template](../templates/challenge-fix-it/README.md)):
 
@@ -24,7 +24,7 @@ Promoting a concept card to a mission starts with these three pieces, plus three
 
 Identified items without a committed release date. Resume when capacity or need arises.
 
-- [ ] **New challenge categories** — expand beyond the current 10 projects with emerging themes: cloud-native security (AWS/GCP/Azure misconfigs), defensive LLM/AI security labs (prompt injection, model abuse, data exfiltration via LLM), secure-by-default frameworks. Consider a new lab targets cycle (CY7+).
+- [x] **New challenge categories** — Cloud Security (cloud misconfigurations in a local AWS-style simulator) and LLM Application Security (prompt leakage, RAG access control, output handling, excessive agency, unbounded consumption), 12 missions each, shipped in December 2026. Secure-by-default frameworks and a new lab targets cycle (CY7+) remain ideas.
 - [ ] **Multi-player mode / shared leaderboard** — support for team sessions with a real-time leaderboard (WebSocket or SSE on the localhost UI) and rankings export. Requires identity design and state synchronization.
 - [ ] **Progress report export (PDF/HTML)** — generate a personalized per-user report with completed challenges, score, mastered categories, and frequent failures. Useful for workshops and internal certifications.
 - [ ] **Localhost UI improvements** — visual dashboard evolution: progress charts by category (radar/bar chart), activity timeline, filters by difficulty and severity, consistent dark mode.
