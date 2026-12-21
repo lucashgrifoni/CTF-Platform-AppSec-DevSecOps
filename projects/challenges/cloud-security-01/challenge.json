@@ -1,0 +1,25 @@
+{
+  "id": "cloud-security-01",
+  "projectId": "cloud-security",
+  "title": "Instance metadata reachable without a session token",
+  "format": "mission",
+  "category": "network",
+  "difficulty": "medium",
+  "severity": "high",
+  "status": "published",
+  "technicalTags": [
+    "cloud",
+    "ssrf",
+    "instance-metadata",
+    "secure-coding"
+  ],
+  "learningObjectives": [
+    "Explain how a server-side fetch can reach the instance metadata service and read temporary role credentials.",
+    "Require session tokens on the metadata service and refuse IP-literal and local destinations in the link preview."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "imds-token-ssrf"
+  }
+}

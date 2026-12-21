@@ -1,0 +1,26 @@
+{
+  "id": "cloud-security-09",
+  "projectId": "cloud-security",
+  "title": "Privilege escalation through iam:PassRole",
+  "format": "mission",
+  "category": "iam",
+  "difficulty": "advanced",
+  "severity": "critical",
+  "status": "published",
+  "technicalTags": [
+    "cloud",
+    "iam",
+    "privilege-escalation",
+    "least-privilege",
+    "serverless"
+  ],
+  "learningObjectives": [
+    "Explain how permission to pass any role to a compute service lets a developer run code with that role's privileges.",
+    "Limit iam:PassRole to one execution role and one service, and keep function permissions scoped to the developer's functions."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "passrole-escalation"
+  }
+}

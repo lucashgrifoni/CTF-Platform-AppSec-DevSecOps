@@ -1,0 +1,26 @@
+{
+  "id": "cloud-security-10",
+  "projectId": "cloud-security",
+  "title": "Queue and topic open through their resource policies",
+  "format": "mission",
+  "category": "devsecops",
+  "difficulty": "easy",
+  "severity": "medium",
+  "status": "published",
+  "technicalTags": [
+    "cloud",
+    "messaging",
+    "resource-policy",
+    "least-privilege",
+    "confused-deputy"
+  ],
+  "learningObjectives": [
+    "Explain how a wildcard principal in a topic or queue policy lets any account inject or read events, and why a service principal needs a source condition.",
+    "Name the exact publisher, subscriber and delivering topic in the resource policies and prove every other caller is refused."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "queue-topic-policy"
+  }
+}

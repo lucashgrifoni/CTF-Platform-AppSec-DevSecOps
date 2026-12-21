@@ -1,0 +1,26 @@
+{
+  "id": "cloud-security-06",
+  "projectId": "cloud-security",
+  "title": "Key policy broader than the key's users",
+  "format": "mission",
+  "category": "secrets",
+  "difficulty": "advanced",
+  "severity": "high",
+  "status": "published",
+  "technicalTags": [
+    "cloud",
+    "kms",
+    "encryption",
+    "least-privilege",
+    "separation-of-duties"
+  ],
+  "learningObjectives": [
+    "Separate who administers an encryption key from who may use it to encrypt and decrypt data.",
+    "Close indirect paths to key use, such as grants, while keeping the administrator able to manage and schedule deletion of the key."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "kms-key-policy-scope"
+  }
+}

@@ -1,0 +1,9 @@
+# Organization guardrail: audit trail and approved regions
+
+An organization attaches `scp.json` as a service control policy to every member account, alongside a policy that allows everything. Only deny statements can block, and an account cannot override them. The audit trail must not be blinded, and workloads must stay in the approved regions `us-east-1` and `eu-west-1`.
+
+Edit `scp.json` so that: (1) one deny statement with no condition and `Resource: "*"` stops anyone in a member account from calling `cloudtrail:StopLogging`, `cloudtrail:DeleteTrail`, `cloudtrail:UpdateTrail`, `cloudtrail:PutEventSelectors` or `cloudtrail:PutInsightSelectors`, in any region and with no exception; reading trails stays allowed. (2) A deny statement with `NotAction` listing exactly the global services `iam:*`, `sts:*`, `organizations:*`, `cloudfront:*`, `route53:*`, `support:*` and `budgets:*` blocks everything else when `aws:RequestedRegion` is not `us-east-1` or `eu-west-1` (`StringNotEquals`). (3) That same statement exempts only the role named exactly `org-breakglass` in any member account, with an ARN condition on `aws:PrincipalArn` whose only value is `arn:aws:iam::*:role/org-breakglass`, so it can recover a workload elsewhere. The global-service list is simplified for the lab; real region guardrails usually exempt a few more global and edge services.
+
+The lab context carries `aws:PrincipalArn`, `aws:RequestedRegion` and, in some cases, principal tags. Actions match case-insensitively and accept `*` and `?`. Conditions support the String and Arn operators and their Not forms; ARN operators compare each ARN component on its own, so `ArnNotEquals` and `ArnNotLike` behave the same. A negated operator holds when the key is missing, and an operator the simulator does not model never makes a Deny apply.
+
+Run `ctf challenge validate cloud-security-11`.

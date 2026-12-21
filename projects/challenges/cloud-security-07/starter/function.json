@@ -1,0 +1,11 @@
+{
+  "name": "orders-fn",
+  "runtime": "nodejs22.x",
+  "handler": "index.handler",
+  "role": "arn:aws:iam::111122223333:role/lab-shared-lambda-role",
+  "environment": {
+    "TABLE_NAME": "orders",
+    "LOG_LEVEL": "info",
+    "DB_PASSWORD": "REPLACE_ME"
+  }
+}

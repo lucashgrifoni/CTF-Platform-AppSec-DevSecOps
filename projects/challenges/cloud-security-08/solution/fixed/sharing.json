@@ -1,0 +1,23 @@
+{
+  "accountSettings": {
+    "snapshotBlockPublicAccess": "block-all-sharing",
+    "imageBlockPublicAccess": "block-new-sharing"
+  },
+  "snapshots": [
+    {
+      "id": "snap-orders-2026-11",
+      "encrypted": true,
+      "createVolumePermission": [
+        { "UserId": "222233334444" }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "id": "ami-lab-web-base",
+      "launchPermission": [
+        { "UserId": "555566667777" }
+      ]
+    }
+  ]
+}

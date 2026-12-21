@@ -1,0 +1,29 @@
+{
+  "id": "cloud-security-12",
+  "projectId": "cloud-security",
+  "title": "Silent persistence in the audit trail (Hunt + Fix)",
+  "format": "mission",
+  "hunt": {
+    "harness": "hunt/harness.js",
+    "referenceInput": "solution/reference-input.txt"
+  },
+  "category": "logging",
+  "difficulty": "medium",
+  "severity": "low",
+  "status": "published",
+  "technicalTags": [
+    "cloud",
+    "detection-engineering",
+    "audit-logging",
+    "incident-response"
+  ],
+  "learningObjectives": [
+    "Find the gap that lets a stolen role session create lasting credentials without any alert.",
+    "Write detections that cover every trail-tampering and credential-creation call, whatever the identity type, with one exact exception for the rotation job."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "trail-detections"
+  }
+}

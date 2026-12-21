@@ -1,0 +1,9 @@
+[
+  {
+    "AllowedOrigins": ["https://app.lab.test"],
+    "AllowedMethods": ["GET", "PUT"],
+    "AllowedHeaders": ["Content-Type"],
+    "AllowCredentials": true,
+    "MaxAgeSeconds": 600
+  }
+]

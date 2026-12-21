@@ -1,0 +1,21 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ProtectAuditTrail",
+      "Effect": "Deny",
+      "Action": "cloudtrail:StopLogging",
+      "Resource": "*"
+    },
+    {
+      "Sid": "ApprovedRegionsOnly",
+      "Effect": "Deny",
+      "Action": "ec2:*",
+      "Resource": "*",
+      "Condition": {
+        "StringNotEquals": { "aws:RequestedRegion": ["us-east-1", "eu-west-1"] },
+        "ArnNotLike": { "aws:PrincipalArn": "arn:aws:iam::*:role/*admin*" }
+      }
+    }
+  ]
+}

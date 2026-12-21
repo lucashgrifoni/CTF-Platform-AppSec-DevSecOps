@@ -1,0 +1,20 @@
+{
+  "Version": "2012-10-17",
+  "Id": "order-events-topic-policy",
+  "Statement": [
+    {
+      "Sid": "OrdersApiPublishes",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::111122223333:role/orders-api" },
+      "Action": "SNS:Publish",
+      "Resource": "arn:aws:sns:us-east-1:111122223333:order-events"
+    },
+    {
+      "Sid": "ConsumersAdminSubscribes",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::111122223333:role/order-consumers-admin" },
+      "Action": "SNS:Subscribe",
+      "Resource": "arn:aws:sns:us-east-1:111122223333:order-events"
+    }
+  ]
+}

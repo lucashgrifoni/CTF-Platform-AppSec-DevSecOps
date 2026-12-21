@@ -1,0 +1,26 @@
+{
+  "id": "cloud-security-08",
+  "projectId": "cloud-security",
+  "title": "Snapshot and machine image shared with everyone",
+  "format": "mission",
+  "category": "privacy",
+  "difficulty": "easy",
+  "severity": "high",
+  "status": "published",
+  "technicalTags": [
+    "cloud",
+    "snapshots",
+    "machine-images",
+    "data-exposure",
+    "block-public-access"
+  ],
+  "learningObjectives": [
+    "Explain how a `Group: all` permission on a disk snapshot or machine image lets any account copy the data or launch the image.",
+    "Share each resource with the one account that needs it, encrypt the snapshot and turn on the account-level public sharing blocks."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "snapshot-public-sharing"
+  }
+}

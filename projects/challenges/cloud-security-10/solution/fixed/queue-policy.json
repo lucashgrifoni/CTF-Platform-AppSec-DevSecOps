@@ -1,0 +1,16 @@
+{
+  "Version": "2012-10-17",
+  "Id": "order-events-queue-policy",
+  "Statement": [
+    {
+      "Sid": "OrderEventsTopicDelivers",
+      "Effect": "Allow",
+      "Principal": { "Service": "sns.amazonaws.com" },
+      "Action": "sqs:SendMessage",
+      "Resource": "arn:aws:sqs:us-east-1:111122223333:order-events-queue",
+      "Condition": {
+        "ArnEquals": { "aws:SourceArn": "arn:aws:sns:us-east-1:111122223333:order-events" }
+      }
+    }
+  ]
+}

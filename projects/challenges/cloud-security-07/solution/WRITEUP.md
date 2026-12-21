@@ -1,0 +1,7 @@
+# Serverless function: secret in configuration and a shared role
+
+The function kept its database password as a plain environment value, so anyone allowed to read the function's configuration could read the password. It also ran with a role shared by nine other functions, and that role could read every secret in the account and do anything to every table, including scanning and deleting them.
+
+The reference removes `DB_PASSWORD` and adds `DB_PASSWORD_SECRET_ARN`, which points at `lab/orders-db`; the function reads the value at runtime. The function now runs as `orders-fn-role`, whose policy allows only `secretsmanager:GetSecretValue` on that secret and only `dynamodb:GetItem`, `PutItem` and `Query` on the `orders` table.
+
+The lab checks the configuration for leftover credential values and unexpected variables, then sweeps the role policy. Other secrets, other regions and accounts, lookalike names, other Secrets Manager and DynamoDB actions and other services must all be refused, while the function's own secret read and table calls still work. In a real account, secret ARNs end in a random six-character suffix, so write the full ARN or `secret:lab/orders-db-??????`, never `lab/orders-db*`, which also matches `lab/orders-db-admin`. Residual risk: the password that was in the configuration must be treated as exposed and rotated, and anyone who can update the function's code still acts with its role.

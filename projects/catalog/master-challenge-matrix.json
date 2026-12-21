@@ -212,6 +212,25 @@
       ]
     },
     {
+      "id": "cloud-security",
+      "title": "Cloud Security",
+      "description": "Cloud configuration security in a local simulator: instance metadata, IAM trust, cross-account access, presigned URLs, storage CORS, key policies and guardrails.",
+      "challengeIds": [
+        "cloud-security-01",
+        "cloud-security-02",
+        "cloud-security-03",
+        "cloud-security-04",
+        "cloud-security-05",
+        "cloud-security-06",
+        "cloud-security-07",
+        "cloud-security-08",
+        "cloud-security-09",
+        "cloud-security-10",
+        "cloud-security-11",
+        "cloud-security-12"
+      ]
+    },
+    {
       "id": "expert-operations",
       "title": "Expert Operations",
       "challengeIds": [
@@ -3680,6 +3699,316 @@
       "validator": {
         "entry": "validator.js",
         "validatorId": "log-tool-scope"
+      }
+    },
+    {
+      "id": "cloud-security-01",
+      "projectId": "cloud-security",
+      "title": "Instance metadata reachable without a session token",
+      "format": "mission",
+      "category": "network",
+      "difficulty": "medium",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "cloud",
+        "ssrf",
+        "instance-metadata",
+        "secure-coding"
+      ],
+      "learningObjectives": [
+        "Explain how a server-side fetch can reach the instance metadata service and read temporary role credentials.",
+        "Require session tokens on the metadata service and refuse IP-literal and local destinations in the link preview."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "imds-token-ssrf"
+      }
+    },
+    {
+      "id": "cloud-security-02",
+      "projectId": "cloud-security",
+      "title": "Role trust policy open to any principal",
+      "format": "mission",
+      "category": "iam",
+      "difficulty": "medium",
+      "severity": "critical",
+      "status": "published",
+      "technicalTags": [
+        "cloud",
+        "iam",
+        "least-privilege",
+        "trust-policy"
+      ],
+      "learningObjectives": [
+        "Explain how a role's trust policy decides who may assume it, separately from what the role can do.",
+        "Restrict the trust policy to the single workload that needs the role and prove other callers are refused."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "role-trust-principal"
+      }
+    },
+    {
+      "id": "cloud-security-03",
+      "projectId": "cloud-security",
+      "title": "Cross-account role without an external ID",
+      "format": "mission",
+      "category": "iam",
+      "difficulty": "medium",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "cloud",
+        "iam",
+        "confused-deputy",
+        "third-party-access"
+      ],
+      "learningObjectives": [
+        "Explain the confused deputy problem when a vendor serving many customers assumes roles in each of them.",
+        "Require the vendor's specific role and the customer's external ID before the role can be assumed."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "cross-account-external-id"
+      }
+    },
+    {
+      "id": "cloud-security-04",
+      "projectId": "cloud-security",
+      "title": "Presigned download URL: lifetime and scope",
+      "format": "mission",
+      "category": "appsec",
+      "difficulty": "easy",
+      "severity": "medium",
+      "status": "published",
+      "technicalTags": [
+        "cloud",
+        "object-storage",
+        "authorization",
+        "secure-coding"
+      ],
+      "learningObjectives": [
+        "Bind a presigned download link to the caller's own object prefix, a single read method and a short lifetime.",
+        "Refuse crafted user IDs and object keys before a link is issued, with a clear reason and no link data."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "presigned-url-scope"
+      }
+    },
+    {
+      "id": "cloud-security-05",
+      "projectId": "cloud-security",
+      "title": "Bucket CORS: wildcard origin with credentials",
+      "format": "mission",
+      "category": "appsec",
+      "difficulty": "easy",
+      "severity": "medium",
+      "status": "published",
+      "technicalTags": [
+        "cloud",
+        "cors",
+        "object-storage",
+        "browser-security"
+      ],
+      "learningObjectives": [
+        "Explain why a wildcard origin combined with credentials lets any website read a bucket with the user's cookies when the service reflects the origin.",
+        "Limit a bucket CORS rule to the one web app origin, the methods it uses and the headers it sends."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "bucket-cors-origins"
+      }
+    },
+    {
+      "id": "cloud-security-06",
+      "projectId": "cloud-security",
+      "title": "Key policy broader than the key's users",
+      "format": "mission",
+      "category": "secrets",
+      "difficulty": "advanced",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "cloud",
+        "kms",
+        "encryption",
+        "least-privilege",
+        "separation-of-duties"
+      ],
+      "learningObjectives": [
+        "Separate who administers an encryption key from who may use it to encrypt and decrypt data.",
+        "Close indirect paths to key use, such as grants, while keeping the administrator able to manage and schedule deletion of the key."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "kms-key-policy-scope"
+      }
+    },
+    {
+      "id": "cloud-security-07",
+      "projectId": "cloud-security",
+      "title": "Serverless function: secret in configuration and a shared role",
+      "format": "mission",
+      "category": "secrets",
+      "difficulty": "easy",
+      "severity": "medium",
+      "status": "published",
+      "technicalTags": [
+        "cloud",
+        "serverless",
+        "secrets-management",
+        "least-privilege",
+        "iam"
+      ],
+      "learningObjectives": [
+        "Explain why a password pasted into a function's environment and a role shared by many functions widen who can read the database credential.",
+        "Move the credential to a secrets manager reference and give the function its own role limited to the one secret and the one table it uses."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "function-secret-scope"
+      }
+    },
+    {
+      "id": "cloud-security-08",
+      "projectId": "cloud-security",
+      "title": "Snapshot and machine image shared with everyone",
+      "format": "mission",
+      "category": "privacy",
+      "difficulty": "easy",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "cloud",
+        "snapshots",
+        "machine-images",
+        "data-exposure",
+        "block-public-access"
+      ],
+      "learningObjectives": [
+        "Explain how a `Group: all` permission on a disk snapshot or machine image lets any account copy the data or launch the image.",
+        "Share each resource with the one account that needs it, encrypt the snapshot and turn on the account-level public sharing blocks."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "snapshot-public-sharing"
+      }
+    },
+    {
+      "id": "cloud-security-09",
+      "projectId": "cloud-security",
+      "title": "Privilege escalation through iam:PassRole",
+      "format": "mission",
+      "category": "iam",
+      "difficulty": "advanced",
+      "severity": "critical",
+      "status": "published",
+      "technicalTags": [
+        "cloud",
+        "iam",
+        "privilege-escalation",
+        "least-privilege",
+        "serverless"
+      ],
+      "learningObjectives": [
+        "Explain how permission to pass any role to a compute service lets a developer run code with that role's privileges.",
+        "Limit iam:PassRole to one execution role and one service, and keep function permissions scoped to the developer's functions."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "passrole-escalation"
+      }
+    },
+    {
+      "id": "cloud-security-10",
+      "projectId": "cloud-security",
+      "title": "Queue and topic open through their resource policies",
+      "format": "mission",
+      "category": "devsecops",
+      "difficulty": "easy",
+      "severity": "medium",
+      "status": "published",
+      "technicalTags": [
+        "cloud",
+        "messaging",
+        "resource-policy",
+        "least-privilege",
+        "confused-deputy"
+      ],
+      "learningObjectives": [
+        "Explain how a wildcard principal in a topic or queue policy lets any account inject or read events, and why a service principal needs a source condition.",
+        "Name the exact publisher, subscriber and delivering topic in the resource policies and prove every other caller is refused."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "queue-topic-policy"
+      }
+    },
+    {
+      "id": "cloud-security-11",
+      "projectId": "cloud-security",
+      "title": "Organization guardrail: audit trail and approved regions",
+      "format": "mission",
+      "category": "devsecops",
+      "difficulty": "advanced",
+      "severity": "low",
+      "status": "published",
+      "technicalTags": [
+        "cloud",
+        "guardrails",
+        "service-control-policy",
+        "audit-logging",
+        "governance"
+      ],
+      "learningObjectives": [
+        "Write deny guardrails that member accounts cannot override, covering every way to blind the audit trail.",
+        "Restrict activity to approved regions without breaking global services, with a narrow, exact break-glass exception."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "scp-guardrails"
+      }
+    },
+    {
+      "id": "cloud-security-12",
+      "projectId": "cloud-security",
+      "title": "Silent persistence in the audit trail (Hunt + Fix)",
+      "format": "mission",
+      "hunt": {
+        "harness": "hunt/harness.js",
+        "referenceInput": "solution/reference-input.txt"
+      },
+      "category": "logging",
+      "difficulty": "medium",
+      "severity": "low",
+      "status": "published",
+      "technicalTags": [
+        "cloud",
+        "detection-engineering",
+        "audit-logging",
+        "incident-response"
+      ],
+      "learningObjectives": [
+        "Find the gap that lets a stolen role session create lasting credentials without any alert.",
+        "Write detections that cover every trail-tampering and credential-creation call, whatever the identity type, with one exact exception for the rotation job."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "trail-detections"
       }
     },
     {
