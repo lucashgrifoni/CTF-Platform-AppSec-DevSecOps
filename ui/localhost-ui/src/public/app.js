@@ -162,7 +162,7 @@ async function viewHtml(route) {
   if (route.name === "challenges") return views.renderChallenges(route.params);
   if (route.name === "challenge") return views.renderChallengeDetails(route.params);
   if (route.name === "submission") return submissionForm(route.params);
-  if (route.name === "progress") return progressionViews.renderProgress();
+  if (route.name === "progress") return progressionViews.renderProgress(route.params);
   if (route.name === "complete") return progressionViews.renderComplete(route.params);
   if (route.name === "dashboard") return views.renderDashboard();
   if (route.name === "leaderboard") return views.renderLeaderboard();

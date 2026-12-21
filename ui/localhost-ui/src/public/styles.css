@@ -1184,6 +1184,48 @@ button.danger:hover:not(:disabled) {
   box-shadow: none;
 }
 
+/* One row of facet chips (difficulty, severity, mission status) with its label. */
+.filter-row {
+  flex: 1 1 100%;
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.filter-row__label {
+  font-family: var(--font-label);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-content-secondary);
+}
+
+.fchip__count {
+  margin-left: var(--space-2);
+  color: var(--color-content-secondary);
+}
+
+.fchip[aria-current="true"] .fchip__count {
+  color: inherit;
+}
+
+.fchip .sev {
+  margin-right: var(--space-2);
+}
+
+.filter-clear {
+  flex: 1 1 100%;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .filter-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+}
+
 /* The selected chip drops its outline, which must not take the focus ring with it. */
 .fchip:focus-visible,
 .fchip[aria-current="true"]:focus-visible {
@@ -2271,4 +2313,232 @@ textarea {
   flex-wrap: wrap;
   gap: var(--space-4);
   align-items: center;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Progress page: progress by group and activity                              */
+/* -------------------------------------------------------------------------- */
+
+.stack-panels {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.viz-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.viz-head p {
+  margin: 0;
+}
+
+.viz-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: var(--space-3) 0;
+  font-size: var(--text-sm);
+  color: var(--color-content-secondary);
+}
+
+.viz-key {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  margin-right: var(--space-2);
+  vertical-align: middle;
+  border-radius: 2px;
+}
+
+/* "Cleared" is solid; "in progress" is the same hue with stripes, so the two never
+   differ by colour alone; "not started" is the empty track. */
+.viz-key--done,
+.bar__done {
+  background: var(--color-accent-phosphor);
+}
+
+.viz-key--open,
+.bar__open {
+  background: repeating-linear-gradient(135deg, var(--color-accent-phosphor) 0 2px, transparent 2px 5px);
+}
+
+.viz-key--open {
+  outline: 1px solid var(--color-accent-phosphor);
+}
+
+.viz-key--none {
+  background: var(--color-surface-sunken);
+  outline: 1px solid var(--color-border-frame);
+}
+
+.bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 17rem) 1fr 4.5rem;
+  align-items: center;
+  gap: var(--space-3);
+  border-radius: 2px;
+}
+
+.bar-row:hover .bar,
+.bar-row:focus-visible .bar {
+  outline: 2px solid var(--color-accent-indicator);
+}
+
+.bar-row:focus-visible {
+  box-shadow: var(--focus-ring-shadow);
+}
+
+.bar-row__label {
+  font-size: var(--text-sm);
+  line-height: 1.25;
+  color: var(--color-content-primary);
+  overflow-wrap: anywhere;
+}
+
+.bar-row__code {
+  margin-right: var(--space-2);
+  color: var(--color-content-secondary);
+}
+
+.bar-row__value {
+  text-align: right;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-content-primary);
+}
+
+.bar {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  overflow: hidden;
+  background: var(--color-surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--color-border-frame);
+  border-radius: 2px;
+}
+
+.bar__done,
+.bar__open {
+  display: block;
+  border-radius: 0 4px 4px 0;
+}
+
+.progress-table {
+  width: 100%;
+}
+
+.heat {
+  display: grid;
+  grid-template-columns: repeat(30, 1fr);
+  gap: 3px;
+  margin: var(--space-3) 0 var(--space-1);
+}
+
+.heat__day {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: var(--color-surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--color-border-frame);
+}
+
+.heat__day--1 {
+  background: color-mix(in oklab, var(--color-accent-phosphor) 30%, var(--color-surface-sunken));
+}
+
+.heat__day--2 {
+  background: color-mix(in oklab, var(--color-accent-phosphor) 60%, var(--color-surface-sunken));
+}
+
+.heat__day--3 {
+  background: var(--color-accent-phosphor);
+}
+
+.heat-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  color: var(--color-content-secondary);
+}
+
+.timeline {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0 0 0 var(--space-3);
+  border-left: 2px solid var(--color-border-frame);
+}
+
+.timeline__day {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-content-secondary);
+}
+
+.timeline__event {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr auto;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+  font-size: var(--text-sm);
+}
+
+.timeline__icon {
+  text-align: center;
+  font-weight: 700;
+}
+
+.timeline__time {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-xs);
+  color: var(--color-content-secondary);
+}
+
+.timeline-more > summary {
+  cursor: pointer;
+  margin-top: var(--space-3);
+  color: var(--color-accent-phosphor);
+}
+
+@media (max-width: 640px) {
+  .bar-row {
+    grid-template-columns: 1fr 4rem;
+  }
+
+  .bar-row .bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .heat {
+    gap: 2px;
+  }
+}
+
+/* Forced colours: the bars keep their meaning through borders and stripes. */
+@media (forced-colors: active) {
+  .bar__done,
+  .viz-key--done,
+  .heat__day--3 {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .bar {
+    border: 1px solid CanvasText;
+  }
 }

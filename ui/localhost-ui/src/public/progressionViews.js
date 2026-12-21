@@ -42,7 +42,184 @@
 </li>`;
     }
 
-    async function renderProgress() {
+    /* ---------------------------------------------------------------------- */
+    /* Progress by sector, difficulty or severity                             */
+    /* ---------------------------------------------------------------------- */
+
+    const GROUPINGS = {
+      sector: "Sector",
+      difficulty: "Difficulty",
+      severity: "Severity",
+    };
+    const DIFFICULTY_ORDER = ["easy", "medium", "advanced", "expert"];
+    const SEVERITY_ORDER = ["critical", "high", "medium", "low"];
+
+    /** Rows of { label, code, done, open, total } for the chosen grouping, playable packages only. */
+    function progressGroups(by, catalog, progress) {
+      const missions = (catalog.challenges || []).filter(isPlayable);
+      const stateOf = (c) => missionState(progress?.byId.get(c.id));
+      const tally = (list) => ({
+        done: list.filter((c) => stateOf(c) === "cleared").length,
+        open: list.filter((c) => stateOf(c) === "progress").length,
+        total: list.length,
+      });
+      if (by === "difficulty" || by === "severity") {
+        const order = by === "difficulty" ? DIFFICULTY_ORDER : SEVERITY_ORDER;
+        return order
+          .map((value) => ({ label: value, code: "", ...tally(missions.filter((c) => c[by] === value)) }))
+          .filter((row) => row.total > 0);
+      }
+      const projects = catalog.projects || [];
+      const codes = sectorIndex(projects);
+      return projects
+        .map((p) => ({ label: p.title, code: codes.get(p.id) || "", ...tally(missions.filter((c) => c.projectId === p.id)) }))
+        .filter((row) => row.total > 0);
+    }
+
+    function share(n, total) {
+      return total > 0 ? `${((100 * n) / total).toFixed(2)}%` : "0%";
+    }
+
+    function rowSummary(row) {
+      return `${row.done} of ${row.total} cleared, ${row.open} in progress, ${row.total - row.done - row.open} not started`;
+    }
+
+    function progressChart(rows) {
+      return `<ul class="bars" aria-label="Missions cleared per group">${rows
+        .map(
+          (row) => `<li class="bar-row" tabindex="0" title="${esc(rowSummary(row))}" aria-label="${esc(`${row.code ? row.code + " " : ""}${row.label}: ${rowSummary(row)}`)}">
+  <span class="bar-row__label" aria-hidden="true">${row.code ? `<span class="bar-row__code">${esc(row.code)}</span>` : ""}${esc(row.label)}</span>
+  <span class="bar" aria-hidden="true"><i class="bar__done" style="width:${share(row.done, row.total)}"></i><i class="bar__open" style="width:${share(row.open, row.total)}"></i></span>
+  <span class="bar-row__value" aria-hidden="true">${esc(pad(row.done, 2))}/${esc(pad(row.total, 2))}</span>
+</li>`,
+        )
+        .join("")}</ul>`;
+    }
+
+    function progressTable(rows, by) {
+      return `<div class="table-wrap"><table class="score-table progress-table">
+  <thead><tr><th scope="col">${esc(GROUPINGS[by])}</th><th scope="col">Cleared</th><th scope="col">In progress</th><th scope="col">Not started</th><th scope="col">Total</th></tr></thead>
+  <tbody>${rows
+    .map((row) => `<tr><th scope="row">${row.code ? `${esc(row.code)} ` : ""}${esc(row.label)}</th><td>${row.done}</td><td>${row.open}</td><td>${row.total - row.done - row.open}</td><td>${row.total}</td></tr>`)
+    .join("")}</tbody>
+</table></div>`;
+    }
+
+    function progressPanel(params, catalog, progress) {
+      const by = Object.hasOwn(GROUPINGS, params.by) ? params.by : "sector";
+      const table = params.view === "table";
+      const rows = progressGroups(by, catalog, progress);
+      const href = (changes) => {
+        const q = new URLSearchParams();
+        const next = { by, view: table ? "table" : "", ...changes };
+        if (next.by && next.by !== "sector") q.set("by", next.by);
+        if (next.view) q.set("view", next.view);
+        const s = q.toString();
+        return s ? `#/progress?${s}` : "#/progress";
+      };
+      const tabs = Object.entries(GROUPINGS)
+        .map(([key, label]) => `<a class="fchip" href="${esc(href({ by: key }))}"${key === by ? ' aria-current="true"' : ""}>${esc(label)}</a>`)
+        .join("");
+      const toggle = `<a class="fchip" href="${esc(href({ view: table ? "" : "table" }))}">${table ? "View as chart" : "View as table"}</a>`;
+      const body = rows.length
+        ? table
+          ? progressTable(rows, by)
+          : `<div class="viz-legend" aria-hidden="true"><span><i class="viz-key viz-key--done"></i>Cleared</span><span><i class="viz-key viz-key--open"></i>In progress</span><span><i class="viz-key viz-key--none"></i>Not started</span></div>${progressChart(rows)}`
+        : `<p class="muted">The catalog has no missions to show.</p>`;
+      return `<section class="panel" aria-labelledby="byHead">
+  <div class="viz-head">
+    <h3 class="panel__title" id="byHead">Progress by ${esc(GROUPINGS[by].toLowerCase())}</h3>
+    <nav class="fchips" aria-label="Group progress by">${tabs}${toggle}</nav>
+  </div>
+  ${body}
+</section>`;
+    }
+
+    /* ---------------------------------------------------------------------- */
+    /* Activity: the last 30 days and a timeline                              */
+    /* ---------------------------------------------------------------------- */
+
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const FIRST_EVENTS = 20;
+
+    /** Local calendar day key, so days follow the player's own clock. */
+    function dayKey(date) {
+      return `${date.getFullYear()}-${pad(date.getMonth() + 1, 2)}-${pad(date.getDate(), 2)}`;
+    }
+
+    function dayLabel(date, today) {
+      const key = dayKey(date);
+      if (key === dayKey(today)) return "Today";
+      if (key === dayKey(new Date(today.getTime() - DAY_MS))) return "Yesterday";
+      return date.toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short" });
+    }
+
+    function eventLine(e) {
+      const mission = e.challengeId ? `<strong>${esc(e.challengeId)}</strong>${e.title && e.title !== e.challengeId ? ` · ${esc(e.title)}` : ""}` : "";
+      if (e.type === "started") return { icon: "▶", cls: "", text: `Started ${mission}` };
+      if (e.type === "validated") {
+        return e.passed
+          ? { icon: "✓", cls: "word-ok", text: `Validation passed on ${mission}` }
+          : { icon: "✗", cls: "word-fail", text: `Validation failed on ${mission}` };
+      }
+      if (e.type === "flag") return { icon: "⚑", cls: "word-amber", text: `Flag captured on ${mission}` };
+      if (e.type === "cleared") return { icon: "✓", cls: "word-ok", text: `Cleared ${mission} · +${esc(String(e.points ?? 0))} pts` };
+      return { icon: "★", cls: "word-amber", text: `Badge unlocked: <strong>${esc(e.badgeName || e.badgeId || "")}</strong>` };
+    }
+
+    function timelineItems(events, today) {
+      let lastDay = "";
+      return events
+        .map((e) => {
+          const at = new Date(e.at);
+          const key = dayKey(at);
+          const head = key !== lastDay ? `<li class="timeline__day">${esc(dayLabel(at, today))}</li>` : "";
+          lastDay = key;
+          const line = eventLine(e);
+          const time = at.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+          return `${head}<li class="timeline__event"><span class="timeline__icon ${line.cls}" aria-hidden="true">${line.icon}</span><span>${line.text}</span><time class="timeline__time" datetime="${esc(e.at)}">${esc(time)}</time></li>`;
+        })
+        .join("");
+    }
+
+    function activityPanel(activity) {
+      const events = (activity?.events || []).filter((e) => !Number.isNaN(Date.parse(e.at)));
+      const today = new Date();
+      const days = Array.from({ length: 30 }, (_, i) => new Date(today.getTime() - (29 - i) * DAY_MS));
+      const perDay = new Map();
+      events.forEach((e) => {
+        const key = dayKey(new Date(e.at));
+        perDay.set(key, (perDay.get(key) || 0) + 1);
+      });
+      const inWindow = days.map((d) => perDay.get(dayKey(d)) || 0);
+      const activeDays = inWindow.filter((n) => n > 0).length;
+      const total = inWindow.reduce((a, b) => a + b, 0);
+      const level = (n) => (n === 0 ? "" : n <= 2 ? " heat__day--1" : n <= 5 ? " heat__day--2" : " heat__day--3");
+      const strip = days
+        .map((d, i) => {
+          const n = inWindow[i];
+          const label = `${d.toLocaleDateString("en-GB", { day: "2-digit", month: "short" })}: ${n} event${n === 1 ? "" : "s"}`;
+          return `<span class="heat__day${level(n)}" title="${esc(label)}"></span>`;
+        })
+        .join("");
+      const first = events.slice(0, FIRST_EVENTS);
+      const rest = events.slice(FIRST_EVENTS);
+      const list = events.length
+        ? `<ol class="timeline" aria-label="Recent activity">${timelineItems(first, today)}</ol>${
+            rest.length
+              ? `<details class="timeline-more"><summary>Show ${esc(String(rest.length))} more</summary><ol class="timeline" aria-label="Older activity">${timelineItems(rest, today)}</ol></details>`
+              : ""
+          }`
+        : `<p class="muted">No activity yet. Start a mission from the <a class="link-inline" href="#/challenges">mission board</a>.</p>`;
+      return `<section class="panel" aria-labelledby="activityHead">
+  <div class="viz-head"><h3 class="panel__title" id="activityHead">Activity · last 30 days</h3><p class="muted">${esc(String(activeDays))} active day${activeDays === 1 ? "" : "s"} · ${esc(String(total))} event${total === 1 ? "" : "s"}</p></div>
+  <div class="heat" role="img" aria-label="${esc(`Events per day over the last 30 days: ${activeDays} active days, ${total} events`)}">${strip}</div>
+  <div class="heat-axis" aria-hidden="true"><span>${esc(days[0].toLocaleDateString("en-GB", { day: "2-digit", month: "short" }))}</span><span>fewer <i class="viz-key viz-key--none"></i><i class="viz-key heat__day--1"></i><i class="viz-key heat__day--2"></i><i class="viz-key heat__day--3"></i> more</span><span>today</span></div>
+  ${list}
+</section>`;
+    }
+
+    async function renderProgress(params = {}) {
       let prog;
       try {
         prog = await api("/api/progression");
@@ -54,6 +231,14 @@
   <p class="muted">Set a profile with <span class="mono">npm run ctf -- profile set "Name"</span>, or check <a class="link-inline" href="#/health">System health</a>.</p>
 </section>`;
       }
+      const [catalogR, progress, activityR] = await Promise.all([
+        api("/api/catalog/challenges").then((v) => ({ ok: true, v }), (e) => ({ ok: false, e })),
+        loadProgress(),
+        api("/api/activity").then((v) => ({ ok: true, v }), (e) => ({ ok: false, e })),
+      ]);
+      const unavailable = (title, e) => `<section class="panel" role="alert"><h3 class="panel__title">${esc(title)}</h3><p class="error">${esc(e?.message || e)}</p></section>`;
+      const chartPanel = catalogR.ok ? progressPanel(params, catalogR.v, progress) : unavailable("Progress by sector unavailable", catalogR.e);
+      const activity = activityR.ok ? activityPanel(activityR.v) : unavailable("Activity unavailable", activityR.e);
       const badges = Array.isArray(prog.badges) ? prog.badges : [];
       const unlocked = badges.filter((b) => b.unlocked).length;
       const level = prog.level || {};
@@ -62,7 +247,7 @@
           ? "Top level reached."
           : `${pad(Math.max(0, level.nextLevelXp - prog.xp))} XP to ${String(level.nextTitle || "the next level").toUpperCase()}.`;
 
-      return `${pageHead("Progress", "Level, XP and badges. XP is your score: concept cards add none.")}
+      return `${pageHead("Progress", "Level, XP and badges, progress by sector and your recent activity. XP is your score.")}
 <div class="grid grid--two">
   <section class="panel panel--focus" aria-labelledby="lvlHead">
     <h3 class="panel__title" id="lvlHead">Operator · ${esc(prog.displayName)}</h3>
@@ -79,6 +264,7 @@
     <p class="muted" style="margin-top:var(--space-4)">Per-project tables: <a class="link-inline" href="#/dashboard">detailed stats</a>.</p>
   </section>
 </div>
+<div class="stack-panels">${chartPanel}${activity}</div>
 <div class="section-head"><h3>Badges</h3><p>${esc(String(unlocked))} of ${esc(String(badges.length))} unlocked</p></div>
 <ul class="badge-grid" aria-label="Badges">${badges.map(badgeTile).join("")}</ul>`;
     }

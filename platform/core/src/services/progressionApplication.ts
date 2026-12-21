@@ -1,4 +1,6 @@
-import type { EvidenceBundle, PlayerProgression } from "@appsec/contracts";
+import type { EvidenceBundle, LeaderboardParticipantAggregate, PlayerActivity, PlayerProgression } from "@appsec/contracts";
+
+import { buildPlayerActivity } from "../domain/activity";
 
 import { buildLeaderboardViewFromSubmissions } from "../domain/leaderboardAggregate";
 import { buildPlayerProgression } from "../domain/progression";
@@ -8,7 +10,12 @@ import { listProfiles } from "./internal/profileService";
 import { listProgressForProfile } from "./internal/progressService";
 import { readValidatedSubmissions } from "./internal/readSubmissions";
 
-export type ProgressionSnapshot = { progression: PlayerProgression; rank: number | null };
+export type ProgressionSnapshot = {
+  progression: PlayerProgression;
+  rank: number | null;
+  /** The profile's leaderboard completions: best points per challenge and when. */
+  completions: LeaderboardParticipantAggregate["completedChallenges"];
+};
 
 /**
  * Reads the catalog, the stored submissions, the profile's progress rows and its display
@@ -46,7 +53,7 @@ export async function prepareProgressionSnapshot(params: {
       progress,
       catalog: catalogView,
     });
-    return { progression, rank: entry ? index + 1 : null };
+    return { progression, rank: entry ? index + 1 : null, completions: entry?.completedChallenges ?? [] };
   };
 }
 
@@ -55,4 +62,19 @@ export async function getPlayerProgression(params: { stateDir?: string; profileI
   const stateDir = params.stateDir ?? getStateDir();
   const snapshot = await prepareProgressionSnapshot({ stateDir, profileId: params.profileId });
   return snapshot().progression;
+}
+
+/** The player's activity timeline, newest first, derived from the same stored data as progression. */
+export async function getPlayerActivity(params: { stateDir?: string; profileId: string }): Promise<PlayerActivity> {
+  const stateDir = params.stateDir ?? getStateDir();
+  const { progression, completions } = (await prepareProgressionSnapshot({ stateDir, profileId: params.profileId }))();
+  const catalog = await getCatalogMatrixView({ stateDir });
+  const progress = await listProgressForProfile({ stateDir, profileId: params.profileId });
+  return buildPlayerActivity({
+    profileId: params.profileId,
+    progress,
+    completions,
+    badges: progression.badges,
+    titles: new Map(catalog.challenges.map((c) => [c.id, c.title])),
+  });
 }
