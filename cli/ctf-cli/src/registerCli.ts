@@ -13,6 +13,7 @@ import { registerMatrix } from "./commands/matrixCmd";
 import { registerPolicies } from "./commands/policiesCmd";
 import { registerProfile } from "./commands/profileCmd";
 import { registerProgress } from "./commands/progressCmd";
+import { registerReport } from "./commands/reportCmd";
 import { registerSubmission } from "./commands/submissionCmd";
 import { registerTemplates } from "./commands/templatesCmd";
 import { registerTests } from "./commands/testsCmd";
@@ -32,6 +33,7 @@ export function attachCli(program: Command): void {
   registerDashboard(program);
   registerWorkshop(program);
   registerProgress(program);
+  registerReport(program);
   registerTemplates(program);
   registerPolicies(program);
   registerTests(program);

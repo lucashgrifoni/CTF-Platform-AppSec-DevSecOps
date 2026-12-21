@@ -65,7 +65,7 @@ Colors are disabled automatically in pipes/CI or with `NO_COLOR=1`.
 
 ## Current implementation status
 
-A working **local-first / lab-only** monorepo: bootstrap, catalog at `projects/catalog/master-challenge-matrix.json` with **13** logical projects (12 domains plus Expert operations) and **163** challenge packages in the **`published`** state (under `projects/challenges/<id>/` and `projects/expert/<id>/`), layered validation, local scoring, leaderboard and dashboard, **localhost** CLI and UI. It is not an enterprise product or SaaS.
+A working **local-first / lab-only** monorepo: bootstrap, catalog at `projects/catalog/master-challenge-matrix.json` with **13** logical projects (12 domains plus Expert operations) and **163** challenge packages in the **`published`** state (under `projects/challenges/<id>/` and `projects/expert/<id>/`), layered validation, local scoring, leaderboard and dashboard, a printable progress report, **localhost** CLI and UI. It is not an enterprise product or SaaS.
 
 > **Read this before running a session.** Every package in the catalog is playable:
 >

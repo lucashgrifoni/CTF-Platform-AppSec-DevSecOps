@@ -53,7 +53,8 @@ Every UI action must map to the **same** application layer as the CLI (`@appsec/
 | `#/challenge?id=` | Briefing | Breadcrumb, chips, briefing with objectives, start/validate actions, last-run terminal, run stats, write-up locked until the first pass |
 | `#/submission` | Submit | Bundle validation, score preview and **Submit evidence** (`POST /api/challenges/:id/submit`) |
 | `#/complete/<id>` | Submit | Mission complete: points, score breakdown, lab test, unlocked badges / write-up / rank, XP before → after |
-| `#/progress` | Progress | Level card, XP bar, progress by sector (bars of cleared, in-progress and not-started missions; `?by=difficulty` or `?by=severity` regroups them and `?view=table` shows the same numbers as a table), activity over the last 30 days with a timeline of the latest events, and the badge grid (locked badges show how to earn them) |
+| `#/progress` | Progress | Level card, XP bar, progress by sector (bars of cleared, in-progress and not-started missions; `?by=difficulty` or `?by=severity` regroups them and `?view=table` shows the same numbers as a table), activity over the last 30 days with a timeline of the latest events, an **Open report** button, and the badge grid (locked badges show how to earn them) |
+| `/report` | (Progress, new tab) | The progress report from `ctf report`, served as one self-contained HTML page with `Content-Security-Policy: default-src 'none'` so it loads nothing else; print it to save as PDF |
 | `#/leaderboard` | Ranking | High scores table |
 | `#/workshop` | Workshop | Workshop sessions and export |
 | `#/health` | System | Doctor checks |

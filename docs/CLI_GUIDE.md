@@ -141,6 +141,7 @@ ctf completions fish > ~/.config/fish/completions/ctf.fish
 | --------------------------- | ---------------------------- |
 | `profile set <displayName>` | Creates or activates a local profile. |
 | `profile show`              | Active profile's level and title, XP and XP to the next level, missions cleared/total, unlocked badges and the locked count. `--json` emits the `PlayerProgression` document. No active profile: exit `2`. |
+| `report [--out <file>]`     | Writes the active profile's progress report as one self-contained HTML file (default `ctf-report.html`): level, XP, rank, mastery by sector and category, frequent failures (missions that took the most validations and lab cases still failing), missions cleared with points, and badges. It loads nothing from anywhere; print it from the browser to save as PDF. It never contains flags, hunt inputs, workspace paths or submitted code. `--json` adds `{ ok, path, report }`. No active profile: exit `2`. |
 
 ### Progression (XP, levels, badges)
 

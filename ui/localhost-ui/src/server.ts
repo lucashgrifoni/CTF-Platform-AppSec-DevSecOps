@@ -15,6 +15,8 @@ import {
   getActiveProfile,
   getLeaderboardSnapshot,
   getPlayerActivity,
+  getPlayerReport,
+  REPORT_CONTENT_SECURITY_POLICY,
   getPlayerProgression,
   getWorkshopState,
   listProgressForProfile,
@@ -500,6 +502,24 @@ async function main() {
     } catch (err) {
       return res.status(422).json({ error: err instanceof Error ? err.message : String(err) });
     }
+  }));
+
+  // The progress report: one self-contained HTML document, served with the same policy it
+  // declares, so the browser loads nothing else while showing or printing it.
+  app.get("/report", route(async (_req: Request, res: Response) => {
+    const profile = await getActiveProfile();
+    if (!profile) {
+      res.status(401).type("text/plain").send('No active profile. Use the CLI: ctf profile set "Name"');
+      return;
+    }
+    const { html } = await getPlayerReport({ profileId: profile.profileId });
+    res.set({
+      "Content-Security-Policy": REPORT_CONTENT_SECURITY_POLICY,
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "no-referrer",
+      "Cache-Control": "no-store",
+    });
+    res.type("html").send(html);
   }));
 
   // Express 5 (path-to-regexp 8) rejects a bare `*`; the wildcard must be named.

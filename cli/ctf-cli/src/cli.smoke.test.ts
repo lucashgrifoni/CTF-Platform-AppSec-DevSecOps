@@ -118,6 +118,19 @@ describe("ctf cli (smoke)", () => {
       }
     });
 
+    it("report without an active profile exits 2 and writes nothing", () => {
+      const emptyHome = fs.mkdtempSync(path.join(os.tmpdir(), "appsec-ctf-noprofile-"));
+      try {
+        const out = path.join(emptyHome, "report.html");
+        const r = runCli(["report", "--out", out], { APPSEC_CTF_HOME: emptyHome });
+        expect(r.status).toBe(2);
+        expect(r.stderr).toMatch(/no active profile/i);
+        expect(fs.existsSync(out)).toBe(false);
+      } finally {
+        fs.rmSync(emptyHome, { recursive: true, force: true });
+      }
+    });
+
     it("profile show without an active profile exits 2 with an actionable message", () => {
       const emptyHome = fs.mkdtempSync(path.join(os.tmpdir(), "appsec-ctf-noprofile-"));
       try {
@@ -318,6 +331,31 @@ describe("ctf cli (smoke)", () => {
       expect(r.stdout).toContain("XP: 0 | 100 XP to Trainee");
       expect(r.stdout).toMatch(/Missions cleared: 0\/\d+/);
       expect(r.stdout).toContain("Badges: 0 unlocked, 18 locked");
+    });
+
+    it("report writes one self-contained HTML file and --json describes it", () => {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), "appsec-ctf-report-"));
+      try {
+        const out = path.join(dir, "nested", "report.html");
+        const r = runCli(["report", "--out", out]);
+        expect(r.status).toBe(0);
+        expect(r.stdout).toContain("Report written:");
+        const html = fs.readFileSync(out, "utf8");
+        expect(html).toContain("<title>Progress report · SmokeTester");
+        expect(html).toContain("Missions cleared (0)");
+        expect(html).toContain("Content-Security-Policy");
+        expect(html).not.toMatch(/<script|<link|<img|https?:\/\//i);
+
+        const j = runCli(["--json", "report", "--out", path.join(dir, "again.html")]);
+        expect(j.status).toBe(0);
+        const doc = JSON.parse(j.stdout) as { ok: boolean; path: string; report: { profile: { displayName: string }; missions: { total: number } } };
+        expect(doc.ok).toBe(true);
+        expect(doc.path).toBe(path.join(dir, "again.html"));
+        expect(doc.report.profile.displayName).toBe("SmokeTester");
+        expect(doc.report.missions.total).toBeGreaterThan(0);
+      } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+      }
     });
 
     it("profile show --json emits the PlayerProgression document", () => {

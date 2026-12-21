@@ -17,6 +17,10 @@ export const PT = {
   PROFILE_MISSIONS: (cleared: number, total: number) => `Missões concluídas: ${cleared}/${total}`,
   PROFILE_BADGES: (unlocked: number, locked: number) => `Insígnias: ${unlocked} desbloqueadas, ${locked} bloqueadas`,
 
+  // Relatório
+  REPORT_WRITTEN: (path: string) => `Relatório gravado: ${path}`,
+  REPORT_HINT: "Abra-o num navegador; para guardar em PDF, imprima-o (Ctrl+P) e escolha Guardar como PDF.",
+
   // Challenge lifecycle
   WORKSPACE_READY: (path: string) => `Área de trabalho pronta: ${path}`,
   WORKSPACE_KEPT: (id: string) =>
