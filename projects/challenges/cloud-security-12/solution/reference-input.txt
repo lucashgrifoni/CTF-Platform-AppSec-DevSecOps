@@ -1,0 +1,2 @@
+ListUsers
+CreateAccessKey userName=backup-admin

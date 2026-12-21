@@ -1,0 +1,9 @@
+[
+  {
+    "AllowedOrigins": ["*"],
+    "AllowedMethods": ["GET", "PUT", "DELETE"],
+    "AllowedHeaders": ["*"],
+    "AllowCredentials": true,
+    "MaxAgeSeconds": 86400
+  }
+]

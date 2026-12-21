@@ -1,6 +1,6 @@
 # Official catalog — projects and challenges distribution
 
-This document describes the official composition of the platform catalog: 10 logical projects with a base of 120 published challenges (`-01` to `-12` in each project), extra missions numbered from `-13`, and a separate project for expert operations.
+This document describes the official composition of the platform catalog: 11 logical projects with a base of 132 published challenges (`-01` to `-12` in each project), extra missions numbered from `-13`, and a separate project for expert operations.
 
 Source of truth: `projects/catalog/master-challenge-matrix.json`.
 
@@ -18,9 +18,10 @@ Source of truth: `projects/catalog/master-challenge-matrix.json`.
 | 8 | `kubernetes-and-container-security` | Kubernetes and Container Security | 12 | 1 |
 | 9 | `software-supply-chain-security` | Software Supply Chain Security | 12 | 1 |
 | 10 | `ai-assisted-security-review-and-remediation` | AI-Assisted Security Review and Remediation | 12 | 2 |
-| 11 | `expert-operations` | Expert Operations | — | operations only |
+| 11 | `cloud-security` | Cloud Security | 12 | 0 |
+| 12 | `expert-operations` | Expert Operations | — | operations only |
 
-**Total: 120 base challenges plus 18 extra missions — all in `published` state.** Extra missions are always playable missions. Expert operations are multi-stage exercises stored in `projects/expert/<id>/` and unlock after three advanced challenges pass validation.
+**Total: 132 base challenges plus 18 extra missions — all in `published` state.** Extra missions are always playable missions. Expert operations are multi-stage exercises stored in `projects/expert/<id>/` and unlock after three advanced challenges pass validation.
 
 ## Distribution criteria
 
@@ -44,6 +45,7 @@ Each project covers a self-contained security area and includes exactly 12 base 
 | Kubernetes and Container Security | ~4 | ~4 | ~4 |
 | Software Supply Chain Security | ~4 | ~4 | ~4 |
 | AI-Assisted Security Review and Remediation | ~4 | ~4 | ~4 |
+| Cloud Security | 5 | 4 | 3 |
 
 ## Included policy packs
 

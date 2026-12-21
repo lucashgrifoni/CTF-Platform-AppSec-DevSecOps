@@ -1,0 +1,25 @@
+{
+  "id": "cloud-security-03",
+  "projectId": "cloud-security",
+  "title": "Cross-account role without an external ID",
+  "format": "mission",
+  "category": "iam",
+  "difficulty": "medium",
+  "severity": "high",
+  "status": "published",
+  "technicalTags": [
+    "cloud",
+    "iam",
+    "confused-deputy",
+    "third-party-access"
+  ],
+  "learningObjectives": [
+    "Explain the confused deputy problem when a vendor serving many customers assumes roles in each of them.",
+    "Require the vendor's specific role and the customer's external ID before the role can be assumed."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "cross-account-external-id"
+  }
+}

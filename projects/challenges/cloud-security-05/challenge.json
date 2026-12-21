@@ -1,0 +1,25 @@
+{
+  "id": "cloud-security-05",
+  "projectId": "cloud-security",
+  "title": "Bucket CORS: wildcard origin with credentials",
+  "format": "mission",
+  "category": "appsec",
+  "difficulty": "easy",
+  "severity": "medium",
+  "status": "published",
+  "technicalTags": [
+    "cloud",
+    "cors",
+    "object-storage",
+    "browser-security"
+  ],
+  "learningObjectives": [
+    "Explain why a wildcard origin combined with credentials lets any website read a bucket with the user's cookies when the service reflects the origin.",
+    "Limit a bucket CORS rule to the one web app origin, the methods it uses and the headers it sends."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "bucket-cors-origins"
+  }
+}

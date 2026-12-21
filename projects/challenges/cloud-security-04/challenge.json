@@ -1,0 +1,25 @@
+{
+  "id": "cloud-security-04",
+  "projectId": "cloud-security",
+  "title": "Presigned download URL: lifetime and scope",
+  "format": "mission",
+  "category": "appsec",
+  "difficulty": "easy",
+  "severity": "medium",
+  "status": "published",
+  "technicalTags": [
+    "cloud",
+    "object-storage",
+    "authorization",
+    "secure-coding"
+  ],
+  "learningObjectives": [
+    "Bind a presigned download link to the caller's own object prefix, a single read method and a short lifetime.",
+    "Refuse crafted user IDs and object keys before a link is issued, with a clear reason and no link data."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "presigned-url-scope"
+  }
+}

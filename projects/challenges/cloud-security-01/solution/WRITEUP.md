@@ -1,0 +1,7 @@
+# Instance metadata reachable without a session token
+
+The link preview fetched any URL that did not contain the literal text `169.254.169.254`. URL parsers accept the same address in decimal (`2852039166`), hexadecimal and IPv6 forms, and the instance metadata service answered plain GET requests because `httpTokens` was `optional`. A user could submit a preview URL and read the instance role's temporary credentials from the response.
+
+The reference fixes both layers. `instance.json` sets `httpTokens` to `required`, so credentials are only returned to callers that first obtain a session token with a PUT request and send it back in a header, which a URL fetch cannot do, and sets the hop limit to 1 so the token cannot cross into containers. `preview.cjs` parses the URL, allows only http and https, and refuses `localhost` and any IP literal after normalization, so encodings collapse to the address they really mean.
+
+The lab sends the plain, decimal, hexadecimal and IPv6 metadata addresses, a loopback address and a `file:` URL through the preview, checks that none reaches the transport, and checks the metadata simulator refuses a token-less request while the SDK's token flow and a public preview still work. Residual risk: a public name can still resolve to an internal address, so production code should also check the resolved address at connection time or send previews through an egress proxy.

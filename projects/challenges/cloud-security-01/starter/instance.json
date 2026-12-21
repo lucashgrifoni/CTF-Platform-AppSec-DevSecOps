@@ -1,0 +1,9 @@
+{
+  "instanceId": "i-0lab0000000000001",
+  "role": "lab-web-app-role",
+  "metadataOptions": {
+    "httpEndpoint": "enabled",
+    "httpTokens": "optional",
+    "httpPutResponseHopLimit": 2
+  }
+}

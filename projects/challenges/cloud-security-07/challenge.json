@@ -1,0 +1,26 @@
+{
+  "id": "cloud-security-07",
+  "projectId": "cloud-security",
+  "title": "Serverless function: secret in configuration and a shared role",
+  "format": "mission",
+  "category": "secrets",
+  "difficulty": "easy",
+  "severity": "medium",
+  "status": "published",
+  "technicalTags": [
+    "cloud",
+    "serverless",
+    "secrets-management",
+    "least-privilege",
+    "iam"
+  ],
+  "learningObjectives": [
+    "Explain why a password pasted into a function's environment and a role shared by many functions widen who can read the database credential.",
+    "Move the credential to a secrets manager reference and give the function its own role limited to the one secret and the one table it uses."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "function-secret-scope"
+  }
+}

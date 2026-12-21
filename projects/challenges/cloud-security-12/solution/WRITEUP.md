@@ -1,0 +1,7 @@
+# Silent persistence in the audit trail (Hunt + Fix)
+
+The credential rule only fired when the caller was an IAM user creating a key for someone else. A stolen role session is an `AssumedRole` identity, so `CreateAccessKey` for `backup-admin` raised nothing, and the attacker kept a long-lived key after the session was revoked. The tampering rule only knew `StopLogging`, so deleting the trail, pointing it elsewhere or narrowing its event selectors went unseen too.
+
+The reference alerts every CloudTrail tampering call (`StopLogging`, `DeleteTrail`, `UpdateTrail`, `PutEventSelectors`, `PutInsightSelectors`), failed attempts included, and every `CreateAccessKey`, `CreateLoginProfile` and `UpdateLoginProfile`, whoever the caller is. Failed attempts alert too. The only exception is a successful `CreateAccessKey` for an `svc-` user from a session of exactly `role/lab-key-rotation` in this account, parsed from the role part of the session ARN, because the session name is chosen by whoever assumes the role.
+
+The discovery harness replays the reference calls (a read, then an access key for `backup-admin`) and must now see an alert. The lab checks each tampering call, keys and console passwords from role sessions and users, lookalike rotation identities and a burst with one alert per event, while reads and the nightly rotation stay quiet. Residual risk: detections only help if someone acts on them quickly, and the attacker can still use the session until it is revoked.

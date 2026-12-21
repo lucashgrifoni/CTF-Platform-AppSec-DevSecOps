@@ -165,7 +165,7 @@ separate state file. `ctf profile show` and the localhost UI `GET /api/progressi
 
 `progressToNext` is `(xp - minXp) / (nextLevelXp - minXp)`, and `1` at level 8.
 
-All 16 badges are always listed, locked or unlocked, in this order:
+All 17 badges are always listed, locked or unlocked, in this order:
 
 | Badge id                        | Name                        | Unlocked when                                                                                    |
 | ------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------ |
@@ -175,10 +175,10 @@ All 16 badges are always listed, locked or unlocked, in this order:
 | `hunt-master`                   | Hunt Master                 | Every mission with a Hunt + Fix step in the catalog is cleared.                                  |
 | `glass-bank`                    | Glass Bank                  | The Expert operation is cleared.                                                                 |
 | `full-clear`                    | Full Clear                  | Every mission and operation in the catalog is cleared.                                           |
-| `sector-<projectId>` (10 badges) | `<Sector>` Warden          | Every mission of that project is cleared. One per project with missions, except Expert operations. |
+| `sector-<projectId>` (11 badges) | `<Sector>` Warden          | Every mission of that project is cleared. One per project with missions, except Expert operations. |
 
 The sector badges follow the catalog's project order: Web Monolith, API Security, Identity & Session, Business Logic,
-CI/CD, IaC, Logging & Detection, Kubernetes & Containers, Supply Chain and AI Review (for example
+CI/CD, IaC, Logging & Detection, Kubernetes & Containers, Supply Chain, AI Review and Cloud (for example
 `sector-web-monolith-security`, "Web Monolith Warden").
 
 `unlockedAt` is the submission time that completed the condition (the flag capture time for Flag Hunter), and is

@@ -1,0 +1,11 @@
+{
+  "name": "orders-fn",
+  "runtime": "nodejs22.x",
+  "handler": "index.handler",
+  "role": "arn:aws:iam::111122223333:role/orders-fn-role",
+  "environment": {
+    "TABLE_NAME": "orders",
+    "LOG_LEVEL": "info",
+    "DB_PASSWORD_SECRET_ARN": "arn:aws:secretsmanager:us-east-1:111122223333:secret:lab/orders-db"
+  }
+}

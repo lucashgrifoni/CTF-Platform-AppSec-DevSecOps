@@ -26,12 +26,12 @@ async function loadMatrix(): Promise<MasterChallengeMatrix> {
 }
 
 describe("official catalog integrity", () => {
-  it("retains 10 original projects and a base of 120 challenges (12 per project)", async () => {
+  it("has 11 sector projects and a base of 132 challenges (12 per project)", async () => {
     const m = await loadMatrix();
     const original = m.projects.filter(p => p.id !== "expert-operations");
-    expect(original.length).toBe(10);
+    expect(original.length).toBe(11);
     expect(m.projects.filter(p => p.id === "expert-operations")).toHaveLength(1);
-    expect(m.challenges.filter((c) => c.projectId !== "expert-operations" && isBase(c.id)).length).toBe(120);
+    expect(m.challenges.filter((c) => c.projectId !== "expert-operations" && isBase(c.id)).length).toBe(132);
 
     for (const p of m.projects) {
       const ch = m.challenges.filter((c) => c.projectId === p.id);

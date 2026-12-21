@@ -1,0 +1,26 @@
+{
+  "id": "cloud-security-11",
+  "projectId": "cloud-security",
+  "title": "Organization guardrail: audit trail and approved regions",
+  "format": "mission",
+  "category": "devsecops",
+  "difficulty": "advanced",
+  "severity": "low",
+  "status": "published",
+  "technicalTags": [
+    "cloud",
+    "guardrails",
+    "service-control-policy",
+    "audit-logging",
+    "governance"
+  ],
+  "learningObjectives": [
+    "Write deny guardrails that member accounts cannot override, covering every way to blind the audit trail.",
+    "Restrict activity to approved regions without breaking global services, with a narrow, exact break-glass exception."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "scp-guardrails"
+  }
+}

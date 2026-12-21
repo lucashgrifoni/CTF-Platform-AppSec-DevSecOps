@@ -1,0 +1,9 @@
+# Privilege escalation through iam:PassRole
+
+In the fictional account `111122223333`, developers use the role `lab-developer`, whose identity policy is `developer-policy.json`. They deploy and test their own functions named `dev-*` (for example `arn:aws:lambda:us-east-1:111122223333:function:dev-orders`). Each function must run as the execution role `arn:aws:iam::111122223333:role/dev-lambda-exec`. The account also has `role/lab-admin-role` with administrator access and other roles such as `role/lab-ci-runner`.
+
+Edit `developer-policy.json` so the developer can still create, update the code of, read (`lambda:GetFunction`) and invoke `dev-*` functions in `us-east-1` with `dev-lambda-exec`, can still read roles (`iam:GetRole`, `iam:ListRoles`), and nothing more. Function actions may name only `arn:aws:lambda:us-east-1:111122223333:function:dev-*` or a specific `dev-` function. `iam:PassRole` must name exactly the `dev-lambda-exec` ARN (no wildcard or pattern) and carry one condition, `StringEquals` on `iam:PassedToService` with the single value `lambda.amazonaws.com`. No other action: no IAM write (create, attach, put, update or delete roles, users, groups and policies), no `sts:AssumeRole`, no action wildcard, no NotAction or NotResource.
+
+The lab simulates `CreateFunction` as two checks: `lambda:CreateFunction` on the function ARN and `iam:PassRole` on the role ARN, with the context key `iam:PassedToService` set to the calling service. Explicit Deny wins, then any matching Allow grants. Actions match case-insensitively, resources case-sensitively, and both accept `*` and `?`. NotAction and NotResource in an Allow count as matching, and a condition operator the simulator does not model counts as holding in an Allow. ARN condition operators compare each ARN component on its own.
+
+Run `ctf challenge validate cloud-security-09`.

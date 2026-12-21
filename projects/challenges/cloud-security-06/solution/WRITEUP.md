@@ -1,0 +1,7 @@
+# Key policy broader than the key's users
+
+The key policy gave the administrator `kms:*`, so the role meant to manage the key could also decrypt everything it protected. The usage statement trusted the principal `*` limited only by `kms:CallerAccount`, so every role in the account, including analytics, could decrypt orders, and could create grants that hand the same power to anyone else.
+
+The reference splits the policy into three statements. The administrator gets management actions only (alias creation, describe, enable, disable, list, put, update, revoke, get, delete, tagging, scheduling and cancelling deletion) and none of Encrypt, Decrypt, GenerateDataKey or CreateGrant; note that a pattern like `kms:Create*` would quietly include CreateGrant. The orders API role gets Encrypt, Decrypt, ReEncrypt, GenerateDataKey (with and without plaintext) and DescribeKey. Grant actions for the orders API are allowed only when `kms:GrantIsForAWSResource` is true, so grants can be created only by an integrated service working for it.
+
+The lab refuses decryption and grant creation by the administrator, decryption by another role in the account and by another account, grants without the service condition, and key deletion by the application, while it keeps the application's data operations, its service grants and the administrator's ability to change the policy and schedule deletion. Residual risk: whoever can change this policy can widen it again, so policy changes belong in reviewed infrastructure code and audit alerts.

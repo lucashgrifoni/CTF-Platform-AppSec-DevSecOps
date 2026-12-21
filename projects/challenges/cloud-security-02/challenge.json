@@ -1,0 +1,25 @@
+{
+  "id": "cloud-security-02",
+  "projectId": "cloud-security",
+  "title": "Role trust policy open to any principal",
+  "format": "mission",
+  "category": "iam",
+  "difficulty": "medium",
+  "severity": "critical",
+  "status": "published",
+  "technicalTags": [
+    "cloud",
+    "iam",
+    "least-privilege",
+    "trust-policy"
+  ],
+  "learningObjectives": [
+    "Explain how a role's trust policy decides who may assume it, separately from what the role can do.",
+    "Restrict the trust policy to the single workload that needs the role and prove other callers are refused."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "role-trust-principal"
+  }
+}
