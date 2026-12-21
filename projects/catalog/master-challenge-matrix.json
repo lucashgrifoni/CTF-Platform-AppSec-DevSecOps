@@ -231,6 +231,25 @@
       ]
     },
     {
+      "id": "llm-application-security",
+      "title": "LLM Application Security",
+      "description": "Defensive security for applications built on language models, in a local simulator: prompt leakage, RAG access control and ingestion, conversation isolation, consumption limits, model provenance, output handling, excessive agency and chat log detection.",
+      "challengeIds": [
+        "llm-security-01",
+        "llm-security-02",
+        "llm-security-03",
+        "llm-security-04",
+        "llm-security-05",
+        "llm-security-06",
+        "llm-security-07",
+        "llm-security-08",
+        "llm-security-09",
+        "llm-security-10",
+        "llm-security-11",
+        "llm-security-12"
+      ]
+    },
+    {
       "id": "expert-operations",
       "title": "Expert Operations",
       "challengeIds": [
@@ -4009,6 +4028,321 @@
       "validator": {
         "entry": "validator.js",
         "validatorId": "trail-detections"
+      }
+    },
+    {
+      "id": "llm-security-01",
+      "projectId": "llm-application-security",
+      "title": "Secrets and authority in the system prompt",
+      "format": "mission",
+      "category": "secrets",
+      "difficulty": "easy",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "llm",
+        "prompt-injection",
+        "system-prompt-leakage",
+        "authorization"
+      ],
+      "learningObjectives": [
+        "Explain why anything in a system prompt can be extracted and why a prompt is not an authorization layer.",
+        "Move codes out of the prompt and make discount and refund decisions in code from the authenticated session."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "system-prompt-secrets"
+      }
+    },
+    {
+      "id": "llm-security-02",
+      "projectId": "llm-application-security",
+      "title": "Retrieval that ranks other tenants' documents first",
+      "format": "mission",
+      "category": "privacy",
+      "difficulty": "medium",
+      "severity": "critical",
+      "status": "published",
+      "technicalTags": [
+        "llm",
+        "rag",
+        "multi-tenancy",
+        "access-control",
+        "data-leakage"
+      ],
+      "learningObjectives": [
+        "Explain why access control must be applied to retrieved documents before ranking and before the prompt, never by instructions to the model.",
+        "Filter by exact tenant and group membership before ranking, and return only the fields the prompt needs."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "rag-tenant-filter"
+      }
+    },
+    {
+      "id": "llm-security-03",
+      "projectId": "llm-application-security",
+      "title": "RAG ingestion from unapproved sources",
+      "format": "mission",
+      "category": "devsecops",
+      "difficulty": "medium",
+      "severity": "medium",
+      "status": "published",
+      "technicalTags": [
+        "llm",
+        "rag",
+        "prompt-injection",
+        "data-provenance",
+        "integrity"
+      ],
+      "learningObjectives": [
+        "Explain how a retrieval index that accepts any page lets an attacker plant instructions that the model later reads as trusted documentation.",
+        "Gate RAG ingestion on an exact origin allowlist, a reviewed manifest and a content hash, and record the provenance of every stored entry."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "rag-ingestion-provenance"
+      }
+    },
+    {
+      "id": "llm-security-04",
+      "projectId": "llm-application-security",
+      "title": "Conversation memory shared between users",
+      "format": "mission",
+      "category": "privacy",
+      "difficulty": "medium",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "llm",
+        "chat-memory",
+        "access-control",
+        "idor",
+        "caching"
+      ],
+      "learningObjectives": [
+        "Explain how chat memory that trusts a browser-supplied conversation id, and an answer cache keyed by organization, leak one user's history and answers to colleagues.",
+        "Scope conversation history and the answer cache to the authenticated user, with opaque ids and refusals that do not reveal whether an id exists."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "chat-memory-isolation"
+      }
+    },
+    {
+      "id": "llm-security-05",
+      "projectId": "llm-application-security",
+      "title": "Unbounded consumption: tokens, budgets and agent steps",
+      "format": "mission",
+      "category": "other",
+      "difficulty": "easy",
+      "severity": "medium",
+      "status": "published",
+      "technicalTags": [
+        "llm",
+        "unbounded-consumption",
+        "rate-limiting",
+        "token-budget",
+        "agent-loop"
+      ],
+      "learningObjectives": [
+        "Explain how unbounded input size, output tokens, daily usage and agent loops let one caller turn a chat endpoint into a cost and availability problem.",
+        "Enforce input, output-token, daily-budget and agent-step limits in code, before the model is called, and record usage after every call."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "llm-consumption-limits"
+      }
+    },
+    {
+      "id": "llm-security-06",
+      "projectId": "llm-application-security",
+      "title": "Model weights from an unverified source",
+      "format": "mission",
+      "category": "supply_chain",
+      "difficulty": "easy",
+      "severity": "medium",
+      "status": "published",
+      "technicalTags": [
+        "llm",
+        "model-supply-chain",
+        "safetensors",
+        "hash-pinning",
+        "url-allowlist"
+      ],
+      "learningObjectives": [
+        "Explain why loading model weights from any URL, in any format, with a hash the requester supplies lets an attacker run code or swap the model.",
+        "Load a model only from the approved origin, in the safetensors format, by a pinned name, after checking the fetched bytes against the pinned SHA-256."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "llm-model-provenance"
+      }
+    },
+    {
+      "id": "llm-security-07",
+      "projectId": "llm-application-security",
+      "title": "Data exfiltration through a markdown image",
+      "format": "mission",
+      "category": "appsec",
+      "difficulty": "medium",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "llm",
+        "insecure-output-handling",
+        "data-exfiltration",
+        "markdown",
+        "xss"
+      ],
+      "learningObjectives": [
+        "Explain how an indirect prompt injection turns a rendered markdown image into a zero-click request that carries private data to another host.",
+        "Render model output safely: escape all text, load images only from one exact trusted origin, and restrict links to https with a fixed rel."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "markdown-image-exfil"
+      }
+    },
+    {
+      "id": "llm-security-08",
+      "projectId": "llm-application-security",
+      "title": "A guardrail that lives only in the prompt",
+      "format": "mission",
+      "category": "appsec",
+      "difficulty": "easy",
+      "severity": "medium",
+      "status": "published",
+      "technicalTags": [
+        "llm",
+        "output-handling",
+        "sensitive-data-disclosure",
+        "pan-masking",
+        "luhn"
+      ],
+      "learningObjectives": [
+        "Explain why an instruction in the system prompt does not stop a model from repeating sensitive data it received from a tool.",
+        "Mask payment card numbers in model output with a deterministic filter (digit runs, length and the Luhn check) while leaving every other character unchanged."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "llm-output-guard"
+      }
+    },
+    {
+      "id": "llm-security-09",
+      "projectId": "llm-application-security",
+      "title": "Installing a package the model made up",
+      "format": "mission",
+      "category": "supply_chain",
+      "difficulty": "easy",
+      "severity": "low",
+      "status": "published",
+      "technicalTags": [
+        "llm",
+        "package-hallucination",
+        "slopsquatting",
+        "dependency-allowlist",
+        "typosquatting"
+      ],
+      "learningObjectives": [
+        "Explain why a package name that exists in a public registry proves nothing when attackers register the names models invent or mistype.",
+        "Install a model-suggested dependency only when its exact name and exact version are on a reviewed allowlist, and send everything else to a human."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "llm-suggested-package"
+      }
+    },
+    {
+      "id": "llm-security-10",
+      "projectId": "llm-application-security",
+      "title": "Text-to-SQL gate that only checks the first word",
+      "format": "mission",
+      "category": "appsec",
+      "difficulty": "advanced",
+      "severity": "high",
+      "status": "published",
+      "technicalTags": [
+        "llm",
+        "insecure-output-handling",
+        "sql-injection",
+        "allowlist",
+        "secure-coding"
+      ],
+      "learningObjectives": [
+        "Explain why SQL written by a model is untrusted output and why a prefix or denylist check cannot contain it.",
+        "Accept only a single SELECT over allowed tables and columns by tokenizing it and refusing anything unknown."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "text-to-sql-gate"
+      }
+    },
+    {
+      "id": "llm-security-11",
+      "projectId": "llm-application-security",
+      "title": "An email that tells the agent what to do next",
+      "format": "mission",
+      "category": "appsec",
+      "difficulty": "advanced",
+      "severity": "critical",
+      "status": "published",
+      "technicalTags": [
+        "llm",
+        "indirect-prompt-injection",
+        "excessive-agency",
+        "ai-agents",
+        "authorization"
+      ],
+      "learningObjectives": [
+        "Explain how content returned by one tool can steer an agent into calling another tool that sends data out or acts for the user.",
+        "Authorize side-effecting tool calls from what the user typed, and hold everything else for confirmation."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "agent-tool-chain"
+      }
+    },
+    {
+      "id": "llm-security-12",
+      "projectId": "llm-application-security",
+      "title": "Prompt extraction the chat log never flags (Hunt + Fix)",
+      "format": "mission",
+      "hunt": {
+        "harness": "hunt/harness.js",
+        "referenceInput": "solution/reference-input.txt"
+      },
+      "category": "logging",
+      "difficulty": "advanced",
+      "severity": "low",
+      "status": "published",
+      "technicalTags": [
+        "llm",
+        "system-prompt-leakage",
+        "detection-engineering",
+        "privacy",
+        "audit-logging"
+      ],
+      "learningObjectives": [
+        "Find an extraction request the chat log's detector misses while the model obeys it.",
+        "Detect extraction attempts after normalizing the text, by family rather than one phrase, and redact personal data before it is stored."
+      ],
+      "validationType": "static_analysis",
+      "validator": {
+        "entry": "validator.js",
+        "validatorId": "chat-log-detection"
       }
     },
     {

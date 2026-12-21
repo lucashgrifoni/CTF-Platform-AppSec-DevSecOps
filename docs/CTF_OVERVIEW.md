@@ -31,7 +31,7 @@ Participant state lives in JSON files under the runtime directory (default `~/.a
 
 ## Catalog shipped in the repository
 
-The [master-challenge-matrix.json](../projects/catalog/master-challenge-matrix.json) file is the source of truth: **12** logical projects (11 domains plus Expert operations) and **151** challenge packages in the **`published`** state, under `projects/challenges/<id>/` and `projects/expert/<id>/`. This is the **full content scope** distributed with the platform in this repo (lab-only).
+The [master-challenge-matrix.json](../projects/catalog/master-challenge-matrix.json) file is the source of truth: **13** logical projects (12 domains plus Expert operations) and **163** challenge packages in the **`published`** state, under `projects/challenges/<id>/` and `projects/expert/<id>/`. This is the **full content scope** distributed with the platform in this repo (lab-only).
 
 ## Long-term vision (planning)
 

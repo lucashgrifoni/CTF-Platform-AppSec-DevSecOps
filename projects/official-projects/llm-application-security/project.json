@@ -1,0 +1,19 @@
+{
+  "id": "llm-application-security",
+  "title": "LLM Application Security",
+  "description": "Defensive security for applications built on language models, in a local simulator: prompt leakage, RAG access control and ingestion, conversation isolation, consumption limits, model provenance, output handling, excessive agency and chat log detection.",
+  "challengeIds": [
+    "llm-security-01",
+    "llm-security-02",
+    "llm-security-03",
+    "llm-security-04",
+    "llm-security-05",
+    "llm-security-06",
+    "llm-security-07",
+    "llm-security-08",
+    "llm-security-09",
+    "llm-security-10",
+    "llm-security-11",
+    "llm-security-12"
+  ]
+}

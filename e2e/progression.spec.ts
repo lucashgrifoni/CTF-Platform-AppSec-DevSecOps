@@ -23,15 +23,15 @@ async function submitAndOpenComplete(page: Page, body = completeSubmitResponse()
 }
 
 test.describe("progress page", () => {
-  test("shows level, XP and all 17 badges with locked ones marked", async ({ page }) => {
+  test("shows level, XP and all 18 badges with locked ones marked", async ({ page }) => {
     await mockProgression(page, progressionFixture({ xp: 204, unlocked: ["first-blood", "clean-run"] }));
     await page.goto("/#/progress");
     await expect(page.getByRole("heading", { level: 2, name: "Progress" })).toBeVisible();
     await expect(page.locator(".level-card__title")).toHaveText("LVL 02 · TRAINEE");
     await expect(page.locator(".xp__value").first()).toHaveText("0204 / 0250");
     const badges = page.getByRole("list", { name: "Badges" }).getByRole("listitem");
-    await expect(badges).toHaveCount(17);
-    await expect(page.locator(".badge-tile--locked")).toHaveCount(15);
+    await expect(badges).toHaveCount(18);
+    await expect(page.locator(".badge-tile--locked")).toHaveCount(16);
     // A locked badge still shows its description, so the player knows how to earn it.
     await expect(page.locator(".badge-tile--locked").first()).toContainText(/Locked/);
     await expect(page.locator(".badge-tile--locked .badge-tile__desc").first()).not.toBeEmpty();

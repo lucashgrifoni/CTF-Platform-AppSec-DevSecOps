@@ -317,7 +317,7 @@ describe("ctf cli (smoke)", () => {
       expect(r.stdout).toContain("Level 1 · Recruit");
       expect(r.stdout).toContain("XP: 0 | 100 XP to Trainee");
       expect(r.stdout).toMatch(/Missions cleared: 0\/\d+/);
-      expect(r.stdout).toContain("Badges: 0 unlocked, 17 locked");
+      expect(r.stdout).toContain("Badges: 0 unlocked, 18 locked");
     });
 
     it("profile show --json emits the PlayerProgression document", () => {
@@ -327,7 +327,7 @@ describe("ctf cli (smoke)", () => {
       expect(p.displayName).toBe("SmokeTester");
       expect(p.xp).toBe(0);
       expect(p.level.level).toBe(1);
-      expect(p.badges).toHaveLength(17);
+      expect(p.badges).toHaveLength(18);
     });
 
     it("challenge start with a non-existent id exits 1 with a clean message and no stack trace", () => {

@@ -1,6 +1,6 @@
 # Official catalog — projects and challenges distribution
 
-This document describes the official composition of the platform catalog: 11 logical projects with a base of 132 published challenges (`-01` to `-12` in each project), extra missions numbered from `-13`, and a separate project for expert operations.
+This document describes the official composition of the platform catalog: 12 logical projects with a base of 144 published challenges (`-01` to `-12` in each project), extra missions numbered from `-13`, and a separate project for expert operations.
 
 Source of truth: `projects/catalog/master-challenge-matrix.json`.
 
@@ -19,9 +19,10 @@ Source of truth: `projects/catalog/master-challenge-matrix.json`.
 | 9 | `software-supply-chain-security` | Software Supply Chain Security | 12 | 1 |
 | 10 | `ai-assisted-security-review-and-remediation` | AI-Assisted Security Review and Remediation | 12 | 2 |
 | 11 | `cloud-security` | Cloud Security | 12 | 0 |
-| 12 | `expert-operations` | Expert Operations | — | operations only |
+| 12 | `llm-application-security` | LLM Application Security | 12 | 0 |
+| 13 | `expert-operations` | Expert Operations | — | operations only |
 
-**Total: 132 base challenges plus 18 extra missions — all in `published` state.** Extra missions are always playable missions. Expert operations are multi-stage exercises stored in `projects/expert/<id>/` and unlock after three advanced challenges pass validation.
+**Total: 144 base challenges plus 18 extra missions — all in `published` state.** Extra missions are always playable missions. Expert operations are multi-stage exercises stored in `projects/expert/<id>/` and unlock after three advanced challenges pass validation.
 
 ## Distribution criteria
 
@@ -46,6 +47,7 @@ Each project covers a self-contained security area and includes exactly 12 base 
 | Software Supply Chain Security | ~4 | ~4 | ~4 |
 | AI-Assisted Security Review and Remediation | ~4 | ~4 | ~4 |
 | Cloud Security | 5 | 4 | 3 |
+| LLM Application Security | 5 | 4 | 3 |
 
 ## Included policy packs
 

@@ -5,8 +5,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Node](https://img.shields.io/badge/Node-%E2%89%A522-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Challenge packages](https://img.shields.io/badge/challenge%20packages-151-blue)](./projects/catalog/master-challenge-matrix.json)
-[![Playable](https://img.shields.io/badge/playable-151%2F151-brightgreen)](./docs/ROADMAP.md#challenge-content)
+[![Challenge packages](https://img.shields.io/badge/challenge%20packages-163-blue)](./projects/catalog/master-challenge-matrix.json)
+[![Playable](https://img.shields.io/badge/playable-163%2F163-brightgreen)](./docs/ROADMAP.md#challenge-content)
 [![Lab-only](https://img.shields.io/badge/scope-lab--only-orange)](./SECURITY.md)
 
 A **defensive**, **local-first** educational platform with a **mandatory CLI** and a **localhost UI**. It is not an offensive exploitation tool against real systems.
@@ -65,11 +65,11 @@ Colors are disabled automatically in pipes/CI or with `NO_COLOR=1`.
 
 ## Current implementation status
 
-A working **local-first / lab-only** monorepo: bootstrap, catalog at `projects/catalog/master-challenge-matrix.json` with **12** logical projects (11 domains plus Expert operations) and **151** challenge packages in the **`published`** state (under `projects/challenges/<id>/` and `projects/expert/<id>/`), layered validation, local scoring, leaderboard and dashboard, **localhost** CLI and UI. It is not an enterprise product or SaaS.
+A working **local-first / lab-only** monorepo: bootstrap, catalog at `projects/catalog/master-challenge-matrix.json` with **13** logical projects (12 domains plus Expert operations) and **163** challenge packages in the **`published`** state (under `projects/challenges/<id>/` and `projects/expert/<id>/`), layered validation, local scoring, leaderboard and dashboard, **localhost** CLI and UI. It is not an enterprise product or SaaS.
 
 > **Read this before running a session.** Every package in the catalog is playable:
 >
-> - **150 missions** ship runnable vulnerable code or configuration with lab tests. They fail validation until you fix them, and they award points. Some add a discovery step (find the flag before fixing).
+> - **162 missions** ship runnable vulnerable code or configuration with lab tests. They fail validation until you fix them, and they award points. Some add a discovery step (find the flag before fixing).
 > - **1 Expert operation**, Operation Glass Bank, chains eight stages and unlocks after three advanced missions pass.
 >
 > The platform still supports concept cards (study material that awards no points), but the catalog has none left. `npm run quality:check` prints the split on every run and checks every mission: the starter must fail, the reference fix must pass, and each package needs hints, a write-up and enough lab cases.

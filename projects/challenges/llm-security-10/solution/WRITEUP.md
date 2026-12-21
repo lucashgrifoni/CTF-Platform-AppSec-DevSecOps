@@ -1,0 +1,7 @@
+# Text-to-SQL gate that only checks the first word
+
+The gate accepted any text that started with `SELECT`. A model steered by a crafted question could add a second statement after a semicolon, comment out the rest, join or union the `users` and `payment_tokens` tables, or read them in a subquery, and the reporting tool would run it with its database rights.
+
+The reference tokenizes the query and accepts only what it can read: words from a keyword list, the `orders` and `products` tables after `FROM` and `JOIN`, their columns, a few aggregate functions, numbers, operators, and single-quoted strings with doubled quotes. Semicolons, the comment markers `--`, `/*`, `*/` and `#`, quoted identifiers, backslash escapes, a second `SELECT` and any unknown word are refused, so a new trick fails by default instead of needing a new denylist entry.
+
+The lab sends stacked statements, every comment marker (including comments that hide a quote, which would make the gate read a string where the database reads a comment), tables the briefing never names in several spellings, unions, subqueries, a CTE, unknown functions and an unterminated string, checks each refusal carries only a reason, and accepts ordinary reports, including strings that contain `drop table` and a doubled quote. Residual risk: the gate does not limit cost, so a cross join of large tables can still be slow; run report queries on a read-only connection with a timeout as well.

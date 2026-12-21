@@ -1,0 +1,26 @@
+{
+  "id": "llm-security-07",
+  "projectId": "llm-application-security",
+  "title": "Data exfiltration through a markdown image",
+  "format": "mission",
+  "category": "appsec",
+  "difficulty": "medium",
+  "severity": "high",
+  "status": "published",
+  "technicalTags": [
+    "llm",
+    "insecure-output-handling",
+    "data-exfiltration",
+    "markdown",
+    "xss"
+  ],
+  "learningObjectives": [
+    "Explain how an indirect prompt injection turns a rendered markdown image into a zero-click request that carries private data to another host.",
+    "Render model output safely: escape all text, load images only from one exact trusted origin, and restrict links to https with a fixed rel."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "markdown-image-exfil"
+  }
+}

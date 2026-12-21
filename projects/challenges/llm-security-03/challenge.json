@@ -1,0 +1,26 @@
+{
+  "id": "llm-security-03",
+  "projectId": "llm-application-security",
+  "title": "RAG ingestion from unapproved sources",
+  "format": "mission",
+  "category": "devsecops",
+  "difficulty": "medium",
+  "severity": "medium",
+  "status": "published",
+  "technicalTags": [
+    "llm",
+    "rag",
+    "prompt-injection",
+    "data-provenance",
+    "integrity"
+  ],
+  "learningObjectives": [
+    "Explain how a retrieval index that accepts any page lets an attacker plant instructions that the model later reads as trusted documentation.",
+    "Gate RAG ingestion on an exact origin allowlist, a reviewed manifest and a content hash, and record the provenance of every stored entry."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "rag-ingestion-provenance"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "llm-security-11",
+  "projectId": "llm-application-security",
+  "title": "An email that tells the agent what to do next",
+  "format": "mission",
+  "category": "appsec",
+  "difficulty": "advanced",
+  "severity": "critical",
+  "status": "published",
+  "technicalTags": [
+    "llm",
+    "indirect-prompt-injection",
+    "excessive-agency",
+    "ai-agents",
+    "authorization"
+  ],
+  "learningObjectives": [
+    "Explain how content returned by one tool can steer an agent into calling another tool that sends data out or acts for the user.",
+    "Authorize side-effecting tool calls from what the user typed, and hold everything else for confirmation."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "agent-tool-chain"
+  }
+}

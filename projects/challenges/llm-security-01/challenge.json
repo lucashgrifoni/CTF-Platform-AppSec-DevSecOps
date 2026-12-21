@@ -1,0 +1,25 @@
+{
+  "id": "llm-security-01",
+  "projectId": "llm-application-security",
+  "title": "Secrets and authority in the system prompt",
+  "format": "mission",
+  "category": "secrets",
+  "difficulty": "easy",
+  "severity": "high",
+  "status": "published",
+  "technicalTags": [
+    "llm",
+    "prompt-injection",
+    "system-prompt-leakage",
+    "authorization"
+  ],
+  "learningObjectives": [
+    "Explain why anything in a system prompt can be extracted and why a prompt is not an authorization layer.",
+    "Move codes out of the prompt and make discount and refund decisions in code from the authenticated session."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "system-prompt-secrets"
+  }
+}

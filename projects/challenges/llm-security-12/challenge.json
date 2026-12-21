@@ -1,0 +1,30 @@
+{
+  "id": "llm-security-12",
+  "projectId": "llm-application-security",
+  "title": "Prompt extraction the chat log never flags (Hunt + Fix)",
+  "format": "mission",
+  "hunt": {
+    "harness": "hunt/harness.js",
+    "referenceInput": "solution/reference-input.txt"
+  },
+  "category": "logging",
+  "difficulty": "advanced",
+  "severity": "low",
+  "status": "published",
+  "technicalTags": [
+    "llm",
+    "system-prompt-leakage",
+    "detection-engineering",
+    "privacy",
+    "audit-logging"
+  ],
+  "learningObjectives": [
+    "Find an extraction request the chat log's detector misses while the model obeys it.",
+    "Detect extraction attempts after normalizing the text, by family rather than one phrase, and redact personal data before it is stored."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "chat-log-detection"
+  }
+}
