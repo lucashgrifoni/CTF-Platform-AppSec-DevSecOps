@@ -1,0 +1,26 @@
+{
+  "id": "llm-security-09",
+  "projectId": "llm-application-security",
+  "title": "Installing a package the model made up",
+  "format": "mission",
+  "category": "supply_chain",
+  "difficulty": "easy",
+  "severity": "low",
+  "status": "published",
+  "technicalTags": [
+    "llm",
+    "package-hallucination",
+    "slopsquatting",
+    "dependency-allowlist",
+    "typosquatting"
+  ],
+  "learningObjectives": [
+    "Explain why a package name that exists in a public registry proves nothing when attackers register the names models invent or mistype.",
+    "Install a model-suggested dependency only when its exact name and exact version are on a reviewed allowlist, and send everything else to a human."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "llm-suggested-package"
+  }
+}

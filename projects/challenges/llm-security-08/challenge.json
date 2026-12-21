@@ -1,0 +1,26 @@
+{
+  "id": "llm-security-08",
+  "projectId": "llm-application-security",
+  "title": "A guardrail that lives only in the prompt",
+  "format": "mission",
+  "category": "appsec",
+  "difficulty": "easy",
+  "severity": "medium",
+  "status": "published",
+  "technicalTags": [
+    "llm",
+    "output-handling",
+    "sensitive-data-disclosure",
+    "pan-masking",
+    "luhn"
+  ],
+  "learningObjectives": [
+    "Explain why an instruction in the system prompt does not stop a model from repeating sensitive data it received from a tool.",
+    "Mask payment card numbers in model output with a deterministic filter (digit runs, length and the Luhn check) while leaving every other character unchanged."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "llm-output-guard"
+  }
+}

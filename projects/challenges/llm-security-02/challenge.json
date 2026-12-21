@@ -1,0 +1,26 @@
+{
+  "id": "llm-security-02",
+  "projectId": "llm-application-security",
+  "title": "Retrieval that ranks other tenants' documents first",
+  "format": "mission",
+  "category": "privacy",
+  "difficulty": "medium",
+  "severity": "critical",
+  "status": "published",
+  "technicalTags": [
+    "llm",
+    "rag",
+    "multi-tenancy",
+    "access-control",
+    "data-leakage"
+  ],
+  "learningObjectives": [
+    "Explain why access control must be applied to retrieved documents before ranking and before the prompt, never by instructions to the model.",
+    "Filter by exact tenant and group membership before ranking, and return only the fields the prompt needs."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "rag-tenant-filter"
+  }
+}

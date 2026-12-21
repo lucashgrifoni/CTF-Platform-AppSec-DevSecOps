@@ -1,0 +1,26 @@
+{
+  "id": "llm-security-06",
+  "projectId": "llm-application-security",
+  "title": "Model weights from an unverified source",
+  "format": "mission",
+  "category": "supply_chain",
+  "difficulty": "easy",
+  "severity": "medium",
+  "status": "published",
+  "technicalTags": [
+    "llm",
+    "model-supply-chain",
+    "safetensors",
+    "hash-pinning",
+    "url-allowlist"
+  ],
+  "learningObjectives": [
+    "Explain why loading model weights from any URL, in any format, with a hash the requester supplies lets an attacker run code or swap the model.",
+    "Load a model only from the approved origin, in the safetensors format, by a pinned name, after checking the fetched bytes against the pinned SHA-256."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "llm-model-provenance"
+  }
+}

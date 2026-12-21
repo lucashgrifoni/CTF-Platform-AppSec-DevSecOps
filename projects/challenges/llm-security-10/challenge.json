@@ -1,0 +1,26 @@
+{
+  "id": "llm-security-10",
+  "projectId": "llm-application-security",
+  "title": "Text-to-SQL gate that only checks the first word",
+  "format": "mission",
+  "category": "appsec",
+  "difficulty": "advanced",
+  "severity": "high",
+  "status": "published",
+  "technicalTags": [
+    "llm",
+    "insecure-output-handling",
+    "sql-injection",
+    "allowlist",
+    "secure-coding"
+  ],
+  "learningObjectives": [
+    "Explain why SQL written by a model is untrusted output and why a prefix or denylist check cannot contain it.",
+    "Accept only a single SELECT over allowed tables and columns by tokenizing it and refusing anything unknown."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "text-to-sql-gate"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "llm-security-05",
+  "projectId": "llm-application-security",
+  "title": "Unbounded consumption: tokens, budgets and agent steps",
+  "format": "mission",
+  "category": "other",
+  "difficulty": "easy",
+  "severity": "medium",
+  "status": "published",
+  "technicalTags": [
+    "llm",
+    "unbounded-consumption",
+    "rate-limiting",
+    "token-budget",
+    "agent-loop"
+  ],
+  "learningObjectives": [
+    "Explain how unbounded input size, output tokens, daily usage and agent loops let one caller turn a chat endpoint into a cost and availability problem.",
+    "Enforce input, output-token, daily-budget and agent-step limits in code, before the model is called, and record usage after every call."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "llm-consumption-limits"
+  }
+}

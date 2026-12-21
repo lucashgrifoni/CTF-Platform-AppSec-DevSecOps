@@ -1,0 +1,26 @@
+{
+  "id": "llm-security-04",
+  "projectId": "llm-application-security",
+  "title": "Conversation memory shared between users",
+  "format": "mission",
+  "category": "privacy",
+  "difficulty": "medium",
+  "severity": "high",
+  "status": "published",
+  "technicalTags": [
+    "llm",
+    "chat-memory",
+    "access-control",
+    "idor",
+    "caching"
+  ],
+  "learningObjectives": [
+    "Explain how chat memory that trusts a browser-supplied conversation id, and an answer cache keyed by organization, leak one user's history and answers to colleagues.",
+    "Scope conversation history and the answer cache to the authenticated user, with opaque ids and refusals that do not reveal whether an id exists."
+  ],
+  "validationType": "static_analysis",
+  "validator": {
+    "entry": "validator.js",
+    "validatorId": "chat-memory-isolation"
+  }
+}
