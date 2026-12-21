@@ -9,6 +9,10 @@ export const EN = {
   PROFILE_MISSIONS: (cleared: number, total: number) => `Missions cleared: ${cleared}/${total}`,
   PROFILE_BADGES: (unlocked: number, locked: number) => `Badges: ${unlocked} unlocked, ${locked} locked`,
 
+  // Report
+  REPORT_WRITTEN: (path: string) => `Report written: ${path}`,
+  REPORT_HINT: "Open it in a browser; to save as PDF, print it (Ctrl+P) and choose Save as PDF.",
+
   // Challenge lifecycle
   WORKSPACE_READY: (path: string) => `Workspace ready: ${path}`,
   WORKSPACE_KEPT: (id: string) =>

@@ -17,5 +17,6 @@ export * from "../services/evidenceTemplateApplication";
 export * from "../services/labTestsApplication";
 export * from "../services/leaderboardApplication";
 export * from "../services/progressionApplication";
+export * from "../services/reportApplication";
 export * from "../services/workshopTracksApplication";
 export * from "../services/workshopOrchestrationApplication";

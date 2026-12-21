@@ -15,6 +15,8 @@ export type ProgressionSnapshot = {
   rank: number | null;
   /** The profile's leaderboard completions: best points per challenge and when. */
   completions: LeaderboardParticipantAggregate["completedChallenges"];
+  /** How many profiles the local leaderboard ranks. */
+  participants: number;
 };
 
 /**
@@ -53,7 +55,7 @@ export async function prepareProgressionSnapshot(params: {
       progress,
       catalog: catalogView,
     });
-    return { progression, rank: entry ? index + 1 : null, completions: entry?.completedChallenges ?? [] };
+    return { progression, rank: entry ? index + 1 : null, completions: entry?.completedChallenges ?? [], participants: view.entries.length };
   };
 }
 

@@ -151,3 +151,26 @@ test.describe("mission board facet chips", () => {
     await expect(page.locator(".mission-card")).toContainText("web-monolith-02");
   });
 });
+
+test.describe("progress report", () => {
+  test("the Progress page links to the report, which is one page that loads nothing else", async ({ page }) => {
+    await page.goto("/#/progress");
+    const link = page.getByRole("link", { name: "Open report" });
+    await expect(link).toHaveAttribute("href", "/report");
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", /noopener/);
+
+    const requests: string[] = [];
+    page.on("request", (request) => requests.push(request.url()));
+    const response = await page.goto("/report");
+    expect(response?.status()).toBe(200);
+    expect(response?.headers()["content-security-policy"]).toContain("default-src 'none'");
+    expect(response?.headers()["cache-control"]).toBe("no-store");
+    await expect(page.getByText("CTF//LAB · PROGRESS REPORT")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "E2E Runner" })).toBeVisible();
+    for (const heading of ["Mastery by sector", "Mastery by category", "Frequent failures", "Badges (0 of 18)"]) {
+      await expect(page.getByRole("heading", { level: 2, name: heading })).toBeVisible();
+    }
+    expect(requests.filter((url) => !url.endsWith("/report"))).toEqual([]);
+  });
+});

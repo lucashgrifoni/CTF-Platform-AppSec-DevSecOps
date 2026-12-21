@@ -262,6 +262,7 @@
       <div><span class="kicker">Missions</span><span class="num level-card__xp">${esc(String(prog.missions?.cleared ?? 0))}/${esc(String(prog.missions?.total ?? 0))}</span></div>
     </div>
     <p class="muted" style="margin-top:var(--space-4)">Per-project tables: <a class="link-inline" href="#/dashboard">detailed stats</a>.</p>
+    <div class="actions-row"><a class="btn-outline" href="/report" target="_blank" rel="noopener noreferrer">Open report</a><span class="muted">One HTML page; print it to save as PDF.</span></div>
   </section>
 </div>
 <div class="stack-panels">${chartPanel}${activity}</div>
