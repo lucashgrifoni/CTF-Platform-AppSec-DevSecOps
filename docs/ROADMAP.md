@@ -10,7 +10,7 @@ Items are **not claimed** as completed until they exist in code and are tested.
 
 ## Challenge content
 
-All 139 published packages are playable: 138 missions and 1 Expert operation. The 105 concept cards that remained after 4.0 were promoted to missions in December 2026, sector by sector. Concept cards are still supported for new topics: they award no points until they become missions.
+All 151 published packages are playable: 150 missions and 1 Expert operation. The 105 concept cards that remained after 4.0 were promoted to missions in December 2026, sector by sector, and a Cloud Security sector followed with 12 new missions. Concept cards are still supported for new topics: they award no points until they become missions.
 
 Promoting a concept card to a mission starts with these three pieces, plus three hints and a write-up (see the [mission template](../templates/challenge-fix-it/README.md)):
 

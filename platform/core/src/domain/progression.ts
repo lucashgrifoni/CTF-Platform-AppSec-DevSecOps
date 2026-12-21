@@ -40,6 +40,7 @@ const SECTOR_NAMES: Record<string, string> = {
   "kubernetes-and-container-security": "Kubernetes & Containers",
   "software-supply-chain-security": "Supply Chain",
   "ai-assisted-security-review-and-remediation": "AI Review",
+  "cloud-security": "Cloud",
 };
 
 export function levelForXp(xp: number): PlayerLevel {
