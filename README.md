@@ -107,4 +107,4 @@ Future items live in [docs/ROADMAP.md](docs/ROADMAP.md) and are not presented as
 
 ## Repository wiki
 
-[Source-linked repository guide](openwiki/quickstart.md) · [OpenWiki setup and maintenance](docs/openwiki.md). The wiki was generated on 2026-11-25, before 4.0; when it differs from the guides in `docs/`, the guides are right.
+[Source-linked repository guide](openwiki/quickstart.md) · [OpenWiki setup and maintenance](docs/openwiki.md). When the wiki differs from the guides in `docs/`, the guides are right.

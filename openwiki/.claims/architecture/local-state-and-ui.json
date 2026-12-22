@@ -1,70 +1,128 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:5937575c9f84897616fb3c01ece03f32d25c13926b115f80b0a2fad583264182",
+  "pageVersion": "sha256:0f611341ee09674fdbe150179db72720e6354b8eebfbe6bff7a39d0e4db25bd4",
   "claims": [
     {
-      "id": "claim_5fe542fd83d54dc2babaca3a3a35d03d",
-      "statement": "APPSEC_CTF_HOME selects the state directory, defaulting to ~/.appsec-ctf, and helpers locate profiles, settings, install key, progress, catalog cache and workspaces there.",
+      "id": "claim_fefcff74855344f1834478b6474ddf05",
+      "statement": "APPSEC_CTF_HOME selects the state directory, defaulting to ~/.appsec-ctf, and helpers locate profiles, settings, install key, progress, workspaces and workshop files there.",
       "evidence": [
         {
           "resource": "repo://platform/core/src/infrastructure/state/statePaths.ts",
-          "version": "repo-file-v1:sha256:a61352f4b1b6f6706fccee63cbe957c27310bb344249527844f4661f8036917b"
+          "version": "repo-file-v1:sha256:98b98dd6a2e3054d422dfe28df9f65e29e05d50a876cbedf8b19bc64217b774e"
         }
       ]
     },
     {
-      "id": "claim_4ce40675a2cb4a00b58e983ad3b71ff1",
-      "statement": "The UI imports platform-core services for catalog, profiles, submissions, validation, scoring and workshops.",
+      "id": "claim_e6fccabb7e23470fbc44164574e23938",
+      "statement": "Stored evidence bundles are read from submissions/ and the leaderboard from leaderboard.json in the state directory.",
       "evidence": [
         {
-          "resource": "repo://ui/localhost-ui/src/server.ts#L10-L34",
-          "version": "repo-lines-v1:sha256:066602990fe8f43ec8290c0574dc48355f4a87035eda77e15bc97c3d7b66fd3f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4MjAwOTY0YTk3ODYzNTUyMmIyYWIwOTBjNjUwNjVkOGVmOGU4NWM0NzMwYmIyZWIwNDYwZDM0YzY3N2RkYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjYjg5NGRmNTYwYWEwNjg1NDRjMmI0MGIzNjhlNmNjN2U5NzlhOWYwODRkYTNiMWJmMmIyOTU2MTIwOTIxYTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3NzRlZDY2ZjY1YTYzNTM4MGEzMTM4ZTJlYTgyNTExMGNmYzA5MGYzNWExNmZkYjU1ZjJmYzY2YTdmMGU1MDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhOTQ4ZGFmNzgwMGU1MWFkZWJjN2U4ZWIyODhmNTc1NjJhNWE1MDRhZDRiNDI5MTljYzdjMDgyMWM1OWFhNTUifQ"
+          "resource": "repo://platform/core/src/services/internal/readSubmissions.ts#L29-L57",
+          "version": "repo-lines-v1:sha256:f916940798e21c5d34ff3f1762bf89e4e82480fabb0e10a52b30539f547626ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljOWE0Y2E0OThkZmJmYzlhZjRhYjJhYjExMGRlMmM3MzYyZmJkZDkwNzFlYTc5YWJiMDIwYzBiNmMxZTJjZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkNjcyZDhlZWU0YmMyZTlkMjc0N2I1Y2NlM2EyMGJhZDQ4MDc3MjUyMGJhNjdmZWI5YjQ2ZTNmNmI0YjY2NjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIifQ"
+        },
+        {
+          "resource": "repo://platform/leaderboard-store/src/leaderboardStore.ts",
+          "version": "repo-file-v1:sha256:e74e38a9759f46f15faa6ee427eb0e91187b560ddb6521be0094a8633eba5a10"
         }
       ]
     },
     {
-      "id": "claim_d698218f86e148208ba714015b6d4cc0",
+      "id": "claim_280ac16b14794935a3199d0fc0f53212",
+      "statement": "The catalog is always read from the repository, so a catalog-cache.json left by 4.0.1 or earlier in the state directory is ignored.",
+      "evidence": [
+        {
+          "resource": "repo://platform/core/src/services/catalogUpgrade.test.ts",
+          "version": "repo-file-v1:sha256:f6a1a4460144107ac3bccaa46b8e8ec304884b9efc2005e61833b89be04f15b1"
+        },
+        {
+          "resource": "repo://platform/core/src/services/internal/catalogService.ts#L7-L14",
+          "version": "repo-lines-v1:sha256:a533a568ab1aceaf5b991bfc5729023c651f3ab28a4accc7caac79a003b8e615:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzNhZTlmMWQ0MzMyZTNlYjMzMTcyNGU0NjA3ZjQzOTk4OTBmMGQ1ODZhZDgwNDBiOTM0NTNjODIyYzg2OTA5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODVjNGNlZTU5NTg2MTkxNzM0ZGQ1ZDU4NzExMDcyZjk4OGQwNTg1NGVhYmU5NmM3NWY4ZGU0NGU1NzJkN2JhYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_28371168f0f0486f9d9766ecd4689efd",
+      "statement": "The UI imports platform-core services for catalog, profiles, submissions, validation, scoring, progression and workshops.",
+      "evidence": [
+        {
+          "resource": "repo://ui/localhost-ui/src/server.ts#L10-L38",
+          "version": "repo-lines-v1:sha256:791096a8ffaaf94c18e633d95cbf9bed6c6c30c7a8f2e63c1651d9707225441b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4MjAwOTY0YTk3ODYzNTUyMmIyYWIwOTBjNjUwNjVkOGVmOGU4NWM0NzMwYmIyZWIwNDYwZDM0YzY3N2RkYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjYjg5NGRmNTYwYWEwNjg1NDRjMmI0MGIzNjhlNmNjN2U5NzlhOWYwODRkYTNiMWJmMmIyOTU2MTIwOTIxYTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3NzRlZDY2ZjY1YTYzNTM4MGEzMTM4ZTJlYTgyNTExMGNmYzA5MGYzNWExNmZkYjU1ZjJmYzY2YTdmMGU1MDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4MzBlY2NiMjA5NjI2NDA1MzY2ZjliMzNiM2UxYzUyOTM0MDJkNGIxOGU1YzI0MDYzYTYyNjA2ZWFlYWE1ZTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f1f85c3b2e0445a498dee753812603d4",
       "statement": "Mutating UI actions require the x-appsec-ui-token header only when APPSEC_CTF_UI_TOKEN is set.",
       "evidence": [
         {
-          "resource": "repo://ui/localhost-ui/src/server.ts#L75-L84",
+          "resource": "repo://ui/localhost-ui/src/server.ts#L79-L88",
           "version": "repo-lines-v1:sha256:19b6cb2b43c7aaac4594315e87edca65b0eb3b8bdf941573bdc69e383f9f57d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4NDJhN2QwNDIxNzkwYjc2MjNiZGZlYzJlNzVmMjZjZDNkMjBmYjgxMWEzYzUyYmFjYmY2YzM4NDUyNmEyMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjMjRhMDg0ZmNmMzgwODA1MDE4Y2M0NjMzNTZjMDg1OGZkMzc3MGJhOTYwOGNjNDY1NmUxNjE2N2RlN2ZjY2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNWJkYTg2MmY0NzkxZmM0ZWViNzI4NjJjNDRkZmE1NmYxZDI1YTc3Zjg1OTBlMjNiZjk0MmY5YjZjNzdkZDUifQ"
         }
       ]
     },
     {
-      "id": "claim_128f788de4f54f658dbf60d78f68b042",
-      "statement": "The UI refuses requests whose Host header is not a localhost name.",
+      "id": "claim_563ea563c85041ed9ce2394219046bd0",
+      "statement": "The UI answers 403 to a Host header that is not a localhost name, alone or with the configured port, and lets a request without the header pass.",
       "evidence": [
         {
-          "resource": "repo://ui/localhost-ui/src/server.ts#L103-L117",
+          "resource": "repo://ui/localhost-ui/src/server.ts#L107-L121",
           "version": "repo-lines-v1:sha256:25607c17c95bfa550c2b353b6c88d25a0b99028ec286166af42b1a7d15b49a8e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyMzFjZWY5ZTAzOGZlMzk4Y2YzMTU1ZjYzNWYwM2FiOTY4ZjNjZWIxMDQ1ZTZiZDBhNjg1MGRkMjgyMjAzZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0Y2ZlZDdlOWY3YTZiMGQzOWYyYTFjOTIxYjgxN2Y1OWIyZjMyNWE4MGIyMTA5MDc5NjExMzI3YWNhMWI3N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkNmYyNzFmZWQ1MGE0Y2RkYTFkMmI2ZGZmMDlhOTA4MzI4NDFhNWQ2ZTVhOWNiZWNmMzJjMTFlMmI0NWRiYmQifQ"
         }
       ]
     },
     {
-      "id": "claim_39399d2b9ab541b692ea7f83e4dc4f91",
-      "statement": "Request-supplied submission paths must resolve inside the state directory.",
+      "id": "claim_4ce532fc4a6044b7b970a1dfd69adba6",
+      "statement": "challenge reset deletes the workspace and clears progress unless keep-progress is set.",
       "evidence": [
         {
-          "resource": "repo://ui/localhost-ui/src/server.ts#L154-L161",
-          "version": "repo-lines-v1:sha256:b9e3ebec259e6e5e8c0139626e1d43e7a00186a116e0ae511d336c6ecef9a086:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE0ZWU3Yzg5MjhlMWZhYTM2Mzk3MmJkNjQ2ZjFmYzhlMmNhMDFiOWJhZWVhZDZiNmI4MjhiZTM0Y2I2YzUxYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTA4ZjU1MmFhYzkxYmY0ZjgyZDQ3NDBiOGM4MmM1YWNmODg5ZjA2NjY1NmY5YWU0ODI1ZjBiY2Q0NjE2OGVhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTY4YzAyY2NlYWU3NjdjZDc5MWFkY2E1OTQ2NzEwZjlhMzI3ZTk4NmVhYWJlZDNkNzQ1MDYzMTdlYWMwNjU4MSJ9"
+          "resource": "repo://platform/core/src/services/internal/challengeLifecycleService.ts",
+          "version": "repo-file-v1:sha256:3c8f32af922d1f5465671fedc790813a7044fa164487feb0bc01f6e2604a8f1c"
         }
       ]
     },
     {
-      "id": "claim_ec2834f37d5245fa88dc7715f688825e",
-      "statement": "The server disables X-Powered-By, allows browser origins only from the localhost port, and binds to 127.0.0.1 on PORT or 3000.",
+      "id": "claim_93c653a765fb4c9cbf68077f61ea9c6e",
+      "statement": "A workshop export must resolve inside the exports folder of the state directory.",
       "evidence": [
         {
-          "resource": "repo://ui/localhost-ui/src/server.ts#L164-L185",
-          "version": "repo-lines-v1:sha256:82aa19de9c4ba9c426db3dba2d9113b4c44a29937032b4596c49af98b9cf35fc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1MDM4ZGYxYWQwZTY5ODA5NzhkMDA1NTJlYzU0M2NiMGZjZDgwN2JjY2Q4MDQzNDljYzYyNzdiZmFlNzZkNDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4MzY3NjdhY2EzMGI4MmU5ZDYxYTA2NzQ3OTM2MDY5Y2EwZDI4NzUzZGRiMTQ0ZGFhODk2ZTg2NTYyNDRlNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4MTUwY2QzMjljMWNjYmU1Y2Y0NjA0ZmYzNDk5Y2Y1N2IyNTI2MWE3ZTk1YTAwMTc1M2MwYzM3ODc3ZDg5MmQifQ"
+          "resource": "repo://platform/core/src/services/workshopOrchestrationApplication.ts#L180-L188",
+          "version": "repo-lines-v1:sha256:d64f3d2b512707db0f40b868e30b1d69a0fe71b943c6cd96944c387c44ffa5d5:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzVlNjNmOGEzOWFhOGQwMmQyYzk0MmU5YTIxZTQ0YTNlNDk4NzFhOGIxMzZiNGFhMzZlNGIyMTQ2OWI3YWE0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY2MGUwOTNjNzEwMDU4ZDUzNjBiOTg3OTg0MDhhYjRjYTAxM2VlZmEyMTk2MWU4MDBiZTkxMWI5ZGY5YWUwNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzZhYmVlMmNhYjQ5ODRhZjJmYmY0OGMwYmM3Yjk2YWRiMGE0MjViMzljZWYyODEyZTFlZjhhNzI3YzUyN2JiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2QzOTIwYjgxMGY5NDlmZmI3NjNmOWEyODM5ZThiZTNhMjljMDU3NGMyZjhhZDFmMTIxZjdjNDM5MGE2MDE0MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_960ff9e749174d7eacaacc378ba95ca7",
+      "statement": "Bundle paths must resolve inside the state directory, by a lexical check that does not follow symbolic links.",
+      "evidence": [
+        {
+          "resource": "repo://ui/localhost-ui/src/server.ts#L135-L165",
+          "version": "repo-lines-v1:sha256:405dfc970aa3b883ed483f5855842225e6d8321f2b1063b25bb5c68178121934:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyNGU4YWIwNzI5NmRhZDBlZDNjNTljOTgzZjUzYjYwOTcwMTZmNGM4MjBhMjRiZDk2OGQ3YjJmMDQzMzIxNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2OGMwMmNjZWFlNzY3Y2Q3OTFhZGNhNTk0NjcxMGY5YTMyN2U5ODZlYWFiZWQzZDc0NTA2MzE3ZWFjMDY1ODEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_32b6bfaa452c4a69a6bd6cffcd0becaf",
+      "statement": "The server disables X-Powered-By, allows browser origins only from the localhost port, and uses host 127.0.0.1 on PORT or 3000.",
+      "evidence": [
+        {
+          "resource": "repo://ui/localhost-ui/src/server.ts#L170-L186",
+          "version": "repo-lines-v1:sha256:cfefdbffe830b48ba9f56d3dba02fa6b75d894c4da4993ef0146bf58b9883b05:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMmQwMGI4ZjdiMjQzZGQ0NjBhZDNjZTE0MTg5ZWRkMDk2MDhmZmVkNmRmYjdjMTUxZWRiMWJkN2U2ZGQzMGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMTBhMjg0OGYyOGI3OGMyODBlMmM5OWVmZWIxNjhlYTI0ZDQ0ZWIyYjg5Zjg0MTViMTE0OGFhNmYxY2I1NmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwZjYzMWU0Zjc1MDc2MTUxODYzYWUzNTUyMjc3ZGU1OWIxOGEwYjkzMjA4MTZlZDA3OTA0ZDcyZDRkMDhkZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlMzA0NjY1MzBiN2Q3M2RkYThkYzRlNjA4ZDZiNzM5MzYxYjRhODZiM2U0ZWI2NjJjN2NkN2Y4MzI5NWM2MzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_49f8ecfc906e4cc49fe72409071014d4",
+      "statement": "An unknown /api path answers 404 with a JSON error and an unhandled error answers 500 with its message only.",
+      "evidence": [
+        {
+          "resource": "repo://ui/localhost-ui/src/server.ts#L528-L547",
+          "version": "repo-lines-v1:sha256:c9f886ab50619d25642d0707503cb4bda27408333466d34b78e0da5caa2cc2a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwMzRiMzkyOTZhNjBiNTYwZDI3NmEyODJlNTk4NWIwMGI4OGMzN2I0YzUyODk0ZWZhZmRkYzYzMzM0ZDNiYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5OTFiMjczNzE4Y2E4NDAxOTY3MzcwMjdlNTBjMjBmNTg5NzhiODBlOTlkMjk1MTgzNzdlMDQ0NDVmNmNkODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmYTg5Mzc5MmFlNTg2NjI2YzE2MjRkNDU1ZWJlMjc5YjI5YzYyMzZjMWQwMWQ4ODUwM2VhZDM3YWMwMTNlZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4NzkxNGM0M2I3YmQ3NDhjYWUwYmIxY2ViNWMxNGEzZDJkZTA1MGMzYmY4MWQ5MzM1MzJlNjk1YmVmMjcwOTYifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-25T16:05:06.439Z"
+    "at": "2026-12-22T14:35:34.964Z"
   }
 }

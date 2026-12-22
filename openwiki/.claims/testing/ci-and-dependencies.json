@@ -1,34 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:592d272dc01d7b33775684a1eb66e5ff16f0867433fcc12f61c877b729177ae5",
+  "pageVersion": "sha256:18a05317ab82c985f3cc2863987de8df71b71964d4eb26a113bbd6a4986ccc42",
   "claims": [
-    {
-      "id": "claim_3d4ba4aaa36a4badb08e15ada210df92",
-      "statement": "ci:check runs catalog validation, the quality check, type checking, the design-system check, Vitest and formatting; ci:full adds the Playwright suite.",
-      "evidence": [
-        {
-          "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:b62222a88957fe23d6e1037b1c9b55b0f28a7e77a010679130913be2e9b26af2"
-        }
-      ]
-    },
     {
       "id": "claim_b893be1262ca4cf19e0d777826cab664",
       "statement": "The localhost UI end-to-end specs cover a rebound Host header, the framework response header and bundlePath confinement.",
       "evidence": [
         {
-          "resource": "repo://e2e/ui-localhost.spec.ts#L93-L125",
-          "version": "repo-lines-v1:sha256:0a207b6bc32a91fb23ecc873a08e4e27ab2c2b7a3264acaeca98f4505177e53a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiZWJmODBjMDY4MjdmYTRmZjI2MmI4NTZkOWQ3MTgyMzJkMTgzNWEwM2Q0NmNiZGRlM2U1NzYxMGJhNjEwYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZmJlMzRhMGY4NmUzM2FiZDNmMDNmYjY3N2YxYTJlZWRiNWEyMmQ5OGVmZDgwYWU1MmQwZDkxYzAxYWM5YTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjOTJkMmQ3ODhlNmM5N2U4ZTI5ZTcxYjgzNzk4NDQyODVmODlhZTczZWQ2OTcxNTFiZGQ3NWY0MWE1OTY0MDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzOWMxMGM0OWEyMjU4MWU1ZjU3MzU1YzIxODg1OGRmNjExNmNiZjg4Y2RkYThiOWZkNmZiMmM2OWEwODk2ZWMifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_f7f37fb2e2ae48bfa3c3667fd3c38ec8",
-      "statement": "The mission quality gate checks hints, the write-up, that the starter fails and the reference fix passes, and the malicious and legitimate lab case counts.",
-      "evidence": [
-        {
-          "resource": "repo://scripts/missionGate.ts",
-          "version": "repo-file-v1:sha256:c374b966ccadac1626bf6a6837aaf00e47d05accbc730bce60d4d5847a1dc77c"
+          "resource": "repo://e2e/ui-localhost.spec.ts#L158-L193",
+          "version": "repo-lines-v1:sha256:7d2a68beeed5ce3244a28e56644f42ec484b6929f64dbf7c4ba98687e2f6f728:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiZWJmODBjMDY4MjdmYTRmZjI2MmI4NTZkOWQ3MTgyMzJkMTgzNWEwM2Q0NmNiZGRlM2U1NzYxMGJhNjEwYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjOTJkMmQ3ODhlNmM5N2U4ZTI5ZTcxYjgzNzk4NDQyODVmODlhZTczZWQ2OTcxNTFiZGQ3NWY0MWE1OTY0MDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -38,23 +18,69 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/github-ci-cd.yml",
-          "version": "repo-file-v1:sha256:a7bd4665d121fec14d01e6409c93b2777d6bb32eb166690ad396abb64cb7a250"
+          "version": "repo-file-v1:sha256:ae504ee19dc8abc215d2b825238480dfe757e753d2e7fc59bbeda2f8b3b8276f"
         }
       ]
     },
     {
-      "id": "claim_76b953f738ce417abc7d25655f95cd1d",
-      "statement": "Security CI/CD runs Gitleaks over the git history and actionlint over the workflows with read-only token permissions.",
+      "id": "claim_a1d892042cdc41d7bc93e60f6bf695b4",
+      "statement": "ci:check runs catalog validation, the quality check, type checking, the design-system check, Vitest and a Prettier check of five files; ci:full adds the Playwright suite.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:ef91efcc7531e8b797b240e740a76770ab862291768cfa476aec96708710372d"
+        }
+      ]
+    },
+    {
+      "id": "claim_d53e8386d6d749b394e8152902fbf5b1",
+      "statement": "Separate Playwright specs cover progression and submission screens, progress charts with activity and report, untrusted text, and contrast, focus and target size.",
+      "evidence": [
+        {
+          "resource": "repo://e2e/design-system-a11y.spec.ts",
+          "version": "repo-file-v1:sha256:c25a9eb3a6a79db7e64d82d726571d7944aac8f29336bcb8f9ce65dae5e210b2"
+        },
+        {
+          "resource": "repo://e2e/progress-activity.spec.ts",
+          "version": "repo-file-v1:sha256:4fae32af9a4b46754d5ca3655d8880f7d830f30e204cfe80b5ca8ab366e4f6c6"
+        },
+        {
+          "resource": "repo://e2e/progression.spec.ts",
+          "version": "repo-file-v1:sha256:33d4eadb95a9007f931f3237b6bf1abc90aca5e17a76b73f34ed12042cfa7a93"
+        },
+        {
+          "resource": "repo://e2e/security.spec.ts",
+          "version": "repo-file-v1:sha256:219f1e154b522222d1a747c034a5c88f3c96c2519c962fd5df4bafc3e48d60e4"
+        }
+      ]
+    },
+    {
+      "id": "claim_fb7b0fc07e224dd9b4b914efb351c9ce",
+      "statement": "The quality gate checks missions and operations for hints, the write-up, that the starter fails and the reference fix passes, and the malicious and legitimate lab case counts.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/missionGate.ts",
+          "version": "repo-file-v1:sha256:c374b966ccadac1626bf6a6837aaf00e47d05accbc730bce60d4d5847a1dc77c"
+        }
+      ]
+    },
+    {
+      "id": "claim_7f45a4317f1d4d91993841b80adc706b",
+      "statement": "Security CI/CD runs Gitleaks and actionlint with read-only token permissions, on pushes, pull requests, weekly and by hand, with the allowlist of .gitleaks.toml.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/security-ci-cd.yml",
-          "version": "repo-file-v1:sha256:4f76cb27f1d4aa4452baadd3b551870defdd330a76bb1b35736954a14a297626"
+          "version": "repo-file-v1:sha256:76e1fd3af57b091e0f8ec8580e4692e6784043aeb4eb4d684a29a3a4e00642b3"
+        },
+        {
+          "resource": "repo://.gitleaks.toml",
+          "version": "repo-file-v1:sha256:7cfe093a423a02a980dd966366950355466680728df36d9e3fa190d92c7c60cb"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-25T16:05:06.439Z"
+    "at": "2026-12-22T14:35:34.964Z"
   }
 }

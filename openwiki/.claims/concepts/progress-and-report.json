@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:601179e424defbc75a4e9349f4412890af32923b1e900bc616b1babc6c33d8c9",
+  "claims": [
+    {
+      "id": "claim_e3a83d664109470e8d95a57bd01e278a",
+      "statement": "A mission counts as cleared when its best passing submission is worth more than zero points, and XP is the sum of the best passing points per challenge.",
+      "evidence": [
+        {
+          "resource": "repo://platform/core/src/domain/leaderboardAggregate.ts#L74-L80",
+          "version": "repo-lines-v1:sha256:98044e08685a72368041189e99cdac47ce4ce50d77c82703981e4f89a23b1ce7:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTczNTRjZWM5MzVlOTMzOGFmMjBkNjFiMzI5YmE2YjkxYzY3Mjc5YzRmZmNkYjUwY2JhODBlNjlhZTk4N2Y5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzIxMjRhMTFlZjU4MzhhOGZkZWQ0NmI5MDAwODNkYjk2YjNkMzIwZDEwMWY4NmMzNmExYTZkNTkyNmM3MjM1NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWYzMTYyNTg1MDcxOThkMmEyYzY5MGRjMThkZTBiMWRmZjQ3NTQzNzllZDIzNGQ3ZWJkMDIwMTE3ZGY2MGZjNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMThiM2Q1MjgyNGEyNGUwNmIyODNhYWZhMmMwMzUwNGU5ODcxZjRiNGZjYWI2YmM2Nzc3MmY5ZDYyNzNiZmFiMyJ9"
+        },
+        {
+          "resource": "repo://platform/core/src/domain/progression.ts#L70-L82",
+          "version": "repo-lines-v1:sha256:ab95611fb1bd1dc328561028ceac7ae3ee803ca21f607c3832a6bac7b83842b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1NjQ5NmMxMWQyYTE0MjBmNzA3YzA1N2RlZmIxNmQ4YmY3YmQxMzNmOWI0Nzc4NWUzZTM2YzM0YWRkYWU1ZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxNjhiNzczYWI0MjllNGIyYjdmMjYwNmY2MmUxOWFhOTQ4ZGMyMzQxZDY0YzRhMDU3MGIzODkzZjgzOTA5ZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NzdiMzFiMGMzNjdiZDlkYjE2ZjcxZjljZmMwMjVkNDg2ODYxOWI4ZTllODVlNTM3M2U0NDE5ZjhiNDhlOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3Nzc4YjVmYzY1MDMzNWE0NDY1ZmZiMzc5ZTExYmRjNzlhNzBhMTBjZjg1Y2MyZDI0OGY2ZTg5OTAyYTJhMDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a6e07af36b7f400994925637a73eece7",
+      "statement": "There are eight levels, from Recruit at 0 XP to Warden at 2800 XP.",
+      "evidence": [
+        {
+          "resource": "repo://shared/contracts/src/progression.ts#L14-L23",
+          "version": "repo-lines-v1:sha256:f76421b0e8faeacb14d53df825ac78e722c2f3ecbb5579b8e5dbacf3f9750427:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5NzgxZTlhZjNiNzc1NDY5MGM0ZDA2N2IxYTBmNTI5MzYzOTIzZGFmOGU1ODU2NmViOTgzZjIyMTRlN2IwODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjZGM3NmQxMmU1MzA0ZDMwNzllZGI1Zjg5MDAwN2VhMDVmMjI2ZTRkOTNiNjk1Njg0NjBjYWZhZjgwMDc0NGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0NWJlNjg4MDYxMzI0M2YwM2VhYTNlNzY2NDVkYTI4MjdhYWVkYWJmNTM3MzdiMTYzMmJiNThkNDc4OTNiZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1NGIyMjQ5YzY4NmVhMmRlNzJhMTM0YTVjNDM0MDViMjlmNzNkZmFiODY1NjMxZjgxNWQ1YTE1YTViNzk4NDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9948e55649774bb588bf1eb68c728c44",
+      "statement": "Six general badges and one badge per project with playable packages exist, except Expert Operations, which the Glass Bank badge covers.",
+      "evidence": [
+        {
+          "resource": "repo://platform/core/src/domain/progression.ts#L103-L122",
+          "version": "repo-lines-v1:sha256:2882d0ed6384d10e2019acd862aca3c24fd8c073b5686d320e180e5dd8dff466:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzY2QzODZkZDkxY2ZhZDNiY2M5Zjk2NDQwY2U5YjVkZWJlMjQ4NGFhYmU1NmRmNmNmNTRkMzlmNGYwM2ZiNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0NTdkZjYzNDQ5MWY3ZDYwMmYzNmE3MzY4NDE3ZjY5YmUwNjg5MmYyMWI2NjBhYWIwMmEwMTlhOGI3ODdhNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiYmMwYzQxNmFhMDc1NmUzYzFiYjY0YzM1ZmVkMWYzYWRlNDZiMTZjNDI0MTgxNDNhMDQ0MjYyOTQ4ZjMzYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2YWIyMDkyYzJiNmEwY2VlMjA2MzkwMjU0M2ZkNzgxYWY1NWU3MWQwYTA1Njg1ZTVlM2NiNzQ3MDIxN2Q4OTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e2d458e48f8a4a9d84fc50514b8c1de8",
+      "statement": "The activity timeline derives started, validated, flag, cleared and badge events from current progress, submissions and badges, newest first, and leaves out events without a readable timestamp.",
+      "evidence": [
+        {
+          "resource": "repo://platform/core/src/domain/activity.ts#L13-L15",
+          "version": "repo-lines-v1:sha256:35708ae0695198c3ad0c3dba853ea5307c1b94bcc0369a5af93eb6d9ccc133fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGM1NzNkYWM0YjVmN2Q3NmIxODY1MDUzN2VlYTE4NWNjMTQ3NDZlMWEwMzQxOTRmNTdiMGYyOGYzMWQ4YThjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzNkOWI1MTNkMzVlZDA4ZjY5OGNmMmExNDFhZDhmYzE2MzBlNmE3NjVkMjA1YTU3YjlhNDVhZmRkYWY4MTI1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGFhM2Q4MjJiOWUzOWQ4MzlmZDBiZTZhZTFiMTc1OWFiOGZiMWJmOTkzZmMzMWI1NjEzYWUwMGQ2YWU1MWNhZiJ9"
+        },
+        {
+          "resource": "repo://platform/core/src/domain/activity.ts#L21-L62",
+          "version": "repo-lines-v1:sha256:101bce1ec91cc5db2fd64fcfde6f05fb61b941d2f204902d90d74cb518c6c827:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0M2ZiZjUwYWQwMWM2M2NmNDM5NzMyYTQzOTg0MmYyYjRjZWUzMzdmNmNkZjY1MDdhM2FmMTkwM2I4YmNiODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmNTMzYWU5OGZjMDZmOTE4MGU0OGQ1Y2UxYTRiMTI3Yzk0OTA2NGFkYzg0MjA2ZmM3YTYxMDk0OTcwY2U0MjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExZDZjYmNhNzQ4YzE4MWIwMzRhY2NjNWZkMmEyYWMyMTljMThjZGIxMjY2N2QyZjIwMGJlNjNiYTdjODk1NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyZThmYmFkOWFlNTI4MTk3ZWNlZDRmMTIyOTE1YWZlNTlkM2M5MGRlYzViYjVlODJlODFiYjJkMzM0ZGFmYTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_05aac9ef0c1c4e38a641e3688c5b3d64",
+      "statement": "Submissions are stored by submissionId, so a resubmission with the same id replaces the earlier file.",
+      "evidence": [
+        {
+          "resource": "repo://platform/core/src/services/internal/submissionOrchestrationService.ts#L113-L131",
+          "version": "repo-lines-v1:sha256:1019cd1c14402a264ebc47585ea37a8cc1d1bdb585dfda6c19af7a4e4635e38e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxZTU0YWY5YjcyOTZmZTU5MDZhODVmN2UxZTNjMTY2MzBkNWQ4ODg2NGYwYWY0YzM5M2Q2NjkwM2Y2MDE0YjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1MWQ1NDMxYWZmYzI0ZDUyOTQ2YjA0MjhlNzIwNmY4YjhlZThmZDU3MWExYzljYmNmZjU1ZGMwMDNiMDExYjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmOGQxMTdiOGIzYjY4OWU4NGZjZWI1MzZkMDY3YTgzMGQxODA5NWExNmFmYzBhM2ZhNjEwOTlhNDUyMDViODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwODg3ZWYyZWRjOTZhOGVmMzUyMjNjNDcwOThkYjViN2Q2ZjQ0NzRhYWIxZjEwZDM4ZDBlZTg0NDc3MjRmZTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_09849b3805744ba983dfddcb39b5e2c7",
+      "statement": "The CLI command and the /report route use the same function, which only reads the stored data.",
+      "evidence": [
+        {
+          "resource": "repo://cli/ctf-cli/src/commands/reportCmd.ts",
+          "version": "repo-file-v1:sha256:0f05c62465a037ab0c8f575c6efcea33c5d0c8dd2d43b87c2c4e3c21994d37f0"
+        },
+        {
+          "resource": "repo://platform/core/src/services/reportApplication.ts",
+          "version": "repo-file-v1:sha256:049aabcf67e9e2ee4715e6657e2335532c349862cb8163ae125ba17db42db1e8"
+        },
+        {
+          "resource": "repo://ui/localhost-ui/src/server.ts#L510-L524",
+          "version": "repo-lines-v1:sha256:da464b1e083fb38bf94faf5e5782e9f9623bcccbc8879ea5b006a805b27786c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyODE5NDBkNWNlMTEyM2VjMmE2YjcyMzU1ZDQ3YzA0YmE2YTViNzYxNGFhMWQ1M2I1ODQ4ZDU1MjQ1OWJjNWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkOTgzNTQ5OWU1YmE5MWY4NzI2N2M5NTJiNzhlYWVkZDZjNDY2Zjk1YjY4ODFiMDdiNDZjY2FlYzBjZGYxNDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3MzU4NzY0ZjQ4ZTY2Mjg0MTFjMDhlOWU3ZDM2MTIwNTRjNDc5NWZlZDM5NDhiODI0YTUzN2Y3ZTFkMDJlNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmYTg5Mzc5MmFlNTg2NjI2YzE2MjRkNDU1ZWJlMjc5YjI5YzYyMzZjMWQwMWQ4ODUwM2VhZDM3YWMwMTNlZjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d9da58d3aaa4a9190173d521a4cab9e",
+      "statement": "The report page declares a content security policy that blocks scripts and external resources.",
+      "evidence": [
+        {
+          "resource": "repo://platform/core/src/domain/reportHtml.ts#L11-L11",
+          "version": "repo-lines-v1:sha256:2d9ac79808225c720121a8dbc28836ed6c4f2a65a9b723ef8fe2ed3cc903fc34:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQ5YWM3OTgwODIyNWM3MjAxMjFhOGRiYzI4ODM2ZWQ2YzRmMmE2NWE5YjcyM2VmOGZlMmVkM2NjOTAzZmMzNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQ5YWM3OTgwODIyNWM3MjAxMjFhOGRiYzI4ODM2ZWQ2YzRmMmE2NWE5YjcyM2VmOGZlMmVkM2NjOTAzZmMzNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTk3MmRkNWI2NGZhYjkxYmIxYjU2NmUxNGU4YzFlZjEyZDI5MWU4NTZhZmM2MjI4N2I1NWQwMGMzZTIwNTIyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTA3YzA0YjBhZmY4NjZlOTNjYjAwNTUzNDYwNDA3N2ZmZDYyZTdiYzNmMmEzOGY1MTExZjFmYzg0MzcwMTY5MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ab0607e6a69f446db25cc8034087a304",
+      "statement": "The report has no field for flags, hunt inputs, workspace paths or submitted code, lists up to five hardest missions and eight failing cases, and replaces any message that is not a case title with one fixed line.",
+      "evidence": [
+        {
+          "resource": "repo://platform/core/src/domain/report.ts",
+          "version": "repo-file-v1:sha256:47e650a4dbc79f9db978002ae7b72bc8e80c223f783eed8a2298a3404b5e9742"
+        },
+        {
+          "resource": "repo://platform/core/src/services/reportApplication.test.ts",
+          "version": "repo-file-v1:sha256:853b4ed504cac880db780b94b7cab607f6cd00d66a425831126dcf33eacb3b59"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-22T14:35:34.964Z"
+  }
+}
