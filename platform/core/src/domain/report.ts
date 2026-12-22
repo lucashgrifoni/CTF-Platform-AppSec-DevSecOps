@@ -45,7 +45,10 @@ export type PlayerReport = {
 };
 
 const PLAYABLE = new Set(["mission", "operation"]);
-const LAB_FAILURE_PREFIX = /^Lab test failed:\s*/i;
+/** The form the validation runtime gives a failed case: the title its author wrote. */
+const LAB_CASE_FAILURE = /^Lab test failed:\s*(\S.*)$/s;
+/** Stands in for any other message: a runtime error can quote local paths or the player's code. */
+const LAB_ERROR = "Lab test error (run ctf challenge validate for the details)";
 
 function mastery(label: string, code: string, ids: string[], cleared: Set<string>, started: Set<string>): MasteryRow {
   const done = ids.filter((id) => cleared.has(id)).length;
@@ -92,8 +95,7 @@ export function buildPlayerReport(params: {
   for (const p of params.progress) {
     if (cleared.has(p.challengeId) || !byId.has(p.challengeId)) continue;
     for (const finding of p.lastValidation?.executableTest?.findings ?? []) {
-      const title = finding.message.replace(LAB_FAILURE_PREFIX, "").trim();
-      if (!title) continue;
+      const title = LAB_CASE_FAILURE.exec(finding.message)?.[1].trim() ?? LAB_ERROR;
       if (!failing.has(title)) failing.set(title, new Set());
       failing.get(title)!.add(p.challengeId);
     }

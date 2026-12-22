@@ -92,6 +92,35 @@ describe("buildPlayerReport", () => {
   });
 });
 
+describe("failing lab cases", () => {
+  const cases = (...messages: string[]) =>
+    buildPlayerReport({
+      profile: { profileId: "p-1", displayName: "Ana" },
+      generatedAt: "2026-12-21T18:40:00.000Z",
+      catalog: catalog as never,
+      level,
+      xp: 0,
+      badges: [],
+      rank: { position: null, of: 0 },
+      completions: [],
+      progress: messages.map((message, i) => ({
+        challengeId: ["web-1", "web-2", "api-1"][i],
+        attempts: 1,
+        lastValidation: { executableTest: { findings: [{ code: "x", message, severity: "medium" }] } },
+      })) as never,
+      activity: [],
+    }).failingCases;
+
+  it("shows the case title and never the text of a runtime error", () => {
+    expect(
+      cases("Lab test failed: Refuse other tenants", "Cannot find module 'C:\\Users\\ana\\x.cjs'", 'Unexpected token, "const key"... is not valid JSON'),
+    ).toEqual([
+      { title: "Lab test error (run ctf challenge validate for the details)", missions: 2 },
+      { title: "Refuse other tenants", missions: 1 },
+    ]);
+  });
+});
+
 describe("renderReportHtml", () => {
   it("renders every section into one document that loads nothing from anywhere", () => {
     const html = renderReportHtml(build(), { timeZone: "UTC" });
