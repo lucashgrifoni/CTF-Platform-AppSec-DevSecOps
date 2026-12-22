@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { completeSubmitResponse, mockProgression, progressionFixture } from "./progressionFixtures";
+import { E2E_STATE_DIR } from "./stateDir";
 
 /**
  * Progress page, mission-complete screen, calm mode and the local-only promise.
@@ -97,6 +98,57 @@ test.describe("mission complete", () => {
     await expect(page.locator("#submissionBanner")).toContainText("Validation must pass first.");
     await expect(page.getByLabel("Bundle path", { exact: true })).toHaveValue("submissions/e2e.json");
     await expect(page.getByRole("button", { name: /Submit evidence/ })).toBeEnabled();
+  });
+
+  test("a submission whose validation failed is not shown as a cleared mission", async ({ page }) => {
+    const body = completeSubmitResponse();
+    const failed = {
+      ...body,
+      points: 0,
+      score: { ...body.score, ok: false, totalPoints: 0, bonuses: [], breakdown: { basePoints: 0, bonuses: [], deductions: [] } },
+      progression: { ...body.progression, after: body.progression.before, newBadges: [], rank: { before: 1, after: 1 } },
+    };
+    await submitAndOpenComplete(page, failed);
+    const main = page.getByRole("main");
+    await expect(main.getByRole("heading", { level: 2, name: "Submission not counted" })).toBeVisible();
+    await expect(main).toContainText("An earlier submission that passed still counts.");
+    await expect(main.getByRole("link", { name: "Submit view" })).toHaveAttribute("href", "#/submission?id=fix-path-traversal-01");
+    await expect(main).not.toContainText(/Mission complete|is cleared|Write-up open/i);
+    await expect(page.locator(".confetti, .complete__trophy")).toHaveCount(0);
+    await expect(page).toHaveTitle(/^Submission result/);
+    await expect(main.getByRole("link", { name: "Back to mission" })).toHaveAttribute("href", "#/challenge?id=fix-path-traversal-01");
+  });
+
+  test("the submit view says how to create the evidence bundle", async ({ page }) => {
+    await page.goto("/#/submission?id=fix-path-traversal-01");
+    const hint = page.locator("#bundleHowTo");
+    await expect(hint).toContainText(`ctf submission init --challenge fix-path-traversal-01 --out "${E2E_STATE_DIR}/bundles/fix-path-traversal-01.json"`);
+    await expect(hint).toContainText('enter "bundles/fix-path-traversal-01.json" below');
+
+    // The id comes from the URL: anything but a plain id stays out of the command.
+    await page.goto(`/#/submission?id=${encodeURIComponent("x;echo hi")}`);
+    await expect(hint).toContainText("--challenge <challengeId> --out");
+    await expect(hint).not.toContainText("echo");
+  });
+
+  test("a started mission shows the folder to edit, as text", async ({ page }) => {
+    const workspacePath = `C:\\Users\\player\\${"long-folder-name".repeat(6)}\\<b>ws</b>\\fix-path-traversal-01`;
+    await page.route("**/api/progress", (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          profile: { profileId: "p-e2e", displayName: "E2E Runner" },
+          progress: [{ profileId: "p-e2e", challengeId: "fix-path-traversal-01", workspacePath, attempts: 0 }],
+        }),
+      }),
+    );
+    await page.goto("/#/challenge?id=fix-path-traversal-01");
+    await expect(page.locator("#workspacePath")).toHaveText(workspacePath);
+    // A long path wraps instead of widening the page on a phone.
+    await page.setViewportSize({ width: 375, height: 812 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+    await expect(page.getByRole("button", { name: /Validate my fix/ })).toBeVisible();
   });
 
   test("opening the screen without a submission in this tab shows an empty state", async ({ page }) => {

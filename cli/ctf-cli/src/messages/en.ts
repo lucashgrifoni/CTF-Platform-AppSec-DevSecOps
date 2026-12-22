@@ -61,6 +61,8 @@ export const EN = {
   // Submission
   EVIDENCE_NOT_FOUND: (path: string) => `Evidence bundle not found: ${path}`,
   SUBMISSION_RECORDED: "Submission recorded.",
+  SUBMISSION_NOT_CLEARED: (id: string) =>
+    `  → The last validation failed, so this submission does not count. Fix the code, run ctf challenge validate ${id} until it passes, then create a new bundle.`,
   NEXT_LEADERBOARD: "  → View ranking: ctf leaderboard show",
   SUBMIT_PROGRESSION: (level: number, title: string, xp: number) => `Level ${level} ${title} | XP ${xp}`,
   SUBMIT_LEVEL_UP: "LEVEL UP",
@@ -76,7 +78,7 @@ export const EN = {
   NEXT_VALIDATE_AFTER_RESET: (id: string) => `  → Validate with: ctf challenge validate ${id}`,
 
   // Legacy deprecation
-  DEPRECATED: (canonical: string, version: string) => `[DEPRECATED] This command will be removed in ${version}. Use: ${canonical}`,
+  DEPRECATED: (canonical: string) => `[DEPRECATED] This command will be removed in a future major version. Use: ${canonical}`,
 
   // Catalog
   CATALOG_HEADER: (projects: number, challenges: number) => `Projects: ${projects} | Challenges: ${challenges}`,

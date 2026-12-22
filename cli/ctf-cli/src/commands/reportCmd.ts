@@ -5,6 +5,7 @@ import { Command } from "commander";
 
 import { getActiveProfile, getPlayerReport } from "@appsec/platform-core";
 
+import { userPath } from "../commandUtils";
 import { cliExitFail, createWriter } from "../output";
 import { msg } from "../messages/index.js";
 
@@ -12,7 +13,7 @@ export function registerReport(parent: Command) {
   parent
     .command("report")
     .description("Write the active profile's progress report as one self-contained HTML file (print it to save as PDF)")
-    .option("--out <file>", "HTML file to write", "ctf-report.html")
+    .option("--out <file>", "HTML file to write", userPath, "ctf-report.html")
     .action(async function (this: Command, opts: { out: string }) {
       const w = createWriter(this);
       const profile = await getActiveProfile();

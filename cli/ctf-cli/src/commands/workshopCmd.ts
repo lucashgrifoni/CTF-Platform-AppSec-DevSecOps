@@ -21,7 +21,7 @@ import {
 } from "@appsec/platform-core";
 import type { CatalogListFilter } from "@appsec/platform-core";
 
-import { catalogFilterFromOptionsOrExit, collectOption } from "../commandUtils";
+import { catalogFilterFromOptionsOrExit, collectOption, userPath } from "../commandUtils";
 import { cliExitFail, createWriter } from "../output";
 import { fmt } from "../format.js";
 import { msg } from "../messages/index.js";
@@ -182,7 +182,7 @@ export function registerWorkshop(parent: Command) {
 
   ws.command("export")
     .description("Export local workshop results (cohort + leaderboard + active track)")
-    .requiredOption("--out <path>", "Output JSON file (must be inside ~/.appsec-ctf/exports/)")
+    .requiredOption("--out <path>", "Output JSON file (must be inside ~/.appsec-ctf/exports/)", userPath)
     .addHelpText(
       "after",
       `\nSECURITY RESTRICTION:\n  The output path must be inside ~/.appsec-ctf/exports/\n  (or the directory defined by APPSEC_CTF_HOME/exports/)\n\nEXAMPLES:\n  ctf workshop export --out ~/.appsec-ctf/exports/workshop.json\n  ctf workshop export --out ~/.appsec-ctf/exports/session-$(date +%Y%m%d).json\n`,

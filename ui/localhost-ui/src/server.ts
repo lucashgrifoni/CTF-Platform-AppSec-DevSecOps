@@ -38,7 +38,7 @@ import {
 } from "@appsec/platform-core";
 
 const severityValues = ["low", "medium", "high", "critical"] as const;
-const difficultyValues = ["easy", "medium", "advanced"] as const;
+const difficultyValues = ["easy", "medium", "advanced", "expert"] as const;
 const statusValues = ["draft", "published", "deprecated"] as const;
 
 const DEMO_PROFILE_IDS = new Set(["p-demo-playablecore"]);
@@ -196,6 +196,7 @@ async function main() {
       mode: "lab-only-localhost",
       localhostOnly: true,
       checks: doctor.checks,
+      stateDir,
       activeProfile,
     });
   }));

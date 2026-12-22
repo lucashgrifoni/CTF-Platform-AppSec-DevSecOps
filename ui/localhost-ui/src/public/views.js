@@ -528,6 +528,8 @@
         : `<section class="panel" aria-labelledby="actHead">
   <h3 class="panel__title" id="actHead">Actions</h3>
   <p class="muted">${row ? "Your workspace is ready. Fix the code, validate, then submit your evidence bundle." : "Start the mission to create your local workspace."}</p>
+  ${row?.workspacePath ? `<p>Edit the files in this folder:</p>
+  <pre class="mono code-block" id="workspacePath">${esc(row.workspacePath)}</pre>` : ""}
   <div class="actions-row">
     ${row ? `<button type="button" class="primary" data-challenge-action="validate" data-challenge-id="${esc(c.id)}">&#9654; Validate my fix</button>` : `<button type="button" class="primary" data-challenge-action="start" data-challenge-id="${esc(c.id)}">&#9654; Start mission</button>`}
     <a class="btn-outline" href="#/submission?id=${enc}">Submit evidence</a>

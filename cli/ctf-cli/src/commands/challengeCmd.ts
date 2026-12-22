@@ -19,6 +19,7 @@ import {
   validateChallenge,
 } from "@appsec/platform-core";
 
+import { userPath } from "../commandUtils";
 import { cliExitFail, createWriter } from "../output";
 import { fmt } from "../format.js";
 import { msg } from "../messages/index.js";
@@ -84,7 +85,7 @@ export function registerChallenge(parent: Command) {
     .description(msg.OPERATION_STAGE_HELP)
     .argument("<challengeId>", "Challenge ID")
     .argument("<stageNumber>", msg.OPERATION_STAGE_OPTION)
-    .requiredOption("--input <file>", "File with your input for this stage, in the format its briefing describes")
+    .requiredOption("--input <file>", "File with your input for this stage, in the format its briefing describes", userPath)
     .action(async function (this: Command, challengeId: string, stageNumber: string) {
       const w = createWriter(this);
       const profile = await getActiveProfile();
@@ -134,7 +135,7 @@ export function registerChallenge(parent: Command) {
   ch.command("hunt")
     .description("Send one request to the original mission module and read the answer (Hunt missions)")
     .argument("<challengeId>", "Challenge ID")
-    .requiredOption("--input <file>", "File with the request, in the format the briefing describes")
+    .requiredOption("--input <file>", "File with the request, in the format the briefing describes", userPath)
     .action(async function (this: Command, challengeId: string) {
       const w = createWriter(this);
       const profile = await getActiveProfile();
@@ -246,7 +247,7 @@ export function registerChallenge(parent: Command) {
   ch.command("submit")
     .description("Record an evidence bundle JSON (scoring + leaderboard when applicable)")
     .argument("<challengeId>", "Challenge ID")
-    .requiredOption("--evidence <path>", "Path to the evidence bundle JSON")
+    .requiredOption("--evidence <path>", "Path to the evidence bundle JSON", userPath)
     .option("--dry-run", "Simulate submission: compute the score without writing to the leaderboard", false)
     .action(async function (this: Command, challengeId: string) {
       const w = createWriter(this);
@@ -317,6 +318,7 @@ export function registerChallenge(parent: Command) {
         progression: res.progression,
       });
       w.line(`${fmt.success(msg.SUBMISSION_RECORDED)} points=${fmt.points(res.points)}`);
+      if (!res.score.ok) w.line(fmt.warn(msg.SUBMISSION_NOT_CLEARED(challengeId)));
       const base = res.score.breakdown?.basePoints ?? 0;
       w.line(fmt.muted(`  base: ${base}`));
       for (const b of res.score.bonuses) {

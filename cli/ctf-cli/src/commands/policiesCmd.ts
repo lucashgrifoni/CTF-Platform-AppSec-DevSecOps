@@ -3,6 +3,7 @@ import { Command } from "commander";
 
 import { runPolicyPack } from "@appsec/platform-core";
 
+import { userPath } from "../commandUtils";
 import { createWriter } from "../output";
 
 export function registerPolicies(parent: Command) {
@@ -10,8 +11,8 @@ export function registerPolicies(parent: Command) {
 
   pol.command("run")
     .description("Run an educational policy pack (lab-only) against a workspace")
-    .option("--pack <dir>", "Directory containing policy .json files")
-    .requiredOption("--workspace <dir>", "Challenge workspace to analyze")
+    .option("--pack <dir>", "Directory containing policy .json files", userPath)
+    .requiredOption("--workspace <dir>", "Challenge workspace to analyze", userPath)
     .action(async function (this: Command) {
       const w = createWriter(this);
       const opts = this.opts<{ pack?: string; workspace: string }>();
