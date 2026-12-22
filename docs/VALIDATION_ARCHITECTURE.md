@@ -41,7 +41,7 @@ Implementation in `platform/validation-runtime/src/submissionValidation.ts`:
    - then loads `validator/submissionValidator.js` from the challenge package, when present; its findings and hints come back as low-severity advice and never fail the phase. A validator that cannot run still fails it.
 3. **Policy**
    - runs a policy pack (JSON files) against the local workspace (when provided)
-   - at the foundation level, includes the lab-only `max_file_bytes` rule
+   - supports the rule types listed under the executable packs below
 4. **Executable lab-only tests**
    - tries to load `lab-tests/run.js` from the challenge package and run safe tests on the workspace
 
@@ -52,7 +52,7 @@ Layers are **composable**: if a layer does not have enough inputs (e.g., no `wor
 - Timeouts applied to dynamic phases (challenge-specific/policy/executable tests).
 - Execution/load failures return findings with explicit codes (e.g., `validator-execution-failed`, `policy-execution-failed`), keeping the `ValidationResult` intact.
 - On operational error, the default behavior is `fail` with actionable per-phase feedback.
-- Known limit: still no strong process/OS sandbox (parts of the runtime still run in the same Node process).
+- Known limit: lab tests run in a separate child process, but there is no OS sandbox, and package validators still run in the same Node process.
 
 ## How to add submission-specific validation to a challenge
 
@@ -84,7 +84,7 @@ CommonJS export:
 
 Return:
 
-- `{ ok: boolean, findings: Array<{code,message,severity}> }`
+- `LabTestRunResult` (see [LAB_TESTS.md](./LAB_TESTS.md)). `npm run quality:check` rejects the legacy `{ ok, findings }` shape.
 
 The tests should:
 
@@ -97,13 +97,13 @@ The tests should:
 Executable packs live in `policies/packs/*` and are reusable across challenges.
 `templates/policy/*` is only a base for modeling/scaffolding, not the operational execution path.
 
-Challenges declare which packs to run via `policyPackIds` in `challenge.json`:
+Challenges can list related packs in `policyPackIds` in `challenge.json`. The field is metadata and does not select the pack that runs:
 
 ```json
 { "policyPackIds": ["edu.iac.insecure-config"] }
 ```
 
-The active packs for the current challenge are resolved from `policies/packs/` by the declared `packId`.
+The pack that runs is the challenge's own `policy/` directory when it contains a `pack.json`, otherwise `policies/packs/secure-config-baselines` (see [POLICIES.md](./POLICIES.md)).
 The referential integrity of `policyPackIds` is verified by `npm run validate-catalog`.
 
 Supported rule types:

@@ -11,7 +11,7 @@ They share the same state under `APPSEC_CTF_HOME` or `~/.appsec-ctf`.
 
 ## Bootstrap
 
-1. Validates and caches `projects/catalog/master-challenge-matrix.json`.
+1. Validates `projects/catalog/master-challenge-matrix.json`.
 2. Ensures the base state files (`profiles.json`, `progress.json`, …).
 
 ## Challenge flow

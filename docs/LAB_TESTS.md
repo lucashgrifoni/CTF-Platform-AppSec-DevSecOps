@@ -93,7 +93,7 @@ Isolated mode uses only native Node APIs (`child_process.spawn`, `fs`, `os.tmpdi
 
 ## Execution
 
-- **CLI**: `npm run ctf -- lab-tests run [filters...]`
+- **CLI**: `npm run ctf -- lab-tests run --challenge <id>` (also `--project`, `--severity`, `--difficulty`, `--status`, `--tag`)
 - **Validation pipeline**: the `executableTest` phase of the layered `ValidationResult`
 - **Workshop**: uses the same workspace; can be invoked from the CLI with the active profile
 

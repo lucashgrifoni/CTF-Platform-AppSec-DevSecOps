@@ -46,7 +46,7 @@ Built from each challenge's `learningObjectives` in its `challenge.json`.
 - Understand the vector and the mitigation
 - Apply encoding/sanitization according to context
 
-### SSRF allowlist e DNS hardening (`web-monolith-04`)
+### SSRF allowlist and DNS hardening (`web-monolith-04`)
 
 - Model SSRF in a local scenario
 - Implement allowlist and robust validations

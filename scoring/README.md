@@ -2,4 +2,4 @@
 
 | Package | npm Name | Role |
 |--------|-----------|--------|
-| `engine/` | `@appsec/scoring-engine` | Scoring from `ValidationReport` + manifest |
+| `engine/` | `@appsec/scoring-engine` | Scoring from `ValidationResult` + manifest (+ optional evidence bundle) |

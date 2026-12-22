@@ -2,14 +2,16 @@
 
 ## 1. Copy templates
 
-Use `templates/challenge/` as a base (or the legacy `templates/challenge-fix-it/`) and place the result at:
+Use `templates/challenge-fix-it/` as a base (`npm run ctf -- templates generate` copies it) and place the result at:
 
 ```text
 projects/challenges/<challengeId>/
   challenge.json          # manifest aligned with the catalog schema
   starter/                # initial copy for the workspace
-  validator/              # e.g., validator.js (contract in CHALLENGE-PACKAGE-SPEC)
-  docs/                   # defensive guidance
+  validator/              # validator.js (contract in CHALLENGE-PACKAGE-SPEC)
+  lab-tests/              # run.js, at least 3 malicious cases and 1 legitimate case
+  hints/                  # 1.md to 3.md, written as questions
+  solution/               # WRITEUP.md and fixed/ (reference fix)
 ```
 
 ## 2. Register in the catalog
@@ -17,16 +19,18 @@ projects/challenges/<challengeId>/
 Edit `projects/catalog/master-challenge-matrix.json`:
 
 - Add the `challengeId` to the correct `projectId` in `projects[].challengeIds`.
-- Add the challenge block in `challenges[]` with `id`, `title`, `difficulty`, `severity`, `tags`, `validator.entry`.
+- Add the challenge block in `challenges[]` with `id`, `projectId`, `title`, `format` (`mission`), `category`, `difficulty`, `severity`, `technicalTags`, `validator.entry`, matching `challenge.json`.
 
 ## 3. Validate locally
 
 ```bash
 npm run validate-catalog
+npm run quality:check
 npm run ctf -- bootstrap
-npm run ctf -- list
-npm run ctf -- start <challengeId>
-npm run ctf -- validate <challengeId>
+npm run ctf -- profile set "Your Name"
+npm run ctf -- catalog list
+npm run ctf -- challenge start <challengeId>
+npm run ctf -- challenge validate <challengeId>
 ```
 
 Iterate on the validator starter until `pass` with a reference solution **in your workspace**; do not commit the solution into `starter/` (only the initial vulnerable state).

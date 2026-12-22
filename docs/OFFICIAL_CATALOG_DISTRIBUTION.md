@@ -28,30 +28,32 @@ Source of truth: `projects/catalog/master-challenge-matrix.json`.
 
 Each project covers a self-contained security area and includes exactly 12 base challenges, plus any extra missions. The distribution follows the models defined in:
 
-- [`DIFFICULTY_MODEL.md`](./DIFFICULTY_MODEL.md) — easy / medium / advanced
+- [`DIFFICULTY_MODEL.md`](./DIFFICULTY_MODEL.md) — easy / medium / advanced / expert
 - [`SEVERITY_MODEL.md`](./SEVERITY_MODEL.md) — low / medium / high / critical
 - [`projects/catalog/master-challenge-matrix.json`](../projects/catalog/master-challenge-matrix.json) — canonical matrix (vulnerability coverage)
 
 ## Challenges by category and difficulty
 
+Counts include the extra missions. The Expert operation is the only `expert` package.
+
 | Project | Easy | Medium | Advanced |
 |---------|------|--------|----------|
-| Web Monolith Security | ~4 | ~4 | ~4 |
-| API Security Fundamentals | ~4 | ~4 | ~4 |
-| Identity and Session Basics | ~4 | ~4 | ~4 |
-| Business Logic Security | ~4 | ~4 | ~4 |
-| CI/CD Security | ~4 | ~4 | ~4 |
-| IaC Security | ~4 | ~4 | ~4 |
-| Logging, Monitoring and Detection | ~4 | ~4 | ~4 |
-| Kubernetes and Container Security | ~4 | ~4 | ~4 |
-| Software Supply Chain Security | ~4 | ~4 | ~4 |
-| AI-Assisted Security Review and Remediation | ~4 | ~4 | ~4 |
+| Web Monolith Security | 6 | 6 | 4 |
+| API Security Fundamentals | 6 | 7 | 4 |
+| Identity and Session Basics | 6 | 5 | 4 |
+| Business Logic Security | 5 | 4 | 3 |
+| CI/CD Security | 5 | 5 | 3 |
+| IaC Security | 5 | 4 | 3 |
+| Logging, Monitoring and Detection | 6 | 4 | 3 |
+| Kubernetes and Container Security | 6 | 4 | 3 |
+| Software Supply Chain Security | 6 | 4 | 3 |
+| AI-Assisted Security Review and Remediation | 5 | 5 | 4 |
 | Cloud Security | 5 | 4 | 3 |
 | LLM Application Security | 5 | 4 | 3 |
 
 ## Included policy packs
 
-Some projects have associated executable policy packs (the `policyPackIds` field in their manifests):
+Some projects have related policy packs, named in the `policyPackIds` field of their manifests. The field is metadata checked by `validate-catalog`; it does not choose the pack that runs (see [POLICIES.md](./POLICIES.md)):
 
 | Pack | `packId` | Target projects |
 |------|----------|--------------|
@@ -64,7 +66,7 @@ See [`POLICIES.md`](./POLICIES.md) for execution details.
 
 ## Lab targets
 
-All 120 challenges have a lab target in `projects/lab-targets/` (100% coverage).  
+The 120 base challenges of the ten original projects have a lab target in `projects/lab-targets/`. Cloud Security, LLM Application Security, the extra missions and the Expert operation have none.  
 Full list: [`projects/lab-targets/README.md`](../projects/lab-targets/README.md).
 
 ## Validation status
@@ -73,5 +75,3 @@ Verified automatically on every `ci:check` by:
 
 - `npm run validate-catalog` — schema + referential integrity
 - `npm run quality:check` — structure, packages, docs, lab-targets, and lab-tests
-
-Last validation: `v3.0.1`.

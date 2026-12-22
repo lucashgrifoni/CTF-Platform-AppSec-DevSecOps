@@ -2,7 +2,9 @@
 
 Consolidated canonical documentation: [ARCHITECTURE.md](../ARCHITECTURE.md), [MODULE_BOUNDARIES.md](../MODULE_BOUNDARIES.md), [LOCAL_EXECUTION_MODEL.md](../LOCAL_EXECUTION_MODEL.md).
 
-This document defines the architecture of the monorepo and the central contracts for a **defensive** educational platform (lab-only), **local-first**, with a **mandatory CLI** and **localhost UI**.
+> **Historical document.** It describes the first iteration. Commands, routes, paths and type names below may no longer exist; the documents above describe the current state.
+
+This document defined the architecture of the monorepo and the central contracts for a **defensive** educational platform (lab-only), **local-first**, with a **mandatory CLI** and **localhost UI**.
 
 ## 1) Monorepo Proposal
 
@@ -11,7 +13,7 @@ Strategy:
 - Maintain clear boundaries by layer: **Domain**, **Application**, **Infrastructure**, **Interface**.
 - Centralize contracts and schemas in a dedicated package to avoid drift between CLI, UI, and validation/scoring services.
 
-Monorepo (current structure):
+Monorepo (structure of the first iteration):
 - `shared/contracts`: shared zod schemas and types.
 - `platform/core`: application and domain (challenge catalog, bootstrap, progress, validation/evidence contracts, orchestration).
 - `platform/validation-runtime`: runtime/driver to execute challenge validators (lab-only, deterministic).

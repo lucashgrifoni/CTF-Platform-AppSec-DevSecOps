@@ -1,6 +1,6 @@
 # Template: project (vulnerable base)
 
-A **project** groups up to 12 challenges in the product view. Suggested structure in `projects/`:
+A **project** groups 12 base challenges, plus any extra missions, in the product view. Suggested structure in `projects/`:
 
 ```text
 projects/

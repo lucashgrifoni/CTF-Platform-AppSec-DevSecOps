@@ -3,30 +3,32 @@
 ## Preparation
 
 1. Follow [QUICKSTART.md](../QUICKSTART.md).
-2. Set a local profile (`profile-set-name`) — used only **on your machine**.
+2. Set a local profile (`ctf profile set "Your Name"`) — used only **on your machine**.
 
-The current catalog includes **163** `published` challenge packages (see `projects/catalog/master-challenge-matrix.json`). Not all of them have an optional folder under `projects/lab-targets/`; most use only the package in `projects/challenges/<id>/`.
+Commands below are written as `ctf ...`. Without the alias from the QUICKSTART, type `npm run ctf -- ...` instead.
+
+The current catalog includes **163** `published` challenge packages (see `projects/catalog/master-challenge-matrix.json`). **120** of them also have an optional folder under `projects/lab-targets/`; the other 43 use only their own package.
 
 ## Typical flow
 
-1. `bootstrap` — initializes state and the catalog cache.
-2. `list` — pick a challenge.
-3. `start <challengeId>` — copies the **starter** to the workspace at `~/.appsec-ctf/workspaces/<profileId>/<challengeId>/`.
+1. `ctf bootstrap` — initializes the local state.
+2. `ctf catalog list` — pick a challenge.
+3. `ctf challenge start <challengeId>` — copies the **starter** to the workspace at `~/.appsec-ctf/workspaces/<profileId>/<challengeId>/`.
 4. Edit the workspace files to **patch** / **harden** as described in the challenge brief (defensive content).
-5. `validate <challengeId>` — runs **lab-only** validators; review the findings in the terminal.
-6. When the full flow is available: `submit` with a valid evidence bundle.
+5. `ctf challenge validate <challengeId>` — runs **lab-only** validators; review the findings in the terminal.
+6. `ctf submission init --challenge <challengeId> --out <file>` — creates the evidence bundle; fill it in with your own analysis.
+7. `ctf challenge submit <challengeId> --evidence <file>` — records the score. A submission counts for the ranking only when the last validation passed.
 
 ## Hints and write-ups
 
-In a mission built from the new template, read `starter/README.md` for the brief.
+Read the `README.md` in your workspace for the brief.
 Use `ctf challenge hint <challengeId> [n]` for a free question. Start with hint 1
 (the default) and ask for 2 or 3 if needed. Reading a hint costs no points.
 
 Edit your workspace and run `ctf challenge validate <challengeId>`. After a pass,
 `ctf challenge writeup <challengeId>` shows what caused the problem and how the
 reference fix works. The CLI checks the latest validation for this mission and
-your active profile each time. The five existing missions are awaiting migration
-and may report missing content.
+your active profile each time.
 
 ## UI
 
@@ -34,7 +36,7 @@ Optional: `npm run ui` and use **only** `http://127.0.0.1:<port>`. The UI delega
 
 ## Tips
 
-- Read the `README` inside the challenge package at `projects/challenges/<id>/`.
+- The brief is the `README.md` in your workspace (the package keeps it at `projects/challenges/<id>/starter/README.md`).
 - Do not introduce real secrets; always use fictional data.
 
 ## Scoring

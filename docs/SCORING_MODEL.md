@@ -11,7 +11,7 @@
 
 ### 1) Validation gate
 
-- If `ValidationResult.finalDecision !== "pass"`: **0** points.
+- If `ValidationResult.finalDecision !== "pass"`, the fix scores **0**. A mission with a hunt step keeps 40% of the base points once its flag is captured, and an operation keeps 40% of the base points times the share of solved stages. Any other mission scores **0**. A submission whose validation failed is stored but does not count for the ranking or the level.
 
 ### 2) Base (severity × difficulty)
 
@@ -27,6 +27,9 @@ Difficulty multipliers:
 - `easy`: 1
 - `medium`: 1.5
 - `advanced`: 2
+- `expert`: 3
+
+For missions with a hunt step and for operations, the base points are split: 60% for the passing fix and 40% for the captured flag or the solved stages.
 
 Formula:
 

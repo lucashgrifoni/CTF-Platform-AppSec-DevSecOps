@@ -13,7 +13,7 @@
 
 ## Relationship with scoring
 
-The points engine uses `severity` (and `difficulty`) **after** the `ValidationReport` indicates success. Do not confuse declared severity with the validation result.
+The points engine turns `severity` and `difficulty` into base points. The full score needs a passing `ValidationResult`; a captured hunt flag or solved operation stages can score up to 40% of the base before that. Do not confuse declared severity with the validation result.
 
 ## Global catalog distribution
 

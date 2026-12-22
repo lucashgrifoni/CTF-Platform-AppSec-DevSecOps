@@ -6,7 +6,7 @@ Prove the full flow:
 
 catalog → challenge details → workspace → validation (challenge-specific) → evidence bundle → layered validation (submission) → scoring → leaderboard → dashboard
 
-## Implemented challenges (5)
+## Reference challenges (5 of the 163 packages)
 
 - `fix-path-traversal-01` (Web Monolith Security)
 - `api-security-01` (API Security Fundamentals)
@@ -21,11 +21,11 @@ Each one has:
 - `validator/submissionValidator.js` (challenge-specific validation of the evidence bundle)
 - `policy/` (per-challenge policy pack)
 - `lab-tests/run.js` (locally executable tests)
-- `examples/submission.example.json` (bundle example — adjust `profileId` if you want to submit)
+- `examples/submission.example.json` (bundle example, only in `api-security-01` — adjust `profileId` if you want to submit; for the others, generate one with `ctf submission init`)
 
 ## Execution (CLI)
 
-1) Bootstrap (creates local state, the catalog cache, and ensures scaffolds):
+1) Bootstrap (creates the local state and ensures scaffolds):
 
 ```bash
 npm run ctf -- bootstrap
@@ -54,7 +54,7 @@ npm run ctf -- challenge validate api-security-01
 5) Submit an evidence bundle (after implementing the fix in the workspace):
 
 ```bash
-npm run ctf -- submit api-security-01 --evidence <BUNDLE_PATH.json>
+npm run ctf -- challenge submit api-security-01 --evidence <BUNDLE_PATH.json>
 ```
 
 6) View leaderboard and dashboard:
@@ -69,10 +69,10 @@ npm run ctf -- dashboard cohort
 
 Start the local UI and navigate the tabs:
 
-- Challenge Catalog / Details
-- Workshop Overview (optional)
-- Progress Dashboard
-- Local Leaderboard
+- Missions / Briefing
+- Workshop (optional)
+- Progress (per-project tables under *detailed stats*)
+- Ranking
 
 ## Maintenance notes
 

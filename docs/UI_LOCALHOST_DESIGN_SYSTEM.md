@@ -16,7 +16,7 @@ What changed, and why the old page would now mislead you:
   are gone rather than aliased, because two of them (`--color-surface-raised`) collided with new
   tokens that mean something different.
 - **There are now two themes.** The old set was light-only.
-- **Colour is verified, not asserted.** 218 contrast pairs are computed in CI, plus a rendered-DOM
+- **Colour is verified, not asserted.** 290 contrast pairs are computed in CI, plus a rendered-DOM
   audit in `e2e/design-system-a11y.spec.ts`.
 
-The file is kept as a redirect because `docs/UI_GUIDE.md` and `CHANGELOG.md` reference it by name.
+The file is kept as a redirect because `CHANGELOG.md` references it by name.

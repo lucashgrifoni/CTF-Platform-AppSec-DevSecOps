@@ -19,7 +19,10 @@ npm install
 npm run ctf -- bootstrap
 ```
 
-Expected output: `stateDir=~/.appsec-ctf catalogVersion=2`
+Expected output: `Bootstrap ok. stateDir=<your home>/.appsec-ctf catalogVersion=2`
+
+The CLI itself writes commands as `ctf ...` in hints and messages. Type `npm run ctf -- ...`
+instead, or create the `ctf` alias described in [Tab completion](#tab-completion-autocompletion).
 
 If something fails, run `npm run ctf -- doctor` to see which checks failed.
 
@@ -36,14 +39,13 @@ npm run ctf -- doctor
 ```
 
 Every check should report `[OK]`; the command exits non-zero if any fails. Each failure
-names the file or directory at fault. For a stale or missing catalog cache, run
-`npm run ctf -- bootstrap` again; for a `state-file:*` failure the message tells you which
-state file is unreadable.
+names the file or directory at fault; for a `state-file:*` failure the message tells you
+which state file is unreadable.
 
 ## Step 5 — Explore the catalog
 
 ```bash
-# List all 139 challenge packages (11 projects)
+# List all 163 challenge packages (13 projects)
 npm run ctf -- catalog list
 
 # Filter by difficulty
@@ -92,19 +94,18 @@ Expected output: `✓ pass | points=70`
 ### 6.5 Create the evidence bundle
 
 ```bash
-npm run ctf -- submission init \
-  --challenge fix-path-traversal-01 \
-  --out ~/.appsec-ctf/bundles/fix-path-traversal-01.json
+npm run ctf -- submission init --challenge fix-path-traversal-01 --out ~/.appsec-ctf/bundles/fix-path-traversal-01.json
 ```
 
-**Important:** edit the generated file and fill in `evidence`, `rootCauseExplanation`, `remediationProposal`, `hardeningProposal`, and `references` with your real analysis before submitting. Bundles with placeholders or text that is too short will not receive the evidence bonus.
+**Important:** edit the generated file and fill in `evidence`, `rootCauseExplanation`, `remediationProposal`, `hardeningProposal`, and `references` with your real analysis before submitting. Bundles with placeholders or text that is too short do not receive the evidence bonus and lose points (the unedited bundle for this mission scores 45 instead of 70).
 
 ### 6.6 Submit
 
 ```bash
-npm run ctf -- challenge submit fix-path-traversal-01 \
-  --evidence ~/.appsec-ctf/bundles/fix-path-traversal-01.json
+npm run ctf -- challenge submit fix-path-traversal-01 --evidence ~/.appsec-ctf/bundles/fix-path-traversal-01.json
 ```
+
+The submission counts for your score and the ranking only when your last validation passed.
 
 ### 6.7 View the leaderboard
 
@@ -116,10 +117,7 @@ npm run ctf -- leaderboard show
 
 ```bash
 # Create a track with all challenges in a project
-npm run ctf -- workshop tracks create \
-  --id my-track \
-  --title "Web Security" \
-  --project web-monolith-security
+npm run ctf -- workshop tracks create --id my-track --title "Web Security" --project web-monolith-security
 
 npm run ctf -- workshop tracks activate my-track
 
@@ -134,7 +132,7 @@ npm run ctf -- workshop start web-monolith-security
 
 | Command                             | What it checks                                                                                          |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `challenge validate`                | Package validators (structure and security logic)                                                       |
+| `challenge validate`                | Package validator (security logic), including the package's lab tests                                   |
 | `submission validate --bundle`      | Evidence bundle JSON schema                                                                             |
 | `submission validate-full --bundle` | Schema + evidence quality (root cause, remediation, technical references) + policies + lab tests       |
 
@@ -151,8 +149,9 @@ npm run ui
 # Open http://127.0.0.1:3000
 ```
 
-The UI shows a progress dashboard, catalog, leaderboard, and workshop status.
-Actions (start, validate, submit) are performed via the CLI.
+The UI has the mission board, your progress with charts and an activity timeline, the ranking,
+the workshop and a printable report. You can start, validate and submit a mission from it; the
+code is edited in your own editor, and the hunt and operation steps run in the CLI.
 
 ## Tab completion (autocompletion)
 
