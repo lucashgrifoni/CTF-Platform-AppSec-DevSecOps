@@ -20,7 +20,7 @@ export async function getPlayerReport(params: {
 }): Promise<{ report: PlayerReport; html: string }> {
   const stateDir = params.stateDir ?? getStateDir();
   const snapshot = (await prepareProgressionSnapshot({ stateDir, profileId: params.profileId }))();
-  const catalog = await loadCatalog(stateDir);
+  const catalog = await loadCatalog();
   const progress = await listProgressForProfile({ stateDir, profileId: params.profileId });
   const activity = buildPlayerActivity({
     profileId: params.profileId,

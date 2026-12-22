@@ -37,12 +37,12 @@ export async function validateSubmissionBundle(params: { bundlePath: string }): 
 }
 
 /** Computes the score without writing to the leaderboard or submissions. */
-export async function scoreSubmissionBundle(params: { bundlePath: string; stateDir?: string }) {
+export async function scoreSubmissionBundle(params: { bundlePath: string }) {
   const v = await validateSubmissionBundle({ bundlePath: params.bundlePath });
   if (!v.ok) return { ok: false as const, errors: v.errors };
   let manifest;
   try {
-    manifest = await resolveChallengeManifest({ challengeId: v.bundle.challengeId, stateDir: params.stateDir });
+    manifest = await resolveChallengeManifest({ challengeId: v.bundle.challengeId });
   } catch (e: unknown) {
     return {
       ok: false as const,

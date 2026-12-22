@@ -27,10 +27,6 @@ export function progressPath(stateDir: string): string {
   return path.join(stateDir, "progress.json");
 }
 
-export function catalogCachePath(stateDir: string): string {
-  return path.join(stateDir, "catalog-cache.json");
-}
-
 export function workspacesRootPath(stateDir: string): string {
   return path.join(stateDir, "workspaces");
 }

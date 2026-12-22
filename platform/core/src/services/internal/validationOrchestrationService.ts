@@ -22,7 +22,7 @@ export async function validateChallenge(params: {
   });
   if (!progress) throw new Error(`Challenge not started. Run start first: ${params.challengeId}`);
 
-  const manifest = await getChallengeManifest(params.stateDir, params.challengeId);
+  const manifest = await getChallengeManifest(params.challengeId);
   const challengePackagePath = getChallengePackagePath(manifest.id);
 
   const report = await runChallengeValidator({

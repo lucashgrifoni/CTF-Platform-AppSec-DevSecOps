@@ -14,7 +14,6 @@ import {
 import { loadLeaderboard } from "@appsec/leaderboard-store";
 
 import {
-  catalogCachePath,
   getStateDir,
   progressPath,
   profilesPath,
@@ -28,7 +27,7 @@ import {
 import { getChallengePackagePath } from "../infrastructure/repo/repoPaths";
 import { unlockLayer } from "../infrastructure/crypto/operationLayers";
 import { ensureOfficialCatalogScaffold } from "./officialCatalogScaffold";
-import { getCatalogMatrixView, getChallengeManifest, readMasterCatalogMatrix } from "./internal/catalogService";
+import { getCatalogMatrixView, getChallengeManifest, loadCatalog } from "./internal/catalogService";
 import {
   resetChallengeWorkspace as resetChallengeWorkspaceLifecycle,
   startChallenge as startChallengeLifecycle,
@@ -79,28 +78,24 @@ export async function bootstrapLab(): Promise<BootstrapResult> {
   const settings = await jsonFileStore.readJsonFile<unknown>(settingsPath(stateDir));
   if (!settings) await jsonFileStore.writeJsonAtomic(settingsPath(stateDir), { activeProfileId: null });
 
-  const masterMatrix = await readMasterCatalogMatrix();
+  const masterMatrix = await loadCatalog();
 
   // Ensures all challenges in the official catalog are startable locally,
   // without faking implementation: "draft" packages are scaffolded with a placeholder validator.
   await ensureOfficialCatalogScaffold({ matrix: masterMatrix });
 
-  await jsonFileStore.writeJsonAtomic(catalogCachePath(stateDir), masterMatrix);
-
   return { stateDir, catalogVersion: masterMatrix.version };
 }
 
-export async function resolveChallengeManifest(params: { challengeId: string; stateDir?: string }): Promise<ChallengeManifest> {
-  const stateDir = params.stateDir ?? getStateDir();
-  return getChallengeManifest(stateDir, params.challengeId);
+export async function resolveChallengeManifest(params: { challengeId: string }): Promise<ChallengeManifest> {
+  return getChallengeManifest(params.challengeId);
 }
 
-export async function getCatalogMatrix(params?: { stateDir?: string }): Promise<{
+export async function getCatalogMatrix(): Promise<{
   projects: MasterChallengeMatrix["projects"];
   challenges: ChallengeManifest[];
 }> {
-  const stateDir = params?.stateDir ?? getStateDir();
-  return getCatalogMatrixView({ stateDir });
+  return getCatalogMatrixView();
 }
 
 export async function listAllProgress(params?: { stateDir?: string }): Promise<ProgressState[]> {
@@ -113,11 +108,8 @@ export async function listProgressForProfile(params: { profileId: string; stateD
   return listProgressForProfileFromService({ stateDir, profileId: params.profileId });
 }
 
-export async function listChallenges(params?: {
-  stateDir?: string;
-}): Promise<{ projects: MasterChallengeMatrix["projects"]; challenges: ChallengeManifest[] }> {
-  const stateDir = params?.stateDir ?? getStateDir();
-  return getCatalogMatrixView({ stateDir });
+export async function listChallenges(): Promise<{ projects: MasterChallengeMatrix["projects"]; challenges: ChallengeManifest[] }> {
+  return getCatalogMatrixView();
 }
 
 export async function createOrActivateProfile(params: { displayName: string }): Promise<Profile> {
@@ -238,7 +230,7 @@ export async function resetChallengeProgress(params: { profileId: string; challe
   const stateDir = getStateDir();
   const existing = await getProgress({ stateDir, profileId: params.profileId, challengeId: params.challengeId });
   if (!existing) return;
-  const manifest = (await getCatalogMatrix({ stateDir })).challenges.find(challenge => challenge.id === params.challengeId);
+  const manifest = (await getCatalogMatrix()).challenges.find(challenge => challenge.id === params.challengeId);
   const discovery = existing.huntNonce || manifest?.hunt;
   await upsertProgress(stateDir, {
     profileId: params.profileId,
@@ -268,7 +260,7 @@ export async function runDiscovery(params: {
   input: string;
 }): Promise<DiscoveryOutcome> {
   const stateDir = getStateDir();
-  const manifest = await getChallengeManifest(stateDir, params.challengeId);
+  const manifest = await getChallengeManifest(params.challengeId);
   if (!manifest.hunt) throw new Error("This challenge has no discovery step.");
   if (Buffer.byteLength(params.input, "utf8") > 8192) return { ok: false, reason: "input-too-large" };
   if (/CTF\{[0-9a-f]{32}\}/.test(params.input)) return { ok: false, reason: "input-has-token" };
@@ -303,7 +295,7 @@ export async function runOperationStage(params: {
   input: string;
 }): Promise<StageOutcome> {
   const stateDir = getStateDir();
-  const manifest = await getChallengeManifest(stateDir, params.challengeId);
+  const manifest = await getChallengeManifest(params.challengeId);
   if (!manifest.operation) throw new Error("This challenge is not an operation.");
   const stages = manifest.operation.stages;
   const index = params.stageNumber - 1;
@@ -362,7 +354,7 @@ export async function submitDiscoveryFlag(params: {
   value: string;
 }): Promise<FlagOutcome> {
   const stateDir = getStateDir();
-  const manifest = await getChallengeManifest(stateDir, params.challengeId);
+  const manifest = await getChallengeManifest(params.challengeId);
   if (!manifest.hunt && !manifest.operation) throw new Error("This challenge has no discovery step.");
   const key = await loadInstallKey(stateDir);
   let outcome: FlagOutcome = "miss";

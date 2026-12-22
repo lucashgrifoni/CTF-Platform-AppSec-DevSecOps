@@ -16,9 +16,10 @@ describe("mission content", () => {
     vi.stubEnv("APPSEC_CTF_HOME", home);
     pkg = path.join(home, "package");
     vi.spyOn(paths, "getChallengePackagePath").mockReturnValue(pkg);
+    vi.spyOn(paths, "getMasterMatrixPath").mockReturnValue(path.join(home, "catalog.json"));
     const mission = { id, projectId: "demo", title: "Demo", category: "appsec", difficulty: "easy",
       severity: "low", format: "mission", validator: { entry: "check.cjs" } };
-    await fs.writeFile(path.join(home, "catalog-cache.json"), JSON.stringify({
+    await fs.writeFile(path.join(home, "catalog.json"), JSON.stringify({
       schemaVersion: 1, version: 1, projects: [], challenges: [mission, { ...mission, id: "concept-demo", format: "concept" }],
     }));
     for (const dir of ["hints", "starter", "solution", "validator"]) await fs.mkdir(path.join(pkg, dir), { recursive: true });
@@ -37,7 +38,7 @@ describe("mission content", () => {
   it("reads free numbered hints before a profile exists", async () => {
     expect(await readChallengeHint(id)).toEqual({ ok: true, text: "First?" });
     expect(await readChallengeHint(id, 3)).toEqual({ ok: true, text: "Third?" });
-    expect(await fs.readdir(home)).toEqual(expect.arrayContaining(["package", "catalog-cache.json"]));
+    expect(await fs.readdir(home)).toEqual(expect.arrayContaining(["package", "catalog.json"]));
     expect((await fs.readdir(home)).length).toBe(2);
   });
 
