@@ -5,7 +5,7 @@ description: "How cleared missions, XP, levels, badges, the activity timeline an
 tags: ["ctf","progress","report"]
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-22T14:35:34.964Z
+    at: 2026-12-22T14:54:02.284Z
 sources:
   - id: openwiki-source-4f8f4d92a0d4feb0789dbf96
     resource: repo://cli/ctf-cli/src/commands/reportCmd.ts

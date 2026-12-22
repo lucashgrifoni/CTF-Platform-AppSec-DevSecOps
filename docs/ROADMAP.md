@@ -4,7 +4,7 @@ Items are **not claimed** as completed until they exist in code and are tested.
 
 **V6 boundaries vs medium/long-term themes:** [`ROADMAP_THEME_BOUNDARIES.md`](./ROADMAP_THEME_BOUNDARIES.md) — lab-target slices **do not** replace manifest policies, OS sandbox, advanced workshop, or CY3-003 without criteria.
 
-**Current release:** **v4.1.0** — every package in the catalog is playable, two new sectors (Cloud Security and LLM Application Security), levels and badges, a redesigned localhost UI with progress charts and an activity timeline, and a progress report in HTML. See [`CHANGELOG.md`](../CHANGELOG.md).
+**Current release:** **v4.1.1**, a patch on 4.1 that keeps local paths out of the progress report. In 4.1.0 every package in the catalog became playable, with two new sectors (Cloud Security and LLM Application Security), levels and badges, a redesigned localhost UI with progress charts and an activity timeline, and a progress report in HTML. See [`CHANGELOG.md`](../CHANGELOG.md).
 
 **Next planning:** backlog below + ongoing stabilization.
 

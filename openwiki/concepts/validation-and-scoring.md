@@ -5,7 +5,7 @@ description: "How validation phases, evidence bundles and points relate, and wha
 tags: ["ctf","validation","scoring"]
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-22T14:35:34.964Z
+    at: 2026-12-22T14:54:02.284Z
 sources:
   - id: openwiki-source-f5dceaaa3b23e4691ec455c5
     resource: repo://platform/core/src/services/internal/readSubmissions.ts

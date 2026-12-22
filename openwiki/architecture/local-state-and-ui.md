@@ -5,7 +5,7 @@ description: "Where learner state lives and which boundaries the localhost UI en
 tags: ["ctf","state","ui"]
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-22T14:35:34.964Z
+    at: 2026-12-22T14:54:02.284Z
 sources:
   - id: openwiki-source-e41820c8faf1432e142952bd
     resource: repo://platform/core/src/infrastructure/state/statePaths.ts

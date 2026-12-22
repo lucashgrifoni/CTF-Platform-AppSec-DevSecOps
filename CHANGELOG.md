@@ -8,6 +8,8 @@ Older entries cite internal working reports under `docs/` by name. Those reports
 
 ## [Unreleased]
 
+## [4.1.1] — 2026-12-22
+
 ### Fixed
 
 - **The progress report no longer shows local paths.** When the code in a workspace did not load, the list of failing lab cases copied the raw error, with local folder names (the operating system user name among them) or a piece of the player's code, although the report says it holds neither. The list now shows only case titles, and one fixed line for a lab test that ended with an error; `ctf challenge validate` still prints the full error. If you shared a report made with 4.1.0 while a mission was failing this way, check it for paths.
@@ -15,6 +17,8 @@ Older entries cite internal working reports under `docs/` by name. Those reports
 ### Changed
 
 - **The repository wiki describes the current version.** The pages under `openwiki/` were rewritten against the 4.1.0 code, with a new page on progress, badges and the report.
+- **Development tools updated.** `@playwright/test` 1.66.1, `@types/node` 22.20.8, `prettier` 3.10.3, `tsx` 4.23.16 and `typescript` 7.1.2.
+- **More time for the CLI smoke tests.** Their limit is now 60 seconds, because the default of 5 seconds failed on a slow CI runner.
 
 ## [4.1.0] — 2026-12-22
 

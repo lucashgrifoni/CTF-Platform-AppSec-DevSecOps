@@ -5,7 +5,7 @@ description: "The local gates, the mission quality gate and what the GitHub work
 tags: ["ctf","ci","testing"]
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-22T14:35:34.964Z
+    at: 2026-12-22T14:54:02.284Z
 sources:
   - id: openwiki-source-e4347ec9a24d3f6fdf562920
     resource: repo://.github/workflows/github-ci-cd.yml
