@@ -17,7 +17,7 @@ Lead a **local** session focused on defensive analysis, evidence, and remediatio
 - **Tracks (new):** create and activate a track to select subsets by filters (project/difficulty/severity/tags/status) and to monitor the local cohort.
 
 ```bash
-npm run ctf -- workshop tracks create --id ws-foundations --title "Foundations" --project foundations --severity high
+npm run ctf -- workshop tracks create --id ws-foundations --title "Foundations" --project web-monolith-security --severity high
 npm run ctf -- workshop tracks activate ws-foundations
 npm run ctf -- workshop status-cohort
 npm run ctf -- dashboard cohort
@@ -26,14 +26,17 @@ npm run ctf -- dashboard cohort
 - **Export (new):** export local results (track + cohort + leaderboard) for conscious sharing.
 
 ```bash
-npm run ctf -- workshop export --out ./workshop-export.json
+npm run ctf -- workshop export --out workshop-export.json
 ```
+
+  The file is written to the `exports` folder of the local state (`~/.appsec-ctf/exports/` by default).
+
 - **Encourage:** root cause, citable evidence, the minimum necessary remediation.
 - **Forbid** using these materials against unauthorized systems (see [SECURITY_GUARDRAILS.md](./SECURITY_GUARDRAILS.md)).
 
 ## Per-challenge materials
 
-Each package lives in `projects/challenges/<id>/`: documentation in `docs/` or the starter README; validators must not depend on the Internet.
+Each package lives in `projects/challenges/<id>/` (the Expert operation in `projects/expert/<id>/`): the brief is `starter/README.md`; validators must not depend on the Internet.
 
 ## After the session
 

@@ -16,10 +16,11 @@ it("serves hints and the earned write-up through the registered commands for a g
     await generateChallengeFixItTemplate({ challengeId: id, projectId: "test-project", title: "Practice", outDir: pkg });
     const manifest = JSON.parse(await fs.readFile(path.join(pkg, "challenge.json"), "utf8"));
     expect(manifest.id).toBe(id);
-    await fs.writeFile(path.join(home, "catalog-cache.json"), JSON.stringify({
+    await fs.writeFile(path.join(home, "catalog.json"), JSON.stringify({
       schemaVersion: 1, version: 1, projects: [], challenges: [manifest],
     }));
     vi.spyOn(repoPaths, "getChallengePackagePath").mockReturnValue(pkg);
+    vi.spyOn(repoPaths, "getMasterMatrixPath").mockReturnValue(path.join(home, "catalog.json"));
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
     async function command(...args: string[]) {
       const cli = new Command().option("--json");

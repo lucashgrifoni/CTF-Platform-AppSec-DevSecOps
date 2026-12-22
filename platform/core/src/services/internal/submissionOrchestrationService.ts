@@ -70,7 +70,7 @@ export async function submitEvidence(params: {
   });
   if (!progress) throw new Error(`Challenge not started. Run start first: ${params.challengeId}`);
 
-  const manifest = await getChallengeManifest(params.stateDir, params.challengeId);
+  const manifest = await getChallengeManifest(params.challengeId);
   const raw = await fs.readFile(params.evidenceBundlePath, "utf8");
   const parsed = validateEvidenceBundle(JSON.parse(raw));
   if (!parsed.success) throw InvalidEvidenceBundleError.fromZod(parsed.error);

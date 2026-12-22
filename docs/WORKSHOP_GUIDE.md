@@ -27,7 +27,7 @@ In addition to `init/status`, workshop mode supports local orchestration by trac
 npm run ctf -- workshop tracks create --id ws-api --title "API Focus" --project api-security-fundamentals --severity high
 npm run ctf -- workshop tracks activate ws-api
 npm run ctf -- workshop status-cohort
-npm run ctf -- workshop export --out workshop/ws-api.json
+npm run ctf -- workshop export --out ws-api.json
 ```
 
 - `tracks create`: defines a subset by filters (`project`, `difficulty`, `severity`, `status`, `tag`) and/or `--challenge`.
@@ -43,7 +43,7 @@ Lets a participant walk through every challenge of a project sequentially — ch
 ```
 workshop start <projectId>   →  prepares the session at checkpoint 1
 ctf challenge start <id>     →  prepares the workspace for the current challenge
-ctf challenge validate <id>  →  validates and advances internally
+ctf challenge validate <id>  →  validates the current challenge (does not change the checkpoint)
 workshop next <projectId>    →  moves to the next checkpoint
 workshop project-status      →  shows progress for every project
 ```
@@ -55,7 +55,7 @@ workshop project-status      →  shows progress for every project
 npm run ctf -- workshop start api-security-fundamentals
 # Output:
 # Workshop started for project: api-security-fundamentals
-# Checkpoint 1/12: api-security-01
+# Checkpoint 1/17: api-security-01
 # Use "ctf challenge start api-security-01" to prepare the workspace.
 ```
 
@@ -63,7 +63,7 @@ npm run ctf -- workshop start api-security-fundamentals
 ```bash
 npm run ctf -- workshop next api-security-fundamentals
 # Output:
-# Checkpoint 2/12: api-security-02
+# Checkpoint 2/17: api-security-02
 # Use "ctf challenge start api-security-02" to prepare the workspace.
 ```
 
@@ -92,6 +92,7 @@ GET /api/workshop/project/:projectId/status
 
 ```typescript
 {
+  contractVersion: 1;
   sessionId: string;          // "<profileId>::project::<projectId>"
   profileId: string;
   projectId: string;

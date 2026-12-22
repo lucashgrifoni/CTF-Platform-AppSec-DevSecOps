@@ -7,7 +7,7 @@ const ROUTE_DOC_TITLE = {
   challenge: "Briefing",
   submission: "Submit evidence",
   progress: "Progress",
-  complete: "Mission complete",
+  complete: "Submission result",
   dashboard: "Progress dashboard",
   leaderboard: "High scores",
   workshop: "Workshop",

@@ -10,6 +10,13 @@ test.describe("UI localhost (hash router)", () => {
     expect(Array.isArray(body.checks)).toBe(true);
   });
 
+  test("GET /api/catalog/challenges filters by the expert difficulty", async ({ request }) => {
+    const res = await request.get("/api/catalog/challenges?difficulty=expert");
+    const { challenges } = (await res.json()) as { challenges: { difficulty: string }[] };
+    expect(challenges.length).toBeGreaterThan(0);
+    expect(challenges.every((c) => c.difficulty === "expert")).toBe(true);
+  });
+
   test("home page: main landmark and Home heading", async ({ page }) => {
     await page.goto("/#/home");
     await expect(page.getByRole("main")).toBeVisible();

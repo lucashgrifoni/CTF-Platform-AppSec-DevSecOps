@@ -1,3 +1,6 @@
+import os from "node:os";
+import path from "node:path";
+
 import type { Command } from "commander";
 
 import type { CatalogListFilter } from "@appsec/platform-core";
@@ -11,12 +14,20 @@ export async function requireActiveProfile(cmd: Command) {
   return profile;
 }
 
+/**
+ * Option parser for file paths: expands a leading `~/`. The guides and the CLI hints use
+ * `~/.appsec-ctf/...`, but cmd and Windows PowerShell 5.1 pass the tilde through as text.
+ */
+export function userPath(value: string): string {
+  return /^~[\\/]/.test(value) ? path.join(os.homedir(), value.slice(2)) : value;
+}
+
 export function collectOption(value: string, previous: string[]): string[] {
   return previous.concat([value]);
 }
 
 const severityValues = ["low", "medium", "high", "critical"] as const;
-const difficultyValues = ["easy", "medium", "advanced"] as const;
+const difficultyValues = ["easy", "medium", "advanced", "expert"] as const;
 const statusValues = ["draft", "published", "deprecated"] as const;
 
 /** Raised for a filter value outside its allowed set. Carries the flag and the choices. */

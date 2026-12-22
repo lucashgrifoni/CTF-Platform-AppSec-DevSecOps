@@ -34,7 +34,7 @@
 
 ## 4. `scoring/engine` (`@appsec/scoring-engine`)
 
-**Can:** `calculateScore(manifest, report)`.  
+**Can:** `calculateScore({ manifest, result, evidence? })`.  
 **Cannot:** read the participant's workspace or import `validation-runtime`.
 
 ---
@@ -76,3 +76,5 @@ Versioned content; not an npm package. Read via paths in `platform/core`.
 | scoring-engine | ✓ | ✗ | ✗ | internal | ✗ | ✗ |
 | leaderboard-store | ✓ | ✗ | ✗ | ✗ | internal | ✗ |
 | cli / ui | ✓ (opt.) | ✓ | ✗ | ✗ | ✗ | — |
+
+`platform/core` and `validation-runtime` also depend on `platform/policy-runtime` and `platform/lab-tests-runtime`.

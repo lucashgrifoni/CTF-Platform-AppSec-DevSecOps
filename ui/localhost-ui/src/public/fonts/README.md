@@ -27,5 +27,5 @@ font.save("PressStart2P-Regular.woff2")
 ```
 
 Then check with `npm run ui` that the four `.woff2` requests return 200 from
-`127.0.0.1`. The e2e spec `e2e/ui-localhost.spec.ts` asserts that no request leaves
+`127.0.0.1`. The e2e spec `e2e/progression.spec.ts` asserts that no request leaves
 localhost.

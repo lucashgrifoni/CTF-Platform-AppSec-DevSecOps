@@ -51,8 +51,9 @@ describe("operation lifecycle", () => {
     home = await fs.mkdtemp(path.join(os.tmpdir(), "classroom-operation-"));
     vi.stubEnv("APPSEC_CTF_HOME", home);
     vi.spyOn(paths, "getChallengePackagePath").mockReturnValue(pkg);
+    vi.spyOn(paths, "getMasterMatrixPath").mockReturnValue(path.join(home, "catalog.json"));
     const advanced = [1, 2, 3].map(i => ({ ...raw, id: "advanced-" + i, difficulty: "advanced", format: "mission", operation: undefined }));
-    await fs.writeFile(path.join(home, "catalog-cache.json"), JSON.stringify({ schemaVersion: 1, version: 1, projects: [], challenges: [raw, ...advanced] }));
+    await fs.writeFile(path.join(home, "catalog.json"), JSON.stringify({ schemaVersion: 1, version: 1, projects: [], challenges: [raw, ...advanced] }));
     const profile = await createOrActivateProfile({ displayName: "Learner" });
     args = { profileId: profile.profileId, challengeId: raw.id };
   });
@@ -80,7 +81,7 @@ describe("operation lifecycle", () => {
     expect(JSON.stringify((await getWorkshopState(args))?.operation) === JSON.stringify(seeded.operation)).toBe(true);
     await resetChallengeWorkspace({ ...args, keepProgress: true });
     expect(JSON.stringify((await getWorkshopState(args))?.operation) === JSON.stringify(seeded.operation)).toBe(true);
-    const cache = path.join(home, "catalog-cache.json");
+    const cache = path.join(home, "catalog.json");
     const catalog = JSON.parse(await fs.readFile(cache, "utf8"));
     catalog.challenges[0].operation.randomize.vaultAgency = ["west"];
     await fs.writeFile(cache, JSON.stringify(catalog));
@@ -158,7 +159,7 @@ describe("operation lifecycle", () => {
 
   it("runs stages in order, chains receipts, drops later stages when an earlier one is redone, and gates on the scenario", async () => {
     await pass(1); await pass(2); await pass(3);
-    const cache = path.join(home, "catalog-cache.json");
+    const cache = path.join(home, "catalog.json");
     const catalog = JSON.parse(await fs.readFile(cache, "utf8"));
     catalog.challenges[0].operation.randomize.vaultAgency = ["south"];
     await fs.writeFile(cache, JSON.stringify(catalog));

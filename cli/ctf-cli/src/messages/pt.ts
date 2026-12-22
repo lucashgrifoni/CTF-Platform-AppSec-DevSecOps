@@ -71,6 +71,8 @@ export const PT = {
   // Submission
   EVIDENCE_NOT_FOUND: (path: string) => `Pacote de evidências não encontrado: ${path}`,
   SUBMISSION_RECORDED: "Submissão registada.",
+  SUBMISSION_NOT_CLEARED: (id: string) =>
+    `  → A última validação falhou, por isso esta submissão não conta. Corrija o código, execute ctf challenge validate ${id} até passar e crie um novo pacote.`,
   NEXT_LEADERBOARD: "  → Ver classificação: ctf leaderboard show",
   SUBMIT_PROGRESSION: (level: number, title: string, xp: number) => `Nível ${level} ${title} | XP ${xp}`,
   SUBMIT_LEVEL_UP: "SUBIU DE NÍVEL",
@@ -86,8 +88,8 @@ export const PT = {
   NEXT_VALIDATE_AFTER_RESET: (id: string) => `  → Valide com: ctf challenge validate ${id}`,
 
   // Legacy deprecation
-  DEPRECATED: (canonical: string, version: string) =>
-    `[OBSOLETO] Este comando será removido na versão ${version}. Utilize: ${canonical}`,
+  DEPRECATED: (canonical: string) =>
+    `[OBSOLETO] Este comando será removido numa versão principal futura. Utilize: ${canonical}`,
 
   // Catalog
   CATALOG_HEADER: (projects: number, challenges: number) => `Projetos: ${projects} | Desafios: ${challenges}`,

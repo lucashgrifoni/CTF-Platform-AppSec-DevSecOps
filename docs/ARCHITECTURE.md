@@ -10,11 +10,17 @@ A **lab-only**, **local-first** platform with a **mandatory CLI** and a **comple
 | `templates/` | Skeletons for new artifacts (challenge, policy, test, …). |
 | `projects/catalog/` | Validated `master-challenge-matrix.json`. |
 | `projects/challenges/` | Packages versioned by `challengeId`. |
+| `projects/expert/` | Expert operation packages. |
+| `projects/lab-targets/` | Lab target manifests and code. |
 | `shared/contracts/` | Zod schemas and shared types (`@appsec/contracts`). |
 | `platform/core/` | Orchestration: bootstrap, profile, workspaces, validation ↔ state integration (`@appsec/platform-core`). |
 | `platform/validation-runtime/` | Execution of validators declared by the package (`@appsec/validation-runtime`). |
 | `platform/leaderboard-store/` | Local leaderboard persistence (`@appsec/leaderboard-store`). |
-| `scoring/engine/` | Scoring from `ValidationReport` (`@appsec/scoring-engine`). |
+| `platform/policy-runtime/` | Policy pack runner (`@appsec/policy-runtime`). |
+| `platform/lab-tests-runtime/` | Lab-test runner (`@appsec/lab-tests-runtime`). |
+| `policies/packs/` | Executable policy packs. |
+| `design-system/` | Design tokens and their generators. |
+| `scoring/engine/` | Scoring from `ValidationResult` (`@appsec/scoring-engine`). |
 | `cli/` | Command-line interface. |
 | `ui/` | HTTP server on **127.0.0.1** + assets. |
 | `scripts/` | Local tooling (e.g. `validate-catalog.ts`, `quality-check.ts`, `challengePackageDirs.ts`). |
@@ -28,7 +34,7 @@ A **lab-only**, **local-first** platform with a **mandatory CLI** and a **comple
 - **Infrastructure:** `platform/core/src/infrastructure`, runners and stores under `platform/*`.
 - **Interfaces:** `cli/`, `ui/` — no duplicated business rules.
 
-**Dependencies:** `cli` / `ui` → `platform/core` → `shared/contracts`, `platform/validation-runtime`, `scoring/engine`, `platform/leaderboard-store`. See [MODULE_BOUNDARIES.md](./MODULE_BOUNDARIES.md).
+**Dependencies:** `cli` / `ui` → `platform/core` → `shared/contracts`, `platform/validation-runtime`, `platform/policy-runtime`, `platform/lab-tests-runtime`, `scoring/engine`, `platform/leaderboard-store`. See [MODULE_BOUNDARIES.md](./MODULE_BOUNDARIES.md).
 
 ## Validation (two distinct "pipelines")
 
@@ -47,13 +53,14 @@ Per-phase detail, contracts, and guardrails: [VALIDATION_ARCHITECTURE.md](./VALI
 
 Order in `package.json` (local barrier before contributing / CI):
 
-1. `validate-catalog` — matrix + `projects/challenges/<id>` folders + `challenge.json` per package (Zod `ChallengeManifestInputSchema`).
+1. `validate-catalog` — matrix + `projects/challenges/<id>` and `projects/expert/<id>` folders + `challenge.json` per package (Zod `ChallengeManifestInputSchema`).
 2. `quality:check` — structure, challenge packages, import guardrails.
 3. `typecheck` — TypeScript (`tsconfig.json`).
-4. `test` — Vitest (includes tests in `scripts/*.test.ts` and packages).
-5. `format:check` — Prettier (limited file set in the script).
+4. `design:check` — generated `tokens.css`, contrast and structural checks of the design system.
+5. `test` — Vitest (includes tests in `scripts/*.test.ts` and packages).
+6. `format:check` — Prettier (limited file set in the script).
 
-The **scoring** at play time consumes only the normalized **ValidationReport**; it does not re-implement validators.
+The **scoring** at play time consumes only the normalized **ValidationResult**, the challenge manifest and, when present, the evidence bundle; it does not re-implement validators.
 
 ## Localhost-only
 

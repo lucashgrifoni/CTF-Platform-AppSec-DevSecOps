@@ -11,7 +11,7 @@
 The leaderboard shown by the CLI/UI is a **deterministic read-model** derived from:
 
 - bundles in `stateDir/submissions/*.json` (validated EvidenceBundle)
-- the catalog (`master-challenge-matrix.json` / cache)
+- the catalog (`master-challenge-matrix.json`)
 - the scoring engine (`calculateScore`)
 
 This avoids "mock" rankings and ensures traceability: every point comes from real submissions.

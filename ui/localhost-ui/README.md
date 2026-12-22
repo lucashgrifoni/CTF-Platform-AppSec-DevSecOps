@@ -14,4 +14,4 @@ npm run ui
 
 Then open `http://127.0.0.1:3000`.
 
-See also: `docs/ARCHITECTURE.md` (local-first section).
+See also: `docs/ARCHITECTURE.md` ("Localhost-only" section) and `docs/UI_GUIDE.md`.

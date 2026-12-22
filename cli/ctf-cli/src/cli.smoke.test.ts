@@ -254,6 +254,12 @@ describe("ctf cli (smoke)", () => {
       expect(high).toBeLessThan(all);
     });
 
+    it("accepts every difficulty the catalog uses, expert included", () => {
+      const byDifficulty = ["easy", "medium", "advanced", "expert"].map((d) => challengeCount(["--difficulty", d]));
+      expect(Math.min(...byDifficulty)).toBeGreaterThan(0);
+      expect(byDifficulty.reduce((sum, n) => sum + n, 0)).toBe(challengeCount([]));
+    });
+
     it.each([
       ["--severity", "BOGUS"],
       ["--severity", "HIGH"],
@@ -268,6 +274,20 @@ describe("ctf cli (smoke)", () => {
       expect(output).toMatch(/expected one of/i);
       expect(output).not.toMatch(/at Object\./);
     });
+  });
+
+  it("expands a leading ~/ in a file path, for shells that pass it as text", () => {
+    const home = fs.mkdtempSync(path.join(os.tmpdir(), "ctf-home-"));
+    try {
+      const env = { HOME: home, USERPROFILE: home, APPSEC_CTF_HOME: path.join(home, "state") };
+      expect(runCli(["profile", "set", "TildeTester"], env).status).toBe(0);
+      expect(runCli(["challenge", "start", "fix-path-traversal-01"], env).status).toBe(0);
+      runCli(["challenge", "validate", "fix-path-traversal-01"], env);
+      expect(runCli(["submission", "init", "--challenge", "fix-path-traversal-01", "--out", "~/bundles/b.json"], env).status).toBe(0);
+      expect(fs.existsSync(path.join(home, "bundles", "b.json"))).toBe(true);
+    } finally {
+      fs.rmSync(home, { recursive: true, force: true });
+    }
   });
 
   /**
@@ -422,6 +442,20 @@ describe("ctf cli (smoke)", () => {
       expect(parsed.ok).toBe(false);
       expect(parsed.error).toMatch(/challenge start/i);
     });
+
+    it("challenge submit says when the submission does not count because validation failed", () => {
+      const id = "api-security-02";
+      expect(runCli(["challenge", "start", id]).status).toBe(0);
+      expect(runCli(["challenge", "validate", id]).stdout).toMatch(/fail/i);
+      const bundle = path.join(stateDir, "failed-bundle.json");
+      expect(runCli(["submission", "init", "--challenge", id, "--out", bundle]).status).toBe(0);
+
+      const r = runCli(["challenge", "submit", id, "--evidence", bundle]);
+      expect(r.status).toBe(0);
+      expect(r.stdout).toContain("this submission does not count");
+      expect(r.stdout).toContain(`ctf challenge validate ${id}`);
+      expect(r.stdout).not.toContain("New badge");
+    }, 60_000);
 
     it("challenge submit reports level, XP and new badges after a passing submission", () => {
       const id = "fix-path-traversal-01";

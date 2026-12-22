@@ -18,8 +18,8 @@ export class ExpertLockedError extends Error {
   }
 }
 
-async function checkUnlock(stateDir: string, profileId: string, rows: ProgressState[]) {
-  const catalog = await loadCatalog(stateDir);
+async function checkUnlock(profileId: string, rows: ProgressState[]) {
+  const catalog = await loadCatalog();
   const advanced = new Set(catalog.challenges.filter(c => c.difficulty === "advanced").map(c => c.id));
   const passed = new Set(rows.filter(row => row.profileId === profileId && advanced.has(row.challengeId)
     && row.lastValidation?.finalDecision === "pass").map(row => row.challengeId));
@@ -32,7 +32,7 @@ export function newOperationProgress(operation: NonNullable<ChallengeManifest["o
 }
 
 async function resolveStarter(params: { stateDir: string; profileId: string; challengeId: string }) {
-  const manifest = await getChallengeManifest(params.stateDir, params.challengeId);
+  const manifest = await getChallengeManifest(params.challengeId);
   return {
     manifest,
     starterDir: path.join(getChallengePackagePath(manifest.id), "starter"),
@@ -94,7 +94,7 @@ export async function startChallenge(params: {
     const existing =
       rows.find((r) => r.profileId === params.profileId && r.challengeId === manifest.id) ?? null;
 
-    if (manifest.difficulty === "expert") await checkUnlock(params.stateDir, params.profileId, rows);
+    if (manifest.difficulty === "expert") await checkUnlock(params.profileId, rows);
     const operation = manifest.operation ? existing?.operation ?? newOperationProgress(manifest.operation) : undefined;
 
     if (existing && (await exists(resolvedWorkspacePath))) {
@@ -153,7 +153,7 @@ export async function resetChallengeWorkspace(params: {
     const existing =
       rows.find((r) => r.profileId === params.profileId && r.challengeId === manifest.id) ?? null;
 
-    if (!existing && manifest.difficulty === "expert") await checkUnlock(params.stateDir, params.profileId, rows);
+    if (!existing && manifest.difficulty === "expert") await checkUnlock(params.profileId, rows);
     await fs.rm(resolvedWorkspacePath, { recursive: true, force: true }).catch(() => undefined);
     await fs.mkdir(resolvedWorkspacePath, { recursive: true });
     await copyDirRecursive({ src: starterDir, dst: resolvedWorkspacePath });

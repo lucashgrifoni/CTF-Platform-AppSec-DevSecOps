@@ -42,13 +42,15 @@ A **concise** record of decisions that guide incremental implementation. Each en
 
 **Consequences:** Some "real" pipeline challenges may arrive later, with their own ADR.
 
+**Status:** superseded in part. Missions now run participant code through `lab-tests/run.js` in a separate child process with a timeout and a clean environment; this is not a sandbox (see [LAB_TESTS.md](./LAB_TESTS.md)).
+
 ---
 
-## ADR-005 — Scoring only from `ValidationReport`
+## ADR-005 — Scoring only from `ValidationResult`
 
 **Context:** Avoid duplicating rules between validator and scoring.
 
-**Decision:** `scoring/engine` (`@appsec/scoring-engine`) receives only the validated output + manifest metadata (difficulty, severity).
+**Decision:** `scoring/engine` (`@appsec/scoring-engine`) receives the validated output, manifest metadata (format, difficulty, severity) and the optional evidence bundle, used only for the completeness bonus and deductions.
 
 **Consequences:** If the report is wrong, the score reflects that; corrections happen in the validation pipeline, not in scoring.
 

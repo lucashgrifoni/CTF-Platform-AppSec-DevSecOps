@@ -12,7 +12,7 @@ The dashboard consumes only **derived models** (`DashboardAggregate`, `Dashboard
 |-------|------------------|
 | Local state (`APPSEC_CTF_HOME`, typically `~/.appsec-ctf`) | `progress.json` — array of `ProgressState` (`lastValidation` = last `ValidationResult` per challenge; `workshopStep`, `attempts`, …) |
 | Same state | `submissions/` — already-validated evidence bundles (for *best score* per challenge and the list of completed items) |
-| Catalog | Matrix cached after `bootstrap` (projects, challenge manifests) |
+| Catalog | Master matrix of the installed version (projects, challenge manifests) |
 
 **No** duplication of validation or scoring rules in the UI: the CLI and the server call `buildDashboardAggregateForProfile` / `buildDashboardCohortView` in `platform/core/src/services/dashboardApplication.ts`; the deterministic aggregation lives in `platform/core/src/domain/dashboardBuilders.ts` (`buildDashboardAggregateFromData`, `buildDashboardCohortViewFromData`).
 
@@ -28,7 +28,7 @@ The dashboard consumes only **derived models** (`DashboardAggregate`, `Dashboard
 ## CLI and UI
 
 - CLI: `ctf dashboard build` and `ctf dashboard cohort`
-- UI: the **Progress Dashboard** tab (includes a cohort table when profiles are present)
+- UI: the **Progress dashboard** page (`#/dashboard`, the *detailed stats* link in the **Progress** tab; includes a cohort table when profiles are present)
 
 ## Roadmap (optional improvements)
 

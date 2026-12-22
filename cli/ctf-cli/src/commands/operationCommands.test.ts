@@ -15,10 +15,11 @@ it("shows a single localized unlock error and projects only public stage progres
     vi.stubEnv("APPSEC_CTF_HOME", home);
     const pkg = path.resolve(__dirname, "../../../../platform/core/src/services/__tests__/fixtures/operation");
     const raw = JSON.parse(await fs.readFile(path.join(pkg, "challenge.json"), "utf8"));
-    await fs.writeFile(path.join(home, "catalog-cache.json"), JSON.stringify({
+    await fs.writeFile(path.join(home, "catalog.json"), JSON.stringify({
       schemaVersion: 1, version: 1, projects: [], challenges: [raw],
     }));
     vi.spyOn(paths, "getChallengePackagePath").mockReturnValue(pkg);
+    vi.spyOn(paths, "getMasterMatrixPath").mockReturnValue(path.join(home, "catalog.json"));
     const { profileId } = await createOrActivateProfile({ displayName: "Reader" });
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
     vi.spyOn(process, "exit").mockImplementation((code) => { throw new Error("exit " + code); });

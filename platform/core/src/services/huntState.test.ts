@@ -22,13 +22,14 @@ beforeEach(async () => {
   vi.stubEnv("APPSEC_CTF_HOME", home);
   const pkg = path.join(home, "package");
   vi.spyOn(repo, "getChallengePackagePath").mockReturnValue(pkg);
+  vi.spyOn(repo, "getMasterMatrixPath").mockReturnValue(path.join(home, "catalog.json"));
   await fs.mkdir(path.join(pkg, "starter"), { recursive: true });
   await fs.mkdir(path.join(pkg, "solution"));
   await fs.writeFile(path.join(pkg, "solution", "WRITEUP.md"), "Class notes");
   const mission = { id: challengeId, projectId: "demo", title: "Demo", category: "appsec", difficulty: "easy",
     severity: "low", format: "mission", validator: { entry: "check.cjs" },
     hunt: { harness: "hunt/harness.js", referenceInput: "solution/reference-input.txt" } };
-  await fs.writeFile(path.join(home, "catalog-cache.json"), JSON.stringify({
+  await fs.writeFile(path.join(home, "catalog.json"), JSON.stringify({
     schemaVersion: 1, version: 1, projects: [], challenges: [mission],
   }));
   profileId = (await platform.createOrActivateProfile({ displayName: "Reader" })).profileId;

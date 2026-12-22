@@ -190,11 +190,19 @@
       return { kind: "fail", title: "Score not calculated", detail: err0 || "Invalid bundle or unknown challenge in the catalog." };
     }
 
-    function submissionForm(params = {}) {
+    async function submissionForm(params = {}) {
+      // The id comes from the URL and goes into a command to copy, so only a plain id is used.
+      const bundleId = esc(/^[a-z0-9-]+$/.test(params.id || "") ? params.id : "<challengeId>");
+      const stateDir = await api("/api/system/health").then((h) => h.stateDir, () => null);
+      const bundleFile = `${esc(stateDir || "~/.appsec-ctf")}/bundles/${bundleId}.json`;
       return `<header class="page-head"><h2>Submit evidence</h2><p class="page-head__lead">Check your evidence bundle, preview its score, then submit it to record the points and open the write-up.</p></header>
 <section class="panel" aria-labelledby="submission-heading">
     <h3 id="submission-heading" class="panel__title">Bundle validation and scoring</h3>
     <p>Enter the path of an evidence bundle JSON inside the lab state directory. The server only reads the file; there is no upload.</p>
+    <div id="bundleHowTo">
+      <p class="muted">No bundle yet? After a passing validation, create one, fill in your analysis, then enter "bundles/${bundleId}.json" below:</p>
+      <pre class="mono code-block">ctf submission init --challenge ${bundleId} --out "${bundleFile}"</pre>
+    </div>
     <div id="submissionBanner" class="submission-result__banner" role="region" aria-label="Result summary"></div>
     <div class="form-grid">
       <div>

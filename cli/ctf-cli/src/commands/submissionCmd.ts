@@ -14,6 +14,7 @@ import {
 } from "@appsec/platform-core";
 
 import { msg } from "../messages/index.js";
+import { userPath } from "../commandUtils";
 import { createWriter } from "../output";
 
 function printFeedbackSummary(
@@ -39,7 +40,7 @@ export function registerSubmission(parent: Command) {
     .command("init")
     .description("Generate an evidence bundle template from the latest challenge validation (correct hash)")
     .requiredOption("--challenge <id>", "ChallengeId")
-    .requiredOption("--out <path>", "Output JSON file")
+    .requiredOption("--out <path>", "Output JSON file", userPath)
     .option("--submission-id <id>", "submissionId (optional)")
     .option("--created-at <iso>", "createdAt ISO8601 (optional; useful for determinism)")
     .option("--local-alias <alias>", "Local alias (optional)")
@@ -80,7 +81,7 @@ export function registerSubmission(parent: Command) {
   sub
     .command("validate")
     .description("Validate the evidence bundle schema + deterministic hash of validationResult")
-    .requiredOption("--bundle <path>", "Bundle JSON file")
+    .requiredOption("--bundle <path>", "Bundle JSON file", userPath)
     .addHelpText(
       "after",
       `
@@ -110,8 +111,8 @@ use: ctf submission validate-full --bundle <path>
   sub
     .command("validate-full")
     .description("Layered validation (structural + challenge-specific + policy + lab-tests)")
-    .requiredOption("--bundle <path>", "Bundle JSON file")
-    .option("--workspace <path>", "Challenge workspace (optional; for policy/lab-tests)")
+    .requiredOption("--bundle <path>", "Bundle JSON file", userPath)
+    .option("--workspace <path>", "Challenge workspace (optional; for policy/lab-tests)", userPath)
     .addHelpText(
       "after",
       `
@@ -141,7 +142,7 @@ Use "submission validate" for a quick schema-only check.
   sub
     .command("score")
     .description("Compute ScoreResult from a bundle (no persistence)")
-    .requiredOption("--bundle <path>", "Bundle JSON file")
+    .requiredOption("--bundle <path>", "Bundle JSON file", userPath)
     .action(async function (this: Command) {
       const w = createWriter(this);
       const { bundle } = this.opts<{ bundle: string }>();

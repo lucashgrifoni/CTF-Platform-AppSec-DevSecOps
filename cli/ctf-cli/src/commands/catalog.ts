@@ -8,7 +8,7 @@ import { fmt } from "../format.js";
 import { msg } from "../messages/index.js";
 
 export function registerCatalog(parent: Command) {
-  const catalog = parent.command("catalog").description("Catalog (locally cached master matrix)");
+  const catalog = parent.command("catalog").description("Catalog of projects and challenges");
 
   catalog
     .command("list")

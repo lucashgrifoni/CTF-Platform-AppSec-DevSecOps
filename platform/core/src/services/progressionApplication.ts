@@ -31,7 +31,7 @@ export async function prepareProgressionSnapshot(params: {
   profileId: string;
 }): Promise<(pending?: EvidenceBundle[]) => ProgressionSnapshot> {
   const { stateDir, profileId } = params;
-  const catalog = await getCatalogMatrixView({ stateDir });
+  const catalog = await getCatalogMatrixView();
   const stored = await readValidatedSubmissions(stateDir);
   const progress = await listProgressForProfile({ stateDir, profileId });
   const profile = (await listProfiles(stateDir)).find((p) => p.profileId === profileId);
@@ -70,7 +70,7 @@ export async function getPlayerProgression(params: { stateDir?: string; profileI
 export async function getPlayerActivity(params: { stateDir?: string; profileId: string }): Promise<PlayerActivity> {
   const stateDir = params.stateDir ?? getStateDir();
   const { progression, completions } = (await prepareProgressionSnapshot({ stateDir, profileId: params.profileId }))();
-  const catalog = await getCatalogMatrixView({ stateDir });
+  const catalog = await getCatalogMatrixView();
   const progress = await listProgressForProfile({ stateDir, profileId: params.profileId });
   return buildPlayerActivity({
     profileId: params.profileId,

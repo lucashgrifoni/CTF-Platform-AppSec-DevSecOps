@@ -18,12 +18,12 @@ Thanks for considering a contribution. This project is **lab-only** and **defens
 
 ## Automated guardrails (mandatory in PRs)
 
-- `npm run validate-catalog` — matrix integrity (`checkMasterMatrixIntegrity`), `projects/challenges/<id>` folders and `challenge.json` per package (Zod `ChallengeManifestInputSchema`)
+- `npm run validate-catalog` — matrix integrity (`checkMasterMatrixIntegrity`), `projects/challenges/<id>` and `projects/expert/<id>` folders and `challenge.json` per package (Zod `ChallengeManifestInputSchema`)
 - `npm run quality:check` — validates project structure, basic architectural boundaries, matrix/packages/docs consistency
 - `npm run typecheck` — type contract
 - `npm run test` — functional regression
 - `npm run format:check` — formatting consistency
-- `npm run test:e2e` — E2E for the localhost UI (Playwright; requires `npm run test:e2e:install` the first time). CI runs these tests in the `e2e-ui-localhost` job (not part of the local `ci:check` to keep the loop fast).
+- `npm run test:e2e` — E2E for the localhost UI (Playwright; requires `npm run test:e2e:install` the first time). CI runs these tests in the `quality-and-tests` job, through `npm run ci:full` (not part of the local `ci:check` to keep the loop fast).
 
 Recommended shortcut: `npm run ci:check`
 

@@ -6,21 +6,21 @@ This document records decisions and patterns that make the project easier to mai
 
 - All public contracts live in `shared/contracts/src/` as Zod schemas.
 - New fields are added as optional (`z.optional()`) so they do not break existing readers.
-- The `contractVersion` field in all schemas allows future read versioning.
+- The `contractVersion` field in result and read-model schemas allows future read versioning (the matrix uses `schemaVersion`).
 - `policyPackIds` in `ChallengeManifestSchema` is optional and has `default([])` — backward compatible.
 
 ## Adding policy packs
 
 1. Create `policies/packs/<name>/pack.json` with a unique, stable `packId`.
 2. Add `*.policy.json` with rules.
-3. Reference the `packId` from `challenge.json` of the relevant challenges.
+3. Reference the `packId` in `policyPackIds` of the relevant challenges (metadata only). To make a pack run for a challenge, put it in that challenge's `policy/` folder; see [POLICIES.md](./POLICIES.md).
 4. Verify with `npm run validate-catalog`.
 
 ## Lab-tests: contract and isolation
 
 - New `run.js` files should return `LabTestRunResult` (the new contract).
-- For isolated execution, use `isolated: true` in `runChallengeLabTests`.
-- `legacyLabTestsAllowList` in `quality-check.ts` lists the 5 challenges still on the legacy format.
+- `runChallengeLabTests` runs in a child process by default; pass `isolated: false` only in tests of the in-process path.
+- `quality-check.ts` rejects the legacy format: every `lab-tests/run.js` must return `LabTestRunResult`.
 
 ## Per-project workshop
 
@@ -38,10 +38,10 @@ Verified by `npm run quality:check`:
 
 ## Maintenance scripts
 
-| Script                     | Purpose                                    |
-| -------------------------- | ------------------------------------------ |
-| `npm run validate-catalog` | Catalog integrity + policyPackIds          |
-| `npm run quality:check`    | Structure, architecture, docs, lab-targets |
-| `npm run typecheck`        | TypeScript without emit                    |
-| `npm run test`             | Vitest unit and integration suite          |
-| `npm run ci:check`         | Full gate (all of the above)               |
+| Script                     | Purpose                                             |
+| -------------------------- | --------------------------------------------------- |
+| `npm run validate-catalog` | Catalog integrity + policyPackIds                   |
+| `npm run quality:check`    | Structure, architecture, docs, lab-targets          |
+| `npm run typecheck`        | TypeScript without emit                             |
+| `npm run test`             | Vitest unit and integration suite                   |
+| `npm run ci:check`         | All of the above, `design:check` and `format:check` |

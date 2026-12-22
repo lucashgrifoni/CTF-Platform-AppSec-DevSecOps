@@ -20,7 +20,7 @@ This project is educational and **defensive** by design.
 - per-phase feedback (`challenge_specific`, `policy`, `executable_test`).
 
 ### Current limits (non-guarantees)
-- there is no process/OS sandbox at this stage;
+- lab tests run in a separate child process (hard timeout, reduced environment, capped output), but there is no OS sandbox: file system and network access are not isolated;
 - parts of the runtime still execute in the same Node process;
 - legacy lab-tests bridge remains for compatibility.
 
@@ -29,8 +29,8 @@ See the current execution posture and its stated non-guarantees under "Known arc
 ## Evidence
 
 The evidence bundle model is deterministic:
-- the bundle references `validationReportHash`
-- it includes a digest of the attached artifacts
+- the bundle references `validationResultHash`
+- attachments may carry an optional `digest` written by the participant (the platform does not compute or check it)
 - it does not depend on external services
 
 ## Scope

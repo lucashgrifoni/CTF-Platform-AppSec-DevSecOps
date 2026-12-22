@@ -22,7 +22,7 @@ async function readProfiles(stateDir: string): Promise<Profile[]> {
 export async function buildDashboardAggregateForProfile(params: { profileId: string; stateDir?: string }): Promise<DashboardAggregate> {
   const stateDir = params.stateDir ?? getStateDir();
   const generatedAt = new Date().toISOString();
-  const catalog = await getCatalogMatrix({ stateDir });
+  const catalog = await getCatalogMatrix();
   const progress = await listProgressForProfile({ profileId: params.profileId, stateDir });
   const submissions = await readValidatedSubmissions(stateDir);
   return buildDashboardAggregateFromData({
@@ -39,7 +39,7 @@ export async function buildDashboardAggregateForProfile(params: { profileId: str
 export async function buildDashboardCohortView(params?: { stateDir?: string }): Promise<DashboardCohortView> {
   const stateDir = params?.stateDir ?? getStateDir();
   const generatedAt = new Date().toISOString();
-  const catalog = await getCatalogMatrix({ stateDir });
+  const catalog = await getCatalogMatrix();
   const profiles = await readProfiles(stateDir);
   const progress = await listAllProgress({ stateDir });
   const submissions = await readValidatedSubmissions(stateDir);

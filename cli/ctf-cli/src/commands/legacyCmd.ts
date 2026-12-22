@@ -10,14 +10,12 @@ import {
   validateChallenge,
 } from "@appsec/platform-core";
 
-import { catalogFilterFromOptions } from "../commandUtils";
+import { catalogFilterFromOptions, userPath } from "../commandUtils";
 import { cliExitFail, createWriter } from "../output";
 import { msg } from "../messages/index.js";
 
-const REMOVAL_VERSION = "v4.0";
-
 function deprecated(canonical: string): string {
-  return msg.DEPRECATED(canonical, REMOVAL_VERSION);
+  return msg.DEPRECATED(canonical);
 }
 
 /** Legacy commands (backward compatibility); all delegate to the same services as the new commands. */
@@ -96,7 +94,7 @@ export function registerLegacyAliases(program: Command) {
     .command("submit")
     .description("Alias: ctf challenge submit")
     .argument("<challengeId>", "Challenge ID")
-    .requiredOption("--evidence <path>", "Path to the evidence bundle JSON")
+    .requiredOption("--evidence <path>", "Path to the evidence bundle JSON", userPath)
     .action(async function (this: Command, challengeId: string) {
       const w = createWriter(this);
       w.line(deprecated("ctf challenge submit"));

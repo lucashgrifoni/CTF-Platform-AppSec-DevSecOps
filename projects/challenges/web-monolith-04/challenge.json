@@ -2,7 +2,7 @@
   "id": "web-monolith-04",
   "format": "mission",
   "projectId": "web-monolith-security",
-  "title": "SSRF allowlist e DNS hardening",
+  "title": "SSRF allowlist and DNS hardening",
   "category": "appsec",
   "difficulty": "medium",
   "severity": "critical",

@@ -1,6 +1,6 @@
 # CTF Platform Design System
 
-**Version 2.0.0** · Accessibility floor **WCAG 2.2 Level AA** (WCAG 2.x contrast only) · Palette source `Paleta_Cores_CTF_Plataform.png`
+**Version 2.0.0** · Accessibility floor **WCAG 2.2 Level AA** (WCAG 2.x contrast only) · Palette source: the anchors in `design-system/tokens/source.json`
 
 The design system for the local operations UI (`ui/localhost-ui`, vanilla HTML/CSS/JS), which
 consumes generated tokens rather than hand-written colours.
@@ -100,7 +100,7 @@ parallel status palette. See §5.
 ### The derived seventh hue
 
 The palette contains no green, and a security product cannot signal pass/fail without one. `jade`
-(`#0F8A6B`, H 165) is an **intentional extension**, marked `derived: true` in the source and labelled
+(`#0F8A6B`, H 169) is an **intentional extension**, marked `derived: true` in the source and labelled
 as such in the style guide. It is documented rather than smuggled in.
 
 ---
@@ -129,10 +129,10 @@ Studio, Figma, Penpot and Terrazzo without translation.
 ### Commands
 
 ```bash
-npm run design:build     # regenerate tokens, CSS, Tailwind scale
+npm run design:build     # regenerate tokens and CSS (style guide: node design-system/scripts/build-styleguide.mjs)
 npm run design:verify    # contrast + structural checks
 npm run design:report    # write design-system/reports/contrast-report.md
-npm run design:check     # design:verify + fail if a generated file was hand-edited
+npm run design:check     # rebuild token JSON, fail if tokens.css was hand-edited, then design:verify
 ```
 
 `design:check` runs in `ci:check`. It compares generated content against what is on disk rather
@@ -146,7 +146,7 @@ than diffing with git after a build — a build has already overwritten the evid
 Components name **only** layer 3. Reaching past it is what breaks theming.
 
 **Layer 1 — raw ramps.** `--ctf-amber-9`, `--ctf-ink-3`. Twelve steps per hue, per theme.
-**Layer 2 — semantic tokens.** `--color-accent-solid`, `--color-surface-canvas`. 148 per theme.
+**Layer 2 — semantic tokens.** `--color-accent-solid`, `--color-surface-canvas`. 158 per theme.
 **Layer 3 — component CSS.** Consumes layer 2 exclusively.
 
 ### Ramp step semantics
@@ -162,7 +162,7 @@ the most widely adopted answer to "which step do I reach for":
 | 9–10 | Solid fill (the pure anchor) and its hover |
 | 11–12 | Text: AA body (4.5:1) and AAA (7:1) |
 
-**Step 9 is always the exact palette anchor.** `--ctf-amber-9` is `#FE9402`, byte for byte.
+**Step 9 is the exact anchor of every hue except the neutral `ink` ramp** (in the dark theme, crimson and jade use their dark anchors). `--ctf-amber-9` is `#FE9402`, byte for byte.
 
 **Steps 11 and 12 are solved, not chosen.** The build searches OKLCH lightness for the least extreme
 colour that meets a WCAG contrast floor against step 3 of its own ramp. The floors are set per theme in
@@ -209,11 +209,11 @@ The escalation is automatic and minimal. Where it fires:
 | light | `accent.indicator` | `#FE9402` → `#a25c00` | amber too light for colour-only |
 | light | `muted.indicator` | `#D17A7A` → `#c26c6d` | 2.92:1, just under the floor |
 | light | `danger.solidText` | `#ED0106` → `#d60004` | pure red cannot carry a 4.5:1 label |
-| dark | `earth.indicator` | `#7A3427` → `#e3a79b` | rust invisible on the ink canvas |
+| dark | `earth.indicator` | `#7A3427` → `#e3a89b` | rust invisible on the ink canvas |
 
 `{role}.onSolid` is **measured**, not assumed: the build picks whichever of near-white or ink scores
 higher against that role's `solidText`. This is why amber correctly receives ink text (7.93:1) while
-crimson receives near-white.
+crimson receives near-white in the light theme and ink in the dark one.
 
 ### `surface.inverse` / `content.onInverse`
 
@@ -310,7 +310,7 @@ form controls and scrollbars. The attribute is required.
 
 ### Density
 
-`data-density="compact" | "comfortable" | "spacious"` multiplies control heights and vertical padding
+`data-density="compact" | "comfortable" | "spacious"` multiplies control heights
 via `--density`. Comfortable is the default; compact exists for long challenge and leaderboard tables.
 
 ---
@@ -414,10 +414,10 @@ contracts, not just visual ones.
 
 | Component | Contract |
 |---|---|
-| Flag input (`input` in the submission view) | Never logged, never persisted to `localStorage`, never echoed into a URL or query string. Uses `content.placeholder` at the full 4.5:1 text floor — placeholders get no WCAG exemption — and must have a real `<label>`, never a placeholder-as-label. |
-| Submission result (`pre.mono.error`) | Renders validator output on an inverse surface. Must escape content; never inject scanner output as HTML. |
+| Flag input (none today: flags are submitted with `ctf challenge flag`; applies if one is added) | Never logged, never persisted to `localStorage`, never echoed into a URL or query string. Uses `content.placeholder` at the full 4.5:1 text floor — placeholders get no WCAG exemption — and must have a real `<label>`, never a placeholder-as-label. |
+| Submission result (`pre.mono.error`) | Renders validator output on the sunken surface in the danger text colour. Must escape content; never inject scanner output as HTML. |
 | Code / evidence wells (`pre.code-block`) | May contain paths and scanner output. Must not be copied to the clipboard implicitly. |
-| Theme + density preference | The only state written to `localStorage` (`ctf-theme`, `ctf-density`). Non-sensitive by design; no user or session data is stored client-side. |
+| Theme + density preference | The only state written to `localStorage` (`ctf-theme`, `ctf-calm`, and `ctf-density` from the style guide). The UI also reads `appsecUiToken` if you set it yourself (see UI_GUIDE.md). Non-sensitive by design; no user or session data is stored client-side. |
 
 Anything new that displays a token, credential, or file path must state its handling contract here
 before it ships.

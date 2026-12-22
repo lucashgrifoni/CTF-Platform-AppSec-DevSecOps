@@ -5,7 +5,6 @@ import { checkMasterMatrixIntegrity } from "@appsec/contracts";
 
 import { getMasterMatrixPath, getRepoRootDir } from "../infrastructure/repo/repoPaths";
 import {
-  catalogCachePath,
   getStateDir,
   installKeyPath,
   profilesPath,
@@ -44,38 +43,12 @@ export async function runLabDoctor(): Promise<{ checks: DoctorCheck[]; allOk: bo
   }
 
   const matrixPath = getMasterMatrixPath();
-  let sourceOk = false;
-  let sourceVersion = 0;
   try {
     const raw = JSON.parse(await readFile(matrixPath, "utf8"));
     const integ = checkMasterMatrixIntegrity(raw);
-    sourceOk = integ.ok;
-    if (integ.ok) sourceVersion = integ.data.version;
     push("matrix-integrity", integ.ok, integ.ok ? `matrix on disk ok (version ${integ.data.version})` : integ.errors.join("; "));
   } catch (e: unknown) {
     push("matrix-integrity", false, e instanceof Error ? e.message : String(e));
-  }
-
-  try {
-    const cached = await jsonFileStore.readJsonFile<unknown>(catalogCachePath(stateDir));
-    if (!cached) {
-      push("catalog-cache", true, "No local cache (normal before `bootstrap`).");
-    } else {
-      const c = checkMasterMatrixIntegrity(cached);
-      if (!c.ok) {
-        push("catalog-cache", false, `${c.errors.join("; ")} (recommended: run bootstrap to rebuild cache)`);
-      } else if (sourceOk && c.data.version !== sourceVersion) {
-        push(
-          "catalog-cache",
-          false,
-          `Cache v${c.data.version} out of sync with repo v${sourceVersion}; run bootstrap.`,
-        );
-      } else {
-        push("catalog-cache", true, `Valid cache (version ${c.data.version}).`);
-      }
-    }
-  } catch (e: unknown) {
-    push("catalog-cache", false, e instanceof Error ? e.message : String(e));
   }
 
   /**

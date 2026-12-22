@@ -363,6 +363,31 @@
         .join("")}</div>`;
     }
 
+    function notClearedScreen({ id, title, code, short, row }) {
+      return `<div class="complete">
+  <section class="complete__hero" aria-labelledby="completeTitle">
+    <p class="complete__kicker">${esc(code)} ${esc(short)} · ${esc(id)}</p>
+    <h2 class="complete__title" id="completeTitle">Submission not counted</h2>
+    <p class="complete__lead">The validation in this bundle failed, so it adds no points for ${esc(title)}. An earlier submission that passed still counts.</p>
+  </section>
+  <div class="grid grid--two">
+    ${labTestCard(row)}
+    <section class="panel" aria-labelledby="nextHead">
+      <h3 class="panel__title" id="nextHead">What to do next</h3>
+      <ol>
+        <li>Fix the code and validate the mission again until it passes.</li>
+        <li>Create a new bundle, because this one carries the failed result. The <a class="link-inline" href="#/submission?id=${esc(encodeURIComponent(id))}">Submit view</a> shows the command. It replaces the file, so copy your analysis first.</li>
+        <li>Fill in your analysis and submit it.</li>
+      </ol>
+    </section>
+  </div>
+  <div class="actions-row actions-row--center" style="margin-top:var(--space-8)">
+    <a class="btn-link" href="#/challenge?id=${esc(encodeURIComponent(id))}">Back to mission</a>
+    <a class="btn-outline" href="#/leaderboard">View ranking</a>
+  </div>
+</div>`;
+    }
+
     async function renderComplete(params) {
       const id = String(params.pathId || "");
       const payload = submissions.get(id);
@@ -385,6 +410,10 @@
       const code = sectorIndex(projects).get(c?.projectId) || "";
       const short = sectorShort(projects.find((p) => p.id === c?.projectId));
       const row = progress?.byId.get(id);
+
+      // The server records a submission whose validation failed, but it counts
+      // for nothing: no points in the ranking, no badge, and a locked write-up.
+      if (payload.score?.ok === false) return notClearedScreen({ id, title: c?.title || id, code, short, row });
 
       const delta = payload.progression;
       const before = delta?.before;
