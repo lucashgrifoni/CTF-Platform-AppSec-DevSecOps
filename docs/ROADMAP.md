@@ -4,7 +4,7 @@ Items are **not claimed** as completed until they exist in code and are tested.
 
 **V6 boundaries vs medium/long-term themes:** [`ROADMAP_THEME_BOUNDARIES.md`](./ROADMAP_THEME_BOUNDARIES.md) — lab-target slices **do not** replace manifest policies, OS sandbox, advanced workshop, or CY3-003 without criteria.
 
-**Current release:** **v4.0.1** — patch on the 4.0 line (`ctf --version`, `doctor` help text in English). Version 4.0.0 brought 33 missions with discovery steps, the Expert operation Glass Bank, scoring that pays only for authored evidence, and Node 22.12 or newer. See [`CHANGELOG.md`](../CHANGELOG.md).
+**Current release:** **v4.1.0** — every package in the catalog is playable, two new sectors (Cloud Security and LLM Application Security), levels and badges, a redesigned localhost UI with progress charts and an activity timeline, and a progress report in HTML. See [`CHANGELOG.md`](../CHANGELOG.md).
 
 **Next planning:** backlog below + ongoing stabilization.
 
@@ -25,9 +25,8 @@ Promoting a concept card to a mission starts with these three pieces, plus three
 Identified items without a committed release date. Resume when capacity or need arises.
 
 - [x] **New challenge categories** — Cloud Security (cloud misconfigurations in a local AWS-style simulator) and LLM Application Security (prompt leakage, RAG access control, output handling, excessive agency, unbounded consumption), 12 missions each, shipped in December 2026. Secure-by-default frameworks and a new lab targets cycle (CY7+) remain ideas.
-- [ ] **Multi-player mode / shared leaderboard** — support for team sessions with a real-time leaderboard (WebSocket or SSE on the localhost UI) and rankings export. Requires identity design and state synchronization.
-- [ ] **Progress report export (PDF/HTML)** — generate a personalized per-user report with completed challenges, score, mastered categories, and frequent failures. Useful for workshops and internal certifications.
-- [ ] **Localhost UI improvements** — visual dashboard evolution: progress charts by category (radar/bar chart), activity timeline, filters by difficulty and severity, consistent dark mode.
+- [x] **Progress report export** — `ctf report --out <file>` and the **Open report** button write one self-contained HTML page with cleared missions, score, mastery by sector and category, and frequent failures; print it to save as PDF (v4.1.0).
+- [x] **Localhost UI improvements** — progress bars by sector, difficulty or severity, an activity timeline, mission filters by difficulty, severity and status, and one visual identity in light and dark themes (v4.1.0).
 
 ## Short term
 
@@ -47,7 +46,7 @@ Identified items without a committed release date. Resume when capacity or need 
 
 ## Long term (product vision)
 
-- [x] Full scale: 10 projects, 120 challenges, difficulty and severity distributions per [`projects/catalog/master-challenge-matrix.json`](../projects/catalog/master-challenge-matrix.json).
+- [x] Full scale: 10 projects and 120 challenges in v3.0.0, 13 projects and 163 packages today; difficulty and severity distributions per [`projects/catalog/master-challenge-matrix.json`](../projects/catalog/master-challenge-matrix.json).
 - [x] Advanced workshop mode (checkpoints) without forking core logic — `WorkshopProjectSession`, commands `ctf workshop start/next/project-status`, API `/api/workshop/project/*`; documented in `docs/WORKSHOP_GUIDE.md` (v3.0.1).
 
 ## Incremental content execution
@@ -58,7 +57,7 @@ Identified items without a committed release date. Resume when capacity or need 
 
 ## Stable today
 
-- Bootstrap, 10x12 catalog (120/120 published), layered validation, scoring, JSON leaderboard, CLI, localhost UI, test suite, and `ci:check`.
+- Bootstrap, a catalog of 163 playable packages in 13 projects (12 domains with 12 base missions each, 18 extra missions and the Expert operation), layered validation, scoring, levels and badges, JSON leaderboard, HTML progress report, CLI, localhost UI, test suite, and `ci:check`.
 - `policyPackIds[]` in manifests of 36 challenges (iac-security, cicd-security, k8s-container) with automatic verification in `validate-catalog`.
-- Isolated lab-tests sandbox (`isolated: true` in the runner), with child process, timeout, and clean environment.
+- Lab tests in a separate child process by default, with timeout and clean environment. It is not a sandbox: filesystem and network stay reachable.
 - Sequential workshop per project: `ctf workshop start/next/project-status` + API `/api/workshop/project/*`.
