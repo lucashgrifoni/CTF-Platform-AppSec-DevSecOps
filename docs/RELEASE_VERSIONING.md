@@ -10,6 +10,7 @@
 
 ## Milestones (reference)
 
+- **4.1.1** (2026-12-22): patch on the 4.1 line — the progress report no longer shows local paths, the repository wiki describes the current version, and development tools were updated.
 - **4.1.0** (2026-12-22): minor release — every package in the catalog is playable, the Cloud Security and LLM Application Security sectors, levels and badges, the redesigned localhost UI with progress charts, and the HTML progress report.
 - **4.0.1** (2026-12-09): patch on the 4.0 line — `ctf --version`, the `doctor` help text in English, and minor updates to CI actions and development tools.
 - **4.0.0** (2026-12-04): major release — 33 missions, 9 of them with a discovery step, the Expert operation Glass Bank, scoring that pays only for authored evidence, Node 22.12 or newer required, dependencies on current majors (zod 4, commander 15, TypeScript 7, chalk 6, vitest 5, Express 5), the GitHub Pages site and the Azure pipeline removed.
