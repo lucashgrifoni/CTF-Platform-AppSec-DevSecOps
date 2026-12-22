@@ -1,34 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f3df25fc25affb06646a620b13ca2d8429c33b1ea41be74b8f9a8948dc89e589",
+  "pageVersion": "sha256:9064bae0b8bbed281761e8d5eab13e4ec0e339eca9628c750f0aefa84ce31ae9",
   "claims": [
     {
       "id": "claim_7cb12eae3b7f4d838083a38f47721939",
       "statement": "The validation result holds structural, challenge-specific, policy and executable-test phase blocks with finalDecision and feedback, plus optional operation stage and hunt capture fields.",
       "evidence": [
         {
-          "resource": "repo://shared/contracts/src/validation-result.ts#L9-L22",
-          "version": "repo-lines-v1:sha256:1f4d11abc2e0d6a7efe738eb22ddd836b8f1ec4ffa94af5ec66a9adc6e63c4e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNzc0N2Q2OWYxZWQ5OGQ2MjE1YTQ2MjgzZGM2ZTQ5N2ZkZGI2YjUwMjk4NWQ1YjNkMjkxNDc1MTJkYTkyMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2ZGUwMzRkODVhMjBhN2RjYjllZmFhMDY4OThlZmE4MTc3NmIzZGEzZTM1ZGEwZmVmZjQzZjkxZGUwZWRlMzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5NTg1ODkxZjM4MzM2NTYxNjNlMWI5NmZjYzAyNTViOGY0OTg5MjRiOWE4NDI5ZmE4ZGYyZGNjNTJkNzk3NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiZTFmYmY0M2E3ODhjZjY2M2JjMmIwOWRhOWRmOTEyNmQ4MmIxYzZjMTVlYjNhNTg5MThmYTE2ZDYxMmJmOGYifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_97c2baeb8b7e4fc3a4f30e14d00da4f4",
-      "statement": "Structural validation parses the evidence bundle schema and reports schema findings as a failed structural phase.",
-      "evidence": [
-        {
-          "resource": "repo://platform/validation-runtime/src/submissionValidation.ts#L109-L124",
-          "version": "repo-lines-v1:sha256:cc315607306accae84f3b6ebc4b6ce913ba041455d419f284710f111f32e6b31:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyNjM0NWNlYzA1ZDQ4ZDNmNTI0MDY5YzhkNzFkYjgxMzFhOGVkMTNjOTI2ODI2ODBjYTk0NWVhMDYwMWZmMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMjQ2ZTE1MDFlNzllYzM1NzVhY2Y3MmYyNDM5M2I5NzJjNmUwYmIzMmY1MzJkZTg5YzYzNzAzNGM0NWNjM2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5OTBjYWFiNjNlNmIwMjg4ZjA3ODZjYTEwYjY1M2UxZWQ2MzljZjc3NzJlY2E4NzA2ZWViMzkwZGIwYjVjZGMifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_658f1f022e6346fd9522b41ce98db248",
-      "statement": "Generic checks decide the challenge-specific phase; a package submission validator's findings and hints are returned as low-severity advice.",
-      "evidence": [
-        {
-          "resource": "repo://platform/validation-runtime/src/submissionValidation.ts#L169-L271",
-          "version": "repo-lines-v1:sha256:2247c3ca1647db620db6eee8c081c44dd9f108ee946f84dace077d4faaf06541:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4MzE0MmM3ZmIwYzMyZjA1ZDAyNzQ3Y2VlYzI0NWI0ZTQ2NjQyYjYyN2U3MTYzODMyODQ5ZGQ4OGY1YmNhZmExIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjOTk0NjNjMDE5MzRjYzA5YTY5YzZjODI4ZmM3MTVhYjk2ZDliMTRlMDg0MzMzNTdlMDFiZGYyMWYyODJjNDczIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkNTFkNGMxOTIzOTJlZmVlYzA2NTc3ZTk5YmU1MWNhZjA2MzQ4YWIwZDlhYzQ1MDY2MjA4ZjJiNmU4NmNlNDc3In0"
+          "resource": "repo://shared/contracts/src/validation-result.ts#L9-L23",
+          "version": "repo-lines-v1:sha256:f57c12a8af577d0e12b93df802cc601f1b281ca40b316a7926ac8b2a230ac8a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNzc0N2Q2OWYxZWQ5OGQ2MjE1YTQ2MjgzZGM2ZTQ5N2ZkZGI2YjUwMjk4NWQ1YjNkMjkxNDc1MTJkYTkyMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5NTg1ODkxZjM4MzM2NTYxNjNlMWI5NmZjYzAyNTViOGY0OTg5MjRiOWE4NDI5ZmE4ZGYyZGNjNTJkNzk3NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhZjQ0Y2ZlMTMxZDhiZjVmNTU5YTI2MjUwYzQ2NDJiNmZjZjc1MDg1ODIxYjg3MzM4Njk1ZDcxOTI3NTY0YTMifQ"
         }
       ]
     },
@@ -37,8 +17,8 @@
       "statement": "A narrative field counts as written only with at least 80 characters of the participant's own text once the template sentence is removed.",
       "evidence": [
         {
-          "resource": "repo://shared/contracts/src/evidence-bundle.ts#L81-L99",
-          "version": "repo-lines-v1:sha256:985862a89ada9ca774c5752b9543ab88973352c4c24163f122a29fa908558ee7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiZDhkMTUzYzlkYTRjNGM4ZmUyYTQ1NTdhM2QzYzQ0YzM2NjFmYTM0YTlmZTExNTZjODM3NzVjZjlmMmJhM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4ZjcwMTk3ZjFlNDc0ZWRhN2E3YWI5ZDIwYTdlOGQ3NDQ0MTA5NTczYzA2ODUwNWFmYmY0YTZmZWFmMWU0YTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://shared/contracts/src/evidence-bundle.ts#L81-L98",
+          "version": "repo-lines-v1:sha256:0a3e093384c4ea6f7e1d8b529fdfb480f16c9dae4958c47412fb2d6c73ebf769:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiZDhkMTUzYzlkYTRjNGM4ZmUyYTQ1NTdhM2QzYzQ0YzM2NjFmYTM0YTlmZTExNTZjODM3NzVjZjlmMmJhM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5N2M3YmU5ODJhNThjYTk4ZjdiODA5YmJkYzZiNDIxOTU0OGI0OTcyZjVhZjkxMDRkMjUwZGQ1YmQ5Yjk1YzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4ZjcwMTk3ZjFlNDc0ZWRhN2E3YWI5ZDIwYTdlOGQ3NDQ0MTA5NTczYzA2ODUwNWFmYmY0YTZmZWFmMWU0YTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         }
       ]
     },
@@ -53,18 +33,96 @@
       ]
     },
     {
-      "id": "claim_ab31a18c5fc7458991432fea5e5e1dbf",
-      "statement": "Concept cards score zero; discovery missions and operations split the base between capture or stages (40%) and the passing edit (60%); a completeness bonus applies only to written fields and deductions apply to empty or template fields.",
+      "id": "claim_cd8bc83956e34cbc88473e7ff2787f08",
+      "statement": "Workspace validation runs the package validator and the lab tests, leaves structural and policy skipped, and replays the input stored at flag capture or the recorded stage inputs, failing when one still works or cannot run.",
       "evidence": [
         {
-          "resource": "repo://scoring/engine/src/scoring.ts#L50-L139",
-          "version": "repo-lines-v1:sha256:bec0c690e0f80c7918dfede51317b19b97160abad32225c76a536929a4faab56:eyJzZWxlY3RlZExpbmVDb3VudCI6OTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0ZmNiODg3OTZjOTZmMGEwODM2ZjgzYmRhMzE2ZDg0YTdlOGVjNTE2ZDUzYTUzYzVkYzI5MTcyZmMwOTVmYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzNGY3NjA1MGM3OGQ1MjQ4OWUxZWQ2YWY1OGQyNzkxOGRhMTExMjNlZmE4ODUzN2I5ZmRlYjViNzMzMzAzNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2NTY4ZjAzMGI1MGRjNjQwY2I0ODRlY2YxZmY4NTNkZmIyZDYyZjA0NWQ0Y2ExYjcxNGRlZDhjNDJjN2ZkZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhZjNlNWVmZjc4M2JmYmY1ZWExNGQ1Y2JlNTBjMzVkZGFjNDU1YjZjOTc2ODZkOTVlN2VlOGI0NjExYmEyZGMifQ"
+          "resource": "repo://platform/core/src/services/internal/validationOrchestrationService.ts#L12-L128",
+          "version": "repo-lines-v1:sha256:e2f0db88749eb04b82fada3b672428d64edb4543b8f868cbc55449aa35472b61:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlNTQ1MTUwZGQ4MWJmMzFmMjYwZjQ2YWRlNzkxMGEzN2I2Yzk4MzE0MGFlN2IzMmE5ZGVmMjI1MmE5ZTFmMDhmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhZTMzMGM0ZjcxNzdmYjRjY2E4MzgzZmNjZGNjNGI5NGU1M2VjNmY5NjIwMjZmYzNmOTA5YmI5M2NjMmM3MDI5IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://shared/contracts/src/validation-result.ts#L58-L102",
+          "version": "repo-lines-v1:sha256:3a090f1e0054d11026901b7f59ac864948d14de7278d0f6204c6102f050fec7b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4YzEyNzRhMDU1NzQ1ZjNhNDEyZjViZjY2NGZlMTg2MWE0OTdmYjcxNTkzNDYxNTc2NWFjNTAzNDAwZWEwZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViNWQwMzQyNjY4MzRiOTVkYjMzMTg2ZTQ0OTUwNDFjNTI0ZWVlYzNmNzE1ZDU2N2EyMjliMjllMDMwM2FlZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6de9a42b14824924aeceaaca695b5659",
+      "statement": "Structural validation parses the evidence bundle schema and checks the deterministic validationResult hash.",
+      "evidence": [
+        {
+          "resource": "repo://platform/validation-runtime/src/submissionValidation.ts#L109-L143",
+          "version": "repo-lines-v1:sha256:097d337c8cea2f1b984ec2b596665d5c795a4a07c6c56eb7ee6dc38ac2937806:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyNjM0NWNlYzA1ZDQ4ZDNmNTI0MDY5YzhkNzFkYjgxMzFhOGVkMTNjOTI2ODI2ODBjYTk0NWVhMDYwMWZmMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzMzRjNjI5MTA1NTExNGIwNjMzZGI5ZTYwMDRjYzljODM3YzkyNmNmOGVjYTE3MmNiOTU5ZDY5YWM4ODBmZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e6fd5ad4677f4a18b71f0bfffa55c72c",
+      "statement": "Generic checks decide the challenge-specific phase; a package submission validator only adds low-severity advice, fails the phase when it throws, times out or returns a malformed result, and is ignored when it does not load.",
+      "evidence": [
+        {
+          "resource": "repo://platform/validation-runtime/src/submissionValidation.ts#L169-L273",
+          "version": "repo-lines-v1:sha256:b2e55f7a9cb13b148a403e599cccb9289da08fb893b4c9629ab781bd25b4af4d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4MzE0MmM3ZmIwYzMyZjA1ZDAyNzQ3Y2VlYzI0NWI0ZTQ2NjQyYjYyN2U3MTYzODMyODQ5ZGQ4OGY1YmNhZmExIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmMmFlYWM3YmM1Zjc3OTgyMDU1MjYzNDliMDZhYzMzOWY1OGVkZmRjMWU5OWQ2M2RiMWYyYzQxMTgzNDJkMDdjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjOTk0NjNjMDE5MzRjYzA5YTY5YzZjODI4ZmM3MTVhYjk2ZDliMTRlMDg0MzMzNTdlMDFiZGYyMWYyODJjNDczIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiZmU5NTgwOTA1ODRjZjEzMDg1Y2IwODY1ZTI1ODhjZDA4NDFjNjZhYTEzY2EzMWZlZjVjYmE1OTZmMGFlMDMyIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_02d4dfc33d8644569007e43e7bbc7789",
+      "statement": "validate-full resolves the workspace from the active profile and a package or baseline policy pack; without a workspace the policy and executable phases are skipped.",
+      "evidence": [
+        {
+          "resource": "repo://platform/core/src/services/submissionValidationApplication.ts",
+          "version": "repo-file-v1:sha256:d06ed7df3ea68b2280aa0ebc494a778b8bdb3efcc63a108c3368030a460e653e"
+        },
+        {
+          "resource": "repo://platform/validation-runtime/src/submissionValidation.ts#L273-L312",
+          "version": "repo-lines-v1:sha256:d812d2dfdebd32e6a6dd978e794bed061d6f92440e41948d97f78b383177489b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyYWVhYzdiYzVmNzc5ODIwNTUyNjM0OWIwNmFjMzM5ZjU4ZWRmZGMxZTk5ZDYzZGIxZjJjNDExODM0MmQwN2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhMDVmNDM5MThhNGViYzE1YWU0ZWJhMTY1ZTllZDQyMmIxMGNmMjJiYzFmN2UzMWNjNmI4ZmRmMDBmZmYzODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViZTc0YmE5YTJkMWZiODczMzQwNzhiOWY0YzRkNTljOTI0MGE1ZTIwNTU1ODExODdkNTgzYjA3ZWNhZGZiYTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7567aa68f14a4e7bb353cf8d23ede6e9",
+      "statement": "Lab tests run by default in a child process with a clean environment, closed stdin and a 30-second limit.",
+      "evidence": [
+        {
+          "resource": "repo://platform/lab-tests-runtime/src/runner.ts",
+          "version": "repo-file-v1:sha256:da2e7c1bd988cf98674ddfaa76c21f8ddba4a802e543faea22e0570efa6bd05f"
+        }
+      ]
+    },
+    {
+      "id": "claim_5cabaa9bcf5d4148872d1036161542b2",
+      "statement": "Submit refuses a bundle whose validation result differs from the one the platform recorded, and a dry run applies the same checks without writing.",
+      "evidence": [
+        {
+          "resource": "repo://platform/core/src/services/internal/submissionOrchestrationService.ts#L58-L125",
+          "version": "repo-lines-v1:sha256:e2b99e0a48ec5eb3ddbeb9a1a9d5ba271279b061a2f4b174d485b7dedff6e3ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3ZTlmYmJiY2U3Y2Q1YzMxMzIwZTdhODNiODBiMmQwOWJjMjJiOTcxMWU2ODBkZmIxZmRiMThjOGJkNTg0OTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmOGIyZjJjZjNkZjAzN2JmYzYxMWFmODBkNmU2ZDYxOWYzOTRhN2QwMzNiYmYzMTBlMWMxYmM0YWNkNmZkMzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzYTFhZDMyNjI3OWI2MGZmZDFkYWEyMDM0ZjY2OGJmNDVhN2IwMzZiM2MxNjg0ZGVlMjI4ZjVhZGQwMTBkZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlMDg1NTE3ZjQ4NzE4MWFiMDBlMmJmMGUxZDI4NDI0NjJiNWYzZDhiMWNmOGUwNTIzZDMxY2NiYWYwNmJiYTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_440a07c3c24d484291cca5abfdb39151",
+      "statement": "Stored bundles that break the schema or their keyless validationResult hash are ignored when read back.",
+      "evidence": [
+        {
+          "resource": "repo://platform/core/src/services/internal/readSubmissions.ts#L19-L57",
+          "version": "repo-lines-v1:sha256:cc38492388cff9436aedb88a673f711e04e86c86c0ca0d05f0e117076c4428b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMjJjZmFjNmE4N2RiOGQ3NTg5YTM3Yzk1ZTcyM2E1YmFkZGZiNDkwOWU3NDA1NWY4OWRiZTRjYmFkZDJmMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyOGUzOTYzMmYwNDllMjE1ZGZmM2Q0NDNkZGQ4YjBjODVjNDdjYmYxOWZkODRhM2RhNmZkYzVjODI1NjBiZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5fe2b6db50bc45348c77772661f69cb7",
+      "statement": "Concept cards score zero; discovery missions and operations split the base between capture or stages (40%) and the passing edit (60%); a pass earns severity weight times difficulty, a completeness bonus and deductions.",
+      "evidence": [
+        {
+          "resource": "repo://scoring/engine/src/scoring.ts",
+          "version": "repo-file-v1:sha256:16d7ae16365a0344e1f57b23a48c549f67a00a44d2e1a8e7076f8119c514b9f2"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-11-25T16:05:06.439Z"
+    "at": "2026-12-22T14:35:34.964Z"
   }
 }

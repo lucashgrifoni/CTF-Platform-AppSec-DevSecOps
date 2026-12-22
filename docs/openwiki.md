@@ -11,7 +11,7 @@ npm install --global openwiki@0.7.2
 openwiki integrations install codex --project .
 ~~~
 
-Restart Codex in the repository, then request an update of the existing wiki. Other hosts are described in the [upstream quick start](https://github.com/langchain-ai/openwiki#quick-start). The repository brief is in [INSTRUCTIONS.md](../openwiki/INSTRUCTIONS.md); the source exclusions are in [.openwikiignore](../.openwikiignore).
+Restart Codex in the repository, then request an update of the existing wiki. Codex is one option: other hosts are described in the [upstream quick start](https://github.com/langchain-ai/openwiki#quick-start), and any MCP client can run the same update with `openwiki mcp --host <name>`. OpenWiki sends usage telemetry unless `OPENWIKI_TELEMETRY_DISABLED=1` or `DO_NOT_TRACK=1` is set. The repository brief is in [INSTRUCTIONS.md](../openwiki/INSTRUCTIONS.md); the source exclusions are in [.openwikiignore](../.openwikiignore).
 
 ## Maintenance and limits
 
