@@ -1,14 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6128f20b9a902f863b84aa387c323a2f7a36720d948e650eb854ee9e907644bd",
+  "pageVersion": "sha256:b78615f0805dc139cfa7c31e37ee3c8ae24c10d4d18eb26e50353b465bb0e933",
   "claims": [
     {
       "id": "claim_e0e5bfc3fc2f45338c08ac2eaa3c0293",
       "statement": "The root package requires Node 22.12 or newer, exposes ctf and ui scripts, and lists workspaces for shared, platform, scoring, CLI and UI packages.",
       "evidence": [
         {
-          "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:ef91efcc7531e8b797b240e740a76770ab862291768cfa476aec96708710372d"
+          "resource": "repo://package.json#L56-L57",
+          "version": "repo-lines-v1:sha256:7d6bfa8d6a1738ae2d0b8f0d02dc4128db6d916c5f159e59b2d12a166de98b23:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWY2MDE1NTQxMjJlZmU4NTVkNTZlMTBjYzliYWYyMDMxY2EzZjRhYjExY2RiYTIyZjFlYmM1ZDM5YTc1NTgyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjg0ZTY3ZjEyM2E0YjdlYTcwZWUwYzIxNTY0MWUxYTc0OWY0ZmY2Y2EyN2I1YTdiOTkyNzk0NDQzMjcyNDc1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA3MTRjMmJjOTU5MmQwMjg5NGE3ODlhYjRmMWE4MjBjZTZiNGI3MTk1YWJkMTcxMjdiODU2OWRmNjhkOGRmYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGY3MzlhMDZjMWNiYjEyNDRlMzM2M2QzOGJjZjlmYTUwY2U4NGZlZDM5OWMyMTkzYTNjN2YwOGQ1OTkxOGIyYSJ9"
+        },
+        {
+          "resource": "repo://package.json#L6-L15",
+          "version": "repo-lines-v1:sha256:db3562d3f2b699e0e5729a4431a636f370c042641aee3aba8c5c5156d6ba35d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkYWVlYmNiN2RhMDliM2E3Yzk1OGMxNDljMTZiYmJmOTE2MTJlYzYxZDQ0MjdiM2VlMWU2MzIyYThmMmJhMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjNjZjZWM2MDJiOTNhNzU2ODUzY2M5N2JlNzUwNmRjMTAzY2UyMzQ3ZjYxNjViZjI2MzI4M2I1NzA3ZTcyYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyNWY5MjEyNzc5YWMwMmI2YmY3NjVlZjdkZDJiMjBmOGM2YzNhNTRmZmMzMTVmNzNjNmY3OTM3ZTQxOWFjOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwYWY1OGRhN2UxZTJjZDRiZTQ2YTQzOTJmMTFhNDhkN2JlNDQzZGRjMzRkNmI2NjZjMzhjYjI4OTkxYmYzMjkifQ"
         }
       ]
     },
@@ -43,6 +47,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-22T14:35:34.964Z"
+    "at": "2026-12-22T14:54:02.284Z"
   }
 }

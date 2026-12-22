@@ -5,7 +5,7 @@ description: "Start the local defensive lab through the CLI and inspect the chal
 tags: ["ctf","quickstart"]
 verified:
   - by: openwiki/0.7.2
-    at: 2026-12-22T14:35:34.964Z
+    at: 2026-12-22T14:54:02.284Z
 sources:
   - id: openwiki-source-ababc33fc613bd50818fcb67
     resource: repo://cli/ctf-cli/src/main.ts

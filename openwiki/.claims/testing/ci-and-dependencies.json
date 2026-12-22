@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:18a05317ab82c985f3cc2863987de8df71b71964d4eb26a113bbd6a4986ccc42",
+  "pageVersion": "sha256:b12d4df26f0664dab2456d4d0a947db3a54daa60f6a81f843b213e61ff2f6d50",
   "claims": [
     {
       "id": "claim_b893be1262ca4cf19e0d777826cab664",
@@ -27,8 +27,8 @@
       "statement": "ci:check runs catalog validation, the quality check, type checking, the design-system check, Vitest and a Prettier check of five files; ci:full adds the Playwright suite.",
       "evidence": [
         {
-          "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:ef91efcc7531e8b797b240e740a76770ab862291768cfa476aec96708710372d"
+          "resource": "repo://package.json#L28-L30",
+          "version": "repo-lines-v1:sha256:b6d107652a9be0d847116fd2c775fab6a53df20b9c78d908138a944257c4038a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTVlOTI0YzQ3ODNjOTI1YWI0ZGQ2ZDk1YTUzZjRlNjg0NzRjNWE2MWMxNDZkYTUyZTFkZWUwZDIwNjIwZDZkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTBlMTNmZTVmNjY3OTgzMTY3OGQwZjRmN2VlMzg1MzEyNDRlYjkxZjVhNWJiNjA4ZTlmZWQyN2ZmYjc2MTUxZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDFjOWQ1YTZjOGM5MzA4MzlhZWNmZmNmZDc5NjVkODM5YTY0ZGY3Y2Y5NGQ0OGNhMTMxNDFmNmJlY2NiNWYzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODI3ZTA2NzNhMzBmZWEyZDg0OTUwYTlkYjcwZDEwMThlMzY3OTE4ZjY3Yzk4MTAxODA0YzMxZmVjYzYyMzdjNCJ9"
         }
       ]
     },
@@ -81,6 +81,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-12-22T14:35:34.964Z"
+    "at": "2026-12-22T14:54:02.284Z"
   }
 }
