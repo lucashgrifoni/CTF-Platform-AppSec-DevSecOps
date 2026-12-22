@@ -2,7 +2,11 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+
+// Every test here starts the CLI, some of them several times, and one start can take over
+// a second on a busy CI runner. The default limit of 5 s failed on a slow runner.
+vi.setConfig({ testTimeout: 60_000 });
 
 const repoRoot = path.resolve(__dirname, "../../..");
 const tsx = path.join(repoRoot, "node_modules", "tsx", "dist", "cli.mjs");
